@@ -1,0 +1,66 @@
+# =====================================================================
+# NAUTICOVI - Keep-alive Supabase
+# Percorso nel repo: .github/workflows/keep-alive.yml
+#
+# Impedisce la pausa automatica del progetto Supabase (piano Free:
+# pausa dopo 7 giorni di inattività). Ogni 3 giorni esegue una lettura
+# minima sulla tabella cms_contenuti, leggibile da "anon" via RLS
+# (policy cms_lettura_pubblica). Nessuna scrittura, nessun dato sensibile.
+#
+# Secrets richiesti (GitHub -> Settings -> Secrets and variables -> Actions):
+#   SUPABASE_URL       es. https://xxxxxxxx.supabase.co
+#   SUPABASE_ANON_KEY  la anon/public key (stessa usata dal frontend)
+# =====================================================================
+
+name: Keep-alive Supabase
+
+on:
+  schedule:
+    # ogni 3 giorni alle 06:17 UTC
+    - cron: "17 6 */3 * *"
+  workflow_dispatch: {}
+
+permissions:
+  actions: write   # serve solo per riattivare il workflow (vedi ultimo step)
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Lettura minima su Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Secrets SUPABASE_URL o SUPABASE_ANON_KEY mancanti"
+            exit 1
+          fi
+
+          STATUS=$(curl -s -o /tmp/risposta.json -w "%{http_code}" \
+            --retry 3 --retry-delay 20 \
+            "${SUPABASE_URL%/}/rest/v1/cms_contenuti?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+
+          echo "HTTP $STATUS"
+          if [ "$STATUS" != "200" ]; then
+            echo "::error::Supabase non ha risposto 200 (forse è già in pausa?)"
+            cat /tmp/risposta.json || true
+            exit 1
+          fi
+          echo "Supabase attivo."
+
+      - name: Evita la disattivazione automatica del workflow (60 giorni)
+        # GitHub disattiva i workflow programmati nei repo pubblici senza
+        # attività da 60 giorni. Riattivarlo via API azzera il conteggio,
+        # senza creare commit (quindi senza nuovi deploy su Vercel).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PUT \
+            "repos/${{ github.repository }}/actions/workflows/keep-alive.yml/enable" \
+            && echo "Workflow mantenuto attivo." \
+            || echo "::warning::Riattivazione non riuscita (non blocca il ping)."
