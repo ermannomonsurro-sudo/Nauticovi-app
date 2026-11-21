@@ -359,6 +359,12 @@
                     </div>
                     <div id="macro-tabs" class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs font-extrabold"></div>
                     <p id="macro-hint" class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2"></p>
+                    <!-- Migrazione una tantum: compare solo finché ci sono foto salvate in base64 nel database -->
+                    <div id="box-migra-foto" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 space-y-2 text-xs">
+                        <p class="text-amber-900 font-semibold"><i class="fa-solid fa-triangle-exclamation"></i> Ci sono <b id="n-foto-base64">0</b> foto salvate dentro il database: rendono lente le pagine del sito. Spostale nello Storage con un tocco (serve farlo una volta sola).</p>
+                        <button type="button" id="btn-migra-foto" onclick="migraFotoStorage()" class="w-full sm:w-auto min-h-[44px] px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold shadow disabled:opacity-50"><i class="fa-solid fa-cloud-arrow-up"></i> Sposta foto nello Storage</button>
+                        <p id="stato-migra-foto" class="text-[11px] text-amber-800 font-bold"></p>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -3043,20 +3049,85 @@
                 toast('Foto non elaborabile: ' + (e.message || e) + '. Convertila in JPG o PNG e riprova.', 'err');
                 return;
             }
-            const ext = blob.type === 'image/jpeg' ? 'jpg' : (inputEl.files[0].name.split('.').pop() || 'img');
+            // Il bucket cms-media accetta solo JPEG, PNG e WebP (max 5 MB)
+            const ext = EXT_FOTO[blob.type];
+            if (!ext) {
+                if (spinner) spinner.classList.add('hidden');
+                inputEl.value = '';
+                toast('Formato non ammesso: carica una foto JPG, PNG o WebP.', 'err');
+                return;
+            }
             const path = `uploads/${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${ext}`;
             try {
                 const { error } = await _supabase.storage.from('cms-media').upload(path, blob, { cacheControl: '3600', upsert: true, contentType: blob.type });
                 if (error) throw error;
                 E(targetId).value = _supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;
             } catch (err) {
-                console.warn('Upload Storage non riuscito, uso Data URL (foto già ridimensionata):', err.message || err);
-                const reader = new FileReader();
-                reader.onload = e => { E(targetId).value = e.target.result; };
-                reader.readAsDataURL(blob);
+                // Niente più salvataggio in base64 nel database (BUG-01): l'errore si mostra e la foto non viene salvata
+                console.error('Upload Storage non riuscito:', err);
+                toast('Caricamento della foto non riuscito: ' + (err.message || err) + '\nControlla la connessione e riprova. Il contenuto non è stato modificato.', 'err');
             }
             if (spinner) spinner.classList.add('hidden');
             inputEl.value = '';
+        }
+
+        // ---------- Migrazione una tantum delle vecchie foto base64 nello Storage (BUG-01) ----------
+        const EXT_FOTO = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+        const COLONNE_FOTO = ['immagine_url', 'foto_2', 'foto_3'];
+        const isDataUrl = v => typeof v === 'string' && v.startsWith('data:');
+        let migrazioneInCorso = false;
+
+        function fotoBase64DaMigrare() {
+            const out = [];
+            listaCMSCache.forEach(it => COLONNE_FOTO.forEach(col => { if (isDataUrl(it[col])) out.push({ it, col }); }));
+            return out;
+        }
+
+        function aggiornaBoxMigrazione() {
+            const box = E('box-migra-foto');
+            if (!box) return;
+            const n = fotoBase64DaMigrare().length;
+            box.classList.toggle('hidden', n === 0 && !migrazioneInCorso);
+            setTxt('n-foto-base64', String(n));
+        }
+
+        async function migraFotoStorage() {
+            if (migrazioneInCorso) return;
+            const lista = fotoBase64DaMigrare();
+            if (!lista.length) { aggiornaBoxMigrazione(); return; }
+            const ok = await chiedi({ titolo: 'Spostare le foto nello Storage?', testo: `${lista.length} foto salvate dentro il database verranno caricate nello Storage (bucket cms-media) e sostituite con il loro link.\n\nLe pagine del sito non cambiano aspetto, ma si caricano molto più in fretta. Non chiudere la pagina finché non finisce.`, ok: 'Sposta le foto' });
+            if (!ok) return;
+
+            migrazioneInCorso = true;
+            const btn = E('btn-migra-foto'), stato = E('stato-migra-foto');
+            if (btn) btn.disabled = true;
+            let fatte = 0;
+            const errori = [];
+            for (const { it, col } of lista) {
+                setTxt('stato-migra-foto', `Sposto ${fatte + 1} di ${lista.length}: ${it.titolo}…`);
+                try {
+                    const blob = await (await fetch(it[col])).blob();
+                    const ext = EXT_FOTO[blob.type];
+                    if (!ext) throw new Error('formato ' + (blob.type || 'sconosciuto') + ' non ammesso');
+                    const path = `migrazione/${it.id}_${col}.${ext}`;
+                    const up = await _supabase.storage.from('cms-media').upload(path, blob, { cacheControl: '3600', upsert: true, contentType: blob.type });
+                    if (up.error) throw up.error;
+                    const url = _supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;
+                    const { error } = await _supabase.from('cms_contenuti').update({ [col]: url }).eq('id', it.id);
+                    if (error) throw error;
+                    it[col] = url;
+                    fatte++;
+                } catch (err) {
+                    console.error('Migrazione foto non riuscita:', it.titolo, col, err);
+                    errori.push(`${it.titolo} (${col}): ${err.message || err}`);
+                }
+            }
+            migrazioneInCorso = false;
+            if (btn) btn.disabled = false;
+            if (stato) stato.textContent = '';
+            await caricaContenutiCMS();
+            if (errori.length) toast(`Spostate ${fatte} foto su ${lista.length}. Non riuscite:\n${errori.join('\n')}\n\nPuoi ripremere il pulsante per riprovare.`, 'err', { durata: 20000 });
+            else toast(`Fatto: ${fatte} foto spostate nello Storage.`, 'ok', { durata: 8000 });
         }
 
         async function caricaContenutiCMS() {
@@ -3065,7 +3136,7 @@
                 const { data, error } = await _supabase.from('cms_contenuti').select('*').order('created_at', { ascending: false });
                 if (error) { E('cmsListaContenuti').innerHTML = `<p class="text-xs text-red-500 py-4 text-center">Errore lettura CMS: ${esc(error.message)}</p>`; return; }
                 listaCMSCache = data || []; cmsCaricato = true;
-                renderMacroTabs(); renderListaCMS();
+                renderMacroTabs(); renderListaCMS(); aggiornaBoxMigrazione();
                 if (typeof ricaricaFlotta === 'function') ricaricaFlotta();
             } catch (err) { console.error('Errore caricamento CMS:', err); }
         }
