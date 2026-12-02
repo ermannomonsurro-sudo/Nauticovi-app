@@ -2,10 +2,17 @@
 # NAUTICOVI - Keep-alive Supabase
 # Percorso nel repo: .github/workflows/keep-alive.yml
 #
-# Impedisce la pausa automatica del progetto Supabase (piano Free:
-# pausa dopo 7 giorni di inattività). Ogni 3 giorni esegue una lettura
-# minima sulla tabella cms_contenuti, leggibile da "anon" via RLS
-# (policy cms_lettura_pubblica). Nessuna scrittura, nessun dato sensibile.
+# Impedisce la pausa automatica del progetto Supabase (piano Free).
+# Supabase mette in pausa i progetti con "poca attività" su 7 giorni e
+# chiede "alcune richieste al database ogni giorno": un ping ogni 3 giorni
+# NON basta (pausa del 02/12/2026 nonostante i ping riusciti).
+#
+# Ora: 2 esecuzioni al giorno, ognuna con 3 letture leggere da "anon":
+#   1. cms_contenuti (id)              -> policy cms_lettura_pubblica
+#   2. cms_contenuti della flotta      -> stessa policy, query diversa
+#   3. RPC get_guest_info con ID fittizio -> esegue una funzione nel DB
+# Nessuna scrittura, nessun dato sensibile. Fallisce solo se la lettura 1
+# non risponde 200 (così l'errore arriva via email da GitHub).
 #
 # Secrets richiesti (GitHub -> Settings -> Secrets and variables -> Actions):
 #   SUPABASE_URL       es. https://xxxxxxxx.supabase.co
@@ -16,8 +23,10 @@ name: Keep-alive Supabase
 
 on:
   schedule:
-    # ogni 3 giorni alle 06:17 UTC
-    - cron: "17 6 */3 * *"
+    # due volte al giorno, 06:17 e 18:47 UTC (minuti "storti" per evitare
+    # i ritardi dei cron GitHub all'ora esatta)
+    - cron: "17 6 * * *"
+    - cron: "47 18 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -29,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Lettura minima su Supabase
+      - name: Letture minime su Supabase
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -38,19 +47,39 @@ jobs:
             echo "::error::Secrets SUPABASE_URL o SUPABASE_ANON_KEY mancanti"
             exit 1
           fi
+          BASE="${SUPABASE_URL%/}"
 
-          STATUS=$(curl -s -o /tmp/risposta.json -w "%{http_code}" \
+          # 1) lettura principale (obbligatoria)
+          STATUS=$(curl -s -o /tmp/r1.json -w "%{http_code}" \
             --retry 3 --retry-delay 20 \
-            "${SUPABASE_URL%/}/rest/v1/cms_contenuti?select=id&limit=1" \
+            "$BASE/rest/v1/cms_contenuti?select=id&limit=1" \
             -H "apikey: ${SUPABASE_ANON_KEY}" \
             -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
-
-          echo "HTTP $STATUS"
+          echo "Lettura 1 (cms_contenuti): HTTP $STATUS"
           if [ "$STATUS" != "200" ]; then
-            echo "::error::Supabase non ha risposto 200 (forse è già in pausa?)"
-            cat /tmp/risposta.json || true
+            echo "::error::Supabase non ha risposto 200 (forse è in pausa? Riattivalo dalla dashboard)"
+            cat /tmp/r1.json || true
             exit 1
           fi
+
+          # 2) seconda query diversa (non bloccante)
+          sleep 5
+          S2=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$BASE/rest/v1/cms_contenuti?select=id,titolo&categoria=eq.flotta&limit=5" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+          echo "Lettura 2 (flotta): HTTP $S2"
+
+          # 3) chiamata RPC con ID fittizio: nessun risultato, ma query reale (non bloccante)
+          sleep 5
+          S3=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+            "$BASE/rest/v1/rpc/get_guest_info" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            -H "Content-Type: application/json" \
+            -d '{"p_id":"00000000-0000-0000-0000-000000000000"}')
+          echo "Lettura 3 (rpc get_guest_info): HTTP $S3"
+
           echo "Supabase attivo."
 
       - name: Evita la disattivazione automatica del workflow (60 giorni)
