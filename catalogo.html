@@ -68,21 +68,21 @@
 
         <!-- 2. WIDGET CALCOLATORE STIMA CARBURANTE -->
         <div class="bg-white p-4 rounded-2xl shadow-md border border-slate-200 space-y-3">
-            <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
+            <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-calculator text-cyan-600"></i> <span data-i18n="calc_title">Calcolatore Indicativo Carburante (Motore 40CV)</span>
             </h3>
             <p class="text-[13px] text-slate-500" data-i18n="calc_sub">Stima basata su un costo medio indicativo di 2,50 €/L con partenza dall'Isola di Dino.</p>
 
-            <div class="space-y-2 text-xs">
+            <div class="space-y-2 text-sm">
                 <label class="block font-bold text-slate-700" data-i18n="calc_label">Scegli l'itinerario:</label>
-                <select id="calc-rotta" onchange="calcolaCarburante()" class="w-full p-2 border rounded-lg bg-slate-50 font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-cyan-500 text-base">
+                <select id="calc-rotta" onchange="calcolaCarburante()" class="w-full p-3 border rounded-lg bg-slate-50 font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-cyan-500 text-base">
                     <option value="dino" id="opt-dino">Giro Isola di Dino</option>
                     <option value="arcomagno" id="opt-arcomagno">Isola di Dino + Arco Magno</option>
                     <option value="maratea" id="opt-maratea">Costa di Maratea</option>
                     <option value="completo" id="opt-completo">Tour Completo (Isola + Arco Magno + Maratea)</option>
                 </select>
 
-                <div id="calc-risultato" class="p-2.5 bg-slate-100 rounded-xl font-bold text-slate-800 text-center text-xs border border-slate-200">
+                <div id="calc-risultato" class="p-2.5 bg-slate-100 rounded-xl font-bold text-slate-800 text-center text-sm border border-slate-200">
                     Stima spesa carburante: <b>4 - 7 Litri (~10,00 € - 17,50 €)</b>
                 </div>
 
@@ -117,7 +117,7 @@
             <div class="font-bold text-amber-900 flex items-center gap-1.5 text-sm">
                 <i class="fa-solid fa-circle-info text-amber-600"></i> <span data-i18n="info_deposit_title">Informazioni e caparra</span>
             </div>
-            <p class="text-amber-800 leading-relaxed text-[13px]" data-i18n="info_deposit_body">
+            <p class="text-amber-800 leading-relaxed text-[15px]" data-i18n="info_deposit_body">
                 • <b>Caparra richiesta:</b> 50% del totale entro il giorno prima (Bonifico Istantaneo, PayPal o Contanti in sede).<br>
                 • <b>Frigo con Ghiaccio:</b> Disponibile su richiesta come supplemento a <b>15€</b>.<br>
                 • <b>Carburante:</b> Escluso dal prezzo di listino (si salda al rientro in base al consumo effettivo).
@@ -129,14 +129,14 @@
             <div class="font-bold text-cyan-900 flex items-center gap-1.5 text-sm">
                 <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Trasparenza meteo</span>
             </div>
-            <p class="text-cyan-800 leading-relaxed text-[13px]" data-i18n="weather_body">
+            <p class="text-cyan-800 leading-relaxed text-[15px]" data-i18n="weather_body">
                 In caso di mare mosso o condizioni meteo avverse che impediscono la navigazione in sicurezza, la caparra verrà <b>interamente rimborsata</b> oppure recuperata in un'altra data a tua scelta.
             </p>
         </div>
 
         <!-- SEZIONE CONTATTI E SOCIAL -->
         <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-3 text-center">
-            <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider border-b pb-2 flex items-center justify-center gap-2">
+            <h3 class="font-extrabold text-slate-800 text-sm uppercase tracking-wider border-b pb-2 flex items-center justify-center gap-2">
                 <i class="fa-solid fa-paper-plane text-cyan-600"></i> <span data-i18n="social_section_title">Seguici & Contattaci</span>
             </h3>
 
@@ -349,7 +349,7 @@
                 if (!container) return;
 
                 if (error || flottaData.length === 0) {
-                    container.innerHTML = `<div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 text-center text-xs text-slate-600 space-y-3">
+                    container.innerHTML = `<div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 text-center text-[15px] text-slate-600 space-y-3">
                         <p>${error ? 'Non riusciamo a caricare la flotta in questo momento.' : 'La flotta è in aggiornamento.'} Scrivici su WhatsApp per disponibilità e prezzi.</p>
                         <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio" target="_blank" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl shadow"><i class="fa-brands fa-whatsapp"></i> Chiedi su WhatsApp</a>
                     </div>`;
@@ -391,7 +391,7 @@
                                 <h4 class="font-extrabold text-slate-800 text-base">${esc(item.titolo)}</h4>
                                 <p class="text-[15px] text-slate-600 leading-relaxed whitespace-pre-line">${esc(item.descrizione)}</p>
 
-                                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+                                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-sm space-y-1">
                                     <div class="flex justify-between">
                                         <span class="text-slate-500" data-i18n="low_season">Bassa stagione (giu/set):</span>
                                         <span class="font-bold">Mezza €${esc(pBassaMezza)} | Intera €${esc(pBassaIntera)}</span>
@@ -402,7 +402,7 @@
                                     </div>
                                 </div>
 
-                                <a href="https://wa.me/393484364498?text=${msgWa}" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow transition flex justify-center items-center gap-2 text-sm pt-2 min-h-[44px]">
+                                <a href="https://wa.me/393484364498?text=${msgWa}" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow transition flex justify-center items-center gap-2 text-sm min-h-[44px]">
                                     <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i> <span data-i18n="btn_wa">Chiedi informazioni su WhatsApp</span>
                                 </a>
                             </div>

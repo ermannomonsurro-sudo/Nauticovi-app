@@ -64,7 +64,7 @@
         <!-- FORM CHECK-IN (DATI ANAGRAFICI E FISCALI) -->
         <form id="checkin-form" onsubmit="inviaCheckin(event)" class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4 text-xs">
             
-            <h3 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider border-b pb-2 flex items-center gap-2">
+            <h3 class="font-extrabold text-slate-800 text-sm uppercase tracking-wider border-b pb-2 flex items-center gap-2">
                 <i class="fa-solid fa-id-card text-cyan-600"></i> <span data-i18n="form_header">Dati Intestatario Contratto & Fattura</span>
             </h3>
 
@@ -94,7 +94,7 @@
                 <label class="block font-bold text-slate-700 uppercase" data-i18n="label_email">Email (per Invio Fattura/Ricevuta) *</label>
                 <input type="email" id="checkin-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="mario.rossi@email.it" oninput="emailModificata()" onblur="validaCampo('email', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
                 <p id="err-email" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
-                <div id="sugg-email" class="hidden mt-1.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[12px] text-amber-900 space-y-2"></div>
+                <div id="sugg-email" class="hidden mt-1.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm text-amber-900 space-y-2"></div>
             </div>
 
             <div class="grid grid-cols-3 gap-2">
@@ -119,15 +119,15 @@
                 </div>
             </div>
 
-            <button type="submit" id="btn-submit-checkin" class="w-full bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-700 hover:to-emerald-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm mt-4">
-                <i class="fa-solid fa-check-circle text-base"></i> <span data-i18n="btn_submit">CONFERMA WEB CHECK-IN</span>
+            <button type="submit" id="btn-submit-checkin" class="w-full bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-700 hover:to-emerald-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-[19px] mt-4">
+                <i class="fa-solid fa-check-circle text-base"></i> <span data-i18n="btn_submit">Conferma il check-in</span>
             </button>
         </form>
 
         <!-- MESSAGGIO DI CONFERMA / RICORDATORIO CONTRATTO CARTACEO -->
         <div id="checkin-success" class="hidden bg-emerald-700 text-white p-6 rounded-2xl shadow-xl text-center space-y-3">
             <i class="fa-solid fa-circle-check text-4xl"></i>
-            <h3 class="text-lg font-extrabold" data-i18n="success_title">Web Check-in Completato!</h3>
+            <h3 class="text-lg font-extrabold" data-i18n="success_title">Check-in completato!</h3>
             <p class="text-[15px] opacity-95 leading-relaxed" data-i18n="success_desc">
                 Grazie! I tuoi dati sono stati registrati con successo. Al tuo arrivo in banchina dovrai unicamente firmare il contratto cartaceo e prendere le chiavi dell'imbarcazione!
             </p>
@@ -181,11 +181,12 @@
                 label_cap: "CAP *",
                 label_citta: "Città *",
                 label_doc: "Num. Carta d'Identità / Patente *",
-                btn_submit: "CONFERMA WEB CHECK-IN",
-                success_title: "Web Check-in Completato!",
+                btn_submit: "Conferma il check-in",
+                success_title: "Check-in completato!",
                 success_desc: "Grazie! I tuoi dati sono stati registrati con successo. Al tuo arrivo in banchina dovrai unicamente firmare il contratto cartaceo e prendere le chiavi dell'imbarcazione!",
                 btn_home: "Torna alla Home",
                 btn_guest: "Apri il tuo Guest Portal",
+                invio_in_corso: "Invio in corso…",
                 tip_home: "Il Guest Portal si attiva il giorno del noleggio. Salvalo nella schermata Home del telefono per ritrovarlo subito in mare."
             },
             en: {
@@ -210,11 +211,12 @@
                 label_cap: "ZIP / Postal Code *",
                 label_citta: "City *",
                 label_doc: "ID Card / Driver License Number *",
-                btn_submit: "CONFIRM WEB CHECK-IN",
+                btn_submit: "Confirm Check-in",
                 success_title: "Web Check-in Completed!",
                 success_desc: "Thank you! Your details have been successfully registered. Upon arrival at the dock, you will only need to sign the paper contract and collect your boat keys!",
                 btn_home: "Back to Home",
                 btn_guest: "Open your Guest Portal",
+                invio_in_corso: "Sending…",
                 tip_home: "The Guest Portal unlocks on your rental day. Add it to your phone Home Screen to find it quickly at sea."
             },
             es: {
@@ -239,11 +241,12 @@
                 label_cap: "Código Postal *",
                 label_citta: "Ciudad *",
                 label_doc: "Nº DNI / Pasaporte / Carnet *",
-                btn_submit: "CONFIRMAR WEB CHECK-IN",
+                btn_submit: "Confirmar check-in",
                 success_title: "¡Web Check-in Completado!",
                 success_desc: "¡Gracias! Tus datos se han registrado correctamente. A tu llegada al muelle, únicamente tendrás que firmar el contrato en papel y recoger las llaves del barco.",
                 btn_home: "Volver al Inicio",
                 btn_guest: "Abre tu Guest Portal",
+                invio_in_corso: "Enviando…",
                 tip_home: "El Guest Portal se activa el día del alquiler. Añádelo a la pantalla de inicio del teléfono para encontrarlo enseguida en el mar."
             }
         };
@@ -336,8 +339,8 @@
                 if (mostra) {
                     const box = document.getElementById('sugg-email');
                     box.innerHTML = '<p>' + t('sugg_email').replace('{email}', sugg.replace(/&/g, '&amp;').replace(/</g, '&lt;')) + '</p>' +
-                        '<div class="flex gap-2"><button type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 text-white font-bold" id="btn-correggi-email">' + t('btn_correggi') + '</button>' +
-                        '<button type="button" class="px-3 py-1.5 rounded-lg bg-white border border-amber-400 font-bold" onclick="emailGiusta()">' + t('btn_no_giusta') + '</button></div>';
+                        '<div class="flex gap-2"><button type="button" class="px-4 py-2.5 rounded-lg bg-amber-700 text-white font-bold" id="btn-correggi-email">' + t('btn_correggi') + '</button>' +
+                        '<button type="button" class="px-4 py-2.5 rounded-lg bg-white border border-amber-400 font-bold" onclick="emailGiusta()">' + t('btn_no_giusta') + '</button></div>';
                     document.getElementById('btn-correggi-email').onclick = () => correggiEmail(sugg);
                     box.classList.remove('hidden');
                 }
@@ -376,7 +379,7 @@
     
     const btn = document.getElementById('btn-submit-checkin');
     btn.disabled = true;
-    btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Invio in corso...`;
+    btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> ${t('invio_in_corso')}`;
 
     // Recupera l'ID del noleggio dall'URL se presente (es. ?id=UUID)
     const urlParams = new URLSearchParams(window.location.search);
@@ -385,7 +388,7 @@
     if (!noleggioId) {
         alert("Attenzione: Link Check-in non valido o ID noleggio mancante. Contatta l'assistenza Nauticovi.");
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-check-circle text-base"></i> CONFERMA WEB CHECK-IN`;
+        btn.innerHTML = `<i class="fa-solid fa-check-circle text-base"></i> ${t('btn_submit')}`;
         return;
     }
 
@@ -413,7 +416,7 @@
                 console.error("Errore salvataggio check-in via RPC:", error);
                 alert("Si è verificato un errore durante la registrazione: " + error.message);
                 btn.disabled = false;
-                btn.innerHTML = `<i class="fa-solid fa-check-circle text-base"></i> CONFERMA WEB CHECK-IN`;
+                btn.innerHTML = `<i class="fa-solid fa-check-circle text-base"></i> ${t('btn_submit')}`;
                 return;
             }
         }
@@ -421,7 +424,7 @@
         console.error("Eccezione durante il salvataggio:", err);
         alert("Errore di connessione. Riprova tra qualche istante.");
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-check-circle text-base"></i> CONFERMA WEB CHECK-IN`;
+        btn.innerHTML = `<i class="fa-solid fa-check-circle text-base"></i> ${t('btn_submit')}`;
         return;
     }
 
