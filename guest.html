@@ -5,6 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NAUTICOVI - Guest Portal & Navigatore GPS Smart</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
+    <style>
+        .ft-box{position:relative;overflow:hidden;background:#0f172a}
+        img.ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+        img.ft.ft-intera{object-fit:contain}
+        img.ft-bg{position:absolute;left:-8%;top:-8%;width:116%;height:116%;object-fit:cover;filter:blur(16px) brightness(.8);pointer-events:none}
+        img.ft-bg.ft-off, img.ft-bg:has(+ .hidden){display:none}
+    </style>
+    <script>
+        function adattaFoto(img) {
+            if (!img || !img.naturalWidth) return;
+            const box = img.closest('.ft-box');
+            if (!box || !box.clientWidth || !box.clientHeight) return;
+            const q = (img.naturalWidth / img.naturalHeight) / (box.clientWidth / box.clientHeight);
+            const intera = q < 0.74 || q > 1.4;
+            img.classList.toggle('ft-intera', intera);
+            let bg = img.previousElementSibling;
+            if (!(bg && bg.classList.contains('ft-bg'))) {
+                if (!intera) return;
+                bg = document.createElement('img');
+                bg.className = 'ft-bg';
+                bg.alt = '';
+                bg.setAttribute('aria-hidden', 'true');
+                img.parentNode.insertBefore(bg, img);
+            }
+            if (intera && bg.getAttribute('src') !== img.getAttribute('src')) bg.src = img.getAttribute('src');
+            bg.classList.toggle('ft-off', !intera);
+        }
+        document.addEventListener('load', e => { if (e.target.matches && e.target.matches('img.ft')) adattaFoto(e.target); }, true);
+        window.addEventListener('DOMContentLoaded', () => document.querySelectorAll('img.ft').forEach(i => { if (i.complete) adattaFoto(i); }));
+    </script>
     
     <!-- CSS & JS Leaflet Mappa -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
@@ -812,7 +843,7 @@
 
                 container.innerHTML += `
                     <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200">
-                        <img src="${poi.immagine_url || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80'}" alt="${poi.titolo}" class="w-full h-40 object-cover">
+                        <div class="aspect-[4/3] ft-box"><img src="${poi.immagine_url || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80'}" alt="${poi.titolo}" class="ft"></div>
                         <div class="p-4 space-y-2">
                             <!-- NOME DEL LUOGO INVARIATO IN TUTTE LE LINGUE -->
                             <h4 class="font-extrabold text-slate-800 text-base">${poi.titolo}</h4>
@@ -842,7 +873,7 @@
                 const img = itin.immagine_url || 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80';
                 container.innerHTML += `
                     <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-purple-200 border-l-4 border-l-purple-600 space-y-2">
-                        <img src="${img}" alt="${itin.titolo}" class="w-full h-36 object-cover">
+                        <div class="aspect-[4/3] ft-box"><img src="${img}" alt="${itin.titolo}" class="ft"></div>
                         <div class="p-4 space-y-2">
                             <div class="flex justify-between items-start">
                                 <span class="bg-purple-100 text-purple-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">${itin.sottotitolo || 'Tour'}</span>

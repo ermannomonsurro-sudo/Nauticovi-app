@@ -17,6 +17,37 @@
     <link rel="icon" type="image/png" href="app-icon.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
+    <style>
+        .ft-box{position:relative;overflow:hidden;background:#0f172a}
+        img.ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+        img.ft.ft-intera{object-fit:contain}
+        img.ft-bg{position:absolute;left:-8%;top:-8%;width:116%;height:116%;object-fit:cover;filter:blur(16px) brightness(.8);pointer-events:none}
+        img.ft-bg.ft-off, img.ft-bg:has(+ .hidden){display:none}
+    </style>
+    <script>
+        function adattaFoto(img) {
+            if (!img || !img.naturalWidth) return;
+            const box = img.closest('.ft-box');
+            if (!box || !box.clientWidth || !box.clientHeight) return;
+            const q = (img.naturalWidth / img.naturalHeight) / (box.clientWidth / box.clientHeight);
+            const intera = q < 0.74 || q > 1.4;
+            img.classList.toggle('ft-intera', intera);
+            let bg = img.previousElementSibling;
+            if (!(bg && bg.classList.contains('ft-bg'))) {
+                if (!intera) return;
+                bg = document.createElement('img');
+                bg.className = 'ft-bg';
+                bg.alt = '';
+                bg.setAttribute('aria-hidden', 'true');
+                img.parentNode.insertBefore(bg, img);
+            }
+            if (intera && bg.getAttribute('src') !== img.getAttribute('src')) bg.src = img.getAttribute('src');
+            bg.classList.toggle('ft-off', !intera);
+        }
+        document.addEventListener('load', e => { if (e.target.matches && e.target.matches('img.ft')) adattaFoto(e.target); }, true);
+        window.addEventListener('DOMContentLoaded', () => document.querySelectorAll('img.ft').forEach(i => { if (i.complete) adattaFoto(i); }));
+    </script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <!-- Supabase Client JS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -137,8 +168,8 @@
 
             <!-- SLOT 1: Isola di Dino & Grotte -->
             <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm transition">
-                <button onclick="toggleSlot('slot-dino')" aria-expanded="false" aria-controls="slot-dino" class="w-full text-left relative h-32 block group focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-cyan-400">
-                    <img id="index-img-dino" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80" alt="Isola di Dino" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <button onclick="toggleSlot('slot-dino')" aria-expanded="false" aria-controls="slot-dino" class="w-full text-left relative aspect-video ft-box block group focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-cyan-400">
+                    <img id="index-img-dino" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80" alt="Isola di Dino" class="ft group-hover:scale-105 transition duration-300">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/55 to-transparent p-3 flex justify-between items-end text-white">
                         <div>
                             <b id="index-title-dino" class="text-[17px] leading-tight font-bold block" data-i18n="dest_dino_title">Isola di Dino, Grotta Azzurra & Leone</b>
@@ -159,8 +190,8 @@
 
             <!-- SLOT 2: Arco Magno & San Nicola Arcella -->
             <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm transition">
-                <button onclick="toggleSlot('slot-arcomagno')" aria-expanded="false" aria-controls="slot-arcomagno" class="w-full text-left relative h-32 block group focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-cyan-400">
-                    <img id="index-img-arcomagno" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" alt="Arco Magno" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <button onclick="toggleSlot('slot-arcomagno')" aria-expanded="false" aria-controls="slot-arcomagno" class="w-full text-left relative aspect-video ft-box block group focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-cyan-400">
+                    <img id="index-img-arcomagno" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" alt="Arco Magno" class="ft group-hover:scale-105 transition duration-300">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/55 to-transparent p-3 flex justify-between items-end text-white">
                         <div>
                             <b id="index-title-arcomagno" class="text-[17px] leading-tight font-bold block" data-i18n="dest_arcomagno_title">Arco Magno & Grotta del Saraceno</b>
@@ -181,8 +212,8 @@
 
             <!-- SLOT 3: Maratea & Costa Lucana -->
             <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm transition">
-                <button onclick="toggleSlot('slot-maratea')" aria-expanded="false" aria-controls="slot-maratea" class="w-full text-left relative h-32 block group focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-cyan-400">
-                    <img id="index-img-maratea" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Costa di Maratea" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <button onclick="toggleSlot('slot-maratea')" aria-expanded="false" aria-controls="slot-maratea" class="w-full text-left relative aspect-video ft-box block group focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-cyan-400">
+                    <img id="index-img-maratea" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Costa di Maratea" class="ft group-hover:scale-105 transition duration-300">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/55 to-transparent p-3 flex justify-between items-end text-white">
                         <div>
                             <b id="index-title-maratea" class="text-[17px] leading-tight font-bold block" data-i18n="dest_maratea_title">Costa di Maratea & Secca della Sciabella</b>

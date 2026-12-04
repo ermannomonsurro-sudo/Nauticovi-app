@@ -6,6 +6,37 @@
     <title>NAUTICOVI - Flotta & Prezzi Noleggio</title>
     <meta name="description" content="Flotta e prezzi Nauticovi: gommoni, scafi e lance senza patente a Praia a Mare, noleggio SUP, caparra e garanzia meteo.">
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
+    <style>
+        .ft-box{position:relative;overflow:hidden;background:#0f172a}
+        img.ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+        img.ft.ft-intera{object-fit:contain}
+        img.ft-bg{position:absolute;left:-8%;top:-8%;width:116%;height:116%;object-fit:cover;filter:blur(16px) brightness(.8);pointer-events:none}
+        img.ft-bg.ft-off, img.ft-bg:has(+ .hidden){display:none}
+    </style>
+    <script>
+        function adattaFoto(img) {
+            if (!img || !img.naturalWidth) return;
+            const box = img.closest('.ft-box');
+            if (!box || !box.clientWidth || !box.clientHeight) return;
+            const q = (img.naturalWidth / img.naturalHeight) / (box.clientWidth / box.clientHeight);
+            const intera = q < 0.74 || q > 1.4;
+            img.classList.toggle('ft-intera', intera);
+            let bg = img.previousElementSibling;
+            if (!(bg && bg.classList.contains('ft-bg'))) {
+                if (!intera) return;
+                bg = document.createElement('img');
+                bg.className = 'ft-bg';
+                bg.alt = '';
+                bg.setAttribute('aria-hidden', 'true');
+                img.parentNode.insertBefore(bg, img);
+            }
+            if (intera && bg.getAttribute('src') !== img.getAttribute('src')) bg.src = img.getAttribute('src');
+            bg.classList.toggle('ft-off', !intera);
+        }
+        document.addEventListener('load', e => { if (e.target.matches && e.target.matches('img.ft')) adattaFoto(e.target); }, true);
+        window.addEventListener('DOMContentLoaded', () => document.querySelectorAll('img.ft').forEach(i => { if (i.complete) adattaFoto(i); }));
+    </script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         .flag-btn {
@@ -376,8 +407,8 @@
 
                     container.innerHTML += `
                         <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200">
-                            <div class="relative">
-                                <img id="fl-img-${idx}" src="${esc(foto[0])}" alt="${esc(item.titolo)}" class="w-full h-44 object-cover">
+                            <div class="relative aspect-[4/3] ft-box">
+                                <img id="fl-img-${idx}" src="${esc(foto[0])}" alt="${esc(item.titolo)}" class="ft">
                                 ${multi ? `
                                 <button type="button" onclick="flottaSlide(${idx}, -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-left"></i></button>
                                 <button type="button" onclick="flottaSlide(${idx}, 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-right"></i></button>

@@ -408,15 +408,17 @@
                             <!-- FOTO -->
                             <div id="box-foto-cms" class="space-y-2 p-3 bg-slate-100 rounded-xl border border-slate-200">
                                 <b class="block text-slate-800 font-bold uppercase text-[10px]"><i class="fa-solid fa-image text-cyan-600"></i> Foto principale</b>
+                                <p class="text-[11px] text-slate-500">Carica la foto così com'è, orizzontale o verticale: niente ritaglio. Il sito la adatta da solo ai riquadri.</p>
                                 <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_immagine_url')" class="f-file">
-                                <input type="url" id="cms_immagine_url" placeholder="oppure incolla un URL https://..." class="f-in text-xs">
+                                <input type="url" id="cms_immagine_url" oninput="aggiornaAnteprimeFoto()" placeholder="oppure incolla un URL https://..." class="f-in text-xs">
                                 <div id="box-galleria-extra" class="pt-2 border-t border-slate-300/60 space-y-2 hidden">
                                     <b class="block text-purple-900 font-bold uppercase text-[10px]">📸 Galleria (foto 2 e 3, facoltative)</b>
                                     <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_foto_2')" class="f-file">
-                                    <input type="url" id="cms_foto_2" placeholder="Foto 2 — URL" class="f-in text-xs">
+                                    <input type="url" id="cms_foto_2" oninput="aggiornaAnteprimeFoto()" placeholder="Foto 2 — URL" class="f-in text-xs">
                                     <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_foto_3')" class="f-file">
-                                    <input type="url" id="cms_foto_3" placeholder="Foto 3 — URL" class="f-in text-xs">
+                                    <input type="url" id="cms_foto_3" oninput="aggiornaAnteprimeFoto()" placeholder="Foto 3 — URL" class="f-in text-xs">
                                 </div>
+                                <div id="box-anteprime-foto" class="hidden grid grid-cols-3 gap-2"></div>
                                 <div id="upload_spinner" class="hidden text-xs text-cyan-700 font-bold flex items-center gap-2"><i class="fa-solid fa-spinner animate-spin"></i> Caricamento foto in corso...</div>
                             </div>
 
@@ -577,25 +579,6 @@
             </div>
         </div>
     </div>
-
-    <!-- RITAGLIO FOTO 5:2 AL CARICAMENTO -->
-    <div id="crop-modal" style="display:none" class="fixed inset-0 bg-slate-900/90 z-[100] items-center justify-center p-3">
-        <div class="bg-white rounded-2xl p-4 w-full max-w-lg space-y-3 shadow-2xl">
-            <h3 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-crop-simple text-cyan-600"></i> Ritaglia la foto (formato 5:2)</h3>
-            <p class="text-[11px] text-slate-500">Trascina la foto per spostarla e usa il cursore per ingrandire. Il rettangolo tratteggiato è la zona che si vede <b>sempre</b> in tutte le pagine del sito: tieni lì il soggetto principale.</p>
-            <div id="crop-stage" class="relative w-full bg-slate-300 overflow-hidden select-none" style="aspect-ratio:5/2;touch-action:none;cursor:grab">
-                <img id="crop-img" class="absolute max-w-none" draggable="false" alt="">
-                <div class="absolute pointer-events-none" style="left:13%;top:13%;width:74%;height:74%;border:2px dashed #fff;box-shadow:0 0 0 1px rgba(15,23,42,.5)"></div>
-            </div>
-            <input type="range" id="crop-zoom" min="1" max="4" step="0.01" value="1" class="w-full">
-            <div class="grid grid-cols-3 gap-2 text-xs font-bold">
-                <button type="button" id="crop-cancel" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Annulla</button>
-                <button type="button" id="crop-full" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Usa foto intera</button>
-                <button type="button" id="crop-ok" class="p-2.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-xl shadow">Conferma ritaglio</button>
-            </div>
-        </div>
-    </div>
-
 
     <script>
         // =============================================================================
@@ -2960,54 +2943,10 @@
             show('box-slot', !!T.slot);
             show('box-ordine', !!T.ordine);
             setTxt('cms-dove', 'Compare in: ' + T.dove);
+            aggiornaAnteprimeFoto();
         }
 
-        // RITAGLIO 5:2: formato intermedio tra le cornici del sito (circa 1,9:1 – 3,4:1).
-        // Zona sicura = centro 74% (visibile in ogni pagina). Risolve con il Blob ritagliato, oppure null = foto intera.
-        function ritagliaFoto(file) {
-            return new Promise((resolve, reject) => {
-                const modal = E('crop-modal'), stage = E('crop-stage'), img = E('crop-img'), zoom = E('crop-zoom');
-                const url = URL.createObjectURL(file);
-                let st = null, drag = null;
-                const chiudi = () => { modal.style.display = 'none'; URL.revokeObjectURL(url); img.removeAttribute('src'); };
-                const annulla = () => { const er = new Error('operazione annullata'); er.annullato = true; return er; };
-                const clamp = () => { const sc = st.base * st.z; st.x = Math.min(0, Math.max(st.W - st.nw * sc, st.x)); st.y = Math.min(0, Math.max(st.H - st.nh * sc, st.y)); };
-                const apply = () => {
-                    clamp(); const sc = st.base * st.z;
-                    img.style.width = (st.nw * sc) + 'px'; img.style.height = (st.nh * sc) + 'px';
-                    img.style.left = st.x + 'px'; img.style.top = st.y + 'px';
-                };
-                const setZoom = z => {
-                    const old = st.base * st.z, cx = (st.W / 2 - st.x) / old, cy = (st.H / 2 - st.y) / old;
-                    st.z = z; const sc = st.base * z;
-                    st.x = st.W / 2 - cx * sc; st.y = st.H / 2 - cy * sc; apply();
-                };
-                img.onerror = () => { chiudi(); reject(new Error('formato immagine non supportato da questo browser')); };
-                img.onload = () => {
-                    modal.style.display = 'flex';
-                    const W = stage.clientWidth, H = stage.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
-                    const base = Math.max(W / nw, H / nh);
-                    st = { W, H, nw, nh, base, z: 1, x: (W - nw * base) / 2, y: (H - nh * base) / 2 };
-                    zoom.value = 1; apply();
-                };
-                stage.onpointerdown = e => { if (!st) return; drag = { px: e.clientX, py: e.clientY, x: st.x, y: st.y }; stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; };
-                stage.onpointermove = e => { if (!drag) return; st.x = drag.x + (e.clientX - drag.px); st.y = drag.y + (e.clientY - drag.py); apply(); };
-                stage.onpointerup = stage.onpointercancel = () => { drag = null; stage.style.cursor = 'grab'; };
-                stage.onwheel = e => { e.preventDefault(); zoom.value = Math.min(4, Math.max(1, +zoom.value + (e.deltaY < 0 ? 0.1 : -0.1))); setZoom(+zoom.value); };
-                zoom.oninput = () => setZoom(+zoom.value);
-                E('crop-cancel').onclick = () => { chiudi(); reject(annulla()); };
-                E('crop-full').onclick = () => { chiudi(); resolve(null); };
-                E('crop-ok').onclick = () => {
-                    const sc = st.base * st.z, OW = 1500, OH = Math.round(OW * st.H / st.W);
-                    const c = document.createElement('canvas'); c.width = OW; c.height = OH;
-                    c.getContext('2d').drawImage(img, -st.x / sc, -st.y / sc, st.W / sc, st.H / sc, 0, 0, OW, OH);
-                    c.toBlob(b => { chiudi(); b ? resolve(b) : reject(new Error('ritaglio non riuscito')); }, 'image/jpeg', 0.85);
-                };
-                img.src = url;
-            });
-        }
-
-        // Converte HEIC/HEIF in JPEG e ridimensiona le foto (max 1400px, JPEG): pagine più veloci e DB leggero.
+        // Converte HEIC/HEIF in JPEG e ridimensiona le foto (max 1400px, JPEG), senza ritaglio: il sito le adatta da solo ai riquadri.
         // Se la foto non è elaborabile lancia un errore: non viene caricato nulla di inutilizzabile.
         const isHeic = f => /hei[cf]/i.test(f.type || '') || /\.hei[cf]$/i.test(f.name || '');
 
@@ -3019,8 +2958,6 @@
                 file = new File([b], (file.name || 'foto').replace(/\.hei[cf]$/i, '') + '.jpg', { type: 'image/jpeg' });
             }
             if (file.type === 'image/svg+xml') return file;
-            const ritaglio = await ritagliaFoto(file);
-            if (ritaglio) return ritaglio;   // già ritagliata 5:2
             return new Promise((res, rej) => {
                 const img = new Image(), url = URL.createObjectURL(file);
                 img.onload = () => {
@@ -3034,6 +2971,17 @@
                 img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('formato immagine non supportato da questo browser')); };
                 img.src = url;
             });
+        }
+
+        // Miniature delle foto del contenuto (intere, per controllare che siano quelle giuste)
+        function aggiornaAnteprimeFoto() {
+            const box = E('box-anteprime-foto');
+            if (!box) return;
+            const T = TIPI[val('cms_categoria')] || {};
+            const campi = [['cms_immagine_url', 'Foto 1']].concat(T.galleria ? [['cms_foto_2', 'Foto 2'], ['cms_foto_3', 'Foto 3']] : []);
+            const voci = campi.map(([id, label]) => ({ url: val(id).trim(), label })).filter(v => /^https?:\/\//.test(v.url));
+            box.innerHTML = voci.map(v => `<figure class="space-y-0.5"><div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-800 border border-slate-300"><img src="${esc(v.url)}" alt="${esc(v.label)}" class="w-full h-full object-contain"></div><figcaption class="text-[10px] text-slate-500 font-bold text-center">${v.label}</figcaption></figure>`).join('');
+            box.classList.toggle('hidden', !voci.length);
         }
 
         async function uploadFotoSupabaseStorage(inputEl, targetId) {
@@ -3062,6 +3010,8 @@
                 const { error } = await _supabase.storage.from('cms-media').upload(path, blob, { cacheControl: '3600', upsert: true, contentType: blob.type });
                 if (error) throw error;
                 E(targetId).value = _supabase.storage.from('cms-media').getPublicUrl(path).data.publicUrl;
+                aggiornaAnteprimeFoto();
+                toast('Foto caricata: ricordati di salvare il contenuto', 'ok');
             } catch (err) {
                 // Niente più salvataggio in base64 nel database (BUG-01): l'errore si mostra e la foto non viene salvata
                 console.error('Upload Storage non riuscito:', err);
@@ -3200,6 +3150,7 @@
             setV('cms_slot', it.ordine || 1); setV('cms_ordine', it.ordine);
             setV('cms_tipo_barca', it.tipo_barca); if (E('cms_ritirata')) E('cms_ritirata').checked = !!it.ritirata;
             setV('cms_colore', it.colore); renderSwatchColori();
+            aggiornaAnteprimeFoto();
             setTxt('btn-salva-cms-text', 'Aggiorna contenuto');
             show('btn-annulla-edit-cms', true);
             E('cmsForm').scrollIntoView({ behavior: 'smooth' });
@@ -3211,6 +3162,7 @@
             setTxt('btn-salva-cms-text', 'Salva in Cloud');
             show('btn-annulla-edit-cms', false);
             toggleCampiCMS();
+            aggiornaAnteprimeFoto();
         }
 
         function renderSwatchColori() {
