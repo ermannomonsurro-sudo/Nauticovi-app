@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NAUTICOVI - Flotta & Prezzi Noleggio</title>
+    <meta name="description" content="Flotta e prezzi Nauticovi: gommoni, scafi e lance senza patente a Praia a Mare, noleggio SUP, caparra e garanzia meteo.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -26,7 +27,7 @@
     <!-- Header Brand con Pulsante Home e Selettore Bandiere -->
     <header class="bg-slate-900 text-white py-4 px-4 shadow-xl border-b-4 border-cyan-500 sticky top-0 z-50">
         <div class="flex items-center justify-between max-w-md mx-auto w-full">
-            <a href="index.html" class="text-xs text-cyan-400 hover:text-white font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700">
+            <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-3 rounded-lg border border-slate-700 min-h-[44px]">
                 <i class="fa-solid fa-house"></i> Home
             </a>
 
@@ -34,14 +35,14 @@
                 <div class="flex items-center gap-2">
                     <img src="logo.png" alt="Nauticovi" class="h-10 w-auto object-contain">
                 </div>
-                <p class="text-[8px] tracking-widest text-cyan-400 font-bold uppercase" data-i18n="nav_sub">NOLEGGIO BARCHE & SUP</p>
+                <p class="text-xs tracking-widest text-cyan-400 font-bold uppercase" data-i18n="nav_sub">NOLEGGIO BARCHE & SUP</p>
             </div>
 
             <!-- Bandiere Lingua -->
             <div class="flex gap-1.5">
-                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800 p-1 rounded-full border border-slate-600 text-xs">🇮🇹</button>
-                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800 p-1 rounded-full border border-slate-600 text-xs">🇬🇧</button>
-                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800 p-1 rounded-full border border-slate-600 text-xs">🇪🇸</button>
+                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇮🇹</button>
+                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇬🇧</button>
+                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇪🇸</button>
             </div>
         </div>
     </header>
@@ -51,8 +52,8 @@
         <!-- Banner Benvenuto -->
         <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-cyan-900 rounded-2xl p-5 text-white shadow-lg border border-cyan-500/30 text-center">
             <span class="bg-emerald-500/20 text-emerald-300 text-xs px-3 py-1 rounded-full font-bold border border-emerald-400/30 uppercase" data-i18n="banner_tag">100% Guida Senza Patente</span>
-            <h2 class="text-xl font-black mt-2" data-i18n="banner_title">Noleggio Barche a Praia a Mare</h2>
-            <p class="text-xs text-slate-300 mt-1" data-i18n="banner_desc">Scopri l'Isola di Dino, l'Arco Magno e la costa di Maratea in totale autonomia.</p>
+            <h1 class="text-2xl font-black mt-2" data-i18n="banner_title">Noleggio barche a Praia a Mare</h1>
+            <p class="text-[15px] text-slate-300 mt-1" data-i18n="banner_desc">Scopri l'Isola di Dino, l'Arco Magno e la costa di Maratea in totale autonomia.</p>
         </div>
 
         <!-- 1. LE NOSTRE IMBARCAZIONI -->
@@ -70,11 +71,11 @@
             <h3 class="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-calculator text-cyan-600"></i> <span data-i18n="calc_title">Calcolatore Indicativo Carburante (Motore 40CV)</span>
             </h3>
-            <p class="text-[11px] text-slate-500" data-i18n="calc_sub">Stima basata su un costo medio indicativo di 2,50 €/L con partenza dall'Isola di Dino.</p>
+            <p class="text-[13px] text-slate-500" data-i18n="calc_sub">Stima basata su un costo medio indicativo di 2,50 €/L con partenza dall'Isola di Dino.</p>
 
             <div class="space-y-2 text-xs">
-                <label class="block font-bold text-slate-700" data-i18n="calc_label">Seleziona Itinerario:</label>
-                <select id="calc-rotta" onchange="calcolaCarburante()" class="w-full p-2 border rounded-lg bg-slate-50 font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-cyan-500">
+                <label class="block font-bold text-slate-700" data-i18n="calc_label">Scegli l'itinerario:</label>
+                <select id="calc-rotta" onchange="calcolaCarburante()" class="w-full p-2 border rounded-lg bg-slate-50 font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-cyan-500 text-base">
                     <option value="dino" id="opt-dino">Giro Isola di Dino</option>
                     <option value="arcomagno" id="opt-arcomagno">Isola di Dino + Arco Magno</option>
                     <option value="maratea" id="opt-maratea">Costa di Maratea</option>
@@ -85,7 +86,7 @@
                     Stima spesa carburante: <b>4 - 7 Litri (~10,00 € - 17,50 €)</b>
                 </div>
 
-                <p class="text-[10px] text-slate-400 italic text-center pt-1" data-i18n="calc_note">
+                <p class="text-[13px] text-slate-500 italic text-center pt-1" data-i18n="calc_note">
                     * I consumi effettivi sono sempre strettamente legati al peso del carico a bordo, alla velocità di crociera e alle correnti marine della giornata.
                 </p>
             </div>
@@ -95,18 +96,18 @@
         <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 p-5 space-y-3">
             <div class="flex justify-between items-start">
                 <div>
-                    <span class="bg-cyan-100 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase" data-i18n="sup_tag">Attività oraria</span>
+                    <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase" data-i18n="sup_tag">Attività oraria</span>
                     <h3 class="text-lg font-bold text-slate-800 mt-1" data-i18n="sup_title">Noleggio Stand Up Paddle (SUP)</h3>
                 </div>
                 <div class="text-right">
                     <span class="text-xl font-black text-emerald-600">€10</span>
-                    <span class="text-xs text-slate-400 block" data-i18n="per_hour">/ ora</span>
+                    <span class="text-xs text-slate-500 block" data-i18n="per_hour">/ ora</span>
                 </div>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="sup_desc">
+            <p class="text-[15px] text-slate-600 leading-relaxed" data-i18n="sup_desc">
                 Noleggio indipendente ad ore per esplorare la costa in totale relax.
             </p>
-            <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20sul%20noleggio%20SUP" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl shadow transition flex justify-center items-center gap-2 text-xs">
+            <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20sul%20noleggio%20SUP" target="_blank" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow transition flex justify-center items-center gap-2 text-sm min-h-[44px]">
                 <i class="fa-brands fa-whatsapp text-base"></i> <span data-i18n="btn_sup_wa">Prenota SUP su WhatsApp</span>
             </a>
         </div>
@@ -114,9 +115,9 @@
         <!-- 4. CONDOTTE DI PRENOTAZIONE E CAPARRA -->
         <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-xs space-y-2 shadow-sm">
             <div class="font-bold text-amber-900 flex items-center gap-1.5 text-sm">
-                <i class="fa-solid fa-circle-info text-amber-600"></i> <span data-i18n="info_deposit_title">Informazioni & Caparra</span>
+                <i class="fa-solid fa-circle-info text-amber-600"></i> <span data-i18n="info_deposit_title">Informazioni e caparra</span>
             </div>
-            <p class="text-amber-800 leading-relaxed text-[11px]" data-i18n="info_deposit_body">
+            <p class="text-amber-800 leading-relaxed text-[13px]" data-i18n="info_deposit_body">
                 • <b>Caparra richiesta:</b> 50% del totale entro il giorno prima (Bonifico Istantaneo, PayPal o Contanti in sede).<br>
                 • <b>Frigo con Ghiaccio:</b> Disponibile su richiesta come supplemento a <b>15€</b>.<br>
                 • <b>Carburante:</b> Escluso dal prezzo di listino (si salda al rientro in base al consumo effettivo).
@@ -126,9 +127,9 @@
         <!-- 5. POLITICA DI TRASPARENZA METEO -->
         <div class="bg-cyan-50 p-4 rounded-2xl border border-cyan-200 text-xs space-y-1.5 shadow-sm">
             <div class="font-bold text-cyan-900 flex items-center gap-1.5 text-sm">
-                <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Trasparenza Meteo</span>
+                <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Trasparenza meteo</span>
             </div>
-            <p class="text-cyan-800 leading-relaxed text-[11px]" data-i18n="weather_body">
+            <p class="text-cyan-800 leading-relaxed text-[13px]" data-i18n="weather_body">
                 In caso di mare mosso o condizioni meteo avverse che impediscono la navigazione in sicurezza, la caparra verrà <b>interamente rimborsata</b> oppure recuperata in un'altra data a tua scelta.
             </p>
         </div>
@@ -140,17 +141,17 @@
             </h3>
 
             <div class="grid grid-cols-3 gap-2 pt-1 text-xs font-bold">
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio" target="_blank" class="p-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-center shadow flex flex-col items-center justify-center gap-1 transition">
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio" target="_blank" class="p-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-center shadow flex flex-col items-center justify-center gap-1 transition">
                     <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span class="text-[10px]">WhatsApp</span>
+                    <span class="text-[13px]">WhatsApp</span>
                 </a>
                 <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="p-3 bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 hover:opacity-90 text-white rounded-xl text-center shadow flex flex-col items-center justify-center gap-1 transition">
                     <i class="fa-brands fa-instagram text-lg"></i>
-                    <span class="text-[10px]">Instagram</span>
+                    <span class="text-[13px]">Instagram</span>
                 </a>
                 <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="p-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-center shadow flex flex-col items-center justify-center gap-1 transition">
                     <i class="fa-brands fa-google text-red-400 text-lg"></i>
-                    <span class="text-[10px]">Recensioni</span>
+                    <span class="text-[13px]">Recensioni</span>
                 </a>
             </div>
         </div>
@@ -174,7 +175,7 @@
             it: {
                 nav_sub: "NOLEGGIO BARCHE & SUP",
                 banner_tag: "100% Guida Senza Patente",
-                banner_title: "Noleggio Barche a Praia a Mare",
+                banner_title: "Noleggio barche a Praia a Mare",
                 banner_desc: "Scopri l'Isola di Dino, l'Arco Magno e la costa di Maratea in totale autonomia.",
                 fleet_title: "Le Nostre Imbarcazioni",
                 rib_tag: "Gommone • Max 6 Persone",
@@ -183,12 +184,12 @@
                 open_title: "Scafi Open Poseidon 40 CV (Senza Patente)",
                 lancia_tag: "Lancia Tradizionale • Max 4 Persone",
                 lancia_title: "Lancia Tradizionale 30 CV (Senza Patente)",
-                low_season: "Bassa Stagione (Giu/Set):",
-                high_season: "Alta Stagione (Lug/Ago):",
-                btn_wa: "Chiedi Informazioni su WhatsApp",
+                low_season: "Bassa stagione (giu/set):",
+                high_season: "Alta stagione (lug/ago):",
+                btn_wa: "Chiedi informazioni su WhatsApp",
                 calc_title: "Calcolatore Indicativo Carburante (Motore 40CV)",
                 calc_sub: "Stima basata su un costo medio indicativo di 2,50 €/L con partenza dall'Isola di Dino.",
-                calc_label: "Seleziona Itinerario:",
+                calc_label: "Scegli l'itinerario:",
                 opt_dino: "Giro Isola di Dino",
                 opt_arcomagno: "Isola di Dino + Arco Magno",
                 opt_maratea: "Costa di Maratea",
@@ -199,9 +200,9 @@
                 per_hour: "/ ora",
                 sup_desc: "Noleggio indipendente ad ore per esplorare la costa in totale relax.",
                 btn_sup_wa: "Prenota SUP su WhatsApp",
-                info_deposit_title: "Informazioni & Caparra",
+                info_deposit_title: "Informazioni e caparra",
                 info_deposit_body: "• <b>Caparra richiesta:</b> 50% del totale entro il giorno prima (Bonifico Istantaneo, PayPal o Contanti in sede).<br>• <b>Frigo con Ghiaccio:</b> Disponibile su richiesta come supplemento a <b>15€</b>.<br>• <b>Carburante:</b> Escluso dal prezzo di listino (si salda al rientro in base al consumo effettivo).",
-                weather_title: "Trasparenza Meteo",
+                weather_title: "Trasparenza meteo",
                 weather_body: "In caso di mare mosso o condizioni meteo avverse che impediscono la navigazione in sicurezza, la caparra verrà <b>interamente rimborsata</b> oppure recuperata in un'altra data a tua scelta."
             },
             en: {
@@ -277,6 +278,7 @@
         function setLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('nauticovi_lang', lang);
+            document.documentElement.lang = lang;
 
             document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById('flag-' + lang).classList.add('active');
@@ -349,7 +351,7 @@
                 if (error || flottaData.length === 0) {
                     container.innerHTML = `<div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 text-center text-xs text-slate-600 space-y-3">
                         <p>${error ? 'Non riusciamo a caricare la flotta in questo momento.' : 'La flotta è in aggiornamento.'} Scrivici su WhatsApp per disponibilità e prezzi.</p>
-                        <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl shadow"><i class="fa-brands fa-whatsapp"></i> Chiedi su WhatsApp</a>
+                        <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio" target="_blank" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl shadow"><i class="fa-brands fa-whatsapp"></i> Chiedi su WhatsApp</a>
                     </div>`;
                     return;
                 }
@@ -377,31 +379,31 @@
                             <div class="relative">
                                 <img id="fl-img-${idx}" src="${esc(foto[0])}" alt="${esc(item.titolo)}" class="w-full h-44 object-cover">
                                 ${multi ? `
-                                <button type="button" onclick="flottaSlide(${idx}, -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-7 h-7 rounded-full flex items-center justify-center text-[10px] shadow border border-white/20"><i class="fa-solid fa-chevron-left"></i></button>
-                                <button type="button" onclick="flottaSlide(${idx}, 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-7 h-7 rounded-full flex items-center justify-center text-[10px] shadow border border-white/20"><i class="fa-solid fa-chevron-right"></i></button>
+                                <button type="button" onclick="flottaSlide(${idx}, -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button type="button" onclick="flottaSlide(${idx}, 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-right"></i></button>
                                 <div class="absolute bottom-2 right-3 flex gap-1.5">
                                     ${foto.map((u, i) => `<span data-fd="${idx}" class="w-2.5 h-2.5 rounded-full shadow ${i === 0 ? 'bg-white' : 'bg-white/50'}"></span>`).join('')}
                                 </div>` : ''}
                             </div>
 
                             <div class="p-4 space-y-2">
-                                <span class="bg-cyan-100 text-cyan-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">${esc(sottotitolo)}</span>
+                                <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase">${esc(sottotitolo)}</span>
                                 <h4 class="font-extrabold text-slate-800 text-base">${esc(item.titolo)}</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">${esc(item.descrizione)}</p>
+                                <p class="text-[15px] text-slate-600 leading-relaxed whitespace-pre-line">${esc(item.descrizione)}</p>
 
                                 <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
                                     <div class="flex justify-between">
-                                        <span class="text-slate-500" data-i18n="low_season">Bassa Stagione (Giu/Set):</span>
+                                        <span class="text-slate-500" data-i18n="low_season">Bassa stagione (giu/set):</span>
                                         <span class="font-bold">Mezza €${esc(pBassaMezza)} | Intera €${esc(pBassaIntera)}</span>
                                     </div>
                                     <div class="flex justify-between border-t pt-1">
-                                        <span class="text-slate-500" data-i18n="high_season">Alta Stagione (Lug/Ago):</span>
+                                        <span class="text-slate-500" data-i18n="high_season">Alta stagione (lug/ago):</span>
                                         <span class="font-bold text-emerald-600">Mezza €${esc(pAltaMezza)} | Intera €${esc(pAltaIntera)}</span>
                                     </div>
                                 </div>
 
-                                <a href="https://wa.me/393484364498?text=${msgWa}" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl shadow transition flex justify-center items-center gap-2 text-xs pt-2">
-                                    <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i> <span data-i18n="btn_wa">Chiedi Informazioni su WhatsApp</span>
+                                <a href="https://wa.me/393484364498?text=${msgWa}" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow transition flex justify-center items-center gap-2 text-sm pt-2 min-h-[44px]">
+                                    <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i> <span data-i18n="btn_wa">Chiedi informazioni su WhatsApp</span>
                                 </a>
                             </div>
                         </div>

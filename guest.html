@@ -101,7 +101,7 @@
     <!-- Header Brand con Pulsante Home e Bandiere -->
     <header class="bg-slate-900 text-white py-4 px-4 shadow-xl border-b-4 border-cyan-500 sticky top-0 z-50">
         <div class="flex items-center justify-between max-w-md mx-auto w-full">
-            <a href="index.html" class="text-xs text-cyan-400 hover:text-white font-bold flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+            <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1.5 bg-slate-800 px-3 py-3 rounded-lg border border-slate-700 min-h-[44px]">
                 <i class="fa-solid fa-house"></i> Home
             </a>
             
@@ -109,14 +109,14 @@
                 <div class="flex items-center justify-center gap-2">
                     <img src="logo.png" alt="Nauticovi" class="h-9 w-auto object-contain">
                 </div>
-                <p class="text-[8px] tracking-widest text-cyan-400 font-bold uppercase" data-i18n="header_sub">GUEST PORTAL • NAVIGATORE GPS</p>
+                <p class="text-xs tracking-widest text-cyan-400 font-bold uppercase" data-i18n="header_sub">GUEST PORTAL • NAVIGATORE GPS</p>
             </div>
 
             <!-- Bandiere Lingua -->
             <div class="flex gap-1">
-                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800 p-1 rounded-full border border-slate-600 text-xs">🇮🇹</button>
-                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800 p-1 rounded-full border border-slate-600 text-xs">🇬🇧</button>
-                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800 p-1 rounded-full border border-slate-600 text-xs">🇪🇸</button>
+                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇮🇹</button>
+                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇬🇧</button>
+                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇪🇸</button>
             </div>
         </div>
     </header>
@@ -129,20 +129,20 @@
                 <div>
                     <span class="bg-cyan-500/20 text-cyan-300 text-xs px-2.5 py-1 rounded-full font-semibold border border-cyan-400/30" data-i18n="active_rental">Noleggio Attivo</span>
                     <h2 class="text-xl font-extrabold mt-2" id="welcome-nome" data-i18n="welcome_title">Benvenuto a Bordo!</h2>
-                    <p class="text-xs text-slate-300 mt-0.5"><span data-i18n="boat_label">Barca:</span> <span class="font-bold text-cyan-300" id="welcome-barca">Marlin 1</span></p>
+                    <p class="text-[15px] text-slate-300 mt-0.5"><span data-i18n="boat_label">Barca:</span> <span class="font-bold text-cyan-300" id="welcome-barca">Marlin 1</span></p>
                 </div>
                 <div class="text-right flex flex-col items-end gap-2">
                     <div class="flex items-center gap-1.5">
-                        <a href="tel:+393484364498" class="bg-red-500 hover:bg-red-600 text-white px-2.5 py-1.5 rounded-lg font-bold text-xs inline-flex items-center gap-1 shadow" title="Chiama Assistenza">
+                        <a href="tel:+393484364498" class="bg-red-500 hover:bg-red-600 text-white px-2.5 py-3 rounded-lg font-bold text-sm inline-flex items-center gap-1 shadow min-h-[44px]" title="Chiama Assistenza">
                             <i class="fa-solid fa-phone"></i> <span class="hidden sm:inline" data-i18n="btn_call">Chiama</span>
                         </a>
-                        <a href="https://wa.me/393484364498?text=SOS%20Assistenza%20in%20mare!%20Ho%20bisogno%20di%20supporto." target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg font-bold text-xs inline-flex items-center gap-1 shadow" title="Scrivi su WhatsApp">
+                        <a href="https://wa.me/393484364498?text=SOS%20Assistenza%20in%20mare!%20Ho%20bisogno%20di%20supporto." target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-3 rounded-lg font-bold text-sm inline-flex items-center gap-1 shadow min-h-[44px]" title="Scrivi su WhatsApp">
                             <i class="fa-brands fa-whatsapp text-sm"></i> <span class="hidden sm:inline">WhatsApp</span>
                         </a>
                     </div>
                     
                     <!-- TASTO ROTTA RIENTRO BANCHINA DI PARTENZA -->
-                    <button onclick="rottaRientroBanchina()" class="bg-cyan-500 hover:bg-cyan-600 text-slate-900 font-extrabold px-3 py-1.5 rounded-xl shadow flex items-center gap-1.5 text-xs transition active:scale-95">
+                    <button onclick="rottaRientroBanchina()" class="bg-cyan-500 hover:bg-cyan-600 text-slate-900 font-extrabold px-3 py-3 rounded-xl shadow flex items-center gap-1.5 text-sm transition active:scale-95 min-h-[44px]">
                         <i class="fa-solid fa-anchor"></i> <span data-i18n="btn_return_base">Torna in Banchina</span>
                     </button>
                 </div>
@@ -152,7 +152,7 @@
             <div id="return-box" class="hidden bg-slate-950/60 border border-cyan-500/20 rounded-xl p-2.5 flex items-center justify-between text-xs mt-1">
                 <div class="flex items-center gap-2">
                     <i class="fa-regular fa-clock text-cyan-400 text-sm"></i>
-                    <span class="text-[11px] text-slate-300" data-i18n="return_notice">Rientro obbligatorio in banchina alle:</span>
+                    <span class="text-[13px] text-slate-300" data-i18n="return_notice">Rientro obbligatorio in banchina alle:</span>
                 </div>
                 <b id="return-time-val" class="text-cyan-300 font-mono text-xs bg-slate-800 px-2 py-0.5 rounded border border-cyan-500/30">--:--</b>
             </div>
@@ -161,46 +161,46 @@
         <!-- WIDGET METEO & MARE LIVE (OPEN-METEO) -->
         <div class="bg-white rounded-2xl p-4 shadow-md border border-slate-200 space-y-2.5 text-xs">
             <div class="flex justify-between items-center border-b pb-2">
-                <h3 class="font-extrabold text-slate-800 flex items-center gap-1.5 uppercase text-[11px]">
+                <h3 class="font-extrabold text-slate-800 flex items-center gap-1.5 uppercase text-sm">
                     <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Meteo & Condizioni Mare Live</span>
                 </h3>
-                <span id="weather-status-badge" class="text-[9px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full uppercase" data-i18n="weather_status">Favorevole</span>
+                <span id="weather-status-badge" class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full uppercase" data-i18n="weather_status">Favorevole</span>
             </div>
 
             <div class="grid grid-cols-4 gap-1.5 text-center pt-1">
                 <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[9px] text-slate-400 uppercase font-bold block" data-i18n="weather_sea">Stato Mare</span>
-                    <b class="text-slate-800 text-[11px] mt-0.5 block" id="live-sea">
+                    <span class="text-xs text-slate-500 uppercase font-bold block" data-i18n="weather_sea">Stato Mare</span>
+                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-sea">
                         🌊 <span id="live-sea-val">Calmo (0.2m)</span>
                     </b>
                 </div>
                 <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[9px] text-slate-400 uppercase font-bold block" data-i18n="weather_wind">Vento</span>
-                    <b class="text-slate-800 text-[11px] mt-0.5 block" id="live-wind">
+                    <span class="text-xs text-slate-500 uppercase font-bold block" data-i18n="weather_wind">Vento</span>
+                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-wind">
                         💨 <span id="live-wind-val">-- kts</span>
                     </b>
                 </div>
                 <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[9px] text-slate-400 uppercase font-bold block" data-i18n="weather_air">Temp. Aria</span>
-                    <b class="text-slate-800 text-[11px] mt-0.5 block" id="live-air">
+                    <span class="text-xs text-slate-500 uppercase font-bold block" data-i18n="weather_air">Temp. Aria</span>
+                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-air">
                         ☀️ <span id="live-air-val">--°C</span>
                     </b>
                 </div>
                 <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[9px] text-slate-400 uppercase font-bold block" data-i18n="weather_water">Temp. Acqua</span>
-                    <b class="text-slate-800 text-[11px] mt-0.5 block" id="live-water">
+                    <span class="text-xs text-slate-500 uppercase font-bold block" data-i18n="weather_water">Temp. Acqua</span>
+                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-water">
                         🌡️ <span id="live-water-val">--°C</span>
                     </b>
                 </div>
             </div>
 
-            <p class="text-[10px] text-cyan-800 bg-cyan-50 p-2 rounded-lg border border-cyan-100 font-medium" data-i18n="weather_tip">
+            <p class="text-[13px] text-cyan-800 bg-cyan-50 p-2 rounded-lg border border-cyan-100 font-medium" data-i18n="weather_tip">
                 💡 <b>Consiglio di Bordo:</b> Condizioni ideali per la navigazione costiera tra Isola di Dino ed Arco Magno.
             </p>
         </div>
 
         <!-- TAB NAVIGAZIONE INTERNA (5 TAB COMPLETI) -->
-        <div class="grid grid-cols-5 bg-slate-200 p-1 rounded-xl text-[10px] font-bold text-slate-600 gap-1 shadow-inner">
+        <div class="grid grid-cols-5 bg-slate-200 p-1 rounded-xl text-[13px] font-bold text-slate-600 gap-1 shadow-inner">
             <button onclick="switchTab('destinazioni')" id="tab-destinazioni" class="tab-btn py-2 rounded-lg bg-white text-slate-900 shadow flex flex-col sm:flex-row items-center justify-center gap-1">
                 <i class="fa-solid fa-location-dot text-cyan-600"></i> <span data-i18n="tab_dest">Destinazioni</span>
             </button>
@@ -223,10 +223,10 @@
             <h3 class="font-black text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5 px-1">
                 <i class="fa-solid fa-map-pin text-cyan-600"></i> <span data-i18n="dest_section_title">Destinazioni Singole & Punti GPS</span>
             </h3>
-            <p class="text-xs text-slate-500 px-1" data-i18n="dest_section_desc">Scegli una meta specifica gestita dal CMS per avviare il navigatore GPS diretto verso la posizione esatta.</p>
+            <p class="text-[15px] text-slate-500 px-1" data-i18n="dest_section_desc">Scegli una meta specifica gestita dal CMS per avviare il navigatore GPS diretto verso la posizione esatta.</p>
 
             <div id="punti-esatti-lista" class="space-y-3 pt-1">
-                <p class="text-xs text-slate-400 italic text-center py-4" data-i18n="loading_dest">Caricamento destinazioni dal CMS...</p>
+                <p class="text-[15px] text-slate-500 italic text-center py-4" data-i18n="loading_dest">Caricamento destinazioni dal CMS...</p>
             </div>
         </div>
 
@@ -235,10 +235,10 @@
             <h3 class="font-black text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5 px-1">
                 <i class="fa-solid fa-route text-purple-600"></i> <span data-i18n="itin_section_title">Itinerari Consigliati in Base al Tempo</span>
             </h3>
-            <p class="text-xs text-slate-500 px-1" data-i18n="itin_section_desc">Tour raggruppati che collegano 2 o più destinazioni per sfruttare al meglio il tuo tempo a bordo.</p>
+            <p class="text-[15px] text-slate-500 px-1" data-i18n="itin_section_desc">Tour raggruppati che collegano 2 o più destinazioni per sfruttare al meglio il tuo tempo a bordo.</p>
 
             <div id="itinerari-lista" class="space-y-3 pt-1">
-                <p class="text-xs text-slate-400 italic text-center py-4" data-i18n="loading_itin">Caricamento itinerari dal CMS...</p>
+                <p class="text-[15px] text-slate-500 italic text-center py-4" data-i18n="loading_itin">Caricamento itinerari dal CMS...</p>
             </div>
         </div>
 
@@ -248,20 +248,20 @@
             <!-- Telemetria GPS Base -->
             <div class="bg-slate-900 text-white p-3 rounded-2xl shadow-md border border-cyan-500/30 grid grid-cols-4 gap-1 text-center font-mono text-xs">
                 <div>
-                    <span class="text-slate-400 text-[9px] block uppercase" data-i18n="telemetry_speed">Velocità</span>
+                    <span class="text-slate-400 text-xs block uppercase" data-i18n="telemetry_speed">Velocità</span>
                     <b class="text-cyan-400 text-sm" id="live-speed">0.0 Kts</b>
                 </div>
                 <div class="border-l border-slate-700">
-                    <span class="text-slate-400 text-[9px] block uppercase" data-i18n="telemetry_dist">Distanza</span>
+                    <span class="text-slate-400 text-xs block uppercase" data-i18n="telemetry_dist">Distanza</span>
                     <b class="text-emerald-400 text-sm" id="live-dist">---</b>
                 </div>
                 <div class="border-l border-slate-700">
-                    <span class="text-slate-400 text-[9px] block uppercase" data-i18n="telemetry_eta">Tempo</span>
+                    <span class="text-slate-400 text-xs block uppercase" data-i18n="telemetry_eta">Tempo</span>
                     <b class="text-cyan-300 text-sm" id="live-eta">--- min</b>
                 </div>
                 <div class="border-l border-slate-700">
-                    <span class="text-slate-400 text-[9px] block uppercase" data-i18n="telemetry_target">Destinazione</span>
-                    <b class="text-amber-400 text-[10px] truncate block" id="target-poi-name" data-i18n="target_none">Nessuna</b>
+                    <span class="text-slate-400 text-xs block uppercase" data-i18n="telemetry_target">Destinazione</span>
+                    <b class="text-amber-400 text-[13px] truncate block" id="target-poi-name" data-i18n="target_none">Nessuna</b>
                 </div>
             </div>
 
@@ -271,7 +271,7 @@
                     <div class="flex items-center gap-2">
                         <span class="bg-white/20 p-2 rounded-xl text-lg"><i class="fa-solid fa-headphones-simple"></i></span>
                         <div>
-                            <span class="text-[9px] font-bold uppercase text-cyan-200 block tracking-wider" data-i18n="prox_arrived_label">Sei arrivato nei pressi della destinazione!</span>
+                            <span class="text-xs font-bold uppercase text-cyan-200 block tracking-wider" data-i18n="prox_arrived_label">Sei arrivato nei pressi della destinazione!</span>
                             <h4 class="text-sm font-black text-white" id="banner-poi-title">Nome Destinazione</h4>
                         </div>
                     </div>
@@ -279,10 +279,10 @@
                         <i class="fa-solid fa-xmark text-base"></i>
                     </button>
                 </div>
-                <p class="text-xs text-cyan-50 leading-relaxed" id="banner-poi-msg" data-i18n="prox_banner_msg">
+                <p class="text-[15px] text-cyan-50 leading-relaxed" id="banner-poi-msg" data-i18n="prox_banner_msg">
                     Sei a meno di 200 metri! Ascolta la guida vocale per scoprire le curiosità e i segreti di questo posto.
                 </p>
-                <button onclick="riproduciAudioguida(); nascondiBannerProssimita();" class="w-full bg-white text-slate-900 hover:bg-cyan-50 font-black py-3 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs transition active:scale-95">
+                <button onclick="riproduciAudioguida(); nascondiBannerProssimita();" class="w-full bg-white text-slate-900 hover:bg-cyan-50 font-black py-3 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm transition active:scale-95 min-h-[44px]">
                     <i class="fa-solid fa-circle-play text-cyan-600 text-base"></i>
                     <span data-i18n="btn_listen_now">ASCOLTA ORA L'AUDIOGUIDA DI BORDO</span>
                 </button>
@@ -295,15 +295,15 @@
                         <i id="guidance-icon" class="fa-solid fa-location-dot"></i>
                     </div>
                     <div>
-                        <span class="text-[9px] uppercase tracking-wider font-bold text-cyan-400 block" id="guidance-status-label" data-i18n="assistant_label">Assistente di Rotta</span>
+                        <span class="text-xs uppercase tracking-wider font-bold text-cyan-400 block" id="guidance-status-label" data-i18n="assistant_label">Assistente di Rotta</span>
                         <h4 class="text-sm font-extrabold text-white leading-tight" id="guidance-msg" data-i18n="assistant_select_prompt">Seleziona una destinazione per iniziare</h4>
                     </div>
                 </div>
                 <div class="flex items-center gap-1">
-                    <button id="btn-audio-guide" onclick="event.stopPropagation(); riproduciAudioguida();" class="hidden bg-cyan-500 hover:bg-cyan-400 text-slate-900 p-2 rounded-xl text-xs font-black shadow flex items-center gap-1 border border-white/20">
+                    <button id="btn-audio-guide" onclick="event.stopPropagation(); riproduciAudioguida();" class="hidden bg-cyan-500 hover:bg-cyan-400 text-slate-900 p-2 rounded-xl text-sm font-black shadow flex items-center gap-1 border border-white/20 min-h-[44px]">
                         <i class="fa-solid fa-volume-high"></i> <span class="hidden sm:inline" data-i18n="btn_listen">Ascolta</span>
                     </button>
-                    <button id="btn-stop-nav-top" onclick="event.stopPropagation(); annullaNavigazione();" class="hidden bg-red-500/20 hover:bg-red-500/40 text-red-300 p-2 rounded-lg text-xs font-bold border border-red-500/30">
+                    <button id="btn-stop-nav-top" onclick="event.stopPropagation(); annullaNavigazione();" class="hidden bg-red-500/20 hover:bg-red-500/40 text-red-300 p-2 rounded-lg text-sm font-bold border border-red-500/30 min-h-[44px]">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -320,13 +320,13 @@
             <!-- Card Dettaglio POI Selezionato sulla Mappa -->
             <div id="poi-detail-card" class="bg-white p-4 rounded-2xl shadow-md border border-cyan-500/40 hidden space-y-2 text-xs">
                 <div class="flex justify-between items-start">
-                    <span class="bg-cyan-100 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase" id="poi-cat" data-i18n="poi_cat_attraction">Attrazione</span>
-                    <button onclick="chiudiPoiCard()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+                    <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase" id="poi-cat" data-i18n="poi_cat_attraction">Attrazione</span>
+                    <button onclick="chiudiPoiCard()" class="text-slate-500 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <h4 class="font-extrabold text-slate-800 text-sm" id="poi-title">Nome Punto</h4>
-                <p class="text-slate-600 text-[11px] leading-relaxed" id="poi-desc">Descrizione del punto.</p>
+                <p class="text-slate-600 text-[13px] leading-relaxed" id="poi-desc">Descrizione del punto.</p>
                 
-                <button id="btn-avvia-card" class="w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl shadow text-xs flex justify-center items-center gap-1.5">
+                <button id="btn-avvia-card" class="w-full mt-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow text-sm flex justify-center items-center gap-1.5 min-h-[44px]">
                     <i class="fa-solid fa-play"></i> <span data-i18n="btn_start_card">Avvia Navigatore verso questo Punto</span>
                 </button>
             </div>
@@ -355,15 +355,15 @@
 
         <!-- BOX SCATTA & CONDIVIDI -->
         <div class="bg-white p-4 rounded-2xl shadow-md border border-slate-200 text-center space-y-2 text-xs">
-            <b class="text-slate-800 font-extrabold flex items-center justify-center gap-1.5 uppercase text-[11px]">
+            <b class="text-slate-800 font-extrabold flex items-center justify-center gap-1.5 uppercase text-sm">
                 <i class="fa-solid fa-camera-retro text-rose-500"></i> <span data-i18n="share_title">Scatta & Condividi i Tuoi Momenti</span>
             </b>
-            <p class="text-[11px] text-slate-500" data-i18n="share_desc">Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!</p>
+            <p class="text-[13px] text-slate-500" data-i18n="share_desc">Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!</p>
             <div class="grid grid-cols-2 gap-2 pt-1">
-                <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="bg-gradient-to-r from-purple-600 via-rose-500 to-amber-500 text-white font-bold py-2 px-3 rounded-xl shadow flex items-center justify-center gap-1.5 text-[11px]">
+                <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="bg-gradient-to-r from-purple-600 via-rose-500 to-amber-500 text-white font-bold py-2 px-3 rounded-xl shadow flex items-center justify-center gap-1.5 text-[13px]">
                     <i class="fa-brands fa-instagram text-sm"></i> @nauticovi
                 </a>
-                <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="bg-slate-900 text-white font-bold py-2 px-3 rounded-xl shadow flex items-center justify-center gap-1.5 text-[11px]">
+                <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="bg-slate-900 text-white font-bold py-2 px-3 rounded-xl shadow flex items-center justify-center gap-1.5 text-[13px]">
                     <i class="fa-brands fa-google text-red-400 text-sm"></i> <span data-i18n="btn_review">Recensione</span>
                 </a>
             </div>
@@ -371,7 +371,7 @@
 
         <!-- PULSANTE SOS ASSISTENZA GPS -->
         <div class="pt-1">
-            <button onclick="inviaSOSPosizioneGPS()" class="w-full bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-extrabold p-4 rounded-2xl shadow-xl flex items-center justify-center gap-2.5 text-xs transition active:scale-95 border border-red-400/40">
+            <button onclick="inviaSOSPosizioneGPS()" class="w-full bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-extrabold p-4 rounded-2xl shadow-xl flex items-center justify-center gap-2.5 text-sm transition active:scale-95 border border-red-400/40 min-h-[44px]">
                 <i class="fa-solid fa-circle-radiation text-base animate-pulse"></i>
                 <span data-i18n="btn_sos_gps">🆘 SOS - Invia Posizione GPS all'Assistenza</span>
             </button>
@@ -382,19 +382,19 @@
     <!-- MODALE DI CONFERMA AVVIO NAVIGATORE -->
     <div id="confirm-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-2xl p-5 max-w-xs w-full text-center space-y-4 shadow-2xl border border-slate-200">
-            <div class="w-12 h-12 bg-cyan-100 text-cyan-600 rounded-full flex items-center justify-center mx-auto text-xl">
+            <div class="w-12 h-12 bg-cyan-100 text-cyan-700 rounded-full flex items-center justify-center mx-auto text-xl">
                 <i class="fa-solid fa-location-arrow"></i>
             </div>
             <div>
                 <h3 class="font-extrabold text-slate-900 text-base" data-i18n="modal_title">Avviare Navigatore GPS?</h3>
-                <p class="text-xs text-slate-500 mt-1" data-i18n="modal_sub">Confermi di voler avviare la navigazione in tempo reale verso:</p>
+                <p class="text-[15px] text-slate-500 mt-1" data-i18n="modal_sub">Confermi di voler avviare la navigazione in tempo reale verso:</p>
                 <b class="text-cyan-700 text-sm block mt-1" id="modal-target-name">Destinazione</b>
             </div>
             <div class="grid grid-cols-2 gap-2 pt-2 text-xs font-bold">
                 <button onclick="chiudiModale()" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition" data-i18n="btn_cancel">
                     Annulla
                 </button>
-                <button onclick="confermaAvvioNavigazione()" class="p-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow transition" data-i18n="btn_start_confirm">
+                <button onclick="confermaAvvioNavigazione()" class="p-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl shadow transition" data-i18n="btn_start_confirm">
                     Sì, Avvia!
                 </button>
             </div>
@@ -701,6 +701,7 @@
         function setLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('nauticovi_lang', lang);
+            document.documentElement.lang = lang;
 
             document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
             const flagEl = document.getElementById('flag-' + lang);
@@ -755,7 +756,7 @@
             if (!container) return;
 
             if (!poiList || poiList.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-4">${translations[currentLang]?.no_dest_cms || 'Nessuna destinazione trovata nel CMS.'}</p>`;
+                container.innerHTML = `<p class="text-[15px] text-slate-500 italic text-center py-4">${translations[currentLang]?.no_dest_cms || 'Nessuna destinazione trovata nel CMS.'}</p>`;
                 return;
             }
 
@@ -790,8 +791,8 @@
                         <div class="p-4 space-y-2">
                             <!-- NOME DEL LUOGO INVARIATO IN TUTTE LE LINGUE -->
                             <h4 class="font-extrabold text-slate-800 text-base">${poi.titolo}</h4>
-                            <p class="text-xs text-slate-600 leading-relaxed">${descTradotta}</p>
-                            <button onclick="chiediConfermaNavigazione('${poi.id}')" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
+                            <p class="text-[15px] text-slate-600 leading-relaxed">${descTradotta}</p>
+                            <button onclick="chiediConfermaNavigazione('${poi.id}')" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-3 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow min-h-[44px]">
                                 <i class="fa-solid fa-location-arrow"></i> ${btnNavText}
                             </button>
                         </div>
@@ -808,7 +809,7 @@
             const btnTourText = translations[currentLang]?.btn_start_tour || "Avvia Questo Tour";
 
             if (itinerariList.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-4">${translations[currentLang]?.no_itin_cms || 'Nessun itinerario trovato nel CMS.'}</p>`;
+                container.innerHTML = `<p class="text-[15px] text-slate-500 italic text-center py-4">${translations[currentLang]?.no_itin_cms || 'Nessun itinerario trovato nel CMS.'}</p>`;
                 return;
             }
 
@@ -819,11 +820,11 @@
                         <img src="${img}" alt="${itin.titolo}" class="w-full h-36 object-cover">
                         <div class="p-4 space-y-2">
                             <div class="flex justify-between items-start">
-                                <span class="bg-purple-100 text-purple-800 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">${itin.sottotitolo || 'Tour'}</span>
+                                <span class="bg-purple-100 text-purple-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">${itin.sottotitolo || 'Tour'}</span>
                             </div>
                             <h4 class="font-extrabold text-slate-900 text-base">${itin.titolo}</h4>
-                            <p class="text-xs text-slate-600 leading-relaxed">${itin.descrizione}</p>
-                            <button onclick="avviaItinerarioCMS('${itin.id}')" class="w-full mt-3 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 rounded-xl shadow transition flex justify-center items-center gap-2 text-xs">
+                            <p class="text-[15px] text-slate-600 leading-relaxed">${itin.descrizione}</p>
+                            <button onclick="avviaItinerarioCMS('${itin.id}')" class="w-full mt-3 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-xl shadow transition flex justify-center items-center gap-2 text-sm min-h-[44px]">
                                 <i class="fa-solid fa-route"></i> ${btnTourText}
                             </button>
                         </div>
@@ -902,7 +903,7 @@
                                 <i class="fa-solid fa-ban text-red-500 text-sm mt-0.5"></i>
                                 <div>
                                     <b class="text-slate-900 block font-bold">${divieto.titolo}</b>
-                                    <p class="text-slate-700 text-xs mt-0.5">${divieto.descrizione}</p>
+                                    <p class="text-slate-700 text-[15px] mt-0.5">${divieto.descrizione}</p>
                                 </div>
                             </div>
                         `;
@@ -933,7 +934,7 @@
                 markerBase.bindPopup(`
                     <div class="text-xs p-1 text-center">
                         <b class="text-cyan-700 block text-sm">⚓ ${BANCHINA_PARTENZA.nome}</b>
-                        <p class="text-slate-500 text-[11px] mt-1">${baseCMS?.descrizione || 'Punto di partenza e rientro imbarcazioni Nauticovi.'}</p>
+                        <p class="text-slate-500 text-[13px] mt-1">${baseCMS?.descrizione || 'Punto di partenza e rientro imbarcazioni Nauticovi.'}</p>
                     </div>
                 `);
             }
@@ -1496,7 +1497,7 @@
                },
                onEachFeature: function(feature, layer) {
                    if (feature.properties && feature.properties.nome) {
-                       layer.bindPopup('<div class="text-xs p-1 text-center font-sans"><b class="text-red-600 block text-sm">🚫 ' + feature.properties.nome.toUpperCase() + '</b><p class="text-slate-600 mt-1">Zona di rispetto 200m e tutela fondali. Divieto di ancoraggio e navigazione a motore.</p></div>');
+                       layer.bindPopup('<div class="text-[15px] p-1 text-center font-sans"><b class="text-red-600 block text-sm">🚫 ' + feature.properties.nome.toUpperCase() + '</b><p class="text-slate-600 mt-1">Zona di rispetto 200m e tutela fondali. Divieto di ancoraggio e navigazione a motore.</p></div>');
                    }
                }
            }).addTo(map);
@@ -2043,7 +2044,7 @@
                 .replace('{rientro}', escH(rientro));
 
             let icona = 'fa-hourglass-half', colore = 'cyan', titolo, testo, azioni = '';
-            const btnHome = `<a href="index.html" class="inline-block w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-2.5 rounded-xl transition text-xs">${escH(T.home)}</a>`;
+            const btnHome = `<a href="index.html" class="inline-block w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-xl transition text-sm min-h-[44px]">${escH(T.home)}</a>`;
 
             if (tipo === 'attesa') {
                 titolo = riempi(T.attesa_t);
@@ -2053,11 +2054,11 @@
             } else if (tipo === 'non_trovato') {
                 icona = 'fa-link-slash'; colore = 'red';
                 titolo = escH(T.nonvalido_t); testo = escH(T.nonvalido_p);
-                azioni = `<a href="https://wa.me/393484364498?text=${encodeURIComponent('Ciao! Il mio link del Guest Portal non funziona.')}" target="_blank" class="inline-block w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl transition text-xs"><i class="fa-brands fa-whatsapp"></i> ${escH(T.wa)}</a>` + btnHome;
+                azioni = `<a href="https://wa.me/393484364498?text=${encodeURIComponent('Ciao! Il mio link del Guest Portal non funziona.')}" target="_blank" class="inline-block w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl transition text-sm min-h-[44px]"><i class="fa-brands fa-whatsapp"></i> ${escH(T.wa)}</a>` + btnHome;
             } else {
                 icona = 'fa-wifi'; colore = 'red';
                 titolo = escH(T.errore_t); testo = escH(T.errore_p);
-                azioni = `<button onclick="window.location.reload()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2.5 rounded-xl transition text-xs"><i class="fa-solid fa-rotate"></i> ${escH(T.riprova)}</button>` + btnHome;
+                azioni = `<button onclick="window.location.reload()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded-xl transition text-sm min-h-[44px]"><i class="fa-solid fa-rotate"></i> ${escH(T.riprova)}</button>` + btnHome;
             }
 
             document.body.innerHTML = `
@@ -2067,7 +2068,7 @@
                             <i class="fa-solid ${icona}"></i>
                         </div>
                         <h2 class="text-xl font-black text-white">${titolo}</h2>
-                        <p class="text-xs text-slate-300 leading-relaxed">${testo}</p>
+                        <p class="text-[15px] text-slate-300 leading-relaxed">${testo}</p>
                         <div class="pt-1 space-y-2">${azioni}</div>
                     </div>
                 </div>
@@ -2145,18 +2146,18 @@
                             <i class="fa-solid fa-clock-rotate-left"></i>
                         </div>
                         <h2 class="text-xl font-black text-white" data-i18n="exp_title">Noleggio Terminato</h2>
-                        <p class="text-xs text-slate-300 leading-relaxed">
+                        <p class="text-[15px] text-slate-300 leading-relaxed">
                             ${messaggioDettaglio}
                         </p>
                         <div class="p-3 bg-slate-900/80 rounded-2xl border border-slate-700 text-xs text-slate-300 space-y-2">
                             <p class="font-bold text-cyan-400">Ti è piaciuta l'esperienza con Nauticovi?</p>
-                            <p class="text-[11px] text-slate-400">Lasciaci una recensione ufficiale su Google per aiutarci a crescere!</p>
-                            <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-emerald-500 px-4 py-2 rounded-xl shadow-md hover:opacity-90 transition mt-1">
+                            <p class="text-[13px] text-slate-400">Lasciaci una recensione ufficiale su Google per aiutarci a crescere!</p>
+                            <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-gradient-to-r from-cyan-600 to-emerald-600 px-4 py-3 rounded-xl shadow-md hover:opacity-90 transition mt-1 min-h-[44px]">
                                 <i class="fa-brands fa-google text-red-400"></i> Lascia una Recensione Google
                             </a>
                         </div>
                         <div class="pt-1">
-                            <a href="index.html" class="inline-block w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-2.5 rounded-xl transition text-xs" data-i18n="exp_btn_home">
+                            <a href="index.html" class="inline-block w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-xl transition text-sm min-h-[44px]" data-i18n="exp_btn_home">
                                 Torna alla Home
                             </a>
                         </div>

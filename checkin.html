@@ -26,22 +26,22 @@
     <!-- Header Brand con Logo e Selettore Lingua -->
     <header class="bg-slate-900 text-white py-4 px-4 shadow-xl border-b-4 border-cyan-500 sticky top-0 z-50">
         <div class="flex items-center justify-between max-w-md mx-auto w-full">
-            <a href="index.html" class="text-xs text-cyan-400 hover:text-white font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-700">
+            <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-3 rounded-lg border border-slate-700 min-h-[44px]">
                 <i class="fa-solid fa-house"></i> Home
             </a>
             <div class="flex flex-col items-center justify-center">
                 <img src="logo.png" alt="Nauticovi Logo" class="h-10 w-auto object-contain">
-                <p class="text-[8px] tracking-widest text-cyan-400 font-bold uppercase" data-i18n="header_sub">WEB CHECK-IN RAPIDO</p>
+                <p class="text-xs tracking-widest text-cyan-400 font-bold uppercase" data-i18n="header_sub">WEB CHECK-IN RAPIDO</p>
             </div>
             <!-- Selettore Lingua -->
             <div class="flex gap-1.5">
-                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800 p-1 rounded-full border border-slate-700">
+                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
                     <span class="text-xs">IT</span>
                 </button>
-                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800 p-1 rounded-full border border-slate-700">
+                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
                     <span class="text-xs">GB</span>
                 </button>
-                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800 p-1 rounded-full border border-slate-700">
+                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
                     <span class="text-xs">ES</span>
                 </button>
             </div>
@@ -52,11 +52,11 @@
 
         <!-- Banner Benvenuto / Imbarco Prioritario -->
         <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-cyan-900 rounded-2xl p-5 text-white shadow-lg border border-cyan-500/30">
-            <span class="bg-emerald-500/20 text-emerald-300 text-[10px] px-3 py-1 rounded-full font-bold border border-emerald-500/40 uppercase" data-i18n="badge_fast">
+            <span class="bg-emerald-500/20 text-emerald-300 text-xs px-3 py-1 rounded-full font-bold border border-emerald-500/40 uppercase" data-i18n="badge_fast">
                 ⚡ Imbarco Prioritario
             </span>
             <h2 class="text-lg font-black mt-2" data-i18n="banner_title">Velocizza il tuo imbarco inserendo i dati</h2>
-            <p class="text-xs text-slate-300 mt-1 leading-relaxed" data-i18n="banner_desc">
+            <p class="text-[15px] text-slate-300 mt-1 leading-relaxed" data-i18n="banner_desc">
                 Compila i dati anagrafici e fiscali prima di arrivare al punto di noleggio per risparmiare tempo ed evitare attese in banchina.
             </p>
         </div>
@@ -70,73 +70,73 @@
 
             <div>
                 <label class="block font-bold text-slate-700 uppercase" data-i18n="label_nome">Nome e Cognome / Ragione Sociale *</label>
-                <input type="text" id="checkin-nome" required placeholder="Mario Rossi" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none">
+                <input type="text" id="checkin-nome" required placeholder="Mario Rossi" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
             </div>
 
             <div class="grid grid-cols-2 gap-2">
                 <div>
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_cf">Codice Fiscale *</label>
-                    <input type="text" id="checkin-cf" required maxlength="16" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="RSSMRA80A01H501U" oninput="validaCampo('cf', false)" onblur="validaCampo('cf', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none uppercase">
-                    <p id="err-cf" class="hidden text-[11px] text-red-600 font-semibold mt-1"></p>
+                    <input type="text" id="checkin-cf" required maxlength="16" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="RSSMRA80A01H501U" oninput="validaCampo('cf', false)" onblur="validaCampo('cf', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none uppercase text-base">
+                    <p id="err-cf" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 </div>
                 <div>
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_tel">Telefono *</label>
-                    <input type="tel" id="checkin-tel" required placeholder="+39 333 1234567" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none">
+                    <input type="tel" id="checkin-tel" required placeholder="+39 333 1234567" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
                 </div>
             </div>
 
-            <label class="flex items-start gap-2 text-[11px] text-slate-600 font-semibold">
+            <label class="flex items-start gap-2 text-[13px] text-slate-600 font-semibold">
                 <input type="checkbox" id="checkin-straniero" onchange="statoStraniero()" class="mt-0.5 w-4 h-4">
                 <span data-i18n="chk_straniero">Non ho un codice fiscale italiano (residente all'estero)</span>
             </label>
 
             <div>
                 <label class="block font-bold text-slate-700 uppercase" data-i18n="label_email">Email (per Invio Fattura/Ricevuta) *</label>
-                <input type="email" id="checkin-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="mario.rossi@email.it" oninput="emailModificata()" onblur="validaCampo('email', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none">
-                <p id="err-email" class="hidden text-[11px] text-red-600 font-semibold mt-1"></p>
+                <input type="email" id="checkin-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="mario.rossi@email.it" oninput="emailModificata()" onblur="validaCampo('email', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
+                <p id="err-email" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 <div id="sugg-email" class="hidden mt-1.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[12px] text-amber-900 space-y-2"></div>
             </div>
 
             <div class="grid grid-cols-3 gap-2">
                 <div class="col-span-2">
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_indirizzo">Indirizzo di Residenza *</label>
-                    <input type="text" id="checkin-indirizzo" required placeholder="Via Roma 12" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none">
+                    <input type="text" id="checkin-indirizzo" required placeholder="Via Roma 12" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
                 </div>
                 <div>
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_cap">CAP *</label>
-                    <input type="text" id="checkin-cap" required placeholder="87028" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none">
+                    <input type="text" id="checkin-cap" required placeholder="87028" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
                 </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
                 <div>
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_citta">Città *</label>
-                    <input type="text" id="checkin-citta" required placeholder="Praia a Mare" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none">
+                    <input type="text" id="checkin-citta" required placeholder="Praia a Mare" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
                 </div>
                 <div>
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_doc">Num. Carta d'Identità / Patente *</label>
-                    <input type="text" id="checkin-doc" required placeholder="CA12345AA" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none">
+                    <input type="text" id="checkin-doc" required placeholder="CA12345AA" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
                 </div>
             </div>
 
-            <button type="submit" id="btn-submit-checkin" class="w-full bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm mt-4">
+            <button type="submit" id="btn-submit-checkin" class="w-full bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-700 hover:to-emerald-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm mt-4">
                 <i class="fa-solid fa-check-circle text-base"></i> <span data-i18n="btn_submit">CONFERMA WEB CHECK-IN</span>
             </button>
         </form>
 
         <!-- MESSAGGIO DI CONFERMA / RICORDATORIO CONTRATTO CARTACEO -->
-        <div id="checkin-success" class="hidden bg-emerald-500 text-white p-6 rounded-2xl shadow-xl text-center space-y-3">
+        <div id="checkin-success" class="hidden bg-emerald-700 text-white p-6 rounded-2xl shadow-xl text-center space-y-3">
             <i class="fa-solid fa-circle-check text-4xl"></i>
             <h3 class="text-lg font-extrabold" data-i18n="success_title">Web Check-in Completato!</h3>
-            <p class="text-xs opacity-95 leading-relaxed" data-i18n="success_desc">
+            <p class="text-[15px] opacity-95 leading-relaxed" data-i18n="success_desc">
                 Grazie! I tuoi dati sono stati registrati con successo. Al tuo arrivo in banchina dovrai unicamente firmare il contratto cartaceo e prendere le chiavi dell'imbarcazione!
             </p>
             <div class="flex flex-col items-center gap-2 pt-1">
-                <a id="btn-guest-portal" href="guest.html" class="inline-block bg-white text-slate-900 font-bold px-5 py-2.5 rounded-xl text-xs shadow hover:bg-cyan-50 transition">
+                <a id="btn-guest-portal" href="guest.html" class="inline-block bg-white text-slate-900 font-bold px-5 py-3 rounded-xl text-sm shadow hover:bg-cyan-50 transition min-h-[44px]">
                     <i class="fa-solid fa-compass text-cyan-600"></i> <span data-i18n="btn_guest">Apri il tuo Guest Portal</span>
                 </a>
-                <p class="text-[11px] opacity-90 leading-relaxed" data-i18n="tip_home">Il Guest Portal si attiva il giorno del noleggio. Salvalo nella schermata Home del telefono per ritrovarlo subito in mare.</p>
-                <a href="index.html" class="inline-block bg-slate-900 text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow hover:bg-slate-800 transition">
+                <p class="text-[13px] opacity-90 leading-relaxed" data-i18n="tip_home">Il Guest Portal si attiva il giorno del noleggio. Salvalo nella schermata Home del telefono per ritrovarlo subito in mare.</p>
+                <a href="index.html" class="inline-block bg-slate-900 text-white font-bold px-5 py-3 rounded-xl text-sm shadow hover:bg-slate-800 transition min-h-[44px]">
                     <i class="fa-solid fa-house"></i> <span data-i18n="btn_home">Torna alla Home</span>
                 </a>
             </div>
@@ -357,6 +357,7 @@
         function setLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('nauticovi_lang', lang);
+            document.documentElement.lang = lang;
             
             document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
             document.getElementById('flag-' + lang).classList.add('active');

@@ -43,27 +43,27 @@
     <!-- HEADER CON BANDIERE & NAVIGAZIONE -->
     <header class="hero-dest text-white pt-6 pb-12 px-4 shadow-xl border-b-4 border-cyan-500 relative">
         <div class="max-w-md mx-auto flex justify-between items-center mb-6 relative z-30">
-            <a href="index.html" class="text-xs text-cyan-400 hover:text-white font-bold flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700 shadow">
+            <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1.5 bg-slate-800/80 px-3 py-3 rounded-xl border border-slate-700 shadow min-h-[44px]">
                 <i class="fa-solid fa-arrow-left"></i> Home
             </a>
 
             <!-- Bandiere Lingua -->
             <div class="flex gap-2">
-                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800/80 p-1.5 rounded-full border-2 border-slate-600 shadow" title="Italiano">🇮🇹</button>
-                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800/80 p-1.5 rounded-full border-2 border-slate-600 shadow" title="English">🇬🇧</button>
-                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800/80 p-1.5 rounded-full border-2 border-slate-600 shadow" title="Español">🇪🇸</button>
+                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Italiano">🇮🇹</button>
+                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="English">🇬🇧</button>
+                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Español">🇪🇸</button>
             </div>
         </div>
 
         <div class="max-w-md mx-auto text-center space-y-3 relative z-10">
             <img src="logo.png" alt="Nauticovi Logo" class="h-16 w-auto object-contain mx-auto drop-shadow-md">
-            <p class="text-[10px] tracking-widest text-cyan-300 font-extrabold uppercase bg-cyan-950/80 inline-block px-3.5 py-1 rounded-full border border-cyan-400/30 shadow" data-i18n="tagline">
+            <p class="text-xs tracking-widest text-cyan-300 font-extrabold uppercase bg-cyan-950/80 inline-block px-3.5 py-1 rounded-full border border-cyan-400/30 shadow" data-i18n="tagline">
                 GUIDA AL MARE • PRAIA A MARE & DINTORNI
             </p>
             <h1 class="text-2xl font-black text-white leading-tight" data-i18n="main_title">
                 Scopri le Meraviglie della Costa
             </h1>
-            <p class="text-xs text-slate-300 max-w-xs mx-auto leading-relaxed" data-i18n="main_desc">
+            <p class="text-[15px] text-slate-300 max-w-xs mx-auto leading-relaxed" data-i18n="main_desc">
                 Cosa vedere, dove fare snorkeling e la storia dei posti più belli della Riviera dei Cedri e della Costa Lucana.
             </p>
         </div>
@@ -83,16 +83,16 @@
                 </div>
 
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent p-4 flex flex-col justify-end text-white pointer-events-none">
-                    <span class="text-[9px] bg-cyan-500 text-slate-900 font-black uppercase px-2 py-0.5 rounded w-max mb-1">
+                    <span class="text-xs bg-cyan-500 text-slate-900 font-black uppercase px-2 py-0.5 rounded w-max mb-1">
                         📍 Praia a Mare
                     </span>
                     <h2 id="dino-title-txt" class="text-lg font-extrabold" data-i18n="dino_card_title">Isola di Dino & Le Sue Grotte</h2>
                 </div>
 
-                <button onclick="prevImage('dino')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs shadow border border-white/20">
+                <button onclick="prevImage('dino')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
-                <button onclick="nextImage('dino')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs shadow border border-white/20">
+                <button onclick="nextImage('dino')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
 
@@ -103,8 +103,8 @@
                 </div>
             </div>
 
-            <div class="p-4 space-y-3 text-xs leading-relaxed text-slate-600">
-                <div class="flex items-center gap-3 text-[11px] font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            <div class="p-4 space-y-3 text-[15px] leading-relaxed text-slate-600">
+                <div class="flex items-center gap-3 text-[13px] font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                     <div><i class="fa-solid fa-clock text-cyan-600"></i> 5 Min da Praia</div>
                     <div>•</div>
                     <div><i class="fa-solid fa-water text-emerald-600"></i> 6 Grotte Principali</div>
@@ -115,7 +115,7 @@
                 </p>
 
                 <div class="space-y-2 pt-1">
-                    <b class="text-slate-800 uppercase text-[10px] block tracking-wider" data-i18n="dino_highlights_title">Punti d'Interesse Imperdibili:</b>
+                    <b class="text-slate-800 uppercase text-xs block tracking-wider" data-i18n="dino_highlights_title">Punti d'Interesse Imperdibili:</b>
                     <div class="bg-cyan-50 p-2.5 rounded-xl border border-cyan-100">
                         <b class="text-cyan-900 block" data-i18n="grotta_azzurra_title">1. Grotta Azzurra</b>
                         <span data-i18n="grotta_azzurra_desc">La grotta più famosa dell'isola, nota per i giochi di luce dove il mare assume un colore cobalto brillante.</span>
@@ -138,16 +138,16 @@
                 </div>
 
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent p-4 flex flex-col justify-end text-white pointer-events-none">
-                    <span class="text-[9px] bg-emerald-500 text-slate-900 font-black uppercase px-2 py-0.5 rounded w-max mb-1">
+                    <span class="text-xs bg-emerald-500 text-slate-900 font-black uppercase px-2 py-0.5 rounded w-max mb-1">
                         📍 San Nicola Arcella
                     </span>
                     <h2 id="arcomagno-title-txt" class="text-lg font-extrabold" data-i18n="arcomagno_card_title">Arco Magno & Grotta del Saraceno</h2>
                 </div>
 
-                <button onclick="prevImage('arcomagno')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs shadow border border-white/20">
+                <button onclick="prevImage('arcomagno')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
-                <button onclick="nextImage('arcomagno')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs shadow border border-white/20">
+                <button onclick="nextImage('arcomagno')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
 
@@ -158,8 +158,8 @@
                 </div>
             </div>
 
-            <div class="p-4 space-y-3 text-xs leading-relaxed text-slate-600">
-                <div class="flex items-center gap-3 text-[11px] font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            <div class="p-4 space-y-3 text-[15px] leading-relaxed text-slate-600">
+                <div class="flex items-center gap-3 text-[13px] font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                     <div><i class="fa-solid fa-clock text-cyan-600"></i> 12 Min da Praia</div>
                     <div>•</div>
                     <div><i class="fa-solid fa-camera text-emerald-600"></i> Laguna Naturale</div>
@@ -183,8 +183,8 @@
     </main>
 
     <footer class="mt-8 text-center pb-8 border-t border-slate-200 pt-6 bg-white">
-        <p class="text-xs font-bold text-slate-700">NAUTICOVI • Praia a Mare (CS)</p>
-        <p class="text-[10px] text-slate-400 mt-0.5">Noleggio Barche & SUP senza patente</p>
+        <p class="text-[15px] font-bold text-slate-700">NAUTICOVI • Praia a Mare (CS)</p>
+        <p class="text-[13px] text-slate-500 mt-0.5">Noleggio Barche & SUP senza patente</p>
     </footer>
 
     <!-- LOGICA CAROSELLO, SUPABASE & TRADUZIONI -->
@@ -253,7 +253,7 @@
                     currentSlide[keyId] = 0;
                     const multi = foto.length > 1;
                     const comune = (item.sottotitolo || '').trim();
-                    const badge = comune ? `<span class="text-[9px] bg-cyan-500 text-slate-900 font-black uppercase px-2 py-0.5 rounded w-max mb-1">📍 ${esc(comune)}</span>` : '';
+                    const badge = comune ? `<span class="text-xs bg-cyan-500 text-slate-900 font-black uppercase px-2 py-0.5 rounded w-max mb-1">📍 ${esc(comune)}</span>` : '';
 
                     container.innerHTML += `
                         <article class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden space-y-3">
@@ -266,13 +266,13 @@
                                     <h2 class="text-lg font-extrabold">${esc(item.titolo)}</h2>
                                 </div>
                                 ${multi ? `
-                                <button onclick="prevImage('${keyId}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs shadow border border-white/20"><i class="fa-solid fa-chevron-left"></i></button>
-                                <button onclick="nextImage('${keyId}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs shadow border border-white/20"><i class="fa-solid fa-chevron-right"></i></button>
+                                <button onclick="prevImage('${keyId}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button onclick="nextImage('${keyId}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-right"></i></button>
                                 <div class="absolute bottom-2 right-4 flex gap-1.5 z-10">
                                     ${foto.map((u, i) => `<span id="dot-${keyId}-${i}" class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
                                 </div>` : ''}
                             </div>
-                            <div class="p-4 space-y-3 text-xs leading-relaxed text-slate-600">
+                            <div class="p-4 space-y-3 text-[15px] leading-relaxed text-slate-600">
                                 <p class="whitespace-pre-line">${item.descrizione || ''}</p>
                                 <a href="catalogo.html" class="mt-2 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl shadow transition text-center flex items-center justify-center gap-2">
                                     <i class="fa-solid fa-ship text-cyan-400"></i> <span data-i18n="btn_book_generic">Noleggia Barca per Questa Meta</span>
@@ -321,6 +321,7 @@
 
         function setLanguage(lang) {
             localStorage.setItem('nauticovi_lang', lang);
+            document.documentElement.lang = lang;
             document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
             const flagEl = document.getElementById('flag-' + lang);
             if (flagEl) flagEl.classList.add('active');
