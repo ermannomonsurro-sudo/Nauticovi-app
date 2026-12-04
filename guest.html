@@ -614,6 +614,8 @@
                 tab_tips: "Tips Barco",
                 tab_rules: "Prohibiciones",
                 dest_section_title: "Destinos Individuales y Puntos GPS",
+                dest_section_desc: "Elige un destino concreto para iniciar el navegador GPS directamente hacia su posición exacta.",
+                btn_start_gps: "Iniciar navegador GPS",
                 itin_section_title: "Itinerarios Recomendados por Tiempo",
                 itin_section_desc: "Rutas agrupadas que conectan 2 o más destinos para aprovechar al máximo tu tiempo a bordo.",
                 btn_start_tour: "Iniciar Este Tour",
@@ -817,7 +819,7 @@
             }
 
             container.innerHTML = '';
-            const btnNavText = translations[currentLang]?.btn_start_nav || "Avvia navigatore GPS";
+            const btnNavText = translations[currentLang]?.btn_start_gps || translations.it.btn_start_gps;
 
             // Dizionario traduzioni descrizioni famose di Praia a Mare (Isola di Dino, Grotta del Leone, Arco Magno, ecc.)
             const descTranslations = {
