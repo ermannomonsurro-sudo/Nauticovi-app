@@ -2946,11 +2946,13 @@
             aggiornaAnteprimeFoto();
         }
 
-        // Converte HEIC/HEIF in JPEG e ridimensiona le foto (max 1400px, JPEG), senza ritaglio: il sito le adatta da solo ai riquadri.
+        // Converte HEIC/HEIF in JPEG e ridimensiona le foto (max 1400px, JPEG). Orizzontali intere; verticali ritagliate a scelta.
         // Se la foto non è elaborabile lancia un errore: non viene caricato nulla di inutilizzabile.
         const isHeic = f => /hei[cf]/i.test(f.type || '') || /\.hei[cf]$/i.test(f.name || '');
 
-        async function ridimensiona(file, maxPx = 1400, q = 0.82) {
+        // ratio = forma del riquadro di destinazione (4/3, 16/9 per gli slot home). Le foto verticali (o quasi quadrate)
+        // si ritagliano in quella forma scegliendo la parte da tenere; le orizzontali restano intere come prima.
+        async function ridimensiona(file, maxPx = 1400, q = 0.82, ratio = 4 / 3) {
             if (isHeic(file)) {
                 if (!window.heic2any) throw new Error('convertitore HEIC non disponibile (controlla la connessione)');
                 const out = await window.heic2any({ blob: file, toType: 'image/jpeg', quality: 0.85 });
@@ -2958,18 +2960,65 @@
                 file = new File([b], (file.name || 'foto').replace(/\.hei[cf]$/i, '') + '.jpg', { type: 'image/jpeg' });
             }
             if (file.type === 'image/svg+xml') return file;
+            const url = URL.createObjectURL(file);
+            try {
+                const img = await new Promise((res, rej) => {
+                    const i = new Image();
+                    i.onload = () => res(i);
+                    i.onerror = () => rej(new Error('formato immagine non supportato da questo browser'));
+                    i.src = url;
+                });
+                let sx = 0, sy = 0, sw = img.width, sh = img.height;
+                if (img.height >= img.width * 0.95) {
+                    sh = Math.round(img.width / ratio);
+                    sy = await scegliRitaglio(url, img, ratio); // lancia {annullato:true} se si annulla
+                }
+                const r = Math.min(1, maxPx / Math.max(sw, sh));
+                const c = document.createElement('canvas');
+                c.width = Math.round(sw * r); c.height = Math.round(sh * r);
+                c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+                return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('conversione non riuscita')), 'image/jpeg', q));
+            } finally { URL.revokeObjectURL(url); }
+        }
+
+        // Finestra di ritaglio: la foto riempie il riquadro in larghezza, si trascina su/giù per scegliere la parte.
+        // Parte centrata: se va bene basta "Usa questa parte". Restituisce la y di partenza in pixel della foto originale.
+        function scegliRitaglio(url, img, ratio) {
             return new Promise((res, rej) => {
-                const img = new Image(), url = URL.createObjectURL(file);
-                img.onload = () => {
-                    const r = Math.min(1, maxPx / Math.max(img.width, img.height));
-                    const c = document.createElement('canvas');
-                    c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
-                    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-                    URL.revokeObjectURL(url);
-                    c.toBlob(b => b ? res(b) : rej(new Error('conversione non riuscita')), 'image/jpeg', q);
+                const sp = E('upload_spinner'); if (sp) sp.classList.add('hidden'); // durante la scelta lo spinner non serve
+                const ov = document.createElement('div');
+                ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px';
+                ov.innerHTML = `
+                    <p style="color:#fff;font-weight:700;font-size:15px;text-align:center">Trascina la foto su o giù<br><span style="font-weight:400;font-size:12px;color:#94a3b8">Si vedrà solo la parte dentro il riquadro</span></p>
+                    <div data-f style="position:relative;width:min(92vw,480px);aspect-ratio:${ratio};overflow:hidden;border-radius:12px;outline:2px solid #22d3ee;touch-action:none;cursor:grab;background:#0f172a">
+                        <img src="${url}" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:auto;user-select:none;pointer-events:none">
+                    </div>
+                    <div style="display:flex;gap:10px;width:min(92vw,480px)">
+                        <button data-no type="button" style="flex:1;padding:12px;border-radius:12px;font-weight:700;background:#334155;color:#fff">Annulla</button>
+                        <button data-ok type="button" style="flex:2;padding:12px;border-radius:12px;font-weight:700;background:#0891b2;color:#fff">Usa questa parte</button>
+                    </div>`;
+                document.body.appendChild(ov);
+                const fr = ov.querySelector('[data-f]'), im = fr.querySelector('img');
+                const misure = () => { const w = fr.clientWidth; const dispH = w * img.height / img.width; return { dispH, max: Math.max(0, dispH - w / ratio) }; };
+                let quota = 0.5, startY = 0, startOff = 0, drag = false; // quota = posizione 0 (alto) … 1 (basso)
+                const disegna = () => { const { max } = misure(); im.style.transform = `translateY(${-quota * max}px)`; };
+                disegna();
+                fr.addEventListener('pointerdown', e => { drag = true; startY = e.clientY; startOff = quota * misure().max; fr.setPointerCapture(e.pointerId); fr.style.cursor = 'grabbing'; });
+                fr.addEventListener('pointermove', e => {
+                    if (!drag) return;
+                    const { max } = misure();
+                    quota = max ? Math.min(1, Math.max(0, (startOff - (e.clientY - startY)) / max)) : 0.5;
+                    disegna();
+                });
+                const fine = () => { drag = false; fr.style.cursor = 'grab'; };
+                fr.addEventListener('pointerup', fine); fr.addEventListener('pointercancel', fine);
+                const chiudi = () => { window.removeEventListener('resize', disegna); ov.remove(); };
+                window.addEventListener('resize', disegna);
+                ov.querySelector('[data-no]').onclick = () => { chiudi(); rej({ annullato: true }); };
+                ov.querySelector('[data-ok]').onclick = () => {
+                    const sh = img.width / ratio;
+                    chiudi(); res(Math.round(quota * Math.max(0, img.height - sh)));
                 };
-                img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('formato immagine non supportato da questo browser')); };
-                img.src = url;
             });
         }
 
@@ -2989,7 +3038,9 @@
             const spinner = E('upload_spinner');
             if (spinner) spinner.classList.remove('hidden');
             let blob;
-            try { blob = await ridimensiona(inputEl.files[0]); }
+            // Gli slot della home usano riquadri 16:9, tutte le altre pagine 4:3
+            const ratio = val('cms_categoria') === 'index_slot' ? 16 / 9 : 4 / 3;
+            try { blob = await ridimensiona(inputEl.files[0], 1400, 0.82, ratio); if (spinner) spinner.classList.remove('hidden'); }
             catch (e) {
                 if (spinner) spinner.classList.add('hidden');
                 inputEl.value = '';
