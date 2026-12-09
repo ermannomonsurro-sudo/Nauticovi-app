@@ -56,6 +56,12 @@
         body.ruolo-collab [onclick*="eliminaNoleggio"], body.ruolo-collab [onclick*="generaFatturaInCloud"],
         body.ruolo-collab #box-orfani { display: none !important; }
         body.ruolo-collab #box-form-noleggio:not(.in-modifica) { display: none !important; }
+        /* Vista semplice: in Noleggi solo il form di modifica; barra in basso e finestre più grandi */
+        body.ruolo-collab #pane-noleggi > .grid { display: block; }
+        body.ruolo-collab #pane-noleggi > .grid > :not(#box-form-noleggio), body.ruolo-collab #admin-panel nav a[href="index.html"] { display: none !important; }
+        body.ruolo-collab #tabs-mobile button { font-size: 16px; min-height: 64px; }
+        body.ruolo-collab :is(#rientro-modal, #checkin-modal, #annulla-modal, #dialogo-modal, #box-form-noleggio) :is(.text-xs, .text-\[10px\], .text-\[11px\]) { font-size: 16px !important; }
+        body.ruolo-collab :is(#rientro-modal, #checkin-modal, #annulla-modal, #dialogo-modal, #box-form-noleggio) :is(input:not([type=checkbox]):not([type=radio]), select, button) { min-height: 52px; font-size: 17px; }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans">
@@ -114,6 +120,57 @@
         <div class="max-w-7xl mx-auto p-4 lg:p-6 pb-28 md:pb-12 space-y-5">
 
             <div id="tabs-desktop" class="hidden md:flex gap-2"></div>
+
+            <!-- ============ VISTA SEMPLICE (solo collaboratori): Uscite, Calendario, Cerca ============ -->
+            <div id="pane-uscite" class="tab-pane hidden">
+                <div class="max-w-md mx-auto space-y-4">
+                    <div class="bg-slate-900 rounded-2xl border-b-4 border-cyan-500 p-4 space-y-3 text-white">
+                        <h2 id="sem-titolo" class="text-[28px] leading-tight font-black">Uscite di oggi</h2>
+                        <p id="sem-data" class="text-[19px] font-bold text-slate-200"></p>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="semCambiaGiorno(-1)" class="min-h-[56px] rounded-xl border-2 border-slate-600 bg-slate-800 text-[17px] font-extrabold">‹ Giorno prima</button>
+                            <button type="button" onclick="semCambiaGiorno(1)" class="min-h-[56px] rounded-xl border-2 border-slate-600 bg-slate-800 text-[17px] font-extrabold">Giorno dopo ›</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="semScegliData(dataLocaleISO())" class="min-h-[52px] rounded-xl border-2 border-cyan-500 text-cyan-300 text-[17px] font-extrabold">Oggi</button>
+                            <label class="relative min-h-[52px] rounded-xl border-2 border-cyan-500 text-cyan-300 text-[17px] font-extrabold flex items-center justify-center cursor-pointer">Scegli data
+                                <input type="date" id="sem-data-input" onchange="semScegliData(this.value)" aria-label="Scegli data" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            </label>
+                        </div>
+                    </div>
+                    <p id="sem-riepilogo" class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-lg font-bold text-slate-800"></p>
+                    <div id="sem-uscite" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <div id="pane-mese" class="tab-pane hidden">
+                <div class="max-w-md mx-auto space-y-4">
+                    <div class="bg-slate-900 rounded-2xl border-b-4 border-cyan-500 p-4 space-y-3 text-white">
+                        <h2 class="text-[28px] leading-tight font-black">Calendario</h2>
+                        <div class="grid grid-cols-[64px_1fr_64px] gap-2 items-center">
+                            <button type="button" onclick="semCambiaMese(-1)" aria-label="Mese prima" class="min-h-[56px] rounded-xl border-2 border-slate-600 bg-slate-800 text-2xl font-black">‹</button>
+                            <p id="sem-mese-titolo" class="text-center text-[22px] font-black"></p>
+                            <button type="button" onclick="semCambiaMese(1)" aria-label="Mese dopo" class="min-h-[56px] rounded-xl border-2 border-slate-600 bg-slate-800 text-2xl font-black">›</button>
+                        </div>
+                    </div>
+                    <section class="bg-white border border-slate-200 rounded-2xl p-2.5">
+                        <div class="grid grid-cols-7 gap-1 mb-1.5 text-center text-sm font-extrabold text-slate-600"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span></div>
+                        <div id="sem-griglia" class="grid grid-cols-7 gap-1"></div>
+                        <p class="mt-3 mx-1.5 text-[15px] text-slate-600 leading-snug">Il numero nel cerchio dice quante uscite ci sono quel giorno. <b class="text-amber-800">Arancione</b> = tutte le barche impegnate.</p>
+                    </section>
+                    <section id="sem-giorno-mese" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3"></section>
+                </div>
+            </div>
+
+            <div id="pane-cerca" class="tab-pane hidden">
+                <div class="max-w-md mx-auto space-y-4">
+                    <div class="bg-slate-900 rounded-2xl border-b-4 border-cyan-500 p-4 space-y-3 text-white">
+                        <h2 class="text-[28px] leading-tight font-black">Cerca cliente</h2>
+                        <input id="sem-cerca-q" type="search" oninput="renderCerca()" placeholder="Nome o telefono" autocomplete="off" class="w-full min-h-[60px] rounded-xl px-4 text-xl text-slate-900 font-bold">
+                    </div>
+                    <div id="sem-cerca-ris" class="space-y-3"></div>
+                </div>
+            </div>
 
             <!-- ============ SCHEDA: OGGI ============ -->
             <div id="pane-oggi" class="tab-pane space-y-4">
@@ -514,6 +571,11 @@
         <div id="dett-body" class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs shadow-2xl"></div>
     </div>
 
+    <!-- MODALE SCHEDA NOLEGGIO (vista semplice collaboratori) -->
+    <div id="semplice-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[92] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiSchedaSemplice()">
+        <div id="semplice-body" class="bg-slate-100 rounded-2xl w-full max-w-md max-h-[92vh] overflow-y-auto shadow-2xl"></div>
+    </div>
+
     <!-- MODALE DATI CHECK-IN (consultazione e inserimento manuale) -->
     <div id="checkin-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[95] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiCheckinNoleggio()">
         <div id="checkin-body" class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs shadow-2xl max-h-[90vh] overflow-y-auto"></div>
@@ -660,8 +722,13 @@
             { k: 'cms',       label: 'CMS',       ico: 'fa-layer-group' }
         ];
         let tabCorrente = 'oggi';
-        const TABS_COLLAB = ['oggi', 'noleggi', 'calendario'];
-        const tabsVisibili = () => isCollab() ? TABS.filter(t => TABS_COLLAB.includes(t.k)) : TABS;
+        // Collaboratori: vista semplice (la scheda Noleggi resta raggiungibile solo per "Cambia orario, barca o prezzo")
+        const TABS_SEMPLICI = [
+            { k: 'uscite', label: 'Uscite', ico: 'fa-ship' },
+            { k: 'mese', label: 'Calendario', ico: 'fa-calendar-days' },
+            { k: 'cerca', label: 'Cerca', ico: 'fa-magnifying-glass' }
+        ];
+        const tabsVisibili = () => isCollab() ? TABS_SEMPLICI : TABS;
 
         function renderTabs() {
             const bdg = (k, mobile) => (BADGE[k] > 0)
@@ -681,13 +748,17 @@
         }
 
         function selezionaTab(k) {
-            if (!tabsVisibili().some(t => t.k === k)) k = 'oggi';
+            const consentite = tabsVisibili().map(t => t.k).concat(isCollab() ? ['noleggi'] : []);
+            if (!consentite.includes(k)) k = tabsVisibili()[0].k;
             tabCorrente = k;
             document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== 'pane-' + k));
             renderTabs();
             if (k === 'oggi' && typeof renderOggi === 'function') { renderOggi(); if (typeof caricaMeteoOggi === 'function') caricaMeteoOggi(); }
             if (k === 'calendario' && typeof renderCalendario === 'function') renderCalendario();
             if (k === 'dashboard' && typeof aggiornaDashboardKPI === 'function') aggiornaDashboardKPI();
+            if (k === 'uscite' && typeof renderUscite === 'function') renderUscite();
+            if (k === 'mese' && typeof renderMese === 'function') renderMese();
+            if (k === 'cerca' && typeof renderCerca === 'function') renderCerca();
         }
 
         // ---------- Dati condivisi: flotta (dal CMS) e periodi fuori servizio ----------
@@ -743,6 +814,7 @@
             if (typeof aggiornaDashboardKPI === 'function') aggiornaDashboardKPI();
             if (typeof aggiornaBadge === 'function') aggiornaBadge();
             if (typeof renderOggi === 'function') renderOggi();
+            if (typeof renderSemplice === 'function') renderSemplice();
         }
 
         const barcaPerId = id => FLOTTA.find(b => String(b.id) === String(id));
@@ -872,6 +944,7 @@
             }
             RUOLO = ruolo;
             document.body.classList.toggle('ruolo-collab', isCollab());
+            if (!tabsVisibili().some(t => t.k === tabCorrente)) tabCorrente = tabsVisibili()[0].k;
             apriPannelloConRuolo();
         }
 
@@ -1447,6 +1520,7 @@
                 if (typeof aggiornaDashboardKPI === 'function') aggiornaDashboardKPI();
                 if (typeof aggiornaBadge === 'function') aggiornaBadge();
                 if (typeof renderOggi === 'function') renderOggi();
+                if (typeof renderSemplice === 'function') renderSemplice();
                 caricaCheckinOrfani();
             } catch (err) {
                 console.error('Errore di rete:', err);
@@ -2724,6 +2798,171 @@
             onSelezioneNoleggio();
             E('box-form-noleggio').scrollIntoView({ behavior: 'smooth', block: 'start' });
             if (E('nome')) E('nome').focus({ preventScroll: true });
+        }
+
+        // =============================================================================
+        // VISTA SEMPLICE — solo per il ruolo collaboratore (Uscite del giorno, Calendario del mese, Cerca)
+        // Usa le stesse funzioni dei gestori per check-in, caparra, rientro, modifica e annullamento
+        // =============================================================================
+        const SEM_MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+        const SEM_GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+        const SEM_ORD_SLOT = { mezza_mattina: 0, intera: 1, mezza_pomeriggio: 2 };
+        let semGiorno = dataLocaleISO(), semMese = semGiorno.slice(0, 7), semSelMese = semGiorno;
+
+        const semMaiusc = t => t.charAt(0).toUpperCase() + t.slice(1);
+        function semDataLunga(iso) { const d = new Date(iso + 'T12:00:00'); return semMaiusc(SEM_GIORNI[d.getDay()]) + ' ' + d.getDate() + ' ' + SEM_MESI[d.getMonth()]; }
+        function semSposta(iso, g) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + g); return dataLocaleISO(d); }
+        const semUsciteDel = iso => listaNoleggi.filter(n => n.data_noleggio === iso && n.stato_noleggio !== 'annullato')
+            .sort((a, b) => (SEM_ORD_SLOT[a.tipo_uscita] ?? 9) - (SEM_ORD_SLOT[b.tipo_uscita] ?? 9) || String(nomeBarcaDi(a)).localeCompare(String(nomeBarcaDi(b))));
+        function semOrario(n) {
+            const r = n.ora_rientro ? String(n.ora_rientro).slice(0, 5) : '';
+            const s = { intera: 'Giornata', mezza_mattina: 'Mattina', mezza_pomeriggio: 'Pomeriggio' }[n.tipo_uscita] || 'Uscita';
+            return s + (r ? ' · rientro ' + r : '');
+        }
+        const SEM_PILL = { ok: 'bg-emerald-50 text-emerald-800 border-emerald-200', warn: 'bg-amber-50 text-amber-800 border-amber-200', off: 'bg-slate-100 text-slate-700 border-slate-300' };
+        const semPill = (t, k) => `<span class="block px-3 py-2.5 rounded-xl border text-[17px] font-extrabold ${SEM_PILL[k]}">${esc(t)}</span>`;
+        function semStati(n) {
+            const id = esc(n.id), ck = n.stato_checkin === 'completato', sald = !!n.saldo_incassato_il, cap = !!n.caparra_ricevuta_il;
+            return {
+                ck: ck ? ['✓ Check-in fatto', 'ok'] : ['Manca il check-in', 'warn'],
+                pg: sald ? ['✓ Saldato · ' + euro(n.saldo_incassato), 'ok'] : cap ? ['Caparra ricevuta · ' + euro(n.caparra), 'ok'] : ['Caparra da ricevere · ' + euro(n.caparra), 'warn'],
+                azione: !ck ? ['Fai il check-in', `apriCheckinNoleggio('${id}')`]
+                    : (!cap && !sald) ? ['Conferma caparra', `confermaCaparra('${id}')`]
+                    : !sald ? ['Rientro e saldo', `apriRientro('${id}')`] : null
+            };
+        }
+        function semLinkWa(n) {
+            const tel = String(n.telefono || '').replace(/\D/g, '');
+            const msg = n.data_noleggio === dataLocaleISO() ? messaggioGiornoNoleggio(n) : messaggioPrenotazione(n);
+            return `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
+        }
+        const semBtnContatti = n => `<div class="grid grid-cols-2 gap-2.5">
+                <a href="tel:${esc(n.telefono || '')}" class="min-h-[56px] rounded-xl bg-slate-100 border-2 border-slate-300 text-slate-800 text-lg font-extrabold flex items-center justify-center gap-2"><i class="fa-solid fa-phone"></i> Chiama</a>
+                <a href="${semLinkWa(n)}" target="_blank" rel="noopener" class="min-h-[56px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-lg font-extrabold flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></div>`;
+
+        function semCard(n) {
+            const c = coloriBarca(barcaPerId(n.barca_id)), s = semStati(n), id = esc(n.id);
+            return `<article class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="px-4 py-2.5 flex justify-between items-center gap-2 text-lg font-black" style="background:${c.light};color:${c.text};border-bottom:3px solid ${c.solid}"><span>${esc(nomeBarcaDi(n))}</span><span class="text-base font-bold text-right">${esc(semOrario(n))}</span></div>
+                <div class="p-4 space-y-3">
+                    <h3 class="text-2xl font-black text-slate-800 break-words">${esc(n.nome_cliente)}</h3>
+                    <div class="space-y-2">${semPill(...s.ck)}${semPill(...s.pg)}</div>
+                    ${s.azione ? `<button type="button" onclick="${s.azione[1]}" class="w-full min-h-[60px] rounded-2xl bg-cyan-700 hover:bg-cyan-800 text-white text-[19px] font-black shadow">${s.azione[0]}</button>`
+                        : `<div class="w-full min-h-[60px] rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 text-[19px] font-black flex items-center justify-center">✓ Tutto fatto</div>`}
+                    ${semBtnContatti(n)}
+                    <button type="button" onclick="apriSchedaSemplice('${id}')" class="w-full py-2 text-cyan-700 text-[17px] font-extrabold">Apri la scheda completa ›</button>
+                </div></article>`;
+        }
+
+        function renderUscite() {
+            if (!E('sem-uscite')) return;
+            const oggi = dataLocaleISO(), lista = semUsciteDel(semGiorno);
+            E('sem-titolo').textContent = semGiorno === oggi ? 'Uscite di oggi' : semGiorno === semSposta(oggi, 1) ? 'Uscite di domani' : semGiorno === semSposta(oggi, -1) ? 'Uscite di ieri' : 'Uscite del giorno';
+            E('sem-data').textContent = semDataLunga(semGiorno);
+            E('sem-data-input').value = semGiorno;
+            const mancano = lista.filter(n => n.stato_checkin !== 'completato').length;
+            E('sem-riepilogo').innerHTML = !lista.length ? 'Nessuna uscita in questo giorno.'
+                : (lista.length === 1 ? '1 uscita' : lista.length + ' uscite') + (mancano ? ` · <span class="text-amber-800">${mancano === 1 ? '1 check-in da fare' : mancano + ' check-in da fare'}</span>` : '');
+            E('sem-uscite').innerHTML = lista.map(semCard).join('');
+        }
+        function semCambiaGiorno(g) { semGiorno = semSposta(semGiorno, g); renderUscite(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function semScegliData(iso) { if (!iso) return; semGiorno = iso; if (tabCorrente !== 'uscite') selezionaTab('uscite'); else renderUscite(); }
+
+        function renderMese() {
+            if (!E('sem-griglia')) return;
+            const [y, m] = semMese.split('-').map(Number), oggi = dataLocaleISO();
+            E('sem-mese-titolo').textContent = semMaiusc(SEM_MESI[m - 1]) + ' ' + y;
+            const primo = (new Date(y, m - 1, 1).getDay() + 6) % 7, giorni = new Date(y, m, 0).getDate();
+            let html = '<span></span>'.repeat(primo);
+            for (let d = 1; d <= giorni; d++) {
+                const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const l = semUsciteDel(iso), occ = new Set(l.map(n => String(n.barca_id))).size;
+                const disp = FLOTTA.filter(b => !periodoFuoriServizio(b.id, iso)).length;
+                const pieno = l.length > 0 && disp > 0 && occ >= disp, sel = iso === semSelMese, eOggi = iso === oggi;
+                const cls = sel ? 'bg-slate-900 border-2 border-cyan-500 text-white' : eOggi ? 'bg-cyan-50 border-2 border-cyan-700 text-slate-800' : 'bg-white border border-slate-200 text-slate-800';
+                html += `<button type="button" onclick="semScegliGiornoMese('${iso}')" aria-label="${d} ${SEM_MESI[m - 1]}, ${l.length ? l.length + ' uscite' : 'nessuna uscita'}" class="min-h-[60px] rounded-lg ${cls} flex flex-col items-center justify-center gap-0.5">
+                    <span class="text-lg font-extrabold">${d}</span>${l.length ? `<span class="min-w-[22px] h-[22px] px-1 rounded-full ${pieno ? 'bg-orange-700' : 'bg-cyan-700'} text-white text-[13px] font-black flex items-center justify-center">${l.length}</span>` : '<span class="h-[22px]"></span>'}</button>`;
+            }
+            E('sem-griglia').innerHTML = html;
+            const l = semUsciteDel(semSelMese);
+            E('sem-giorno-mese').innerHTML = `<h3 class="text-[22px] font-black text-slate-800">${esc(semDataLunga(semSelMese))} · ${l.length === 1 ? '1 uscita' : l.length + ' uscite'}</h3>
+                ${l.length ? l.map(n => { const c = coloriBarca(barcaPerId(n.barca_id)); return `<button type="button" onclick="apriSchedaSemplice('${esc(n.id)}')" class="w-full flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-left">
+                    <span class="w-3.5 h-3.5 rounded-full flex-shrink-0" style="background:${c.solid}"></span>
+                    <span class="flex flex-col min-w-0"><span class="text-lg font-extrabold text-slate-800 break-words">${esc(n.nome_cliente)}</span><span class="text-base text-slate-600">${esc(nomeBarcaDi(n))} · ${esc(semOrario(n))}</span></span></button>`; }).join('')
+                    : '<p class="text-lg text-slate-600">Nessuna uscita in questo giorno.</p>'}
+                <button type="button" onclick="semScegliData('${semSelMese}')" class="w-full min-h-[60px] rounded-2xl bg-cyan-700 hover:bg-cyan-800 text-white text-[19px] font-black">Apri le uscite di questo giorno</button>`;
+        }
+        function semCambiaMese(delta) {
+            const [y, m] = semMese.split('-').map(Number), d = new Date(y, m - 1 + delta, 1);
+            semMese = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+            semSelMese = semMese === dataLocaleISO().slice(0, 7) ? dataLocaleISO() : semMese + '-01';
+            renderMese();
+        }
+        function semScegliGiornoMese(iso) { semSelMese = iso; renderMese(); E('sem-giorno-mese').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+
+        function renderCerca() {
+            const box = E('sem-cerca-ris');
+            if (!box) return;
+            const q = (E('sem-cerca-q').value || '').trim().toLowerCase(), qd = q.replace(/\D/g, '');
+            if (q.length < 2) { box.innerHTML = '<p class="bg-white border border-slate-200 rounded-xl p-4 text-lg text-slate-600">Scrivi almeno 2 lettere del nome, oppure il numero di telefono.</p>'; return; }
+            const r = listaNoleggi.filter(n => String(n.nome_cliente || '').toLowerCase().includes(q) || (qd.length >= 3 && String(n.telefono || '').replace(/\D/g, '').includes(qd)))
+                .sort((a, b) => String(b.data_noleggio).localeCompare(String(a.data_noleggio))).slice(0, 30);
+            box.innerHTML = r.length ? r.map(n => `<button type="button" onclick="apriSchedaSemplice('${esc(n.id)}')" class="w-full bg-white border border-slate-200 rounded-2xl p-4 text-left shadow-sm flex flex-col gap-1">
+                    <span class="text-xl font-black text-slate-800 break-words">${esc(n.nome_cliente)}</span>
+                    <span class="text-base text-slate-600">${esc(semDataLunga(n.data_noleggio))} · ${esc(nomeBarcaDi(n))}</span>
+                    ${n.stato_noleggio === 'annullato' ? '<span class="text-base font-extrabold text-red-700">Annullato</span>' : ''}</button>`).join('')
+                : '<p class="bg-white border border-slate-200 rounded-xl p-4 text-lg text-slate-600">Nessun cliente trovato.</p>';
+        }
+
+        function chiudiSchedaSemplice() { E('semplice-modal').style.display = 'none'; }
+        function apriSchedaSemplice(id) {
+            const n = trovaNoleggio(id);
+            if (!n) return;
+            const c = coloriBarca(barcaPerId(n.barca_id)), s = semStati(n), ann = n.stato_noleggio === 'annullato', i = esc(n.id);
+            const cap = !!n.caparra_ricevuta_il, sald = !!n.saldo_incassato_il;
+            const rientro = n.ora_rientro ? 'ore ' + String(n.ora_rientro).slice(0, 5) : '—';
+            const riga = (k, v, col) => `<div class="flex justify-between gap-3 py-2.5 border-b border-slate-100 last:border-0 text-lg"><span class="text-slate-600">${k}</span><b class="text-right ${col || 'text-slate-800'}">${v}</b></div>`;
+            const daIncassare = (Number(n.importo) || 0) - (cap ? (Number(n.caparra) || 0) : 0);
+            const vai = fn => `chiudiSchedaSemplice(); ${fn}`;
+            const btn = (cls, fn, t) => `<button type="button" onclick="${vai(fn)}" class="w-full min-h-[60px] rounded-2xl text-[19px] font-black ${cls}">${t}</button>`;
+            E('semplice-body').innerHTML = `
+                <div class="bg-slate-900 border-b-4 border-cyan-500 p-4 space-y-3 rounded-t-2xl">
+                    <button type="button" onclick="chiudiSchedaSemplice()" class="min-h-[48px] px-4 rounded-xl border-2 border-slate-600 text-white text-[17px] font-extrabold">‹ Indietro</button>
+                    <h2 class="text-[26px] leading-tight font-black text-white break-words">${esc(n.nome_cliente)}</h2>
+                    <span class="inline-block rounded-full px-3.5 py-1.5 text-[17px] font-extrabold" style="background:${c.light};color:${c.text}">${esc(nomeBarcaDi(n))}</span>
+                </div>
+                <div class="p-3.5 space-y-3.5">
+                    ${ann ? `<p class="bg-red-50 border-2 border-red-200 text-red-800 rounded-xl p-3 text-lg font-extrabold">Noleggio annullato</p>` : ''}
+                    <section class="bg-white border border-slate-200 rounded-2xl px-4 py-2">
+                        <h3 class="text-[15px] font-extrabold text-slate-600 tracking-wider pt-2">L'USCITA</h3>
+                        ${riga('Giorno', esc(semDataLunga(n.data_noleggio)))}${riga('Uscita', esc({ intera: 'Giornata intera', mezza_mattina: 'Mattina', mezza_pomeriggio: 'Pomeriggio' }[n.tipo_uscita] || '—'))}${riga('Rientro', esc(rientro))}${riga('Telefono', esc(n.telefono || '—'))}${riga('Check-in', s.ck[0], s.ck[1] === 'ok' ? 'text-emerald-800' : 'text-amber-800')}
+                    </section>
+                    <section class="bg-white border border-slate-200 rounded-2xl px-4 py-2">
+                        <h3 class="text-[15px] font-extrabold text-slate-600 tracking-wider pt-2">SOLDI</h3>
+                        ${riga('Prezzo', euro(n.importo))}${riga('Caparra', euro(n.caparra) + (cap ? ' ricevuta ✓' : ' da ricevere'), cap ? 'text-emerald-800' : 'text-amber-800')}
+                        ${sald ? riga('Saldo', euro(n.saldo_incassato) + ' incassato ✓', 'text-emerald-800') : riga('Da incassare', euro(daIncassare) + ' + carburante', 'text-amber-800')}
+                    </section>
+                    ${ann ? btn('bg-slate-800 text-white', `riattivaNoleggio('${i}')`, 'Riattiva il noleggio') : `
+                    <div class="space-y-3">
+                        ${!sald ? btn('bg-cyan-700 hover:bg-cyan-800 text-white shadow', `apriRientro('${i}')`, 'Rientro e saldo') : btn('bg-white border-2 border-cyan-700 text-cyan-700', `apriRientro('${i}')`, 'Vedi rientro e incasso')}
+                        ${!cap && !sald ? btn('bg-emerald-700 hover:bg-emerald-800 text-white', `confermaCaparra('${i}')`, 'Conferma caparra ricevuta') : ''}
+                        ${btn('bg-white border-2 border-cyan-700 text-cyan-700', `apriCheckinNoleggio('${i}')`, n.stato_checkin === 'completato' ? 'Vedi dati check-in' : 'Fai il check-in')}
+                        ${semBtnContatti(n)}
+                    </div>
+                    <section class="bg-slate-50 border-2 border-dashed border-slate-400 rounded-2xl p-4 space-y-2.5">
+                        <p class="text-[17px] text-slate-600 leading-snug">Da usare solo se te lo chiede il titolare:</p>
+                        ${btn('bg-white border-2 border-slate-400 text-slate-800 !text-lg', `modificaNoleggio('${i}')`, 'Cambia orario, barca o prezzo')}
+                        ${btn('bg-white border-2 border-amber-300 text-amber-800 !text-lg', `apriAnnulla('${i}')`, 'Annulla il noleggio')}
+                    </section>`}
+                </div>`;
+            E('semplice-modal').style.display = 'flex';
+        }
+
+        function renderSemplice() {
+            if (!isCollab()) return;
+            renderUscite();
+            renderMese();
+            if (E('sem-cerca-q') && E('sem-cerca-q').value) renderCerca();
         }
 
         // ---------- Dati check-in: consultazione e inserimento manuale (gestori e collaboratori) ----------
