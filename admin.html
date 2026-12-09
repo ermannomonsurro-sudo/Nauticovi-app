@@ -2843,14 +2843,7 @@
                     : !sald ? ['Rientro e saldo', `apriRientro('${id}')`] : null
             };
         }
-        function semLinkWa(n) {
-            const tel = String(n.telefono || '').replace(/\D/g, '');
-            const msg = n.data_noleggio === dataLocaleISO() ? messaggioGiornoNoleggio(n) : messaggioPrenotazione(n);
-            return `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
-        }
-        const semBtnContatti = n => `<div class="grid grid-cols-2 gap-2.5">
-                <a href="tel:${esc(n.telefono || '')}" class="min-h-[56px] rounded-xl bg-slate-100 border-2 border-slate-300 text-slate-800 text-lg font-extrabold flex items-center justify-center gap-2"><i class="fa-solid fa-phone"></i> Chiama</a>
-                <a href="${semLinkWa(n)}" target="_blank" rel="noopener" class="min-h-[56px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-lg font-extrabold flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></div>`;
+        const semBtnContatti = n => `<a href="tel:${esc(n.telefono || '')}" class="w-full min-h-[56px] rounded-xl bg-slate-100 border-2 border-slate-300 text-slate-800 text-lg font-extrabold flex items-center justify-center gap-2"><i class="fa-solid fa-phone"></i> Chiama</a>`;
 
         function semCard(n, idx, tot) {
             const c = coloriBarca(barcaPerId(n.barca_id)), s = semStati(n), id = esc(n.id);
@@ -2871,7 +2864,6 @@
                     <div class="flex gap-2">
                         ${s.azione ? `<button type="button" onclick="${s.azione[1]}" class="flex-1 min-h-[56px] rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-lg font-black shadow">${s.azione[0]}</button>`
                             : `<div class="flex-1 min-h-[56px] rounded-xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 text-lg font-black flex items-center justify-center">✓ Tutto fatto</div>`}
-                        <a href="${semLinkWa(n)}" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-[72px] min-h-[56px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-2xl flex items-center justify-center"><i class="fa-brands fa-whatsapp"></i></a>
                     </div>
                 </div></article>`;
         }
