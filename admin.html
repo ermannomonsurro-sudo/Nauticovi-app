@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NAUTICOVI - Gestione Admin & Dashboard Cloud</title>
+    <!-- PWA dell'area privata: installata da qui si apre direttamente su admin.html -->
+    <link rel="manifest" href="manifest-admin.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Nauticovi Admin">
+    <link rel="apple-touch-icon" href="app-icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <!-- Supabase Client JS SDK -->
@@ -44,6 +51,11 @@
         body.contrasto .bg-slate-50, body.contrasto .bg-slate-100 { background-color: #eef2f7 !important; }
         body.contrasto #admin-panel .text-\[9px\], body.contrasto #admin-panel .text-\[10px\] { font-size: 12px !important; }
         body.contrasto #admin-panel .text-\[11px\] { font-size: 13px !important; }
+        /* Ruolo collaboratore: niente creazione/eliminazione noleggi, fatture e check-in orfani (bloccati anche dal database) */
+        body.ruolo-collab [onclick^="nuovoNoleggioDa"], body.ruolo-collab [onclick^="toggleFormNoleggio"],
+        body.ruolo-collab [onclick*="eliminaNoleggio"], body.ruolo-collab [onclick*="generaFatturaInCloud"],
+        body.ruolo-collab #box-orfani { display: none !important; }
+        body.ruolo-collab #box-form-noleggio:not(.in-modifica) { display: none !important; }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans">
@@ -502,6 +514,11 @@
         <div id="dett-body" class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs shadow-2xl"></div>
     </div>
 
+    <!-- MODALE DATI CHECK-IN (consultazione e inserimento manuale) -->
+    <div id="checkin-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[95] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiCheckinNoleggio()">
+        <div id="checkin-body" class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs shadow-2xl max-h-[90vh] overflow-y-auto"></div>
+    </div>
+
     <!-- MODALE RIENTRO E SALDO -->
     <div id="rientro-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[90] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiRientro()">
         <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs shadow-2xl max-h-[92vh] overflow-y-auto">
@@ -589,7 +606,10 @@
         const SUPABASE_ANON_KEY = "sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo";
         let _supabase;
         // Link "reimposta password" ricevuto via email: va letto prima che Supabase ripulisca l'indirizzo
-        let recuperoPassword = /type=recovery/.test(location.hash);
+        let recuperoPassword = /type=(recovery|invite)/.test(location.hash);
+        // Ruolo dell'utente (tabella staff, letto con la RPC ruolo_corrente): 'gestore' | 'collaboratore'
+        let RUOLO = null;
+        const isCollab = () => RUOLO === 'collaboratore';
 
         try {
             _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -640,17 +660,19 @@
             { k: 'cms',       label: 'CMS',       ico: 'fa-layer-group' }
         ];
         let tabCorrente = 'oggi';
+        const TABS_COLLAB = ['oggi', 'noleggi', 'calendario'];
+        const tabsVisibili = () => isCollab() ? TABS.filter(t => TABS_COLLAB.includes(t.k)) : TABS;
 
         function renderTabs() {
             const bdg = (k, mobile) => (BADGE[k] > 0)
                 ? (mobile ? `<span class="absolute top-1 right-[18%] min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[9px] font-black flex items-center justify-center">${BADGE[k]}</span>`
                           : `<span class="ml-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-black inline-flex items-center justify-center">${BADGE[k]}</span>`)
                 : '';
-            const mobile = TABS.map(t => {
+            const mobile = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
                 return `<button type="button" onclick="selezionaTab('${t.k}')" class="relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-[10px] font-bold ${on ? 'text-cyan-400' : 'text-slate-400'}"><i class="fa-solid ${t.ico} text-lg"></i>${t.label}${bdg(t.k, true)}</button>`;
             }).join('');
-            const desktop = TABS.map(t => {
+            const desktop = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
                 return `<button type="button" onclick="selezionaTab('${t.k}')" class="px-4 py-2 rounded-xl text-xs font-extrabold border ${on ? 'bg-slate-900 text-cyan-300 border-cyan-400 shadow' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}"><i class="fa-solid ${t.ico}"></i> ${t.label}${bdg(t.k, false)}</button>`;
             }).join('');
@@ -659,6 +681,7 @@
         }
 
         function selezionaTab(k) {
+            if (!tabsVisibili().some(t => t.k === k)) k = 'oggi';
             tabCorrente = k;
             document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== 'pane-' + k));
             renderTabs();
@@ -814,7 +837,45 @@
         // ---------- Accesso ----------
         let pannelloVisibile = false;
 
+        function erroreLogin(t) {
+            const el = document.getElementById('login-error');
+            if (el) { el.innerText = t; el.classList.remove('hidden'); }
+        }
+
+        // Prima di aprire il pannello legge il ruolo: senza ruolo l'account non entra (anche il database non gli mostra nulla)
+        let aperturaPannello = null;
         function mostraPannello() {
+            if (pannelloVisibile) { apriPannelloConRuolo(); return; }
+            if (!aperturaPannello) aperturaPannello = verificaRuoloEApri().finally(() => { aperturaPannello = null; });
+            return aperturaPannello;
+        }
+
+        async function verificaRuoloEApri() {
+            let ruolo = null;
+            try {
+                const { data, error } = await _supabase.rpc('ruolo_corrente');
+                if (error) throw error;
+                ruolo = data;
+            } catch (e) {
+                console.error('Ruolo non letto:', e);
+                mostraLogin();
+                erroreLogin('Non riesco a verificare il tuo account: controlla la connessione e riprova.');
+                return;
+            }
+            if (ruolo !== 'gestore' && ruolo !== 'collaboratore') {
+                RUOLO = null;
+                // Dal link di invito/recupero deve prima poter scegliere la password
+                if (!recuperoPassword) await _supabase.auth.signOut();
+                mostraLogin();
+                erroreLogin('Account non ancora abilitato: chiedi al gestore di attivarlo.');
+                return;
+            }
+            RUOLO = ruolo;
+            document.body.classList.toggle('ruolo-collab', isCollab());
+            apriPannelloConRuolo();
+        }
+
+        function apriPannelloConRuolo() {
             document.getElementById('login-screen').style.display = 'none';
             document.getElementById('admin-panel').style.display = 'block';
             if (!pannelloVisibile) {
@@ -879,7 +940,7 @@
 
                 errorEl.classList.add('hidden');
                 if (passInput) passInput.value = '';
-                mostraPannello();
+                await mostraPannello();
             } catch (err) {
                 console.error("Errore imprevisto durante il login:", err);
                 errorEl.classList.remove('hidden');
@@ -891,6 +952,8 @@
 
         async function logout() {
             await _supabase.auth.signOut();
+            RUOLO = null;
+            document.body.classList.remove('ruolo-collab');
             mostraLogin();
         }
 
@@ -932,10 +995,16 @@
                 recuperoPassword = false;
                 ov.remove();
                 toast('Password aggiornata', 'ok');
+                if (!RUOLO) {
+                    await _supabase.auth.signOut();
+                    erroreLogin('Password salvata. Potrai entrare appena il gestore abilita il tuo account.');
+                }
             };
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
+            // Service worker minimale (nessuna cache), serve solo per installare l'area privata come app
+            if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
             if (!_supabase) return;
             try {
                 const { data: { session } } = await _supabase.auth.getSession();
@@ -1121,6 +1190,7 @@
         function resetFormNoleggio() {
             E('crmForm').reset();
             setV('noleggio_edit_id', '');
+            E('box-form-noleggio').classList.remove('in-modifica');
             caparraManuale = false;
             prezzoAutoInModifica = false;
             ultimaTariffa = null;
@@ -1138,6 +1208,7 @@
             const barca = barcaPerId(val('barca'));
             if (!barca) { setMsgNoleggio('err', 'Scegli la barca dal menu (la flotta si gestisce nel CMS › Catalogo Flotta).'); return; }
             const editId = val('noleggio_edit_id');
+            if (!editId && isCollab()) { setMsgNoleggio('err', 'Solo i gestori possono creare nuovi noleggi.'); return; }
             const d = {
                 nome_cliente: val('nome').trim(),
                 telefono: val('telefono').trim(),
@@ -1194,6 +1265,7 @@
             // Il form sta nella scheda Noleggi: se parti da un'altra scheda ci porta lì
             if (tabCorrente !== 'noleggi') { origineModifica = { tab: tabCorrente, id: n.id }; selezionaTab('noleggi'); }
             setV('noleggio_edit_id', n.id);
+            E('box-form-noleggio').classList.add('in-modifica');
             apriFormNoleggio();
             aggiornaMenuBarche();
 
@@ -1481,19 +1553,21 @@
                 rientro: { ok: true,
                     g: () => btnG('bg-slate-800 hover:bg-slate-900 text-white', `apriRientro('${id}')`, 'fa-anchor', saldato ? 'Rientro / incasso' : 'Rientro e saldo'),
                     p: () => btnN('bg-slate-800 hover:bg-slate-900 text-white', `apriRientro('${id}')`, 'fa-anchor', saldato ? 'Rientro / incasso' : 'Rientro e saldo') },
-                fic: { ok: true,
+                checkin: { ok: true, g: () => '',
+                    p: () => btnN('bg-white border border-slate-300 text-slate-700 hover:bg-slate-50', `apriCheckinNoleggio('${id}')`, 'fa-id-card', 'Dati check-in') },
+                fic: { ok: !isCollab(),
                     g: () => btnG(emessa ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white', `generaFatturaInCloud('${id}', this)`, emessa ? 'fa-rotate' : 'fa-file-invoice-dollar', emessa ? 'Rigenera FIC' : 'Genera FIC'),
                     p: () => emessa
                         ? btnN('bg-amber-500 hover:bg-amber-600 text-white', `generaFatturaInCloud('${id}', this)`, 'fa-rotate', 'Rigenera FIC', "Esiste già una bozza: rigenera solo se l'hai eliminata dal portale")
                         : btnN('bg-blue-600 hover:bg-blue-700 text-white', `generaFatturaInCloud('${id}', this)`, 'fa-file-invoice-dollar', 'Genera FIC') },
                 annulla: { ok: true, g: () => '', p: () => btnN('bg-white border border-amber-300 text-amber-700 hover:bg-amber-50', `apriAnnulla('${id}')`, 'fa-ban', 'Annulla noleggio') },
-                elimina: { ok: true, g: () => '', p: () => btnN('bg-white border border-red-200 text-red-500 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina') }
+                elimina: { ok: !isCollab(), g: () => '', p: () => btnN('bg-white border border-red-200 text-red-500 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina') }
             };
             let primarie;
             if (n.data_noleggio > oggi) primarie = A.caparra.ok ? ['caparra'] : ['invia'];
             else if (n.data_noleggio === oggi) primarie = !saldato ? ['oggi', 'rientro'] : (!emessa ? ['fic'] : []);
             else primarie = !saldato ? ['rientro'] : (!emessa ? ['fic'] : []);
-            const ordineMenu = ['invia', 'oggi', 'copia', 'caparra', 'rientro', 'fic', 'annulla', 'elimina'];
+            const ordineMenu = ['invia', 'oggi', 'copia', 'checkin', 'caparra', 'rientro', 'fic', 'annulla', 'elimina'];
             return {
                 primarie: primarie.filter(k => A[k].ok).map(k => A[k].g()).join(''),
                 menu: ordineMenu.filter(k => A[k].ok && !primarie.includes(k)).map(k => A[k].p()).join('')
@@ -1518,7 +1592,7 @@
             let azioni;
             if (ann) {
                 azioni = `<div class="flex gap-2 mt-3">${btnG('bg-slate-700 hover:bg-slate-800 text-white', `riattivaNoleggio('${id}')`, 'fa-rotate-left', 'Riattiva noleggio')}</div>
-                          <details class="mt-2"><summary class="text-[11px] font-bold text-slate-500 cursor-pointer py-1.5">Altre azioni ▾</summary><div class="flex flex-wrap gap-1.5 pt-2">${btnN('bg-white border border-red-200 text-red-500 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina')}</div></details>`;
+                          <details class="mt-2 ${isCollab() ? 'hidden' : ''}"><summary class="text-[11px] font-bold text-slate-500 cursor-pointer py-1.5">Altre azioni ▾</summary><div class="flex flex-wrap gap-1.5 pt-2">${btnN('bg-white border border-red-200 text-red-500 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina')}</div></details>`;
             } else {
                 const a = azioniNoleggio(n, oggi);
                 const completo = `<div class="flex-1 min-h-[48px] rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-circle-check"></i> Tutto completo</div>`;
@@ -2638,6 +2712,7 @@
 
         // ---------- Azioni ----------
         function nuovoNoleggioDa(barcaId, iso, slot) {
+            if (isCollab()) { toast('Solo i gestori possono creare nuovi noleggi', 'info'); return; }
             selezionaTab('noleggi');
             resetFormNoleggio();
             apriFormNoleggio();
@@ -2649,6 +2724,93 @@
             onSelezioneNoleggio();
             E('box-form-noleggio').scrollIntoView({ behavior: 'smooth', block: 'start' });
             if (E('nome')) E('nome').focus({ preventScroll: true });
+        }
+
+        // ---------- Dati check-in: consultazione e inserimento manuale (gestori e collaboratori) ----------
+        // Il salvataggio usa la stessa RPC del cliente (invia_checkin): sostituisce il check-in e segna il noleggio come completato
+        const CAMPI_CHECKIN = [
+            ['nome_cognome', 'Nome e cognome', 'text', true],
+            ['cf_piva', 'Codice fiscale', 'text', true],
+            ['telefono', 'Telefono', 'tel', false],
+            ['email', 'Email', 'email', false],
+            ['indirizzo', 'Indirizzo', 'text', false],
+            ['cap', 'CAP', 'text', false],
+            ['citta', 'Città', 'text', false],
+            ['numero_documento', 'Numero documento', 'text', false]
+        ];
+        let checkinAperto = null; // { noleggio, dati }
+
+        function chiudiCheckinNoleggio() { E('checkin-modal').style.display = 'none'; checkinAperto = null; }
+
+        async function apriCheckinNoleggio(id) {
+            const n = listaNoleggi.find(x => String(x.id) === String(id));
+            if (!n) return;
+            const { data, error } = await _supabase.from('checkin').select('*').eq('noleggio_id', n.id).maybeSingle();
+            if (error) { toast('Check-in non caricato: ' + (error.message || error), 'err'); return; }
+            checkinAperto = { noleggio: n, dati: data };
+            if (data) mostraCheckinLettura(); else mostraCheckinForm();
+            E('checkin-modal').style.display = 'flex';
+        }
+
+        function intestazioneCheckin(titolo) {
+            const n = checkinAperto.noleggio;
+            return `<div class="flex justify-between items-start gap-2">
+                <div><h3 class="font-extrabold text-base text-slate-900">${titolo}</h3>
+                <p class="text-slate-500">${esc(n.nome_cliente)} · ${esc(formattaDataIT(n.data_noleggio))}</p></div>
+                <button type="button" onclick="chiudiCheckinNoleggio()" class="text-slate-400 hover:text-slate-700 p-1" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
+            </div>`;
+        }
+
+        function mostraCheckinLettura() {
+            const c = checkinAperto.dati;
+            const riga = (k, v) => `<div class="flex justify-between gap-3 border-b border-slate-100 py-1.5"><span class="text-slate-500">${k}</span><b class="text-slate-800 text-right break-all">${esc(v || '—')}</b></div>`;
+            const firma = String(c.firma_digitale || '');
+            E('checkin-body').innerHTML = `${intestazioneCheckin('Dati check-in')}
+                <div>${CAMPI_CHECKIN.map(([k, l]) => riga(l, c[k])).join('')}
+                ${riga('Compilato il', c.created_at ? new Date(c.created_at).toLocaleString('it-IT') : '')}</div>
+                ${firma.startsWith('data:image') ? `<div><p class="text-slate-500 mb-1">Firma</p><img src="${esc(firma)}" alt="Firma del cliente" class="w-full max-h-28 object-contain border border-slate-200 rounded-xl bg-white"></div>`
+                    : `<p class="text-slate-500 italic">Firma non presente (dati inseriti a mano).</p>`}
+                <button type="button" onclick="mostraCheckinForm()" class="w-full p-3 bg-white border border-cyan-300 text-cyan-700 hover:bg-cyan-50 rounded-xl font-bold"><i class="fa-solid fa-pen"></i> Correggi i dati</button>`;
+        }
+
+        function mostraCheckinForm() {
+            const c = checkinAperto.dati || {}, n = checkinAperto.noleggio;
+            const base = { nome_cognome: n.nome_cliente, telefono: n.telefono };
+            const v = k => c[k] != null ? c[k] : (base[k] || '');
+            E('checkin-body').innerHTML = `${intestazioneCheckin(checkinAperto.dati ? 'Correggi check-in' : 'Inserisci check-in a mano')}
+                <form id="checkin-form" class="space-y-2.5" novalidate>
+                    ${CAMPI_CHECKIN.map(([k, l, t, obbl]) => `<label class="block"><span class="f-lbl text-[10px]">${l}${obbl ? ' *' : ''}</span>
+                        <input type="${t}" name="${k}" value="${esc(v(k))}" class="f-in text-sm" ${k === 'cf_piva' ? 'style="text-transform:uppercase" autocapitalize="characters"' : ''}></label>`).join('')}
+                    <p id="checkin-err" class="text-xs text-red-600 font-bold hidden"></p>
+                    <div class="grid grid-cols-2 gap-2 font-bold">
+                        <button type="button" onclick="${checkinAperto.dati ? 'mostraCheckinLettura()' : 'chiudiCheckinNoleggio()'}" class="p-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Annulla</button>
+                        <button type="submit" id="btn-salva-checkin" class="p-3 bg-cyan-600 hover:bg-cyan-700 text-white rounded-xl"><i class="fa-solid fa-check"></i> Salva</button>
+                    </div>
+                </form>`;
+            E('checkin-form').onsubmit = salvaCheckinNoleggio;
+        }
+
+        async function salvaCheckinNoleggio(ev) {
+            ev.preventDefault();
+            const f = new FormData(E('checkin-form')), err = E('checkin-err');
+            const errore = t => { err.innerText = t; err.classList.remove('hidden'); };
+            const d = {};
+            CAMPI_CHECKIN.forEach(([k]) => { d[k] = String(f.get(k) || '').trim(); });
+            d.cf_piva = d.cf_piva.toUpperCase().replace(/\s+/g, '');
+            if (!d.nome_cognome) return errore('Scrivi nome e cognome.');
+            if (!d.cf_piva) return errore('Scrivi il codice fiscale.');
+            if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return errore('Email non valida.');
+            // La correzione mantiene la firma già data dal cliente
+            d.firma_digitale = (checkinAperto.dati && checkinAperto.dati.firma_digitale) || null;
+            const btn = E('btn-salva-checkin');
+            btn.disabled = true;
+            const { error } = await _supabase.rpc('invia_checkin', { p_noleggio_id: String(checkinAperto.noleggio.id), p_dati: d });
+            btn.disabled = false;
+            if (error) return errore('Non salvato: ' + (error.message || error));
+            const id = checkinAperto.noleggio.id;
+            toast('Check-in salvato', 'ok');
+            await caricaNoleggi();
+            apriCheckinNoleggio(id);
         }
 
         function chiudiDettaglio() { E('dett-modal').style.display = 'none'; }
@@ -2681,6 +2843,7 @@
                     <button type="button" onclick="chiudiDettaglio(); modificaNoleggio('${esc(n.id)}')" class="p-2.5 bg-white border border-cyan-300 text-cyan-700 hover:bg-cyan-50 rounded-xl"><i class="fa-solid fa-pen"></i> Modifica</button>
                     <button type="button" onclick="chiudiDettaglio(); apriAnnulla('${esc(n.id)}')" class="p-2.5 bg-white border border-amber-300 text-amber-700 hover:bg-amber-50 rounded-xl"><i class="fa-solid fa-ban"></i> Annulla</button>
                     ${(typeof bottoniDettaglioPagamento === 'function') ? bottoniDettaglioPagamento(n) : ''}
+                    <button type="button" onclick="chiudiDettaglio(); apriCheckinNoleggio('${esc(n.id)}')" class="col-span-2 p-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl"><i class="fa-solid fa-id-card"></i> Dati check-in</button>
                 </div>`;
             E('dett-modal').style.display = 'flex';
         }
