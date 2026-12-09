@@ -124,21 +124,7 @@
             <!-- ============ VISTA SEMPLICE (solo collaboratori): Uscite, Calendario, Cerca ============ -->
             <div id="pane-uscite" class="tab-pane hidden">
                 <div class="max-w-md mx-auto space-y-4">
-                    <div class="bg-slate-900 rounded-2xl border-b-4 border-cyan-500 p-4 space-y-3 text-white">
-                        <h2 id="sem-titolo" class="text-[28px] leading-tight font-black">Uscite di oggi</h2>
-                        <p id="sem-data" class="text-[19px] font-bold text-slate-200"></p>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button type="button" onclick="semCambiaGiorno(-1)" class="min-h-[56px] rounded-xl border-2 border-slate-600 bg-slate-800 text-[17px] font-extrabold">‹ Giorno prima</button>
-                            <button type="button" onclick="semCambiaGiorno(1)" class="min-h-[56px] rounded-xl border-2 border-slate-600 bg-slate-800 text-[17px] font-extrabold">Giorno dopo ›</button>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button type="button" onclick="semScegliData(dataLocaleISO())" class="min-h-[52px] rounded-xl border-2 border-cyan-500 text-cyan-300 text-[17px] font-extrabold">Oggi</button>
-                            <label class="relative min-h-[52px] rounded-xl border-2 border-cyan-500 text-cyan-300 text-[17px] font-extrabold flex items-center justify-center cursor-pointer">Scegli data
-                                <input type="date" id="sem-data-input" onchange="semScegliData(this.value)" aria-label="Scegli data" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
-                            </label>
-                        </div>
-                    </div>
-                    <p id="sem-riepilogo" class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-lg font-bold text-slate-800"></p>
+                    <div id="sem-riepilogo" class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-lg font-bold text-slate-800"></div>
                     <div id="sem-uscite" class="space-y-3"></div>
                 </div>
             </div>
@@ -2818,7 +2804,7 @@
         const SEM_MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
         const SEM_GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
         const SEM_ORD_SLOT = { mezza_mattina: 0, intera: 1, mezza_pomeriggio: 2 };
-        let semGiorno = dataLocaleISO(), semMese = semGiorno.slice(0, 7), semSelMese = semGiorno;
+        let semMese = dataLocaleISO().slice(0, 7), semSelMese = dataLocaleISO();
 
         const semMaiusc = t => t.charAt(0).toUpperCase() + t.slice(1);
         function semDataLunga(iso) { const d = new Date(iso + 'T12:00:00'); return semMaiusc(SEM_GIORNI[d.getDay()]) + ' ' + d.getDate() + ' ' + SEM_MESI[d.getMonth()]; }
@@ -2868,20 +2854,16 @@
                 </div></article>`;
         }
 
+        // Uscite: sempre e solo quelle di oggi (gli altri giorni si vedono dal Calendario)
         function renderUscite() {
             if (!E('sem-uscite')) return;
-            const oggi = dataLocaleISO(), lista = semUsciteDel(semGiorno);
-            E('sem-titolo').textContent = semGiorno === oggi ? 'Uscite di oggi' : semGiorno === semSposta(oggi, 1) ? 'Uscite di domani' : semGiorno === semSposta(oggi, -1) ? 'Uscite di ieri' : 'Uscite del giorno';
-            E('sem-data').textContent = semDataLunga(semGiorno);
-            E('sem-data-input').value = semGiorno;
+            const oggi = dataLocaleISO(), lista = semUsciteDel(oggi);
             const mancano = lista.filter(n => n.stato_checkin !== 'completato').length;
-            E('sem-riepilogo').innerHTML = !lista.length ? 'Nessuna uscita in questo giorno.'
-                : (lista.length === 1 ? '1 uscita' : lista.length + ' uscite') + (mancano ? ` · <span class="text-amber-800">${mancano === 1 ? '1 check-in da fare' : mancano + ' check-in da fare'}</span>` : '')
-                  + (lista.length > 1 ? '<span class="block text-base font-bold text-cyan-700 mt-0.5">↓ Scorri in basso per vederle tutte</span>' : '');
+            E('sem-riepilogo').innerHTML = `<p class="text-[19px] font-black text-slate-900">Oggi · ${esc(semDataLunga(oggi))}</p>
+                <p>${!lista.length ? 'Nessuna uscita oggi.' : (lista.length === 1 ? '1 uscita' : lista.length + ' uscite') + (mancano ? ` · <span class="text-amber-800">${mancano === 1 ? '1 check-in da fare' : mancano + ' check-in da fare'}</span>` : '')}</p>
+                ${lista.length > 1 ? '<p class="text-base font-bold text-cyan-700">↓ Scorri in basso per vederle tutte</p>' : ''}`;
             E('sem-uscite').innerHTML = lista.map((n, k) => semCard(n, k, lista.length)).join('');
         }
-        function semCambiaGiorno(g) { semGiorno = semSposta(semGiorno, g); renderUscite(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-        function semScegliData(iso) { if (!iso) return; semGiorno = iso; if (tabCorrente !== 'uscite') selezionaTab('uscite'); else renderUscite(); }
 
         function renderMese() {
             if (!E('sem-griglia')) return;
@@ -2904,8 +2886,7 @@
                 ${l.length ? l.map(n => { const c = coloriBarca(barcaPerId(n.barca_id)); return `<button type="button" onclick="apriSchedaSemplice('${esc(n.id)}')" class="w-full flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-left">
                     <span class="w-3.5 h-3.5 rounded-full flex-shrink-0" style="background:${c.solid}"></span>
                     <span class="flex flex-col min-w-0"><span class="text-lg font-extrabold text-slate-800 break-words">${esc(n.nome_cliente)}</span><span class="text-base text-slate-600">${esc(nomeBarcaDi(n))} · ${esc(semOrario(n))}</span></span></button>`; }).join('')
-                    : '<p class="text-lg text-slate-600">Nessuna uscita in questo giorno.</p>'}
-                <button type="button" onclick="semScegliData('${semSelMese}')" class="w-full min-h-[60px] rounded-2xl bg-cyan-700 hover:bg-cyan-800 text-white text-[19px] font-black">Apri le uscite di questo giorno</button>`;
+                    : '<p class="text-lg text-slate-600">Nessuna uscita in questo giorno.</p>'}`;
         }
         function semCambiaMese(delta) {
             const [y, m] = semMese.split('-').map(Number), d = new Date(y, m - 1 + delta, 1);
