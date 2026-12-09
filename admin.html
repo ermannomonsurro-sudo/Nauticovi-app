@@ -124,7 +124,7 @@
             <!-- ============ VISTA SEMPLICE (solo collaboratori): Uscite, Calendario, Cerca ============ -->
             <div id="pane-uscite" class="tab-pane hidden">
                 <div class="max-w-md mx-auto space-y-4">
-                    <div id="sem-riepilogo" class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-lg font-bold text-slate-800"></div>
+                    <div id="sem-riepilogo" class="bg-slate-900 border-b-4 border-cyan-500 rounded-2xl px-4 py-3 space-y-0.5 text-lg font-bold text-slate-200"></div>
                     <div id="sem-uscite" class="space-y-3"></div>
                 </div>
             </div>
@@ -2859,9 +2859,9 @@
             if (!E('sem-uscite')) return;
             const oggi = dataLocaleISO(), lista = semUsciteDel(oggi);
             const mancano = lista.filter(n => n.stato_checkin !== 'completato').length;
-            E('sem-riepilogo').innerHTML = `<p class="text-[19px] font-black text-slate-900">Oggi · ${esc(semDataLunga(oggi))}</p>
-                <p>${!lista.length ? 'Nessuna uscita oggi.' : (lista.length === 1 ? '1 uscita' : lista.length + ' uscite') + (mancano ? ` · <span class="text-amber-800">${mancano === 1 ? '1 check-in da fare' : mancano + ' check-in da fare'}</span>` : '')}</p>
-                ${lista.length > 1 ? '<p class="text-base font-bold text-cyan-700">↓ Scorri in basso per vederle tutte</p>' : ''}`;
+            E('sem-riepilogo').innerHTML = `<p class="text-[21px] font-black text-white">Oggi · ${esc(semDataLunga(oggi))}</p>
+                <p>${!lista.length ? 'Nessuna uscita oggi.' : (lista.length === 1 ? '1 uscita' : lista.length + ' uscite') + (mancano ? ` · <span class="text-amber-300">${mancano === 1 ? '1 check-in da fare' : mancano + ' check-in da fare'}</span>` : '')}</p>
+                ${lista.length > 1 ? '<p class="text-base font-bold text-cyan-300">↓ Scorri in basso per vederle tutte</p>' : ''}`;
             E('sem-uscite').innerHTML = lista.map((n, k) => semCard(n, k, lista.length)).join('');
         }
 
