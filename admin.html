@@ -222,11 +222,15 @@
                             <p id="hint-disponibilita" class="hidden text-[10px] rounded-lg p-2 font-semibold border"></p>
 
                             <div class="grid grid-cols-2 gap-2">
-                                <div>
+                                <div class="col-span-2">
                                     <label class="block font-bold text-slate-600 uppercase">Barca</label>
                                     <select id="barca" required onchange="onSelezioneNoleggio()" class="w-full mt-1 p-2 border rounded-lg bg-white outline-none font-semibold">
                                         <option value="">Caricamento flotta...</option>
                                     </select>
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-600 uppercase">Ora Uscita</label>
+                                    <input type="time" id="ora_uscita" value="09:00" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
                                 </div>
                                 <div>
                                     <label class="block font-bold text-slate-600 uppercase">Ora Rientro</label>
@@ -1115,6 +1119,9 @@
         let tokenDisponibilita = 0;
 
         const PRESET_RIENTRO = { intera: '18:00', mezza_mattina: '13:00', mezza_pomeriggio: '18:00' };
+        // Orario di uscita precompilato per fascia (modificabile nel form)
+        const PRESET_USCITA = { intera: '09:00', mezza_mattina: '09:00', mezza_pomeriggio: '14:00' };
+        const oraUscitaDi = n => n.ora_uscita ? String(n.ora_uscita).slice(0, 5) : (PRESET_USCITA[n.tipo_uscita] || '');
         const MESI_ALTA = [7, 8];            // alta stagione = Luglio e Agosto; gli altri mesi = bassa
         const PERCENTUALE_CAPARRA = 0.5;
         const calcolaCaparra = importo => Math.round(importo * PERCENTUALE_CAPARRA * 100) / 100;
@@ -1213,6 +1220,7 @@
 
         function impostaPresetRientro() {
             setV('ora_rientro', PRESET_RIENTRO[val('tipo_uscita')] || '18:00');
+            setV('ora_uscita', PRESET_USCITA[val('tipo_uscita')] || '09:00');
             onSelezioneNoleggio();
         }
 
@@ -1290,6 +1298,7 @@
                 tipo_uscita: val('tipo_uscita'),
                 data_noleggio: val('data_noleggio'),
                 ora_rientro: val('ora_rientro') || null,
+                ora_uscita: val('ora_uscita') || null,
                 importo: parseFloat(val('importo')),
                 caparra: parseFloat(val('caparra'))
             };
@@ -1357,6 +1366,7 @@
             if (!tipo) tipo = (n.ora_rientro && String(n.ora_rientro).slice(0, 5) <= '13:00') ? 'mezza_mattina' : 'intera';
             setV('tipo_uscita', tipo);
             setV('ora_rientro', n.ora_rientro ? String(n.ora_rientro).slice(0, 5) : (PRESET_RIENTRO[tipo] || ''));
+            setV('ora_uscita', n.ora_uscita ? String(n.ora_uscita).slice(0, 5) : (PRESET_USCITA[tipo] || ''));
             setV('importo', n.importo);
             setV('caparra', n.caparra);
             caparraManuale = true;
@@ -2795,6 +2805,7 @@
             setV('data_noleggio', iso);
             setV('tipo_uscita', tipo);
             setV('ora_rientro', PRESET_RIENTRO[tipo] || '18:00');
+            setV('ora_uscita', PRESET_USCITA[tipo] || '09:00');
             onSelezioneNoleggio();
             E('box-form-noleggio').scrollIntoView({ behavior: 'smooth', block: 'start' });
             if (E('nome')) E('nome').focus({ preventScroll: true });
@@ -2814,10 +2825,19 @@
         function semSposta(iso, g) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + g); return dataLocaleISO(d); }
         const semUsciteDel = iso => listaNoleggi.filter(n => n.data_noleggio === iso && n.stato_noleggio !== 'annullato')
             .sort((a, b) => (SEM_ORD_SLOT[a.tipo_uscita] ?? 9) - (SEM_ORD_SLOT[b.tipo_uscita] ?? 9) || String(nomeBarcaDi(a)).localeCompare(String(nomeBarcaDi(b))));
+        const semFascia = n => ({ intera: 'Giornata intera', mezza_mattina: 'Mattina', mezza_pomeriggio: 'Pomeriggio' }[n.tipo_uscita] || 'Uscita');
+        const semRientro = n => n.ora_rientro ? String(n.ora_rientro).slice(0, 5) : '';
         function semOrario(n) {
-            const r = n.ora_rientro ? String(n.ora_rientro).slice(0, 5) : '';
-            const s = { intera: 'Giornata', mezza_mattina: 'Mattina', mezza_pomeriggio: 'Pomeriggio' }[n.tipo_uscita] || 'Uscita';
-            return s + (r ? ' · rientro ' + r : '');
+            const u = oraUscitaDi(n), r = semRientro(n);
+            return semFascia(n) + (u ? ' · ' + u : '') + (r ? '–' + r : '');
+        }
+        function semOrariGrandi(n) {
+            const u = oraUscitaDi(n), r = semRientro(n), tel = String(n.telefono || '');
+            const riga = (k, v) => `<div class="flex justify-between items-center gap-3 py-2 border-b border-slate-200 last:border-0"><span class="text-[17px] text-slate-600">${k}</span>${v}</div>`;
+            return `<div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-1">
+                ${riga('Cellulare', tel ? `<a href="tel:${esc(tel)}" class="text-xl font-black text-cyan-700 underline underline-offset-2">${esc(tel)}</a>` : '<b class="text-xl text-slate-500">—</b>')}
+                ${riga('Uscita', `<b class="text-xl font-black text-slate-800">${u ? 'ore ' + esc(u) : '—'}</b>`)}
+                ${riga('Rientro', `<b class="text-xl font-black text-slate-800">${r ? 'ore ' + esc(r) : '—'}</b>`)}</div>`;
         }
         const SEM_PILL = { ok: 'bg-emerald-50 text-emerald-800 border-emerald-200', warn: 'bg-amber-50 text-amber-800 border-amber-200', off: 'bg-slate-100 text-slate-700 border-slate-300' };
         const semPill = (t, k) => `<span class="block px-3 py-2.5 rounded-xl border text-[17px] font-extrabold ${SEM_PILL[k]}">${esc(t)}</span>`;
@@ -2843,9 +2863,10 @@
         function semCard(n) {
             const c = coloriBarca(barcaPerId(n.barca_id)), s = semStati(n), id = esc(n.id);
             return `<article class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
-                <div class="px-4 py-2.5 flex justify-between items-center gap-2 text-lg font-black" style="background:${c.light};color:${c.text};border-bottom:3px solid ${c.solid}"><span>${esc(nomeBarcaDi(n))}</span><span class="text-base font-bold text-right">${esc(semOrario(n))}</span></div>
+                <div class="px-4 py-2.5 flex justify-between items-center gap-2 text-lg font-black" style="background:${c.light};color:${c.text};border-bottom:3px solid ${c.solid}"><span>${esc(nomeBarcaDi(n))}</span><span class="text-base font-bold text-right">${esc(semFascia(n))}</span></div>
                 <div class="p-4 space-y-3">
                     <h3 class="text-2xl font-black text-slate-800 break-words">${esc(n.nome_cliente)}</h3>
+                    ${semOrariGrandi(n)}
                     <div class="space-y-2">${semPill(...s.ck)}${semPill(...s.pg)}</div>
                     ${s.azione ? `<button type="button" onclick="${s.azione[1]}" class="w-full min-h-[60px] rounded-2xl bg-cyan-700 hover:bg-cyan-800 text-white text-[19px] font-black shadow">${s.azione[0]}</button>`
                         : `<div class="w-full min-h-[60px] rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 text-[19px] font-black flex items-center justify-center">✓ Tutto fatto</div>`}
@@ -2921,6 +2942,7 @@
             const c = coloriBarca(barcaPerId(n.barca_id)), s = semStati(n), ann = n.stato_noleggio === 'annullato', i = esc(n.id);
             const cap = !!n.caparra_ricevuta_il, sald = !!n.saldo_incassato_il;
             const rientro = n.ora_rientro ? 'ore ' + String(n.ora_rientro).slice(0, 5) : '—';
+            const uscitaOra = oraUscitaDi(n) ? 'ore ' + oraUscitaDi(n) : '—';
             const riga = (k, v, col) => `<div class="flex justify-between gap-3 py-2.5 border-b border-slate-100 last:border-0 text-lg"><span class="text-slate-600">${k}</span><b class="text-right ${col || 'text-slate-800'}">${v}</b></div>`;
             const daIncassare = (Number(n.importo) || 0) - (cap ? (Number(n.caparra) || 0) : 0);
             const vai = fn => `chiudiSchedaSemplice(); ${fn}`;
@@ -2935,7 +2957,7 @@
                     ${ann ? `<p class="bg-red-50 border-2 border-red-200 text-red-800 rounded-xl p-3 text-lg font-extrabold">Noleggio annullato</p>` : ''}
                     <section class="bg-white border border-slate-200 rounded-2xl px-4 py-2">
                         <h3 class="text-[15px] font-extrabold text-slate-600 tracking-wider pt-2">L'USCITA</h3>
-                        ${riga('Giorno', esc(semDataLunga(n.data_noleggio)))}${riga('Uscita', esc({ intera: 'Giornata intera', mezza_mattina: 'Mattina', mezza_pomeriggio: 'Pomeriggio' }[n.tipo_uscita] || '—'))}${riga('Rientro', esc(rientro))}${riga('Telefono', esc(n.telefono || '—'))}${riga('Check-in', s.ck[0], s.ck[1] === 'ok' ? 'text-emerald-800' : 'text-amber-800')}
+                        ${riga('Giorno', esc(semDataLunga(n.data_noleggio)))}${riga('Uscita', esc({ intera: 'Giornata intera', mezza_mattina: 'Mattina', mezza_pomeriggio: 'Pomeriggio' }[n.tipo_uscita] || '—'))}${riga('Ora di uscita', esc(uscitaOra))}${riga('Ora di rientro', esc(rientro))}${riga('Telefono', esc(n.telefono || '—'))}${riga('Check-in', s.ck[0], s.ck[1] === 'ok' ? 'text-emerald-800' : 'text-amber-800')}
                     </section>
                     <section class="bg-white border border-slate-200 rounded-2xl px-4 py-2">
                         <h3 class="text-[15px] font-extrabold text-slate-600 tracking-wider pt-2">SOLDI</h3>
