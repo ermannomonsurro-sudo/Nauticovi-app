@@ -43,6 +43,7 @@
             #admin-panel .text-\[11px\] { font-size: 12.5px !important; }
             #admin-panel input:not([type=checkbox]), #admin-panel select { min-height: 44px; }
         }
+        input::placeholder, textarea::placeholder { color: #64748b; opacity: 1; }
         /* Alto contrasto per l'uso in pieno sole */
         body.contrasto { background: #fff !important; }
         body.contrasto .text-slate-400, body.contrasto .text-slate-500 { color: #334155 !important; }
@@ -119,8 +120,8 @@
             </div>
             <div class="flex gap-3 items-center">
                 <a href="index.html" class="text-xs text-cyan-400 hover:text-white font-bold"><i class="fa-solid fa-house"></i> Home</a>
-                <button type="button" onclick="toggleContrasto()" title="Alto contrasto (pieno sole)" aria-label="Alto contrasto" class="text-sm text-slate-300 hover:text-white"><i class="fa-solid fa-circle-half-stroke"></i></button>
-                <button onclick="logout()" class="text-xs text-slate-400 hover:text-white font-bold">Esci</button>
+                <button type="button" onclick="toggleContrasto()" title="Alto contrasto (pieno sole)" aria-label="Alto contrasto (pieno sole)" class="text-sm text-slate-300 hover:text-white min-h-[44px] min-w-[44px]"><i class="fa-solid fa-circle-half-stroke"></i></button>
+                <button type="button" onclick="logout()" class="text-xs text-slate-300 hover:text-white font-bold min-h-[44px] px-2">Esci</button>
             </div>
         </nav>
 
@@ -148,8 +149,7 @@
                     <section class="!mt-0 bg-white border border-t-0 border-slate-200 rounded-b-2xl p-2">
                         <div class="grid grid-cols-7 gap-1 mb-1 text-center text-sm font-extrabold text-slate-600"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span></div>
                         <div id="sem-griglia" class="grid grid-cols-7 gap-1"></div>
-                        <p class="mt-2 mx-1 text-base font-extrabold text-cyan-700">Tocca un giorno: le uscite sono qui sotto ↓</p>
-                        <p class="mx-1 text-[15px] text-slate-600 leading-snug">Numero = uscite del giorno · <b class="text-orange-800">arancione</b> = tutte le barche impegnate</p>
+                        <p class="mt-2 mx-1 text-[15px] text-slate-600 leading-snug">Numero = uscite del giorno · <b class="text-orange-800">quadrato arancione</b> = tutte le barche impegnate</p>
                     </section>
                     <section id="sem-giorno-mese" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3"></section>
                 </div>
@@ -581,9 +581,9 @@
     <!-- MODALE RIENTRO E SALDO -->
     <div id="rientro-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[90] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiRientro()">
         <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs shadow-2xl max-h-[92vh] overflow-y-auto">
-            <div class="flex justify-between items-start gap-2">
+            <div class="flex justify-between items-center gap-2">
                 <h3 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-anchor text-cyan-600"></i> Rientro e saldo</h3>
-                <button type="button" onclick="chiudiRientro()" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="chiudiRientro()" aria-label="Chiudi" class="text-slate-500 hover:text-slate-700 min-w-[44px] min-h-[44px] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <p id="rientro-info" class="text-slate-600 font-semibold"></p>
             <input type="hidden" id="rientro_id" value="">
@@ -594,8 +594,8 @@
                     <input type="number" id="rientro_litri" step="0.1" min="0" inputmode="decimal" placeholder="es. 18" oninput="rientroLitriCambiati()" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-600 uppercase">Quota carburante (€)</label>
-                    <input type="number" id="rientro_quota" step="0.01" min="0" inputmode="decimal" placeholder="0" oninput="rientroQuotaCambiata()" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
+                    <label class="block font-bold text-slate-600 uppercase">Carburante €</label>
+                    <input type="number" id="rientro_quota" step="0.01" min="0" inputmode="decimal" placeholder="—" oninput="rientroQuotaCambiata()" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
                 </div>
             </div>
             <p class="text-[10px] text-slate-500">La quota si calcola da sola (litri × <span id="rientro-prezzo-litro"></span> €/L) e resta modificabile. Il carburante è solo tracciato: non entra nella bozza di fattura.</p>
@@ -857,7 +857,7 @@
                 setTxt('dialogo-titolo', o.titolo || 'Conferma');
                 setTxt('dialogo-testo', o.testo || '');
                 setTxt('dialogo-ok', o.ok || 'Conferma');
-                E('dialogo-ok').className = 'p-3 rounded-xl font-bold text-white shadow ' + (o.pericolo ? 'bg-red-600 hover:bg-red-700' : 'bg-cyan-600 hover:bg-cyan-700');
+                E('dialogo-ok').className = 'p-3 rounded-xl font-bold text-white shadow ' + (o.pericolo ? 'bg-red-700 hover:bg-red-800' : 'bg-cyan-700 hover:bg-cyan-800');
                 setTxt('dialogo-annulla', o.annulla || 'Annulla');
                 E('dialogo-modal').style.display = 'flex';
             });
@@ -1021,6 +1021,7 @@
         }
 
         async function logout() {
+            if (!(await chiedi({ titolo: 'Uscire dall\'area privata?', testo: 'Per rientrare dovrai inserire di nuovo email e password.', ok: 'Esci', annulla: 'Resta' }))) return;
             await _supabase.auth.signOut();
             RUOLO = null;
             document.body.classList.remove('ruolo-collab');
@@ -2615,20 +2616,23 @@
             if (!incassatoManuale) setV('rientro_incassato', dovuto);
 
             const saldato = !!n.saldo_incassato_il;
-            const riga = (k, v, forte) => `<div class="flex justify-between gap-3 ${forte ? 'border-t border-slate-300 pt-1 mt-1 text-sm' : ''}"><span class="text-slate-500">${k}</span><b class="${forte ? 'text-emerald-700' : 'text-slate-800'} text-right">${v}</b></div>`;
+            const riga = (k, v, forte) => forte
+                ? `<div class="flex justify-between items-baseline gap-3 border-t border-slate-300 pt-2 mt-1"><span class="text-lg font-extrabold text-slate-800">${k}</span><b class="text-xl font-black text-emerald-700 text-right">${v}</b></div>`
+                : `<div class="flex justify-between gap-3"><span class="text-slate-600">${k}</span><b class="text-slate-800 text-right">${v}</b></div>`;
+            const senzaCarb = val('rientro_litri') === '' && val('rientro_quota') === '';
             E('rientro-riepilogo').innerHTML =
                 riga('Importo noleggio', esc(euro(n.importo))) +
                 riga('Caparra', n.caparra_ricevuta_il ? `${esc(euro(n.caparra))} <span class="font-normal text-emerald-700">(ricevuta il ${esc(formattaDataIT(n.caparra_ricevuta_il))})</span>` : `${esc(euro(n.caparra))} <span class="font-normal text-amber-600">non registrata</span>`) +
                 riga('Residuo noleggio', esc(euro(Math.max(0, (Number(n.importo) || 0) - (n.caparra_ricevuta_il ? (Number(n.caparra) || 0) : 0))))) +
-                riga('Carburante', esc(euro(quota))) +
+                riga('Carburante', senzaCarb && !saldato ? '<span class="text-amber-800">da inserire</span>' : esc(euro(quota))) +
                 riga('Saldo da incassare', esc(euro(dovuto)), true) +
-                (n.caparra_ricevuta_il || saldato ? '' : `<button type="button" onclick="caparraDaRientro('${esc(n.id)}')" class="mt-2 w-full p-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold">Ho già ricevuto la caparra: registrala</button>`) +
+                (n.caparra_ricevuta_il || saldato ? '' : `<button type="button" onclick="caparraDaRientro('${esc(n.id)}')" class="mt-2 w-full p-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold">Ho già ricevuto la caparra: registrala</button>`) +
                 (saldato ? `<p class="text-emerald-700 font-semibold pt-1">✓ Saldo incassato il ${esc(formattaDataIT(n.saldo_incassato_il))}: ${esc(euro(n.saldo_incassato))}</p>` : '');
 
             E('rientro-azioni').innerHTML = saldato
-                ? `<button type="button" onclick="salvaRientro(true)" class="p-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow">Aggiorna carburante e incasso</button>
+                ? `<button type="button" onclick="salvaRientro(true)" class="p-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl shadow">Aggiorna carburante e incasso</button>
                    <button type="button" onclick="annullaIncassoSaldo()" class="p-2.5 bg-white border border-red-200 text-red-600 hover:bg-red-50 rounded-xl">Annulla incasso del saldo</button>`
-                : `<button type="button" onclick="salvaRientro(true)" class="p-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow"><i class="fa-solid fa-circle-check"></i> Conferma incasso saldo</button>
+                : `<button type="button" onclick="salvaRientro(true)" class="p-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl shadow"><i class="fa-solid fa-circle-check"></i> Conferma incasso saldo</button>
                    <button type="button" onclick="salvaRientro(false)" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Salva solo il carburante (incasso dopo)</button>`;
         }
 
@@ -2643,6 +2647,10 @@
             const litri = numOrNull(val('rientro_litri')), quota = numOrNull(val('rientro_quota'));
             if ((litri != null && litri < 0) || (quota != null && quota < 0)) { setMsgRientro('err', 'I valori non possono essere negativi.'); return; }
 
+            if (conIncasso && litri == null && quota == null && !n.saldo_incassato_il) {
+                const ok = await chiedi({ titolo: 'Nessun carburante?', testo: 'Non hai inserito i litri consumati. Confermi il saldo senza carburante?', ok: 'Sì, nessun carburante', annulla: 'Inserisco i litri' });
+                if (!ok) { if (E('rientro_litri')) E('rientro_litri').focus(); return; }
+            }
             const d = { litri_carburante: litri, quota_carburante: quota == null ? null : arr2(quota) };
             if (conIncasso) {
                 const inc = numOrNull(val('rientro_incassato'));
@@ -2841,8 +2849,9 @@
             const c = coloriBarca(barcaPerId(n.barca_id)), s = semStati(n), id = esc(n.id);
             const u = oraUscitaDi(n), r = semRientro(n), tel = String(n.telefono || '');
             const chip = (t, k) => `<span class="px-2.5 py-1.5 rounded-lg border text-[15px] font-extrabold ${SEM_PILL[k]}">${esc(t)}</span>`;
-            const ck = s.ck[1] === 'ok' ? '✓ Check-in' : '⚠ Check-in';
-            const pg = n.saldo_incassato_il ? '✓ Saldato' : (n.caparra_ricevuta_il ? '✓ Caparra ' : '⚠ Caparra ') + euro(n.caparra);
+            const ck = s.ck[1] === 'ok' ? '✓ Check-in' : 'Manca check-in';
+            const residuo = Math.max(0, (Number(n.importo) || 0) - (Number(n.caparra) || 0));
+            const pg = n.saldo_incassato_il ? '✓ Saldato' : n.caparra_ricevuta_il ? 'Da incassare ' + euro(residuo) : 'Caparra da ricevere ' + euro(n.caparra);
             return `<article class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
                 <div class="px-3.5 py-2 flex justify-between items-center gap-2 text-[17px] font-black" style="background:${c.light};color:${c.text};border-bottom:3px solid ${c.solid}"><span class="truncate">${esc(nomeBarcaDi(n))} · ${esc(semFascia(n))}</span>${tot > 1 ? `<span class="flex-shrink-0 text-[15px] font-extrabold">${idx + 1} di ${tot}</span>` : ''}</div>
                 <div class="p-3.5 space-y-2.5">
@@ -2852,7 +2861,7 @@
                         <span class="text-xl font-black text-slate-800">${esc(u || '—')} → ${esc(r || '—')}</span>
                         ${tel ? `<a href="tel:${esc(tel)}" class="text-lg font-black text-cyan-700 underline underline-offset-2"><i class="fa-solid fa-phone text-base"></i> ${esc(tel)}</a>` : ''}
                     </div>
-                    <div class="flex flex-wrap gap-1.5">${chip(ck, s.ck[1])}${chip(pg, s.pg[1])}</div>
+                    <div class="flex flex-wrap gap-1.5">${chip(ck, s.ck[1])}${chip(pg, n.saldo_incassato_il ? 'ok' : 'warn')}</div>
                     <div class="flex gap-2">
                         ${s.azione ? `<button type="button" onclick="${s.azione[1]}" class="flex-1 min-h-[56px] rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-lg font-black shadow">${s.azione[0]}</button>`
                             : `<div class="flex-1 min-h-[56px] rounded-xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 text-lg font-black flex items-center justify-center">✓ Tutto fatto</div>`}
@@ -2867,7 +2876,7 @@
             const mancano = lista.filter(n => n.stato_checkin !== 'completato').length;
             E('sem-riepilogo').innerHTML = `<p class="text-[19px] font-black text-white">Oggi · ${esc(semDataLunga(oggi))}</p>
                 <p>${!lista.length ? 'Nessuna uscita oggi.' : (lista.length === 1 ? '1 uscita' : lista.length + ' uscite') + (mancano ? ` · <span class="text-amber-300">${mancano === 1 ? '1 check-in da fare' : mancano + ' check-in da fare'}</span>` : '')}</p>
-                ${lista.length > 1 ? '<p class="text-base font-bold text-cyan-300">↓ Scorri in basso per vederle tutte</p>' : ''}`;
+`;
             E('sem-uscite').innerHTML = lista.map((n, k) => semCard(n, k, lista.length)).join('');
         }
 
@@ -2882,9 +2891,9 @@
                 const l = semUsciteDel(iso), occ = new Set(l.map(n => String(n.barca_id))).size;
                 const disp = FLOTTA.filter(b => !periodoFuoriServizio(b.id, iso)).length;
                 const pieno = l.length > 0 && disp > 0 && occ >= disp, sel = iso === semSelMese, eOggi = iso === oggi;
-                const cls = sel ? 'bg-slate-900 border-2 border-cyan-500 text-white' : eOggi ? 'bg-cyan-50 border-2 border-cyan-700 text-slate-800' : 'bg-white border border-slate-200 text-slate-800';
-                html += `<button type="button" onclick="semScegliGiornoMese('${iso}')" aria-label="${d} ${SEM_MESI[m - 1]}, ${l.length ? l.length + ' uscite' : 'nessuna uscita'}" class="min-h-[46px] rounded-lg ${cls} flex flex-col items-center justify-center leading-none gap-0.5">
-                    <span class="text-[17px] font-extrabold">${d}</span>${l.length ? `<span class="min-w-[18px] h-[18px] px-1 rounded-full ${pieno ? 'bg-orange-700' : 'bg-cyan-700'} text-white text-[12px] font-black flex items-center justify-center">${l.length}</span>` : ''}</button>`;
+                const cls = sel ? 'bg-slate-900 border-2 border-cyan-500 text-white' : eOggi ? 'bg-cyan-50 border-2 border-cyan-700 text-slate-800' : iso < oggi ? 'bg-slate-50 border border-slate-200 text-slate-500' : 'bg-white border border-slate-200 text-slate-800';
+                html += `<button type="button" onclick="semScegliGiornoMese('${iso}')" aria-label="${d} ${SEM_MESI[m - 1]}, ${l.length ? l.length + ' uscite' : 'nessuna uscita'}${pieno ? ', tutte le barche impegnate' : ''}" class="min-h-[46px] rounded-lg ${cls} flex flex-col items-center justify-center leading-none gap-0.5">
+                    <span class="text-[17px] font-extrabold">${d}</span>${l.length ? `<span class="min-w-[18px] h-[18px] px-1 ${pieno ? 'rounded-[3px] bg-orange-700' : 'rounded-full bg-cyan-700'} text-white text-[12px] font-black flex items-center justify-center">${l.length}</span>` : ''}</button>`;
             }
             E('sem-griglia').innerHTML = html;
             const l = semUsciteDel(semSelMese);
@@ -2950,10 +2959,18 @@
                         ${sald ? riga('Saldo', euro(n.saldo_incassato) + ' incassato ✓', 'text-emerald-800') : riga('Da incassare', euro(daIncassare) + ' + carburante', 'text-amber-800')}
                     </section>
                     ${ann ? btn('bg-slate-800 text-white', `riattivaNoleggio('${i}')`, 'Riattiva il noleggio') : `
-                    <div class="space-y-2.5">
-                        ${!sald ? btn('bg-cyan-700 hover:bg-cyan-800 text-white shadow', `apriRientro('${i}')`, 'Rientro e saldo') : btn('bg-white border-2 border-cyan-700 text-cyan-700', `apriRientro('${i}')`, 'Vedi rientro e incasso')}
-                        ${!cap && !sald ? btn('bg-emerald-700 hover:bg-emerald-800 text-white', `confermaCaparra('${i}')`, 'Conferma caparra ricevuta') : ''}
-                        ${btn('bg-white border-2 border-cyan-700 text-cyan-700', `apriCheckinNoleggio('${i}')`, n.stato_checkin === 'completato' ? 'Vedi dati check-in' : 'Fai il check-in')}
+                    <div class="space-y-2.5">${(() => {
+                        // Il pulsante pieno è l'azione da fare adesso (stessa logica dell'elenco Uscite); le altre restano bordate
+                        const PIENO = 'bg-cyan-700 hover:bg-cyan-800 text-white shadow', BORDO = 'bg-white border-2 border-cyan-700 text-cyan-700';
+                        const ck = n.stato_checkin === 'completato', prima = s.azione ? s.azione[1] : '';
+                        const voci = [
+                            [`apriCheckinNoleggio('${i}')`, ck ? 'Vedi dati check-in' : 'Fai il check-in'],
+                            ...(!cap && !sald ? [[`confermaCaparra('${i}')`, 'Conferma caparra ricevuta']] : []),
+                            [`apriRientro('${i}')`, sald ? 'Vedi rientro e incasso' : 'Rientro e saldo']
+                        ];
+                        voci.sort((a, b) => (b[0] === prima) - (a[0] === prima));
+                        return voci.map(([fn, t]) => btn(fn === prima ? PIENO : BORDO, fn, t)).join('');
+                    })()}
                     </div>
                     <section class="bg-slate-50 border-2 border-dashed border-slate-400 rounded-2xl p-3 space-y-2">
                         <p class="text-base text-slate-600">Solo se te lo chiede il titolare:</p>
@@ -3004,6 +3021,17 @@
             ['cap', 'CAP', 'text', false, true],
             ['citta', 'Città', 'text', false, true]
         ];
+        // Tastiera giusta per ogni campo sul telefono
+        const CK_ATTR = {
+            nome_cognome: 'autocomplete="name" autocapitalize="words"',
+            cf_piva: 'style="text-transform:uppercase" autocapitalize="characters" autocomplete="off" spellcheck="false"',
+            telefono: 'inputmode="tel" autocomplete="tel"',
+            numero_documento: 'autocapitalize="characters" autocomplete="off" spellcheck="false"',
+            email: 'inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"',
+            indirizzo: 'autocomplete="street-address"',
+            cap: 'inputmode="numeric" autocomplete="postal-code" maxlength="10"',
+            citta: 'autocomplete="address-level2" autocapitalize="words"'
+        };
         let checkinAperto = null; // { noleggio, dati }
 
         function chiudiCheckinNoleggio() { E('checkin-modal').style.display = 'none'; checkinAperto = null; }
@@ -3023,7 +3051,7 @@
             return `<div class="flex justify-between items-start gap-2">
                 <div><h3 class="font-extrabold text-base text-slate-900">${titolo}</h3>
                 <p class="text-slate-500">${esc(n.nome_cliente)} · ${esc(formattaDataIT(n.data_noleggio))}</p></div>
-                <button type="button" onclick="chiudiCheckinNoleggio()" class="text-slate-400 hover:text-slate-700 p-1" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="chiudiCheckinNoleggio()" class="text-slate-500 hover:text-slate-700 min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
             </div>`;
         }
 
@@ -3051,11 +3079,11 @@
                         <span class="text-sm font-bold text-slate-700">Cliente straniero (senza codice fiscale italiano)</span>
                     </label>
                     ${CAMPI_CHECKIN.map(([k, l, t, obbl, mezza]) => `<label id="ck-wrap-${k}" class="block ${mezza ? '' : 'col-span-2'} ${k === 'cf_piva' && straniero ? 'hidden' : ''}"><span class="f-lbl text-[10px]">${l}${obbl ? ' *' : ''}</span>
-                        <input type="${t}" name="${k}" value="${esc(v(k))}" class="f-in text-sm" ${k === 'cf_piva' ? 'style="text-transform:uppercase" autocapitalize="characters"' : ''}></label>`).join('')}
+                        <input type="${t}" name="${k}" value="${esc(v(k))}" class="f-in text-sm" ${CK_ATTR[k] || ''}></label>`).join('')}
                     <p id="checkin-err" class="col-span-2 text-xs text-red-600 font-bold hidden"></p>
                     <div class="col-span-2 grid grid-cols-2 gap-2 font-bold pt-1">
                         <button type="button" onclick="${checkinAperto.dati ? 'mostraCheckinLettura()' : 'chiudiCheckinNoleggio()'}" class="p-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Annulla</button>
-                        <button type="submit" id="btn-salva-checkin" class="p-3 bg-cyan-600 hover:bg-cyan-700 text-white rounded-xl"><i class="fa-solid fa-check"></i> Salva</button>
+                        <button type="submit" id="btn-salva-checkin" class="p-3 bg-cyan-700 hover:bg-cyan-800 text-white rounded-xl"><i class="fa-solid fa-check"></i> Salva</button>
                     </div>
                 </form>`;
             E('checkin-form').onsubmit = salvaCheckinNoleggio;
