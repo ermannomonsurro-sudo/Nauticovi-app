@@ -3087,21 +3087,32 @@
                     </div>
                 </form>`;
             E('checkin-form').onsubmit = salvaCheckinNoleggio;
+            E('checkin-form').oninput = ev => {
+                E('checkin-err').classList.add('hidden');
+                if (ev.target.classList) ev.target.classList.remove('ring-2', 'ring-red-500');
+            };
         }
 
         async function salvaCheckinNoleggio(ev) {
             ev.preventDefault();
             const f = new FormData(E('checkin-form')), err = E('checkin-err');
-            const errore = t => { err.innerText = t; err.classList.remove('hidden'); };
+            const form = E('checkin-form');
+            form.querySelectorAll('.ring-red-500').forEach(x => x.classList.remove('ring-2', 'ring-red-500'));
+            // Segna il campo sbagliato e ci porta il cursore; il messaggio sparisce appena si corregge
+            const errore = (t, campo) => {
+                err.innerText = t; err.classList.remove('hidden');
+                const inp = campo && form.elements[campo];
+                if (inp) { inp.classList.add('ring-2', 'ring-red-500'); inp.focus(); }
+            };
             const d = {};
             CAMPI_CHECKIN.forEach(([k]) => { d[k] = String(f.get(k) || '').trim(); });
             const straniero = !!f.get('straniero');
             d.cf_piva = straniero ? '' : d.cf_piva.toUpperCase().replace(/\s+/g, '');
             d.numero_documento = d.numero_documento.toUpperCase();
-            if (!d.nome_cognome) return errore('Scrivi nome e cognome.');
-            if (!straniero && !d.cf_piva) return errore('Scrivi il codice fiscale, oppure spunta "Cliente straniero".');
-            if (straniero && !d.numero_documento) return errore('Per un cliente straniero scrivi il numero del documento (passaporto).');
-            if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return errore('Email non valida.');
+            if (!d.nome_cognome) return errore('Scrivi nome e cognome.', 'nome_cognome');
+            if (!straniero && !d.cf_piva) return errore('Scrivi il codice fiscale, oppure spunta "Cliente straniero".', 'cf_piva');
+            if (straniero && !d.numero_documento) return errore('Per un cliente straniero scrivi il numero del documento (passaporto).', 'numero_documento');
+            if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return errore('Email non valida: controlla il campo Email.', 'email');
             // La correzione mantiene la firma già data dal cliente
             d.firma_digitale = (checkinAperto.dati && checkinAperto.dati.firma_digitale) || 'contratto_cartaceo'; // colonna NOT NULL: stesso valore usato da checkin.html
             const btn = E('btn-salva-checkin');
