@@ -3063,7 +3063,7 @@
                 <div>${CAMPI_CHECKIN.map(([k, l]) => riga(l, c[k])).join('')}
                 ${riga('Compilato il', c.created_at ? new Date(c.created_at).toLocaleString('it-IT') : '')}</div>
                 ${firma.startsWith('data:image') ? `<div><p class="text-slate-500 mb-1">Firma</p><img src="${esc(firma)}" alt="Firma del cliente" class="w-full max-h-28 object-contain border border-slate-200 rounded-xl bg-white"></div>`
-                    : `<p class="text-slate-500 italic">Firma non presente (dati inseriti a mano).</p>`}
+                    : `<p class="text-slate-600 italic">${firma === 'contratto_cartaceo' ? 'Firma sul contratto cartaceo (dati inseriti a mano).' : 'Firma non presente (dati inseriti a mano).'}</p>`}
                 <button type="button" onclick="mostraCheckinForm()" class="w-full p-3 bg-white border border-cyan-300 text-cyan-700 hover:bg-cyan-50 rounded-xl font-bold"><i class="fa-solid fa-pen"></i> Correggi i dati</button>`;
         }
 
@@ -3097,12 +3097,13 @@
             CAMPI_CHECKIN.forEach(([k]) => { d[k] = String(f.get(k) || '').trim(); });
             const straniero = !!f.get('straniero');
             d.cf_piva = straniero ? '' : d.cf_piva.toUpperCase().replace(/\s+/g, '');
+            d.numero_documento = d.numero_documento.toUpperCase();
             if (!d.nome_cognome) return errore('Scrivi nome e cognome.');
             if (!straniero && !d.cf_piva) return errore('Scrivi il codice fiscale, oppure spunta "Cliente straniero".');
             if (straniero && !d.numero_documento) return errore('Per un cliente straniero scrivi il numero del documento (passaporto).');
             if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return errore('Email non valida.');
             // La correzione mantiene la firma già data dal cliente
-            d.firma_digitale = (checkinAperto.dati && checkinAperto.dati.firma_digitale) || null;
+            d.firma_digitale = (checkinAperto.dati && checkinAperto.dati.firma_digitale) || 'contratto_cartaceo'; // colonna NOT NULL: stesso valore usato da checkin.html
             const btn = E('btn-salva-checkin');
             btn.disabled = true;
             const { error } = await _supabase.rpc('invia_checkin', { p_noleggio_id: String(checkinAperto.noleggio.id), p_dati: d });
