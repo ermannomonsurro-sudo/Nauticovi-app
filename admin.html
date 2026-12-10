@@ -2890,10 +2890,10 @@
                 const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
                 const l = semUsciteDel(iso), occ = new Set(l.map(n => String(n.barca_id))).size;
                 const disp = FLOTTA.filter(b => !periodoFuoriServizio(b.id, iso)).length;
-                const pieno = l.length > 0 && disp > 0 && occ >= disp, sel = iso === semSelMese, eOggi = iso === oggi;
-                const cls = sel ? 'bg-slate-900 border-2 border-cyan-500 text-white' : eOggi ? 'bg-cyan-50 border-2 border-cyan-700 text-slate-800' : iso < oggi ? 'bg-slate-50 border border-slate-200 text-slate-500' : 'bg-white border border-slate-200 text-slate-800';
+                const pieno = l.length > 0 && disp > 0 && occ >= disp, sel = iso === semSelMese, eOggi = iso === oggi, passato = iso < oggi;
+                const cls = sel ? 'bg-slate-900 border-2 border-cyan-500 text-white' : eOggi ? 'bg-cyan-50 border-2 border-cyan-700 text-slate-800' : passato ? 'bg-slate-200 border border-slate-300 text-slate-600' : 'bg-white border border-slate-200 text-slate-800';
                 html += `<button type="button" onclick="semScegliGiornoMese('${iso}')" aria-label="${d} ${SEM_MESI[m - 1]}, ${l.length ? l.length + ' uscite' : 'nessuna uscita'}${pieno ? ', tutte le barche impegnate' : ''}" class="min-h-[46px] rounded-lg ${cls} flex flex-col items-center justify-center leading-none gap-0.5">
-                    <span class="text-[17px] font-extrabold">${d}</span>${l.length ? `<span class="min-w-[18px] h-[18px] px-1 ${pieno ? 'rounded-[3px] bg-orange-700' : 'rounded-full bg-cyan-700'} text-white text-[12px] font-black flex items-center justify-center">${l.length}</span>` : ''}</button>`;
+                    <span class="text-[17px] font-extrabold">${d}</span>${l.length ? `<span class="min-w-[18px] h-[18px] px-1 ${pieno ? 'rounded-[3px] ' + (passato && !sel ? 'bg-slate-500' : 'bg-orange-700') : 'rounded-full ' + (passato && !sel ? 'bg-slate-500' : 'bg-cyan-700')} text-white text-[12px] font-black flex items-center justify-center">${l.length}</span>` : ''}</button>`;
             }
             E('sem-griglia').innerHTML = html;
             const l = semUsciteDel(semSelMese);
