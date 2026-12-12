@@ -965,7 +965,7 @@ document.getElementById('b-3d').classList.toggle('attivo', inclinata);
 function testoCoord(lat, lng) { const f = (v, p, n) => { const a = Math.abs(v), g = Math.floor(a); return `${g}°${((a - g) * 60).toFixed(3).replace('.', ',')}' ${v >= 0 ? p : n}`; }; return `${f(lat, 'N', 'S')} ${f(lng, 'E', 'O')}`; }
 function apriSOS() {
   const p = barca ? `${testoCoord(barca[0], barca[1])}\n(${barca[0].toFixed(5)}, ${barca[1].toFixed(5)})` : 'Posizione GPS non disponibile';
-  if (confirm(`SOS — la tua posizione:\n${p}\n\nOK = chiama la Guardia Costiera (1530)`)) location.href = 'tel:1530';
+  if (confirm(`SOS — la tua posizione:\n${p}\n\nOK = chiama Nauticovi`)) location.href = 'tel:+393484364498';
 }
 
 if (PROVA) {
