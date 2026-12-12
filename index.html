@@ -19,10 +19,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
     <style>
-        /* Tablet e computer: le sezioni di testo restano a misura di lettura, quelle con .largo usano tutta la larghezza */
-        @media (min-width: 768px) {
-            main.pagina > :not(.largo) { max-width: 48rem; margin-left: auto; margin-right: auto; }
-        }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
         :focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
@@ -273,8 +269,10 @@
             </div>
         </div>
 
+        <!-- FAQ e contatti affiancati sul computer, stessa larghezza delle altre sezioni -->
+        <div class="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:items-start">
         <!-- FASCIA FAQ DINAMICHE DA SUPABASE CMS (`index_faq`) CON FALLBACK -->
-        <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-3">
+        <div class="lg:col-span-2 bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-3">
             <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider border-b pb-2 flex items-center gap-2">
                 <i class="fa-solid fa-circle-question text-cyan-600"></i> <span data-i18n="faq_title">Hai Domande prima di Noleggiare?</span>
             </h3>
@@ -311,6 +309,7 @@
                     <span class="text-[13px]">Recensioni</span>
                 </a>
             </div>
+        </div>
         </div>
 
     </main>
