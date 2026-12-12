@@ -15,6 +15,7 @@
         .arco { border-radius: 999px 999px 1.5rem 1.5rem; }
         .arco img.ft.ft-intera { object-fit: cover; }
         .arco img.ft-bg { display: none; }
+        .line-clamp-4 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
         :focus-visible { outline: 3px solid #E4EA6E; outline-offset: 2px; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
@@ -365,10 +366,11 @@
                 const primaFoto = data.find(d => d.immagine_url)?.immagine_url;
                 const hero = document.getElementById('hero-dest');
                 if (primaFoto && hero) hero.style.backgroundImage = `linear-gradient(to top, rgba(5, 24, 32, 0.95) 0%, rgba(5, 24, 32, 0.55) 55%, rgba(5, 24, 32, 0.35) 100%), url('${primaFoto.replace(/'/g, '%27')}')`;
-                data.forEach((item, idx) => {
+                // "Leggi tutto" solo dove il testo è davvero tagliato (dopo che la pagina si è disegnata)
+                setTimeout(() => data.forEach((item, idx) => {
                     const p = document.getElementById(`desc-cms-${idx}`);
                     if (p && p.scrollHeight <= p.clientHeight + 2) p.nextElementSibling?.classList.add('hidden');
-                });
+                }), 400);
                 attivaSwipe();
             } catch(e) {
                 console.error("Errore fetch destinazioni CMS:", e);
