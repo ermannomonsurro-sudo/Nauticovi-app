@@ -623,6 +623,151 @@ function calcolaRotta(lat, lng, tLat, tLng) {
   return { distanza: dist.T, prossimo: nodi[seq[1]] || T, punti: seq.map(k => nodi[k]), via };
 }
 
+// ===== Rotta automatica sul mare =====
+// La terra si ricava dalle tessere vettoriali (livello "water") e diventa una griglia di celle da ~29 m.
+// Regole: mai sulla terra; fuori dai 200 m dalla costa (si entra solo per partire/arrivare); mai nel canale
+// tra Dino e la costa (si gira all'esterno); pericoli del CMS evitati di 100 m; zone protette solo all'arrivo.
+const AREA = { nord: 40.03, sud: 39.66, ovest: 15.62, est: 15.86 }, ZG = 12;
+const FASCIA_M = 200, PERICOLO_M = 100, ARRIVO_LIBERO_M = 500;
+const DINO = { lat: 39.8735, lng: 15.7725 };
+let G = null, rottaCache = null;
+const MONDO = 256 * 2 ** ZG;
+const lng2px = lng => (lng + 180) / 360 * MONDO;
+const lat2px = lat => { const s = Math.sin(lat * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * MONDO; };
+const px2lng = x => x / MONDO * 360 - 180;
+const px2lat = y => { const n = Math.PI - 2 * Math.PI * y / MONDO; return 180 / Math.PI * Math.atan(Math.sinh(n)); };
+
+async function costruisciGriglia() {
+  try {
+    const [{ VectorTile }, { default: Pbf }] = await Promise.all([
+      import('https://cdn.jsdelivr.net/npm/@mapbox/vector-tile@2/+esm'), import('https://cdn.jsdelivr.net/npm/pbf@4/+esm')]);
+    let modello = (map.getSource('openmaptiles') || {}).tiles;
+    if (!modello) { const tj = await (await fetch(map.getStyle().sources.openmaptiles.url)).json(); modello = tj.tiles; }
+    modello = modello[0];
+    const x0 = Math.floor(lng2px(AREA.ovest)), y0 = Math.floor(lat2px(AREA.nord));
+    const w = Math.ceil(lng2px(AREA.est)) - x0, h = Math.ceil(lat2px(AREA.sud)) - y0, N = w * h;
+    const cella = 2 * Math.PI * 6378137 * Math.cos((AREA.nord + AREA.sud) / 2 * Math.PI / 180) / MONDO;
+    // 1. Mare e terra
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const cx = cv.getContext('2d'); cx.fillStyle = '#000'; cx.fillRect(0, 0, w, h); cx.fillStyle = '#fff';
+    const lavori = [];
+    for (let tx = Math.floor(x0 / 256); tx <= Math.floor((x0 + w - 1) / 256); tx++)
+      for (let ty = Math.floor(y0 / 256); ty <= Math.floor((y0 + h - 1) / 256); ty++)
+        lavori.push(fetch(modello.replace('{z}', ZG).replace('{x}', tx).replace('{y}', ty)).then(r => { if (!r.ok) throw new Error('tessera ' + tx + '/' + ty); return r.arrayBuffer(); }).then(buf => {
+          const lay = new VectorTile(new Pbf(buf)).layers.water; if (!lay) return;
+          const ox = tx * 256 - x0, oy = ty * 256 - y0, k = 256 / lay.extent;
+          cx.save(); cx.beginPath(); cx.rect(ox, oy, 256, 256); cx.clip();
+          for (let i = 0; i < lay.length; i++) {
+            const f = lay.feature(i); if (f.type !== 3) continue;
+            cx.beginPath();
+            f.loadGeometry().forEach(an => an.forEach((p, j) => j ? cx.lineTo(ox + p.x * k, oy + p.y * k) : cx.moveTo(ox + p.x * k, oy + p.y * k)));
+            cx.fill('evenodd');
+          }
+          cx.restore();
+        }));
+    await Promise.all(lavori);
+    const pix = cx.getImageData(0, 0, w, h).data;
+    const terra = new Uint8Array(N); for (let i = 0; i < N; i++) terra[i] = pix[i * 4] < 128 ? 1 : 0;
+    // 2. Zone protette del GeoJSON (stesso disegno, su un'altra tela)
+    cx.fillStyle = '#000'; cx.fillRect(0, 0, w, h); cx.fillStyle = '#fff';
+    geoJsonFascia200m.features.forEach(f => { const g = f.geometry || {}; const P = g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : [];
+      P.forEach(pol => { cx.beginPath(); pol.forEach(an => an.forEach(([lo, la], j) => j ? cx.lineTo(lng2px(lo) - x0, lat2px(la) - y0) : cx.moveTo(lng2px(lo) - x0, lat2px(la) - y0))); cx.fill('evenodd'); }); });
+    const pz = cx.getImageData(0, 0, w, h).data;
+    const zona = new Uint8Array(N); for (let i = 0; i < N; i++) zona[i] = pz[i * 4] > 127 ? 1 : 0;
+    // 3. Distanza dalla terra (in celle, due passate)
+    const dist = new Float32Array(N).fill(1e9); for (let i = 0; i < N; i++) if (terra[i]) dist[i] = 0;
+    const R2 = Math.SQRT2;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; let d = dist[i];
+      if (x > 0) d = Math.min(d, dist[i - 1] + 1); if (y > 0) { d = Math.min(d, dist[i - w] + 1); if (x > 0) d = Math.min(d, dist[i - w - 1] + R2); if (x < w - 1) d = Math.min(d, dist[i - w + 1] + R2); } dist[i] = d; }
+    for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) { const i = y * w + x; let d = dist[i];
+      if (x < w - 1) d = Math.min(d, dist[i + 1] + 1); if (y < h - 1) { d = Math.min(d, dist[i + w] + 1); if (x < w - 1) d = Math.min(d, dist[i + w + 1] + R2); if (x > 0) d = Math.min(d, dist[i + w - 1] + R2); } dist[i] = d; }
+    // 4. Isole (gruppi di terra) e canale Dino-costa
+    const comp = new Int32Array(N).fill(-1), dimensioni = []; const coda = new Int32Array(N);
+    for (let s = 0; s < N; s++) { if (!terra[s] || comp[s] >= 0) continue; const id = dimensioni.length; let a = 0, b = 0; coda[b++] = s; comp[s] = id;
+      while (a < b) { const i = coda[a++], x = i % w; for (const j of [i - w, i + w, x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1]) if (j >= 0 && j < N && terra[j] && comp[j] < 0) { comp[j] = id; coda[b++] = j; } }
+      dimensioni.push(b); }
+    const continente = dimensioni.indexOf(Math.max(...dimensioni));
+    const canale = new Uint8Array(N);
+    let dino = -1, best = 1e9; const dcx = Math.floor(lng2px(DINO.lng) - x0), dcy = Math.floor(lat2px(DINO.lat) - y0), rr = Math.round(1500 / cella);
+    for (let y = Math.max(0, dcy - rr); y < Math.min(h, dcy + rr); y++) for (let x = Math.max(0, dcx - rr); x < Math.min(w, dcx + rr); x++) { const i = y * w + x;
+      if (terra[i] && comp[i] !== continente) { const d = (x - dcx) ** 2 + (y - dcy) ** 2; if (d < best) { best = d; dino = comp[i]; } } }
+    let celleCanale = 0;
+    if (dino >= 0) for (let y = 0; y < h; y++) { let e = -1; for (let x = 0; x < w; x++) if (comp[y * w + x] === dino) e = x; if (e < 0) continue;
+      let x = e + 1; while (x < w && !terra[y * w + x] && (x - e) * cella < 2000) x++;
+      if (x < w && comp[y * w + x] === continente) for (let c = e + 1; c < x; c++) { canale[y * w + c] = 1; celleCanale++; } }
+    // 5. Pericoli del CMS
+    const pericolo = new Uint8Array(N), rp = Math.ceil(PERICOLO_M / cella);
+    pericoli.forEach(p => { const px = Math.floor(lng2px(p.lng) - x0), py = Math.floor(lat2px(p.lat) - y0);
+      for (let y = py - rp; y <= py + rp; y++) for (let x = px - rp; x <= px + rp; x++) if (x >= 0 && y >= 0 && x < w && y < h && (x - px) ** 2 + (y - py) ** 2 <= rp * rp) pericolo[y * w + x] = 1; });
+    G = { w, h, x0, y0, cella, terra, zona, dist, canale, pericolo };
+    // 6. Fascia calcolata sulla mappa (arancio) e canale chiuso (rosso)
+    const img = cx.createImageData(w, h), fr = FASCIA_M / cella;
+    for (let i = 0; i < N; i++) { const o = i * 4;
+      if (canale[i]) { img.data[o] = 217; img.data[o + 1] = 31; img.data[o + 2] = 58; img.data[o + 3] = 120; }
+      else if (!terra[i] && dist[i] < fr) { img.data[o] = 255; img.data[o + 1] = 150; img.data[o + 2] = 40; img.data[o + 3] = 80; } }
+    cx.putImageData(img, 0, 0);
+    map.addSource('fascia-auto', { type: 'image', url: cv.toDataURL(), coordinates: [[px2lng(x0), px2lat(y0)], [px2lng(x0 + w), px2lat(y0)], [px2lng(x0 + w), px2lat(y0 + h)], [px2lng(x0), px2lat(y0 + h)]] });
+    map.addLayer({ id: 'fascia-auto', type: 'raster', source: 'fascia-auto', paint: { 'raster-resampling': 'linear', 'raster-fade-duration': 0 } }, 'zone-fill');
+    console.info('[rotta] griglia pronta', w + 'x' + h, 'cella ' + cella.toFixed(1) + ' m', 'canale Dino celle', celleCanale);
+    rottaCache = null; aggiorna();
+  } catch (e) { console.warn('[rotta] griglia non disponibile, uso i corridoi', e); }
+}
+
+function rottaAuto(lat, lng, tLat, tLng) {
+  const { w, h, x0, y0, cella, terra, zona, dist, canale, pericolo } = G;
+  const cellaDi = (la, lo) => [Math.floor(lng2px(lo) - x0), Math.floor(lat2px(la) - y0)];
+  const dentro = (x, y) => x >= 0 && y >= 0 && x < w && y < h;
+  const aggancia = ([x, y]) => { if (!dentro(x, y)) return null; if (!terra[y * w + x]) return [x, y];
+    for (let r = 1; r < 25; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (dentro(x + dx, y + dy) && !terra[(y + dy) * w + x + dx]) return [x + dx, y + dy]; return null; };
+  const S = aggancia(cellaDi(lat, lng)), T = aggancia(cellaDi(tLat, tLng)); if (!S || !T) return null;
+  const libero = ARRIVO_LIBERO_M / cella, fr = FASCIA_M / cella;
+  const canaleAperto = canale[S[1] * w + S[0]] || canale[T[1] * w + T[0]];
+  const costo = (x, y) => { const i = y * w + x; if (terra[i]) return Infinity;
+    const vT = (x - T[0]) ** 2 + (y - T[1]) ** 2 < libero * libero, vS = (x - S[0]) ** 2 + (y - S[1]) ** 2 < (libero / 2) ** 2;
+    if (canale[i] && !canaleAperto) return Infinity;
+    if (pericolo[i] && !vT) return Infinity;
+    if (vT) return 1;
+    let c = 1; if (canale[i]) c = 60; if (zona[i]) c = Math.max(c, 40); if (dist[i] < fr) c = Math.max(c, vS ? 3 : 8); return c; };
+  // finestra di ricerca: partenza e arrivo + 4 km
+  const M = Math.round(4000 / cella);
+  const mx = Math.max(0, Math.min(S[0], T[0]) - M), Mx = Math.min(w - 1, Math.max(S[0], T[0]) + M), my = Math.max(0, Math.min(S[1], T[1]) - M), My = Math.min(h - 1, Math.max(S[1], T[1]) + M);
+  const ww = Mx - mx + 1, NN = ww * (My - my + 1), id = (x, y) => (y - my) * ww + (x - mx);
+  const g = new Float32Array(NN).fill(Infinity), da = new Int32Array(NN).fill(-1), chiuso = new Uint8Array(NN);
+  const heap = [], push = (f, n) => { heap.push([f, n]); let i = heap.length - 1; while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+  const pop = () => { const t = heap[0], l = heap.pop(); if (heap.length) { heap[0] = l; let i = 0; for (;;) { const a = 2 * i + 1, b = a + 1; let m = i; if (a < heap.length && heap[a][0] < heap[m][0]) m = a; if (b < heap.length && heap[b][0] < heap[m][0]) m = b; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return t; };
+  const hz = (x, y) => { const dx = Math.abs(x - T[0]), dy = Math.abs(y - T[1]); return Math.max(dx, dy) + (Math.SQRT2 - 1) * Math.min(dx, dy); };
+  const s = id(S[0], S[1]), t = id(T[0], T[1]); g[s] = 0; push(hz(S[0], S[1]), s);
+  const VIC = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
+  while (heap.length) { const [, n] = pop(); if (chiuso[n]) continue; chiuso[n] = 1; if (n === t) break;
+    const x = n % ww + mx, y = Math.floor(n / ww) + my;
+    for (const [dx, dy, l] of VIC) { const nx = x + dx, ny = y + dy; if (nx < mx || ny < my || nx > Mx || ny > My) continue;
+      const c = costo(nx, ny); if (c === Infinity) continue; const m = id(nx, ny), ng = g[n] + l * c;
+      if (ng < g[m]) { g[m] = ng; da[m] = n; push(ng + hz(nx, ny), m); } } }
+  if (!chiuso[t]) return null;
+  const celle = []; for (let n = t; n >= 0; n = da[n]) celle.unshift([n % ww + mx, Math.floor(n / ww) + my]);
+  // Semplifica: tratti dritti finché la linea non passa da celle peggiori degli estremi
+  const visibile = (a, b) => { const lim = Math.max(costo(a[0], a[1]), costo(b[0], b[1])); const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) * 2);
+    for (let k = 1; k < n; k++) { const x = Math.round(a[0] + (b[0] - a[0]) * k / n), y = Math.round(a[1] + (b[1] - a[1]) * k / n); if (costo(x, y) > lim) return false; } return true; };
+  const scelti = [celle[0]]; let i = 0;
+  while (i < celle.length - 1) { let j = celle.length - 1; while (j > i + 1 && !visibile(celle[i], celle[j])) j--; scelti.push(celle[j]); i = j; }
+  const punti = scelti.map(([x, y]) => [px2lat(y0 + y + 0.5), px2lng(x0 + x + 0.5)]);
+  punti[0] = [lat, lng]; punti[punti.length - 1] = [tLat, tLng];
+  let tot = 0; for (let k = 1; k < punti.length; k++) tot += distanza(punti[k - 1][0], punti[k - 1][1], punti[k][0], punti[k][1]);
+  const d1 = distanza(lat, lng, punti[1][0], punti[1][1]);
+  const via = punti.length > 2 ? 'Virata tra ' + (d1 >= 1000 ? (d1 / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(d1 / 10) * 10 + ' m') + ` · ${punti.length - 2} ${punti.length > 3 ? 'virate' : 'virata'}` : null;
+  return { distanza: tot, prossimo: punti[1], punti, via, auto: true };
+}
+function entro200m(lat, lng) { if (!G) return false; const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); if (x < 0 || y < 0 || x >= G.w || y >= G.h) return false; const i = y * G.w + x; return !G.terra[i] && G.dist[i] * G.cella < FASCIA_M; }
+function rottaMigliore(lat, lng, tLat, tLng) {
+  if (G) {
+    const c = rottaCache;
+    if (c && c.meta === meta && distanza(c.lat, c.lng, lat, lng) < 25) return c.r;
+    const t0 = performance.now(); const r = rottaAuto(lat, lng, tLat, tLng);
+    if (r) { r.ms = Math.round(performance.now() - t0); rottaCache = { meta, lat, lng, r }; return r; }
+  }
+  return calcolaRotta(lat, lng, tLat, tLng);
+}
+
 // ===== Mappa =====
 const PROVA = new URLSearchParams(location.search).has('sim');
 let barca = null, cog = 0, ultimaPos = null, meta = null, mete = [], pericoli = [];
@@ -651,7 +796,7 @@ map.on('load', () => {
   map.addLayer({ id: 'rotta-bordo', type: 'line', source: 'rotta', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0A2430', 'line-width': 9 } });
   map.addLayer({ id: 'rotta', type: 'line', source: 'rotta', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'colore'], 'line-width': 5 } });
   disegnaBanchina();
-  caricaCMS();
+  caricaCMS().then(costruisciGriglia);
 });
 map.on('zoom', () => document.body.classList.toggle('lontano', map.getZoom() < 14));
 map.on('dragstart', () => { if (segui) seguiBarca(false); });
@@ -720,15 +865,16 @@ function inquadra() {
 function aggiorna() {
   const msg = document.getElementById('msg');
   if (barca && inZonaVietata(barca[0], barca[1])) { msg.className = 'rosso'; msg.textContent = '⚠ Sei dentro la fascia dei 200 m: rallenta e allontanati dalla costa'; if (navigator.vibrate) navigator.vibrate([300, 150, 300]); }
+  else if (barca && entro200m(barca[0], barca[1])) { msg.className = 'info'; msg.textContent = 'Entro 200 m dalla costa: procedi piano e allontanati'; }
   else msg.className = '';
   if (!barca || !meta) { map.getSource('rotta') && map.getSource('rotta').setData(vuoto()); return; }
-  const r = calcolaRotta(barca[0], barca[1], meta.lat, meta.lng);
+  const r = rottaMigliore(barca[0], barca[1], meta.lat, meta.lng);
   let vietata = false; for (let i = 1; i < r.punti.length && !vietata; i++) { const a = r.punti[i - 1], b = r.punti[i]; for (let k = 1; k < 20; k++) if (inZonaVietata(a[0] + (b[0] - a[0]) * k / 20, a[1] + (b[1] - a[1]) * k / 20) && i < r.punti.length - 1) { vietata = true; break; } }
   map.getSource('rotta').setData({ type: 'Feature', properties: { colore: vietata ? '#ef4444' : '#3CD6C6' }, geometry: { type: 'LineString', coordinates: r.punti.map(p => [p[1], p[0]]) } });
   const km = r.distanza >= 1000 ? (r.distanza / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(r.distanza) + ' m';
   document.getElementById('hud-dist').textContent = km;
   document.getElementById('hud-eta').textContent = '· ' + Math.max(1, Math.round(r.distanza / 1000 / 18 * 60)) + ' min'; // ~10 nodi
-  document.getElementById('hud-via').textContent = r.via ? 'Passa da: ' + r.via : 'Rotta diretta';
+  document.getElementById('hud-via').textContent = r.auto ? (r.via || 'Rotta diretta') : (r.via ? 'Passa da: ' + r.via : 'Rotta diretta') + (G ? '' : ' · mappa del mare in caricamento');
   const angolo = rilevamento(barca[0], barca[1], r.prossimo[0], r.prossimo[1]) - (rottaInAlto ? cog : 0);
   document.getElementById('freccia').style.transform = `rotate(${angolo}deg)`;
   if (r.distanza < 60) { msg.className = 'info'; msg.textContent = 'Sei arrivato: ' + (meta.titolo || ''); }
