@@ -81,7 +81,7 @@
 <body class="bg-slate-100 text-slate-800 font-sans pb-16">
 
     <!-- HEADER CON BANDIERE & NAVIGAZIONE -->
-    <header class="hero-dest text-white pt-6 pb-12 px-4 shadow-xl border-b-4 border-cyan-500 relative">
+    <header id="hero-dest" class="hero-dest text-white pt-6 pb-12 px-4 shadow-xl border-b-4 border-cyan-500 relative">
         <div class="max-w-md md:max-w-5xl mx-auto flex justify-between items-center mb-6 relative z-30">
             <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1.5 bg-slate-800/80 px-3 py-3 rounded-xl border border-slate-700 shadow min-h-[44px]">
                 <i class="fa-solid fa-arrow-left"></i> Home
@@ -220,6 +220,16 @@
         <!-- SCHEDE DINAMICHE DAL CMS -->
         <div id="destinazioni-extra-cms" class="space-y-6 md:space-y-0 md:grid md:grid-cols-2 md:gap-6 md:items-start"></div>
 
+        <!-- CHIUSURA: dalla guida alla prenotazione -->
+        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-cyan-900 rounded-2xl p-6 text-white text-center space-y-3 shadow-lg md:max-w-2xl md:mx-auto">
+            <h2 class="text-xl font-black" data-i18n="closing_title">Hai scelto dove andare?</h2>
+            <p class="text-[15px] text-slate-300" data-i18n="closing_desc">Le barche sono senza patente e partono da Praia a Mare.</p>
+            <div class="flex flex-col sm:flex-row gap-2 justify-center pt-1">
+                <a href="catalogo.html" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-700 hover:to-emerald-700 text-white font-black px-6 min-h-[52px] rounded-xl"><i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_fleet">Scopri flotta e prezzi</span></a>
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 font-bold px-6 min-h-[52px] rounded-xl"><i class="fa-brands fa-whatsapp text-emerald-400 text-lg" aria-hidden="true"></i> WhatsApp</a>
+            </div>
+        </div>
+
     </main>
 
     <footer class="mt-8 text-center pb-8 border-t border-slate-200 pt-6 bg-white">
@@ -265,6 +275,29 @@
             }
         }
 
+        function espandiDesc(id, btn) {
+            const p = document.getElementById('desc-' + id);
+            const aperto = p.classList.toggle('line-clamp-4') === false;
+            btn.setAttribute('aria-expanded', aperto);
+            const t = translations[localStorage.getItem('nauticovi_lang') || 'it'] || translations.it;
+            btn.textContent = aperto ? t.read_less : t.read_more;
+        }
+
+        // Scorrimento col dito sulle foto (oltre alle frecce)
+        function attivaSwipe() {
+            document.querySelectorAll('[data-swipe]').forEach(box => {
+                let x0 = null;
+                box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+                box.addEventListener('touchend', e => {
+                    if (x0 === null) return;
+                    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+                    const id = box.dataset.swipe;
+                    if ((slideCount[id] || 1) < 2 || Math.abs(dx) < 40) return;
+                    dx < 0 ? nextImage(id) : prevImage(id);
+                });
+            });
+        }
+
         function nextImage(dest) { showSlide(dest, currentSlide[dest] + 1); }
         function prevImage(dest) { showSlide(dest, currentSlide[dest] - 1); }
 
@@ -297,7 +330,7 @@
 
                     container.innerHTML += `
                         <article class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden space-y-3">
-                            <div class="relative aspect-[4/3] group">
+                            <div class="relative aspect-[4/3] group" data-swipe="${keyId}">
                                 <div class="absolute inset-0 ft-box">
                                     ${foto.map((u, i) => `<img id="img-${keyId}-${i}" src="${esc(u)}" alt="${esc(item.titolo)}" class="ft transition-opacity duration-500 ${i === 0 ? 'block' : 'hidden'}">`).join('')}
                                 </div>
@@ -312,15 +345,29 @@
                                     ${foto.map((u, i) => `<span id="dot-${keyId}-${i}" class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
                                 </div>` : ''}
                             </div>
-                            <div class="p-4 space-y-3 text-[15px] leading-relaxed text-slate-600">
-                                <p class="whitespace-pre-line">${item.descrizione || ''}</p>
-                                <a href="catalogo.html" class="mt-2 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 min-h-[48px] rounded-xl shadow transition text-center flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-ship text-cyan-400"></i> <span data-i18n="btn_book_generic">Noleggia una barca per questa meta</span>
-                                </a>
+                            <div class="p-4 space-y-3 text-[16px] leading-relaxed text-slate-700">
+                                <p id="desc-${keyId}" class="whitespace-pre-line line-clamp-4">${item.descrizione || ''}</p>
+                                <button type="button" onclick="espandiDesc('${keyId}', this)" aria-expanded="false" class="text-cyan-800 font-bold min-h-[44px] -mt-1" data-i18n="read_more">Leggi tutto</button>
+                                <div class="flex gap-2">
+                                    <a href="catalogo.html" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[52px] rounded-xl shadow transition text-center flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-ship text-cyan-400" aria-hidden="true"></i> <span data-i18n="btn_book_generic">Vedi barche e prezzi</span>
+                                    </a>
+                                    <a href="https://wa.me/393484364498?text=${encodeURIComponent('Ciao! Vorrei una barca per andare a ' + (item.titolo || '') + '.\nData: \nPersone: ')}" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp per questa meta" class="w-[52px] min-h-[52px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
+                                        <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
+                                    </a>
+                                </div>
                             </div>
                         </article>`;
                 });
                 setLanguage(localStorage.getItem('nauticovi_lang') || 'it');
+                const primaFoto = data.find(d => d.immagine_url)?.immagine_url;
+                const hero = document.getElementById('hero-dest');
+                if (primaFoto && hero) hero.style.backgroundImage = `linear-gradient(to bottom, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.92)), url('${primaFoto.replace(/'/g, '%27')}')`;
+                data.forEach((item, idx) => {
+                    const p = document.getElementById(`desc-cms-${idx}`);
+                    if (p && p.scrollHeight <= p.clientHeight + 2) p.nextElementSibling?.classList.add('hidden');
+                });
+                attivaSwipe();
             } catch(e) {
                 console.error("Errore fetch destinazioni CMS:", e);
             }
@@ -328,34 +375,49 @@
 
         const translations = {
             it: {
-                tagline: "GUIDA AL MARE • PRAIA A MARE & DINTORNI",
+                tagline: "Guida al mare di Praia a Mare e dintorni",
                 main_title: "Scopri le meraviglie della costa",
                 main_desc: "Cosa vedere, dove fare snorkeling e la storia dei posti più belli della Riviera dei Cedri e della Costa Lucana.",
                 dino_card_title: "Isola di Dino e le sue grotte",
                 btn_book_spot: "Noleggia una barca per l'Isola di Dino",
                 arcomagno_card_title: "Arco Magno & Grotta del Saraceno",
                 btn_book_spot_arco: "Noleggia una barca per l'Arco Magno",
-                btn_book_generic: "Noleggia una barca per questa meta"
+                btn_book_generic: "Vedi barche e prezzi",
+                read_more: "Leggi tutto",
+                read_less: "Mostra meno",
+                closing_title: "Hai scelto dove andare?",
+                closing_desc: "Le barche sono senza patente e partono da Praia a Mare.",
+                btn_fleet: "Scopri flotta e prezzi"
             },
             en: {
-                tagline: "SEA GUIDE • PRAIA A MARE & SURROUNDINGS",
+                tagline: "Sea guide to Praia a Mare and around",
                 main_title: "Discover the Wonders of the Coast",
                 main_desc: "What to see, where to snorkel and the history of the most beautiful spots along the coast.",
                 dino_card_title: "Dino Island & Its Caves",
                 btn_book_spot: "Rent Boat for Dino Island",
                 arcomagno_card_title: "Arco Magno & Saracen Cave",
                 btn_book_spot_arco: "Rent Boat for Arco Magno",
-                btn_book_generic: "Rent a Boat for This Spot"
+                btn_book_generic: "See boats and prices",
+                read_more: "Read more",
+                read_less: "Show less",
+                closing_title: "Picked your spot?",
+                closing_desc: "Our boats need no licence and leave from Praia a Mare.",
+                btn_fleet: "See boats and prices"
             },
             es: {
-                tagline: "GUÍA DEL MAR • PRAIA A MARE Y ALREDEDORES",
+                tagline: "Guía del mar de Praia a Mare y alrededores",
                 main_title: "Descubre las maravillas de la costa",
                 main_desc: "Qué ver, dónde hacer snorkel y la historia de las mejores calas de la costa.",
                 dino_card_title: "Isla de Dino y sus cuevas",
                 btn_book_spot: "Alquilar barco para la Isla de Dino",
                 arcomagno_card_title: "Arco Magno y Cueva del Saraceno",
                 btn_book_spot_arco: "Alquilar barco para el Arco Magno",
-                btn_book_generic: "Alquilar barco para este lugar"
+                btn_book_generic: "Ver barcos y precios",
+                read_more: "Leer más",
+                read_less: "Mostrar menos",
+                closing_title: "¿Ya sabes adónde ir?",
+                closing_desc: "Los barcos no necesitan licencia y salen de Praia a Mare.",
+                btn_fleet: "Ver barcos y precios"
             }
         };
 
