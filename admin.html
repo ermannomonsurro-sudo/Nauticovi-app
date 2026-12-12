@@ -286,9 +286,9 @@
                                 <i class="fa-solid fa-users text-cyan-600"></i> Noleggi e check-in
                             </h2>
                             <div class="flex gap-2 w-full sm:w-auto">
-                                <select id="filtroNoleggi" aria-label="Filtra i noleggi" onchange="renderNoleggi()" class="flex-1 sm:flex-none p-2 border rounded-lg bg-white font-bold text-xs text-slate-700 outline-none">
+                                <select id="filtroNoleggi" aria-label="Filtra i noleggi" onchange="try { localStorage.setItem('nauticovi_filtro_noleggi', this.value) } catch (e) {} renderNoleggi()" class="flex-1 sm:flex-none p-2 border rounded-lg bg-white font-bold text-xs text-slate-700 outline-none">
+                                    <option value="prossimi" selected>Da oggi in poi</option>
                                     <option value="tutti">Tutti</option>
-                                    <option value="prossimi">Da oggi in poi</option>
                                     <option value="oggi">Oggi</option>
                                     <option value="mese">Mese corrente</option>
                                     <option value="annullati">Disdetti</option>
@@ -929,6 +929,8 @@
         window.addEventListener('online', () => { aggiornaAvvisoRete(); toast('Rete tornata', 'ok', { durata: 2500 }); if (typeof aggiornaDati === 'function') aggiornaDati(false); });
         window.addEventListener('offline', aggiornaAvvisoRete);
         aggiornaAvvisoRete();
+        // Il filtro dei noleggi ricorda l'ultima scelta (predefinito: da oggi in poi)
+        try { const fN = localStorage.getItem('nauticovi_filtro_noleggi'); if (fN && E('filtroNoleggi') && [...E('filtroNoleggi').options].some(o => o.value === fN)) E('filtroNoleggi').value = fN; } catch (e) {}
         registraInit(() => {
             applicaContrasto();
             document.addEventListener('visibilitychange', () => { if (!document.hidden) aggiornaDati(false); });
@@ -3189,7 +3191,7 @@
                 <div class="flex justify-between items-start gap-2">
                     <div><h3 class="font-extrabold text-base text-slate-900">${esc(n.nome_cliente)}</h3>
                     <span class="inline-block mt-0.5 text-xs font-bold px-2 py-0.5 rounded-full" style="background:${c.light};color:${c.text}">${esc(nomeBarcaDi(n))}</span></div>
-                    <button type="button" onclick="chiudiDettaglio()" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark"></i></button>
+                    <button type="button" onclick="chiudiDettaglio()" aria-label="Chiudi" class="text-slate-600 hover:text-slate-900 min-w-[44px] min-h-[44px]"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div>
                     ${riga('Data', esc(formattaDataIT(n.data_noleggio)))}
@@ -3201,9 +3203,9 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 font-bold text-xs">
                     <a href="tel:${esc(tel)}" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-center"><i class="fa-solid fa-phone"></i> Chiama</a>
-                    <a href="https://wa.me/${telWa}?text=${encodeURIComponent(messaggioPrenotazione(n))}" target="_blank" class="p-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-center"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    <a href="https://wa.me/${telWa}?text=${encodeURIComponent(n.data_noleggio === dataLocaleISO() ? messaggioGiornoNoleggio(n) : messaggioPrenotazione(n))}" target="_blank" class="p-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-center"><i class="fa-brands fa-whatsapp"></i> ${n.data_noleggio === dataLocaleISO() ? 'Link di oggi' : 'Invia link'}</a>
                     <button type="button" onclick="chiudiDettaglio(); modificaNoleggio('${esc(n.id)}')" class="p-2.5 bg-white border border-cyan-300 text-cyan-700 hover:bg-cyan-50 rounded-xl"><i class="fa-solid fa-pen"></i> Modifica</button>
-                    <button type="button" onclick="chiudiDettaglio(); apriAnnulla('${esc(n.id)}')" class="p-2.5 bg-white border border-amber-300 text-amber-700 hover:bg-amber-50 rounded-xl"><i class="fa-solid fa-ban"></i> Annulla</button>
+                    <button type="button" onclick="chiudiDettaglio(); apriAnnulla('${esc(n.id)}')" class="p-2.5 bg-white border border-amber-300 text-amber-700 hover:bg-amber-50 rounded-xl"><i class="fa-solid fa-ban"></i> Disdici noleggio</button>
                     ${(typeof bottoniDettaglioPagamento === 'function') ? bottoniDettaglioPagamento(n) : ''}
                     <button type="button" onclick="chiudiDettaglio(); apriCheckinNoleggio('${esc(n.id)}')" class="col-span-2 p-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl"><i class="fa-solid fa-id-card"></i> Dati check-in</button>
                 </div>`;

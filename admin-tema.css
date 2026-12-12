@@ -125,7 +125,7 @@ body { background: #EAF0F1; }
   #noleggiLista { grid-template-columns: minmax(0, 1fr) !important; }
 }
 /* 8. Barra in basso: etichette a 13 px e spazio in fondo anche sugli iPhone con la barra di sistema */
-#tabs-mobile .text-xs { font-size: 13px; }
+/* (le 6 etichette restano a 12 px: a 13 px "Contenuti" esce dallo schermo a 375 px) */
 @media (max-width: 767px) { #admin-contenuto { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px)); } }
 /* 9. Avviso di rete assente */
 #avviso-offline { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: #9A3412; color: #fff; font-weight: 700; font-size: 15px; text-align: center; padding: .6rem 1rem calc(.6rem); padding-top: calc(.6rem + env(safe-area-inset-top, 0px)); }
