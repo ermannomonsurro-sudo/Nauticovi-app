@@ -105,3 +105,27 @@ body { background: #EAF0F1; }
 #admin-panel .bg-emerald-500, #admin-panel .bg-emerald-600, .fixed .bg-emerald-500, .fixed .bg-emerald-600 { background-color: #047857; }
 /* Barra in basso: 6 voci su telefono, etichette compatte */
 #tabs-mobile .text-xs { font-size: 12px; line-height: 1rem; }
+
+/* ===== Analisi funzionale 12/12: correzioni ===== */
+/* 1. Su telefono e tablet ogni comando è alto almeno 44 px (si tocca col pollice anche in banchina) */
+@media (pointer: coarse), (max-width: 1023px) {
+  :is(#admin-panel, #pane-uscite, #rientro-modal, #checkin-modal, #annulla-modal, #dialogo-modal) :is(button, summary, select, input:not([type=checkbox]):not([type=radio]):not([type=hidden])) { min-height: 44px; }
+  :is(#admin-panel, #pane-uscite) button { min-width: 44px; }
+  :is(#admin-panel, #pane-uscite) a[class*="rounded"] { min-height: 44px; }
+  #admin-panel summary { display: flex; align-items: center; }
+  #annulla-modal label:has(input[type=checkbox]) { min-height: 44px; }
+  #annulla-modal input[type=checkbox] { width: 1.25rem; height: 1.25rem; }
+}
+/* 3. Computer: modulo "Nuovo noleggio" largo abbastanza per data e tipo di uscita */
+@media (min-width: 1024px) {
+  #pane-noleggi > .grid { grid-template-columns: minmax(380px, 420px) minmax(0, 1fr); }
+  #pane-noleggi > .grid > :not(#box-form-noleggio) { grid-column: 2; }
+}
+@media (min-width: 1024px) and (max-width: 1535px) {
+  #noleggiLista { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* 8. Barra in basso: etichette a 13 px e spazio in fondo anche sugli iPhone con la barra di sistema */
+#tabs-mobile .text-xs { font-size: 13px; }
+@media (max-width: 767px) { #admin-contenuto { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px)); } }
+/* 9. Avviso di rete assente */
+#avviso-offline { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: #9A3412; color: #fff; font-weight: 700; font-size: 15px; text-align: center; padding: .6rem 1rem calc(.6rem); padding-top: calc(.6rem + env(safe-area-inset-top, 0px)); }

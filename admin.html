@@ -283,7 +283,7 @@
                     <div class="lg:col-span-2 space-y-3">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                             <h2 class="text-md font-bold text-slate-800 flex items-center gap-2">
-                                <i class="fa-solid fa-users text-cyan-600"></i> Noleggi & Web Check-in
+                                <i class="fa-solid fa-users text-cyan-600"></i> Noleggi e check-in
                             </h2>
                             <div class="flex gap-2 w-full sm:w-auto">
                                 <select id="filtroNoleggi" aria-label="Filtra i noleggi" onchange="renderNoleggi()" class="flex-1 sm:flex-none p-2 border rounded-lg bg-white font-bold text-xs text-slate-700 outline-none">
@@ -291,7 +291,7 @@
                                     <option value="prossimi">Da oggi in poi</option>
                                     <option value="oggi">Oggi</option>
                                     <option value="mese">Mese corrente</option>
-                                    <option value="annullati">Annullati</option>
+                                    <option value="annullati">Disdetti</option>
                                     <option value="checkin_mancante">Check-in mancanti</option>
                                     <option value="caparra_da_ricevere">Caparre da ricevere</option>
                                     <option value="saldo_da_incassare">Saldi da incassare</option>
@@ -392,7 +392,7 @@
                             <div class="flex items-center gap-2 text-xs">
                                 <label class="font-bold text-slate-600 uppercase">Anno</label>
                                 <select id="flottaAnno" onchange="renderFlotta()" class="p-2 border rounded-lg bg-white font-bold text-xs text-slate-700 outline-none"></select>
-                                <button type="button" onclick="ricaricaFlotta()" class="text-xs font-bold text-cyan-600 hover:underline"><i class="fa-solid fa-arrows-rotate"></i> Aggiorna</button>
+                                <button type="button" onclick="ricaricaFlotta()" class="text-xs font-bold text-cyan-800 hover:underline px-2"><i class="fa-solid fa-arrows-rotate"></i> Aggiorna</button>
                             </div>
                         </div>
                         <div id="flottaLista" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -651,7 +651,7 @@
     <!-- MODALE ANNULLAMENTO NOLEGGIO -->
     <div id="annulla-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[90] items-center justify-center p-4">
         <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 shadow-2xl text-xs">
-            <h3 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-ban text-red-500"></i> Annulla noleggio</h3>
+            <h3 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-ban text-red-500"></i> Disdici noleggio</h3>
             <p id="annulla-info" class="text-slate-600 font-semibold"></p>
             <input type="hidden" id="annulla_id" value="">
             <div>
@@ -670,10 +670,10 @@
             <label class="flex items-center gap-2 font-bold text-slate-700">
                 <input type="checkbox" id="annulla_rimborso" class="w-4 h-4"> Caparra rimborsata al cliente
             </label>
-            <p class="text-xs text-slate-500">Lo slot torna libero. Per spostare la data usa "Modifica" invece di annullare.</p>
+            <p class="text-xs text-slate-500">Lo slot torna libero. Per spostare la data usa "Modifica" invece di disdire.</p>
             <div class="grid grid-cols-2 gap-2 font-bold">
                 <button type="button" onclick="chiudiAnnulla()" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Indietro</button>
-                <button type="button" id="btn-conferma-annulla" onclick="confermaAnnulla()" class="p-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl shadow">Conferma annullamento</button>
+                <button type="button" id="btn-conferma-annulla" onclick="confermaAnnulla()" class="p-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl shadow">Conferma disdetta</button>
             </div>
         </div>
     </div>
@@ -852,19 +852,24 @@
             el.style.borderLeft = '5px solid ' + (colori[tipo] || colori.ok);
             const testo = document.createElement('span');
             testo.className = 'flex-1 leading-snug whitespace-pre-line';
+            // Errori: dico sempre cosa fare (senza rete lo dico chiaramente)
+            if (tipo === 'err') {
+                if (!navigator.onLine) msg += '\nSei senza rete: la modifica non è stata salvata. Riprova quando torna il segnale.';
+                else if (!/riprova|ricarica/i.test(msg)) msg += '\nRiprova; se l’errore resta, ricarica la pagina.';
+            }
             testo.textContent = msg;
             el.appendChild(testo);
             const chiudi = () => { if (el.parentNode) el.parentNode.removeChild(el); };
             if (opz.azione) {
                 const b = document.createElement('button');
                 b.type = 'button';
-                b.className = 'font-extrabold text-cyan-300 hover:text-white uppercase text-xs whitespace-nowrap px-2 py-1';
+                b.className = 'font-extrabold text-cyan-300 hover:text-white uppercase text-xs whitespace-nowrap px-3 min-h-[44px]';
                 b.textContent = opz.azione.label;
                 b.onclick = () => { chiudi(); try { opz.azione.fn(); } catch (e) { console.error(e); } };
                 el.appendChild(b);
             }
             const x = document.createElement('button');
-            x.type = 'button'; x.className = 'text-slate-400 hover:text-white px-1'; x.innerHTML = '<i class="fa-solid fa-xmark"></i>'; x.onclick = chiudi;
+            x.type = 'button'; x.setAttribute('aria-label', 'Chiudi'); x.className = 'text-slate-300 hover:text-white min-w-[44px] min-h-[44px]'; x.innerHTML = '<i class="fa-solid fa-xmark"></i>'; x.onclick = chiudi;
             el.appendChild(x);
             box.appendChild(el);
             setTimeout(chiudi, opz.durata || (tipo === 'err' ? 9000 : (opz.azione ? 8000 : 4000)));
@@ -912,8 +917,18 @@
                 lavori.push(ricaricaFlotta());
                 await Promise.all(lavori);
                 if (manuale) toast('Dati aggiornati', 'info', { durata: 1800 });
-            } catch (e) { console.error('Aggiornamento non riuscito:', e); if (manuale) toast('Aggiornamento non riuscito', 'err'); }
+            } catch (e) { console.error('Aggiornamento non riuscito:', e); if (manuale) toast('Dati non aggiornati: il server non ha risposto.', 'err'); }
         }
+        // Avviso fisso quando manca la rete: in banchina il segnale va e viene
+        function aggiornaAvvisoRete() {
+            let b = E('avviso-offline');
+            if (navigator.onLine) { if (b) b.remove(); return; }
+            if (!b) { b = document.createElement('div'); b.id = 'avviso-offline'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+            b.textContent = 'Sei senza rete: le modifiche non vengono salvate finché non torna il segnale.';
+        }
+        window.addEventListener('online', () => { aggiornaAvvisoRete(); toast('Rete tornata', 'ok', { durata: 2500 }); if (typeof aggiornaDati === 'function') aggiornaDati(false); });
+        window.addEventListener('offline', aggiornaAvvisoRete);
+        aggiornaAvvisoRete();
         registraInit(() => {
             applicaContrasto();
             document.addEventListener('visibilitychange', () => { if (!document.hidden) aggiornaDati(false); });
@@ -1424,11 +1439,11 @@
                 caparra_rimborsata: E('annulla_rimborso').checked
             }).eq('id', id);
             btn.disabled = false;
-            if (error) { toast('Errore annullamento: ' + error.message, 'err'); return; }
+            if (error) { toast('Disdetta non salvata: ' + error.message + '. Controlla la connessione e riprova.', 'err'); return; }
             if (val('noleggio_edit_id') === String(id)) resetFormNoleggio();
             chiudiAnnulla();
             await caricaNoleggi();
-            toast('Noleggio annullato', 'warn', { azione: { label: 'Annulla', fn: () => riattivaNoleggio(id) } });
+            toast('Noleggio disdetto', 'warn', { azione: { label: 'Ripristina', fn: () => riattivaNoleggio(id) } });
         }
 
         async function riattivaNoleggio(id) {
@@ -1457,8 +1472,8 @@
             if (n.caparra_ricevuta_il) perdi.push(`• la registrazione della caparra ricevuta (${euroTesto(n.caparra)})`);
             if (n.saldo_incassato_il) perdi.push(`• l'incasso del saldo (${euroTesto(n.saldo_incassato)}) e il carburante registrato`);
             if (n.stato_fattura === 'emessa') perdi.push('• la bozza su Fatture in Cloud NON viene toccata: va eliminata a mano dal portale');
-            perdi.push('• i link del cliente (check-in e Guest Portal) smetteranno di funzionare');
-            const testo = `${n.nome_cliente} · ${formattaDataIT(n.data_noleggio)}\n\nCosa succede:\n${perdi.join('\n')}\n\nPer qualche secondo potrai ripristinarlo con "Annulla". Se vuoi solo liberare lo slot e tenerne traccia usa "Annulla noleggio".`;
+            perdi.push('• i link del cliente (check-in e portale di bordo) smetteranno di funzionare');
+            const testo = `${n.nome_cliente} · ${formattaDataIT(n.data_noleggio)}\n\nCosa succede:\n${perdi.join('\n')}\n\nPer qualche secondo potrai ripristinarlo con "Annulla". Se vuoi solo liberare lo slot e tenerne traccia usa "Disdici noleggio".`;
             const ok = await chiedi({ titolo: 'Eliminare il noleggio?', testo, ok: 'Elimina', pericolo: true });
             if (!ok) return;
 
@@ -1588,16 +1603,16 @@
             const rientro = n.ora_rientro ? `\nRientro in banchina entro le ${String(n.ora_rientro).slice(0, 5)}.` : '';
             return `Ciao ${n.nome_cliente}! Confermiamo il noleggio della barca ${n.barca} del ${formattaDataIT(n.data_noleggio)}. Importo: €${n.importo} (Caparra 50%: €${n.caparra}).${rientro}
 
-⚡ *Velocizza il tuo imbarco!* Compila il Web Check-in qui: ${linkCheckin(n)}
+⚡ *Velocizza il tuo imbarco!* Compila il check-in online qui: ${linkCheckin(n)}
 
-🧭 *Il tuo Guest Portal con navigatore GPS* (si attiva il giorno del noleggio): ${linkGuest(n)}`;
+🧭 *Il tuo portale di bordo con navigatore GPS* (si attiva il giorno del noleggio): ${linkGuest(n)}`;
         }
 
         // 2° messaggio (giorno del noleggio): solo il link al Guest Portal
         function messaggioGiornoNoleggio(n) {
             const primo = String(n.nome_cliente || '').trim().split(' ')[0];
             const rientro = n.ora_rientro ? `\n\n⏰ Rientro in banchina entro le ${String(n.ora_rientro).slice(0, 5)}.` : '';
-            return `Buongiorno ${primo}! Oggi si salpa ⚓ Ecco il tuo Guest Portal con navigatore GPS, meteo e audioguide: ${linkGuest(n)}${rientro}
+            return `Buongiorno ${primo}! Oggi si salpa ⚓ Ecco il tuo portale di bordo con navigatore GPS, meteo e audioguide: ${linkGuest(n)}${rientro}
 
 💡 Aprilo ora e aggiungilo alla schermata Home del telefono: lo ritroverai subito anche in mare.`;
         }
@@ -1614,7 +1629,7 @@
                     setTimeout(() => { btn.innerHTML = html; }, 1500);
                 }
             } catch (e) {
-                window.prompt('Copia il link del Guest Portal:', link);
+                window.prompt('Copia il link del portale di bordo:', link);
             }
         }
 
@@ -1642,29 +1657,31 @@
                     g: () => btnG('bg-emerald-600 hover:bg-emerald-700 text-white', `confermaCaparra('${id}')`, 'fa-hand-holding-dollar', 'Caparra ricevuta'),
                     p: () => btnN('bg-emerald-600 hover:bg-emerald-700 text-white', `confermaCaparra('${id}')`, 'fa-hand-holding-dollar', 'Caparra ricevuta') },
                 invia: { ok: true,
-                    g: () => linkG('bg-emerald-500 hover:bg-emerald-600 text-white', href1, 'fa-brands fa-whatsapp', 'Invia Link'),
-                    p: () => linkP('bg-emerald-500 hover:bg-emerald-600 text-white', href1, 'fa-brands fa-whatsapp', 'Invia Link', 'Primo messaggio: conferma, Web Check-in e Guest Portal') },
+                    g: () => linkG('bg-emerald-500 hover:bg-emerald-600 text-white', href1, 'fa-brands fa-whatsapp', 'Invia link'),
+                    p: () => linkP('bg-emerald-500 hover:bg-emerald-600 text-white', href1, 'fa-brands fa-whatsapp', 'Invia link', 'Primo messaggio: conferma, check-in online e portale di bordo') },
                 oggi: { ok: n.data_noleggio === oggi,
                     g: () => linkG('bg-cyan-600 hover:bg-cyan-700 text-white', href2, 'fa-solid fa-sun', 'Link di oggi'),
-                    p: () => linkP('bg-cyan-600 hover:bg-cyan-700 text-white', href2, 'fa-solid fa-sun', 'Link di oggi', 'Secondo messaggio: link al Guest Portal per oggi') },
+                    p: () => linkP('bg-cyan-600 hover:bg-cyan-700 text-white', href2, 'fa-solid fa-sun', 'Link di oggi', 'Secondo messaggio: link al portale di bordo per oggi') },
                 copia: { ok: true, g: () => '',
-                    p: () => btnN('bg-slate-200 hover:bg-slate-300 text-slate-700', `copiaLinkGuest('${id}', this)`, 'fa-link', 'Copia link', 'Copia il link personale del Guest Portal') },
+                    p: () => btnN('bg-slate-200 hover:bg-slate-300 text-slate-700', `copiaLinkGuest('${id}', this)`, 'fa-link', 'Copia link', 'Copia il link personale del portale di bordo') },
                 rientro: { ok: true,
                     g: () => btnG('bg-slate-800 hover:bg-slate-900 text-white', `apriRientro('${id}')`, 'fa-anchor', saldato ? 'Rientro / incasso' : 'Rientro e saldo'),
                     p: () => btnN('bg-slate-800 hover:bg-slate-900 text-white', `apriRientro('${id}')`, 'fa-anchor', saldato ? 'Rientro / incasso' : 'Rientro e saldo') },
-                checkin: { ok: true, g: () => '',
+                checkin: { ok: true,
+                    g: () => btnG('bg-white border-2 border-amber-400 text-amber-900 hover:bg-amber-50', `apriCheckinNoleggio('${id}')`, 'fa-id-card', 'Check-in mancante'),
                     p: () => btnN('bg-white border border-slate-300 text-slate-700 hover:bg-slate-50', `apriCheckinNoleggio('${id}')`, 'fa-id-card', 'Dati check-in') },
                 fic: { ok: !isCollab(),
-                    g: () => btnG(emessa ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-onda hover:bg-onda-300 text-slate-900', `generaFatturaInCloud('${id}', this)`, emessa ? 'fa-rotate' : 'fa-file-invoice-dollar', emessa ? 'Rigenera bozza fattura' : 'Crea bozza fattura'),
+                    g: () => btnG(emessa ? 'bg-white border border-slate-300 text-slate-800 hover:bg-slate-50' : 'bg-onda hover:bg-onda-300 text-slate-900', `generaFatturaInCloud('${id}', this)`, emessa ? 'fa-rotate' : 'fa-file-invoice-dollar', emessa ? 'Rigenera bozza fattura' : 'Crea bozza fattura'),
                     p: () => emessa
-                        ? btnN('bg-amber-500 hover:bg-amber-600 text-white', `generaFatturaInCloud('${id}', this)`, 'fa-rotate', 'Rigenera bozza fattura', "Esiste già una bozza: rigenera solo se l'hai eliminata dal portale")
+                        ? btnN('bg-white border border-slate-300 text-slate-800 hover:bg-slate-50', `generaFatturaInCloud('${id}', this)`, 'fa-rotate', 'Rigenera bozza (ne esiste già una)', "Esiste già una bozza: rigenera solo se l'hai eliminata da Fatture in Cloud")
                         : btnN('bg-onda hover:bg-onda-300 text-slate-900', `generaFatturaInCloud('${id}', this)`, 'fa-file-invoice-dollar', 'Crea bozza fattura') },
-                annulla: { ok: true, g: () => '', p: () => btnN('bg-white border border-amber-300 text-amber-700 hover:bg-amber-50', `apriAnnulla('${id}')`, 'fa-ban', 'Annulla noleggio') },
-                elimina: { ok: !isCollab(), g: () => '', p: () => btnN('bg-white border border-red-200 text-red-500 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina') }
+                annulla: { ok: true, g: () => '', p: () => btnN('bg-white border border-amber-300 text-amber-700 hover:bg-amber-50', `apriAnnulla('${id}')`, 'fa-ban', 'Disdici noleggio') },
+                elimina: { ok: !isCollab(), g: () => '', p: () => btnN('bg-white border border-red-300 text-red-700 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina') }
             };
             let primarie;
-            if (n.data_noleggio > oggi) primarie = A.caparra.ok ? ['caparra'] : ['invia'];
-            else if (n.data_noleggio === oggi) primarie = !saldato ? ['oggi', 'rientro'] : (!emessa ? ['fic'] : []);
+            const senzaCheckin = n.stato_checkin !== 'completato';
+            if (n.data_noleggio > oggi) primarie = A.caparra.ok ? ['invia', 'caparra'] : ['invia'];
+            else if (n.data_noleggio === oggi) primarie = !saldato ? (senzaCheckin ? ['checkin', 'oggi', 'rientro'] : ['oggi', 'rientro']) : (!emessa ? ['fic'] : []);
             else primarie = !saldato ? ['rientro'] : (!emessa ? ['fic'] : []);
             const ordineMenu = ['invia', 'oggi', 'copia', 'checkin', 'caparra', 'rientro', 'fic', 'annulla', 'elimina'];
             return {
@@ -1681,7 +1698,7 @@
 
             const badge = (cls, t) => `<span class="${cls} text-xs font-bold px-2 py-0.5 rounded-full uppercase whitespace-nowrap">${t}</span>`;
             const badges = [];
-            if (ann) badges.push(badge('bg-red-100 text-red-800', 'Annullato'));
+            if (ann) badges.push(badge('bg-red-100 text-red-800', 'Disdetto'));
             if (!n.tipo_uscita && !ann) badges.push(badge('bg-slate-200 text-slate-600', 'Senza slot (test)'));
             if (!ann) badges.push(n.stato_checkin === 'completato' ? badge('bg-emerald-100 text-emerald-800', '✓ Check-in') : badge('bg-amber-100 text-amber-800', '⌛ Check-in'));
             if (!ann && typeof statoPagamento === 'function') { const sp = statoPagamento(n); badges.push(badge(sp.cls, sp.label)); }
@@ -1691,11 +1708,11 @@
             let azioni;
             if (ann) {
                 azioni = `<div class="flex gap-2 mt-3">${btnG('bg-slate-700 hover:bg-slate-800 text-white', `riattivaNoleggio('${id}')`, 'fa-rotate-left', 'Riattiva noleggio')}</div>
-                          <details class="mt-2 ${isCollab() ? 'hidden' : ''}"><summary class="text-xs font-bold text-slate-500 cursor-pointer py-1.5">Altre azioni ▾</summary><div class="flex flex-wrap gap-1.5 pt-2">${btnN('bg-white border border-red-200 text-red-500 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina')}</div></details>`;
+                          <details class="mt-2 ${isCollab() ? 'hidden' : ''}"><summary class="text-xs font-bold text-slate-500 cursor-pointer py-1.5">Altre azioni ▾</summary><div class="flex flex-wrap gap-1.5 pt-2">${btnN('bg-white border border-red-300 text-red-700 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina')}</div></details>`;
             } else {
                 const a = azioniNoleggio(n, oggi);
                 const completo = `<div class="flex-1 min-h-[48px] rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-circle-check"></i> Tutto completo</div>`;
-                azioni = `<div class="flex gap-2 mt-3">${a.primarie || completo}<button type="button" onclick="modificaNoleggio('${id}')" aria-label="Modifica" title="Modifica" class="w-12 min-h-[48px] rounded-xl bg-white border border-cyan-200 text-cyan-700 hover:bg-cyan-50 flex-shrink-0"><i class="fa-solid fa-pen"></i></button></div>
+                azioni = `<div class="flex flex-wrap gap-2 mt-3">${a.primarie || completo}<button type="button" onclick="modificaNoleggio('${id}')" aria-label="Modifica" title="Modifica" class="w-12 min-h-[48px] rounded-xl bg-white border border-cyan-200 text-cyan-700 hover:bg-cyan-50 flex-shrink-0"><i class="fa-solid fa-pen"></i></button></div>
                           <details class="mt-2"><summary class="text-xs font-bold text-slate-500 cursor-pointer py-1.5">Altre azioni ▾</summary><div class="flex flex-wrap gap-1.5 pt-2">${a.menu}</div></details>`;
             }
 
@@ -2017,7 +2034,7 @@
                             <button type="button" onclick="eliminaPeriodoFS('${esc(p.id)}')" class="text-red-400 hover:text-red-600 p-1.5" title="Elimina periodo"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>`;
-                }).join('') : '<p class="text-xs text-slate-400 italic">Nessun periodo registrato.</p>');
+                }).join('') : '<p class="text-xs text-slate-600 italic">Nessun periodo registrato.</p>');
         }
 
         // "Al" non può precedere "Dal" e il selettore si apre sul mese giusto
@@ -2320,7 +2337,7 @@
         const dBarra = (pct, colore) => `<div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-2 rounded-full" style="width:${Math.max(0, Math.min(100, pct))}%;background:${colore}"></div></div>`;
         const dSezione = (titolo, ico, corpo, nota) => `<section class="bg-white rounded-[1.75rem] shadow-md p-5 space-y-4"><h3 class="uppercase flex items-center gap-2"><i class="fa-solid ${ico} text-cyan-600"></i> ${titolo}</h3>${corpo}${nota ? `<p class="text-xs text-slate-500">${nota}</p>` : ''}</section>`;
         const dKpi = (label, valore, bordo, sub) => `<div class="bg-slate-900 text-white p-4 rounded-[1.5rem] shadow-lg border-t-4 ${bordo}"><p class="text-[13px] text-slate-300 font-bold leading-tight">${label}</p><h4 class="font-display text-4xl font-black mt-1 leading-none">${valore}</h4>${sub ? `<p class="text-xs text-slate-400">${sub}</p>` : ''}</div>`;
-        const dTile = (n, label, sub, filtro, colore) => `<button type="button" onclick="dashVaiANoleggi('${filtro}')" class="text-left rounded-[1.5rem] border-0 p-4 ${colore} hover:shadow-lg transition"><b class="font-display text-5xl font-black block leading-none ${Number(n) > 0 ? 'text-cyan-700' : 'text-slate-400'}">${n}</b><span class="text-sm font-bold block mt-2">${label}</span>${sub ? `<span class="text-xs opacity-80">${sub}</span>` : ''}</button>`;
+        const dTile = (n, label, sub, filtro, colore) => `<button type="button" onclick="dashVaiANoleggi('${filtro}')" class="text-left rounded-[1.5rem] border-0 p-4 ${colore} hover:shadow-lg transition"><b class="font-display text-5xl font-black block leading-none ${Number(n) > 0 ? 'text-cyan-700' : 'text-slate-500'}">${n}</b><span class="text-sm font-bold block mt-2">${label}</span>${sub ? `<span class="text-xs opacity-80">${sub}</span>` : ''}</button>`;
         const fmtEuro = v => '€' + (Math.round((Number(v) || 0) * 100) / 100).toLocaleString('it-IT', { maximumFractionDigits: 2 });
 
         function dashImpostaOrdine(v) { dashOrdine = v; aggiornaDashboardKPI(); }
@@ -2359,10 +2376,10 @@
 
         function sezDaFare(op, oggi) {
             const tiles = `<div class="grid grid-cols-2 md:grid-cols-4 gap-2">` +
-                dTile(op.checkin, 'Check-in mancanti', 'uscite da oggi in poi', 'checkin_mancante', 'bg-white text-slate-900 shadow-sm') +
-                dTile(op.caparre.length, 'Caparre da ricevere', 'uscite da oggi in poi', 'caparra_da_ricevere', 'bg-white text-slate-900 shadow-sm') +
-                dTile(op.saldi.n, 'Saldi da incassare', `${fmtEuro(op.saldi.importo)} · uscite passate`, 'saldo_da_incassare', 'bg-white text-slate-900 shadow-sm') +
-                dTile(op.daFatturare, 'Da fatturare', 'saldati senza bozza', 'da_fatturare', 'bg-white text-slate-900 shadow-sm') + `</div>`;
+                dTile(op.checkin, 'Check-in mancanti', 'uscite da oggi in poi', 'checkin_mancante', 'bg-amber-50 text-amber-950 border-l-8 border-amber-400 shadow-sm') +
+                dTile(op.caparre.length, 'Caparre da ricevere', 'uscite da oggi in poi', 'caparra_da_ricevere', 'bg-sky-50 text-sky-950 border-l-8 border-sky-500 shadow-sm') +
+                dTile(op.saldi.n, 'Saldi da incassare', `${fmtEuro(op.saldi.importo)} · uscite passate`, 'saldo_da_incassare', 'bg-rose-50 text-rose-950 border-l-8 border-rose-400 shadow-sm') +
+                dTile(op.daFatturare, 'Da fatturare', 'saldati senza bozza', 'da_fatturare', 'bg-emerald-50 text-emerald-950 border-l-8 border-emerald-500 shadow-sm') + `</div>`;
             const giorno = (titolo, lista) => `<div class="space-y-1.5"><b class="text-xs text-slate-700">${titolo} <span class="font-normal text-slate-400">(${lista.length})</span></b>${lista.length ? lista.map(rigaUscita).join('') : '<p class="text-xs text-slate-400 italic">Nessuna uscita.</p>'}</div>`;
             return dSezione('Da fare e prossime uscite', 'fa-list-check', tiles + `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${giorno('Oggi', op.oggi)}${giorno('Domani', op.domani)}</div>`, 'Questi numeri non dipendono dal periodo scelto. Tocca un riquadro per vedere i noleggi.');
         }
@@ -2432,7 +2449,7 @@
         function sezAnnullamenti(d) {
             const a = d.annullati, nomi = { meteo: 'Maltempo', cliente: 'Richiesta del cliente', guasto: 'Guasto / barca non disponibile', altro: 'Altro' };
             const voci = Object.keys(a.motivi).map(k => `<div class="flex justify-between text-xs"><span class="text-slate-600">${esc(nomi[k] || k)}</span><b class="text-slate-800">${a.motivi[k]}</b></div>`).join('');
-            return dSezione('Annullamenti', 'fa-ban', a.n ? `<p class="text-xs text-slate-700"><b>${a.n}</b> annullati · caparra rimborsata in <b>${a.rimborsate}</b> · trattenute <b>${fmtEuro(a.trattenute)}</b></p>${voci}` : '<p class="text-xs text-slate-400 italic">Nessun annullamento nel periodo.</p>');
+            return dSezione('Disdette', 'fa-ban', a.n ? `<p class="text-xs text-slate-700"><b>${a.n}</b> disdetti · caparra rimborsata in <b>${a.rimborsate}</b> · trattenute <b>${fmtEuro(a.trattenute)}</b></p>${voci}` : '<p class="text-xs text-slate-400 italic">Nessun annullamento nel periodo.</p>');
         }
 
         registraInit(() => { dashInitControlli(); });
@@ -2468,10 +2485,10 @@
             setTxt('oggi-sottotitolo', `${op.oggi.length} uscit${op.oggi.length === 1 ? 'a' : 'e'} oggi` + (fsOggi.length ? ` · fuori servizio: ${fsOggi.map(b => b.titolo).join(', ')}` : ''));
 
             const tiles = (typeof dTile === 'function') ? `<div class="grid grid-cols-2 md:grid-cols-4 gap-2">` +
-                dTile(op.checkin, 'Check-in mancanti', 'uscite da oggi in poi', 'checkin_mancante', 'bg-white text-slate-900 shadow-sm') +
-                dTile(op.caparre.length, 'Caparre da ricevere', 'uscite da oggi in poi', 'caparra_da_ricevere', 'bg-white text-slate-900 shadow-sm') +
-                dTile(op.saldi.n, 'Saldi da incassare', `€${Math.round(op.saldi.importo)} · uscite passate`, 'saldo_da_incassare', 'bg-white text-slate-900 shadow-sm') +
-                dTile(op.daFatturare, 'Da fatturare', 'saldati senza bozza', 'da_fatturare', 'bg-white text-slate-900 shadow-sm') + `</div>` : '';
+                dTile(op.checkin, 'Check-in mancanti', 'uscite da oggi in poi', 'checkin_mancante', 'bg-amber-50 text-amber-950 border-l-8 border-amber-400 shadow-sm') +
+                dTile(op.caparre.length, 'Caparre da ricevere', 'uscite da oggi in poi', 'caparra_da_ricevere', 'bg-sky-50 text-sky-950 border-l-8 border-sky-500 shadow-sm') +
+                dTile(op.saldi.n, 'Saldi da incassare', `€${Math.round(op.saldi.importo)} · uscite passate`, 'saldo_da_incassare', 'bg-rose-50 text-rose-950 border-l-8 border-rose-400 shadow-sm') +
+                dTile(op.daFatturare, 'Da fatturare', 'saldati senza bozza', 'da_fatturare', 'bg-emerald-50 text-emerald-950 border-l-8 border-emerald-500 shadow-sm') + `</div>` : '';
 
             const vuoto = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-5 text-center text-xs text-slate-500 space-y-3"><p>Nessuna uscita.</p>${typeof nuovoNoleggioDa === 'function' ? `<button type="button" onclick="nuovoNoleggioDa('', '${oggi}', null)" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold px-4 min-h-[44px] rounded-xl shadow"><i class="fa-solid fa-plus"></i> Nuovo noleggio</button>` : ''}</div>`;
             const blocco = (titolo, lista) => `<section class="space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 px-1">${titolo} <span class="ml-1 font-normal text-slate-600">(${lista.length})</span></h3>${lista.length ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${lista.map(n => schedaNoleggio(n, oggi)).join('')}</div>` : vuoto}</section>`;
@@ -2564,7 +2581,7 @@
             const p = [];
             if (n.caparra_ricevuta_il) {
                 p.push(`Caparra ${esc(euro(n.caparra))} ricevuta il ${esc(formattaDataIT(n.caparra_ricevuta_il))}` +
-                    (n.saldo_incassato_il ? '' : ` <button type="button" onclick="annullaCaparra('${esc(n.id)}')" class="underline text-slate-400 hover:text-red-500">annulla</button>`));
+                    (n.saldo_incassato_il ? '' : ` <button type="button" onclick="annullaCaparra('${esc(n.id)}')" class="inline-flex items-center min-h-[44px] px-3 ml-1 rounded-full border border-slate-300 text-slate-700 font-bold hover:border-red-400 hover:text-red-700">Togli conferma caparra</button>`));
             }
             if (n.saldo_incassato_il) p.push(`Saldo ${esc(euro(n.saldo_incassato))} incassato il ${esc(formattaDataIT(n.saldo_incassato_il))}`);
             if (n.litri_carburante != null || n.quota_carburante != null) {
@@ -2599,7 +2616,7 @@
         async function annullaCaparra(id) {
             const n = trovaNoleggio(id);
             const prec = n ? n.caparra_ricevuta_il : null;
-            if (await impostaCaparra(id, null)) toast('Conferma della caparra annullata', 'info', { azione: { label: 'Ripristina', fn: () => impostaCaparra(id, prec) } });
+            if (await impostaCaparra(id, null)) toast('Conferma della caparra tolta', 'info', { azione: { label: 'Ripristina', fn: () => impostaCaparra(id, prec) } });
         }
 
         // ---------- Rientro e saldo ----------
@@ -2957,7 +2974,7 @@
             box.innerHTML = r.length ? r.map(n => `<button type="button" onclick="apriSchedaSemplice('${esc(n.id)}')" class="w-full bg-white border border-slate-200 rounded-2xl p-4 text-left shadow-sm flex flex-col gap-1">
                     <span class="text-xl font-black text-slate-800 break-words">${esc(n.nome_cliente)}</span>
                     <span class="text-base text-slate-600">${esc(semDataLunga(n.data_noleggio))} · ${esc(nomeBarcaDi(n))}</span>
-                    ${n.stato_noleggio === 'annullato' ? '<span class="text-base font-extrabold text-red-700">Annullato</span>' : ''}</button>`).join('')
+                    ${n.stato_noleggio === 'annullato' ? '<span class="text-base font-extrabold text-red-700">Disdetto</span>' : ''}</button>`).join('')
                 : '<p class="bg-white border border-slate-200 rounded-xl p-4 text-lg text-slate-600">Nessun cliente trovato.</p>';
         }
 
@@ -2980,7 +2997,7 @@
                     </div>
                 </div>
                 <div class="p-3 space-y-3">
-                    ${ann ? `<p class="bg-red-50 border-2 border-red-200 text-red-800 rounded-xl p-2.5 text-lg font-extrabold">Noleggio annullato</p>` : ''}
+                    ${ann ? `<p class="bg-red-50 border-2 border-red-200 text-red-800 rounded-xl p-2.5 text-lg font-extrabold">Noleggio disdetto</p>` : ''}
                     <section class="bg-white border border-slate-200 rounded-2xl px-3.5 py-1">
                         ${riga(esc(semDataLunga(n.data_noleggio)), esc(semFascia(n)))}
                         ${riga('Orario', `<span class="text-xl font-black">${esc(u || '—')} → ${esc(r || '—')}</span>`)}
@@ -3008,7 +3025,7 @@
                         <p class="text-base text-slate-600">Solo se te lo chiede il titolare:</p>
                         <div class="grid grid-cols-1 gap-2">
                             <button type="button" onclick="chiudiSchedaSemplice(); modificaNoleggio('${i}')" class="min-h-[52px] rounded-xl bg-white border-2 border-slate-400 text-slate-800 text-base font-extrabold leading-tight px-1">Cambia orario, barca, prezzo</button>
-                            <button type="button" onclick="chiudiSchedaSemplice(); apriAnnulla('${i}')" class="min-h-[52px] rounded-xl bg-white border-2 border-amber-300 text-amber-800 text-base font-extrabold leading-tight px-1">Annulla noleggio</button>
+                            <button type="button" onclick="chiudiSchedaSemplice(); apriAnnulla('${i}')" class="min-h-[52px] rounded-xl bg-white border-2 border-amber-300 text-amber-800 text-base font-extrabold leading-tight px-1">Disdici noleggio</button>
                         </div>
                     </section>`}
                 </div>`;
@@ -3178,7 +3195,7 @@
                     ${riga('Data', esc(formattaDataIT(n.data_noleggio)))}
                     ${riga('Uscita', esc(etichettaSlot(n.tipo_uscita)) + (rientro ? ' · rientro ' + esc(rientro) : ''))}
                     ${riga('Importo / Caparra', '€' + esc(n.importo) + ' / €' + esc(n.caparra))}
-                    ${riga('Web check-in', n.stato_checkin === 'completato' ? '✓ completato' : '⌛ in attesa')}
+                    ${riga('Check-in online', n.stato_checkin === 'completato' ? '✓ completato' : '⌛ in attesa')}
                     ${riga('Pagamento', (typeof statoPagamento === 'function') ? esc(statoPagamento(n).label) : '—')}
                     ${riga('Telefono', esc(tel))}
                 </div>
@@ -3208,11 +3225,19 @@
             setV('cal_vai', calData);
 
             // filtro barche (chip colorati, come i calendari di Google)
-            E('cal-filtri').innerHTML = tutte.length ? `<button type="button" onclick="calTutte()" class="flex-shrink-0 px-3 py-1.5 rounded-full border text-xs font-bold ${calNascoste.size ? 'bg-white text-slate-600 border-slate-300' : 'bg-slate-900 text-white border-slate-900'}">Tutte</button>` +
+            // Telefono: un solo menu "Barche" al posto della fila di chip (meno comandi nello schermo)
+            const visibili = tutte.filter(b => !calNascoste.has(String(b.id)));
+            const selVal = !calNascoste.size ? '' : (visibili.length === 1 ? String(visibili[0].id) : '_misto');
+            const menuBarche = tutte.length ? `<select aria-label="Barche da mostrare" onchange="this.value ? calSoloBarca(this.value) : calTutte()" class="sm:hidden w-full p-2 border rounded-xl bg-white font-bold text-sm text-slate-800">
+                <option value="" ${selVal === '' ? 'selected' : ''}>Tutte le barche</option>
+                ${selVal === '_misto' ? `<option value="_misto" selected disabled>${visibili.length} barche scelte</option>` : ''}
+                ${tutte.map(b => `<option value="${esc(b.id)}" ${selVal === String(b.id) ? 'selected' : ''}>Solo ${esc(b.titolo)}</option>`).join('')}
+            </select>` : '';
+            E('cal-filtri').innerHTML = menuBarche + (tutte.length ? `<button type="button" onclick="calTutte()" class="hidden sm:flex flex-shrink-0 px-3 py-1.5 rounded-full border text-xs font-bold ${calNascoste.size ? 'bg-white text-slate-600 border-slate-300' : 'bg-slate-900 text-white border-slate-900'}">Tutte</button>` +
                 tutte.map(b => {
                     const c = coloriBarca(b), on = !calNascoste.has(String(b.id));
-                    return `<button type="button" onclick="calToggleBarca('${esc(b.id)}')" ondblclick="calSoloBarca('${esc(b.id)}')" class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold ${on ? '' : 'opacity-50'}" style="${on ? `background:${c.light};color:${c.text};border-color:${c.solid}` : 'background:#fff;color:#64748b;border-color:#cbd5e1'}"><i class="inline-block w-2.5 h-2.5 rounded-full" style="background:${on ? c.solid : '#fff'};border:2px solid ${c.solid}"></i>${esc(b.titolo)}</button>`;
-                }).join('') : '';
+                    return `<button type="button" onclick="calToggleBarca('${esc(b.id)}')" ondblclick="calSoloBarca('${esc(b.id)}')" class="hidden sm:flex flex-shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold ${on ? '' : 'opacity-50'}" style="${on ? `background:${c.light};color:${c.text};border-color:${c.solid}` : 'background:#fff;color:#64748b;border-color:#cbd5e1'}"><i class="inline-block w-2.5 h-2.5 rounded-full" style="background:${on ? c.solid : '#fff'};border:2px solid ${c.solid}"></i>${esc(b.titolo)}</button>`;
+                }).join('') : '');
 
             // intervallo e titolo
             let titolo, da, a;
