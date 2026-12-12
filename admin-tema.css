@@ -43,3 +43,31 @@ body { background: #EAF0F1; }
 
 /* Login */
 #login-screen > div { border-radius: 2rem; border: 0; }
+
+/* ===== Oggi: testata scura con la data in grande ===== */
+#oggi-testata { background: #0A2430; color: #fff; border-radius: 2rem; padding: 1.25rem 1.25rem 1.4rem; box-shadow: 0 16px 40px -20px rgba(5,24,32,.7); }
+#oggi-testata #oggi-titolo { color: #fff; font-size: 2.6rem !important; }
+#oggi-testata #oggi-sottotitolo { color: #B4F0EA; font-size: .95rem; margin-top: .35rem; }
+#oggi-testata .bg-cyan-600 { background: #3CD6C6 !important; color: #0A2430 !important; min-height: 48px; padding-left: 1.1rem; padding-right: 1.1rem; font-size: .95rem; }
+#oggi-testata .bg-white { background: rgba(255,255,255,.1) !important; color: #fff !important; border: 0 !important; border-radius: 9999px; width: 48px; height: 48px; }
+
+/* Schede di riepilogo e liste */
+#admin-panel section > h3, #admin-panel h3.uppercase { display: flex; }
+.giorno-lista { margin-top: .5rem; }
+#noleggiLista > .giorno-lista:first-child { margin-top: 0; }
+
+/* ===== Computer: menu laterale scuro al posto delle linguette in alto ===== */
+@media (min-width: 1024px) {
+    #tabs-desktop { position: fixed; top: 0; left: 0; bottom: 0; width: 15.5rem; z-index: 40; flex-direction: column; gap: .35rem; padding: 6rem 1rem 1.5rem; background: #0A2430; border-right: 3px solid #3CD6C6; }
+    #tabs-desktop .voce-menu { display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left; background: transparent !important; border: 0 !important; color: #B5C4C8 !important; font-size: 1rem; font-weight: 700; padding: .85rem 1rem; border-radius: 1rem !important; box-shadow: none !important; }
+    #tabs-desktop .voce-menu:hover { background: rgba(255,255,255,.07) !important; color: #fff !important; }
+    #tabs-desktop .voce-menu.attiva { background: #3CD6C6 !important; color: #0A2430 !important; }
+    #admin-contenuto { max-width: none; padding-left: 18rem !important; padding-right: 2.5rem !important; }
+    #admin-panel > nav { position: sticky; z-index: 50; }
+}
+
+/* ===== Collaboratori: riepilogo e schede più leggibili ===== */
+#sem-riepilogo { border-radius: 2rem !important; background: #0A2430 !important; }
+#sem-riepilogo p:first-child { font-family: "Big Shoulders Display", sans-serif; font-size: 2rem !important; text-transform: uppercase; line-height: 1; }
+#pane-uscite .rounded-2xl, #pane-mese .rounded-2xl, #pane-cerca .rounded-2xl { border-radius: 1.75rem; }
+#sem-griglia button { border-radius: 1rem !important; }
