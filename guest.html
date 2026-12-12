@@ -1947,10 +1947,9 @@
             const coords = parseSmartCoords(destinazioneAttiva.latitudine, destinazioneAttiva.longitudine, destinazioneAttiva.sottotitolo);
             if (!coords.lat || !coords.lng) return;
             const r = calcolaRotta(posBarca[0], posBarca[1], coords.lat, coords.lng);
-            if (r.fuoriZona) { notaRotta = t2('fuori_zona').split(':')[0]; sostaAttiva = false; segnalaRottaVietata(false);
-                map.getSource('rotta').setData({ type: 'Feature', properties: { colore: '#3CD6C6' }, geometry: { type: 'LineString', coordinates: [[posBarca[1], posBarca[0]], [coords.lng, coords.lat]] } }); map.getSource('rotta-fine').setData(vuotoGeo()); return; }
             const percorso = r.punti && r.punti.length ? r.punti : [posBarca, [coords.lat, coords.lng]];
             notaRotta = r.auto ? (r.via ? r.via.replace('Virata tra', t2('virata_tra')).replace(/ · \d+ virat[ae]$/, '') : null) : null;
+            if (r.fuoriZona) notaRotta = t2('fuori_zona').split(':')[0];
             sostaAttiva = !!r.sosta;
             // la rotta automatica non entra mai nelle zone vietate; quella di riserva (corridoi) può: la segnaliamo in rosso
             const vietata = !r.auto && percorso.some((p, i) => i > 0 && i < percorso.length - 1 && rottaInZonaVietata(percorso[i - 1][0], percorso[i - 1][1], p[0], p[1]));
@@ -2525,7 +2524,7 @@
                 tab_mete: 'Mete', tab_mappa: 'Mappa', tab_regole: 'Regole',
                 lento: 'Parti piano: sto calcolando la direzione', dritto: 'Dritto così', destra: 'Gira a destra', sinistra: 'Gira a sinistra', arrivato: 'Sei arrivato!', vicino: 'Quasi arrivato: meno di 200 m',
                 attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua', si_termina: 'Sì, termina', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
-                canale: 'Passaggio tra Dino e la costa chiuso: esci e gira all\'esterno dell\'isola.', fuori_zona: 'Sei fuori dalla zona Nauticovi (Porto di Maratea – Scalea): linea dritta indicativa finché non entri in zona.', fascia: 'Sei entro {m} m dalla costa: procedi piano e allontanati.', sosta: 'Limite della zona protetta: non entrare con il motore.', virata_tra: 'virata tra',
+                canale: 'Passaggio tra Dino e la costa chiuso: esci e gira all\'esterno dell\'isola.', fuori_zona: 'Sei fuori dalla zona Nauticovi (Porto di Maratea – Scalea): linea dritta fino alla zona, poi rotta sicura.', fascia: 'Sei entro {m} m dalla costa: procedi piano e allontanati.', sosta: 'Limite della zona protetta: non entrare con il motore.', virata_tra: 'virata tra',
                 zona: 'Sei in una zona di rispetto: vietato ancorare e navigare a motore. Allontanati verso il largo.',
                 pericolo: 'Attenzione: {nome} a {m} m. Rallenta e tieniti a distanza.',
                 rotta_vietata: 'La linea dritta passa in una zona vietata (rossa): tieniti al largo e aggirala.',
@@ -2538,7 +2537,7 @@
                 tab_mete: 'Places', tab_mappa: 'Map', tab_regole: 'Rules',
                 lento: 'Move off slowly: working out your heading', dritto: 'Keep straight', destra: 'Turn right', sinistra: 'Turn left', arrivato: 'You have arrived!', vicino: 'Almost there: under 200 m',
                 attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep going', si_termina: 'Yes, stop', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
-                canale: 'The passage between Dino and the coast is closed: go out and round the island on the outside.', fuori_zona: 'You are outside the Nauticovi area (Port of Maratea – Scalea): straight indicative line until you enter the area.', fascia: 'You are within {m} m of the coast: go slowly and move away.', sosta: 'Edge of the protected zone: do not enter under motor.', virata_tra: 'turn in',
+                canale: 'The passage between Dino and the coast is closed: go out and round the island on the outside.', fuori_zona: 'You are outside the Nauticovi area (Port of Maratea – Scalea): straight line to the area, then safe route.', fascia: 'You are within {m} m of the coast: go slowly and move away.', sosta: 'Edge of the protected zone: do not enter under motor.', virata_tra: 'turn in',
                 zona: 'You are in a protected zone: no anchoring and no motor. Head out to open sea.',
                 pericolo: 'Caution: {nome} {m} m away. Slow down and keep your distance.',
                 rotta_vietata: 'The straight line crosses a no-go zone (red): stay offshore and go around it.',
@@ -2551,7 +2550,7 @@
                 tab_mete: 'Destinos', tab_mappa: 'Mapa', tab_regole: 'Normas',
                 lento: 'Avanza despacio: calculando la dirección', dritto: 'Sigue recto', destra: 'Gira a la derecha', sinistra: 'Gira a la izquierda', arrivato: '¡Has llegado!', vicino: 'Casi has llegado: menos de 200 m',
                 attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir', si_termina: 'Sí, terminar', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
-                canale: 'El paso entre Dino y la costa está cerrado: sal y rodea la isla por fuera.', fuori_zona: 'Estás fuera de la zona Nauticovi (Puerto de Maratea – Scalea): línea recta indicativa hasta que entres en la zona.', fascia: 'Estás a menos de {m} m de la costa: avanza despacio y aléjate.', sosta: 'Límite de la zona protegida: no entres a motor.', virata_tra: 'giro en',
+                canale: 'El paso entre Dino y la costa está cerrado: sal y rodea la isla por fuera.', fuori_zona: 'Estás fuera de la zona Nauticovi (Puerto de Maratea – Scalea): línea recta hasta la zona, luego ruta segura.', fascia: 'Estás a menos de {m} m de la costa: avanza despacio y aléjate.', sosta: 'Límite de la zona protegida: no entres a motor.', virata_tra: 'giro en',
                 zona: 'Estás en una zona protegida: prohibido fondear y navegar a motor. Aléjate mar adentro.',
                 pericolo: 'Atención: {nome} a {m} m. Reduce la velocidad y mantén la distancia.',
                 rotta_vietata: 'La línea recta cruza una zona prohibida (roja): mantente mar adentro y rodéala.',
@@ -2850,9 +2849,33 @@ function rottaAuto(lat, lng, tLat, tLng) {
 }
 function inCanale(lat, lng) { if (!G) return false; const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); return x >= 0 && y >= 0 && x < G.w && y < G.h && !!G.canale[y * G.w + x]; }
 function entro200m(lat, lng) { if (!G) return false; const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); if (x < 0 || y < 0 || x >= G.w || y >= G.h) return false; const i = y * G.w + x; return !G.terra[i] && G.dist[i] * G.cella < FASCIA_M; }
+// Barca fuori zona: linea dritta finché la linea entra nella zona Nauticovi; dal primo punto di mare aperto
+// dentro la zona (fuori dalla fascia e dalle zone rosse) parte la rotta automatica con tutte le regole.
+function rottaDaFuori(lat, lng, tLat, tLng) {
+  const dritta = { distanza: calculateDistanceMeters(lat, lng, tLat, tLng), prossimo: [tLat, tLng], punti: [[lat, lng], [tLat, tLng]], via: null, fuoriZona: true, auto: true };
+  if (!G || !inAreaNauticovi(tLat, tLng)) return dritta;
+  const chiave = 'fuori:' + tLat + ',' + tLng, c = rottaCache;
+  if (c && c.chiave === chiave && calculateDistanceMeters(c.lat, c.lng, lat, lng) < 200) return c.r;
+  const fr = FASCIA_M / G.cella, passi = 2000; let E = null, entrata = false;
+  for (let k = 0; k <= passi; k++) {
+    const la = lat + (tLat - lat) * k / passi, lo = lng + (tLng - lng) * k / passi;
+    if (!inAreaNauticovi(la, lo)) { if (entrata) break; continue; }
+    entrata = true;
+    const x = Math.floor(lng2px(lo) - G.x0), y = Math.floor(lat2px(la) - G.y0); if (x < 0 || y < 0 || x >= G.w || y >= G.h) continue;
+    const i = y * G.w + x;
+    if (!G.terra[i] && !G.zona[i] && !G.canale[i] && G.dist[i] >= fr) { E = [la, lo]; break; }
+  }
+  if (!E) return dritta;
+  const dentro = rottaAuto(E[0], E[1], tLat, tLng);
+  if (!dentro) return dritta;
+  const dE = calculateDistanceMeters(lat, lng, E[0], E[1]);
+  const r = { distanza: dE + dentro.distanza, prossimo: E, punti: [[lat, lng], ...dentro.punti], via: null, fuoriZona: true, auto: true, sosta: dentro.sosta };
+  rottaCache = { chiave, lat, lng, r };
+  return r;
+}
 function calcolaRotta(lat, lng, tLat, tLng) {
   // Fuori dalla zona Nauticovi: linea dritta indicativa verso la meta; appena si entra in zona valgono le regole (rotta automatica)
-  if (!inAreaNauticovi(lat, lng)) return { distanza: calculateDistanceMeters(lat, lng, tLat, tLng), prossimo: [tLat, tLng], punti: [[lat, lng], [tLat, tLng]], via: null, fuoriZona: true };
+  if (!inAreaNauticovi(lat, lng)) return rottaDaFuori(lat, lng, tLat, tLng);
   if (G) {
     const c = rottaCache;
     const chiave = tLat + ',' + tLng;
