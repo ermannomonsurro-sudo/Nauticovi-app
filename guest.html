@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAUTICOVI - Guest Portal & Navigatore GPS Smart</title>
+    <title>Nauticovi · Portale di bordo</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tema.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,9 +213,9 @@
             <!-- Bandiere Lingua + pieno sole -->
             <div class="flex gap-1">
                 <button type="button" onclick="cambiaPienoSole()" id="btn-sole" aria-pressed="false" class="bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-onda" title="Pieno sole" aria-label="Pieno sole"><i class="fa-solid fa-sun"></i></button>
-                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇮🇹</button>
-                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇬🇧</button>
-                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇪🇸</button>
+                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇮🇹</button>
+                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇬🇧</button>
+                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇪🇸</button>
             </div>
         </div>
     </header>
@@ -226,7 +226,7 @@
         <div id="guest-hero" class="rounded-[2rem] p-5 pt-24 text-white shadow-xl space-y-3 overflow-hidden">
             <div>
                     <span class="bg-onda text-slate-900 text-xs px-3 py-1 rounded-full font-bold" data-i18n="active_rental">Noleggio attivo</span>
-                    <h2 class="font-display font-black uppercase text-[40px] leading-[0.9] mt-3" id="welcome-nome" data-i18n="welcome_title">Benvenuto a bordo!</h2>
+                    <h1 class="font-display font-black uppercase text-[40px] leading-[0.9] mt-3" id="welcome-nome" data-i18n="welcome_title">Benvenuto a bordo!</h1>
                     <p class="riga-barca text-[15px] text-slate-300 mt-0.5"><span data-i18n="boat_label">Barca:</span> <span class="font-bold text-cyan-300" id="welcome-barca"></span></p>
             </div>
             <div class="grid grid-cols-2 gap-2">
@@ -300,13 +300,13 @@
         <!-- TAB NAVIGAZIONE INTERNA (5 TAB COMPLETI), fissi sotto l'intestazione durante lo scorrimento -->
         <div id="tabs-anchor"></div>
         <div id="tabs-bar" class="sticky z-40 grid grid-cols-3 bg-slate-900 p-1.5 rounded-full text-[15px] leading-tight hyphens-auto font-bold text-slate-200 gap-1 shadow-xl">
-            <button onclick="switchTab('destinazioni')" id="tab-destinazioni" class="tab-btn py-2.5 rounded-full bg-white text-slate-900 shadow flex items-center justify-center gap-1.5">
+            <button onclick="switchTab('destinazioni')" id="tab-destinazioni" class="tab-btn py-2.5 min-h-[48px] rounded-full bg-white text-slate-900 shadow flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-location-dot"></i> <span data-t2="tab_mete">Mete</span>
             </button>
-            <button onclick="apriMappa()" id="tab-navigatore" class="tab-btn py-2.5 rounded-full hover:text-slate-900 flex items-center justify-center gap-1.5">
+            <button onclick="apriMappa()" id="tab-navigatore" class="tab-btn py-2.5 min-h-[48px] rounded-full hover:text-slate-900 flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-map-location-dot"></i> <span data-t2="tab_mappa">Mappa</span>
             </button>
-            <button onclick="switchTab('tips')" id="tab-tips" class="tab-btn py-2.5 rounded-full hover:text-slate-900 flex items-center justify-center gap-1.5">
+            <button onclick="switchTab('tips')" id="tab-tips" class="tab-btn py-2.5 min-h-[48px] rounded-full hover:text-slate-900 flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-life-ring"></i> <span data-t2="tab_regole">Regole</span>
             </button>
         </div>
@@ -322,7 +322,7 @@
         <!-- SEZIONE 1: LISTA DESTINAZIONI SINGOLE DAL CMS -->
         <div id="sec-destinazioni" class="tab-content space-y-3">
             <h3 class="font-black text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5 px-1">
-                <i class="fa-solid fa-map-pin text-cyan-600"></i> <span data-i18n="dest_section_title">Destinazioni singole e punti GPS</span>
+                <i class="fa-solid fa-map-pin text-cyan-600"></i> <span data-i18n="dest_section_title">Dove andare</span>
             </h3>
             <p class="text-[15px] text-slate-600 px-1" data-i18n="dest_section_desc">Scegli una meta per avviare il navigatore GPS.</p>
 
@@ -442,20 +442,20 @@
         <!-- SEZIONE 4: TIPS GUIDA BARCA -->
         <div id="sec-tips" class="tab-content hidden space-y-3">
             <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
-                <h3 class="font-bold text-slate-800 flex items-center gap-2 border-b pb-2 text-sm">
-                    <i class="fa-solid fa-compass text-cyan-600"></i> <span data-i18n="tips_header">Consigli Pratici di Bordo</span>
+                <h3 class="font-extrabold text-slate-800 flex items-center gap-2 border-b pb-2 text-sm uppercase">
+                    <i class="fa-solid fa-compass text-cyan-600"></i> <span data-i18n="tips_header">Consigli di bordo</span>
                 </h3>
-                <div id="tips-container" class="space-y-3 text-xs"></div>
+                <div id="tips-container" class="space-y-3 text-[15px]"></div>
             </div>
         </div>
 
         <!-- SEZIONE 5: DIVIETI DA NON INFRANGERE -->
         <div id="sec-divieti" class="tab-content hidden space-y-3">
             <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
-                <h3 class="font-bold text-red-600 flex items-center gap-2 border-b pb-2 text-sm">
-                    <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="rules_header">Regole Tassative di Navigazione</span>
+                <h3 class="font-extrabold text-red-700 flex items-center gap-2 border-b pb-2 text-sm uppercase">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="rules_header">Regole di navigazione</span>
                 </h3>
-                <div id="divieti-container" class="space-y-3 text-xs"></div>
+                <div id="divieti-container" class="space-y-3 text-[15px]"></div>
             </div>
         </div>
 
@@ -466,7 +466,7 @@
             </h3>
             <p class="text-[14px] text-slate-500" data-i18n="share_desc">Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!</p>
             <div class="grid grid-cols-2 gap-2 pt-1">
-                <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="bg-gradient-to-r from-purple-600 via-rose-500 to-amber-500 text-white font-bold py-3 px-3 min-h-[48px] rounded-full shadow flex items-center justify-center gap-1.5 text-[14px]">
+                <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 px-3 min-h-[48px] rounded-full flex items-center justify-center gap-1.5 text-[14px] transition">
                     <i class="fa-brands fa-instagram text-sm"></i> @nauticovi
                 </a>
                 <a id="btn-recensione" href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="bg-slate-900 text-white font-bold py-3 px-3 min-h-[48px] rounded-full shadow flex items-center justify-center gap-1.5 text-[14px]">
@@ -532,10 +532,10 @@
     </div>
 
     <!-- FINESTRA SOS -->
-    <div id="sos-modal" class="hidden fixed inset-0 z-[90] bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiSOS()">
+    <div id="sos-modal" role="dialog" aria-modal="true" aria-labelledby="sos-titolo" class="hidden fixed inset-0 z-[90] bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiSOS()">
         <div class="bg-white rounded-[2rem] p-5 w-full max-w-md space-y-3 shadow-2xl">
             <div class="flex items-center justify-between">
-                <h2 class="font-display font-black uppercase text-[38px] leading-none text-red-600" data-t2="sos_titolo">Emergenza</h2>
+                <h2 class="font-display font-black uppercase text-[38px] leading-none text-red-600" id="sos-titolo" data-t2="sos_titolo">Emergenza</h2>
                 <button type="button" onclick="chiudiSOS()" class="w-11 h-11 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center" aria-label="Chiudi"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </div>
             <div class="bg-slate-100 rounded-2xl p-3">
@@ -548,21 +548,21 @@
     </div>
 
     <!-- MODALE DI CONFERMA AVVIO NAVIGATORE -->
-    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-2xl p-5 max-w-xs w-full text-center space-y-4 shadow-2xl border border-slate-200">
+    <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-titolo" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-[2rem] p-5 max-w-xs w-full text-center space-y-4 shadow-2xl">
             <div class="w-12 h-12 bg-cyan-100 text-cyan-700 rounded-full flex items-center justify-center mx-auto text-xl">
                 <i class="fa-solid fa-location-arrow"></i>
             </div>
             <div>
-                <h3 class="font-extrabold text-slate-900 text-base" data-i18n="modal_title">Avviare il navigatore GPS?</h3>
+                <h3 id="modal-titolo" class="font-display font-black uppercase text-[26px] leading-none text-slate-900" data-i18n="modal_title">Avviare il navigatore GPS?</h3>
                 <p class="text-[15px] text-slate-600 mt-1" data-i18n="modal_sub">Confermi di voler avviare la navigazione in tempo reale verso:</p>
                 <b class="text-cyan-700 text-sm block mt-1" id="modal-target-name">Destinazione</b>
             </div>
-            <div class="grid grid-cols-2 gap-2 pt-2 text-xs font-bold">
-                <button onclick="chiudiModale()" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition" data-i18n="btn_cancel">
+            <div class="grid grid-cols-2 gap-2 pt-2 text-base font-bold">
+                <button type="button" onclick="chiudiModale()" class="min-h-[48px] px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full transition" data-i18n="btn_cancel">
                     Annulla
                 </button>
-                <button onclick="confermaAvvioNavigazione()" class="p-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl shadow transition" data-i18n="btn_start_confirm">
+                <button type="button" onclick="confermaAvvioNavigazione()" class="min-h-[48px] px-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full shadow transition" data-i18n="btn_start_confirm">
                     Sì, avvia!
                 </button>
             </div>
@@ -615,7 +615,9 @@
                 tab_map: "Mappa GPS",
                 tab_tips: "Tips Barca",
                 tab_rules: "Divieti",
-                dest_section_title: "Destinazioni singole e punti GPS",
+                dest_section_title: "Dove andare",
+                tips_header: "Consigli di bordo",
+                rules_header: "Regole di navigazione",
                 dest_section_desc: "Scegli una meta per avviare il navigatore GPS.",
                 itin_section_title: "Itinerari consigliati in base al tempo",
                 itin_section_desc: "Tour raggruppati che collegano 2 o più destinazioni per sfruttare al meglio il tuo tempo a bordo.",
@@ -647,11 +649,11 @@
                 tip3_p: "Fissare il tendalino solo a barca ferma o a velocità bassissima per evitare danni alla struttura.",
                 rules_title: "Regole tassative di bordo",
                 rule1_h: "Distanza dai bagnanti",
-                rule1_p: "VIETATO avvicinarsi a meno di 200 metri dalle spiagge con bagnanti.",
+                rule1_p: "Vietato avvicinarsi a meno di 200 metri dalle spiagge con bagnanti.",
                 rule2_h: "Velocità nelle grotte",
-                rule2_p: "VIETATO entrare veloci nelle grotte. Procedere solo a motore al minimo o a remi.",
+                rule2_p: "Vietato entrare veloci nelle grotte. Procedere solo a motore al minimo o a remi.",
                 rule3_h: "Protezione dei fondali",
-                rule3_p: "VIETATO gettare l'ancora sulle praterie protette di Posidonia oceanica.",
+                rule3_p: "Vietato gettare l'ancora sulle praterie protette di Posidonia oceanica.",
                 share_title: "Scatta e condividi i tuoi momenti",
                 share_desc: "Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!",
                 btn_review: "Recensione",
@@ -699,7 +701,9 @@
                 tab_map: "GPS Map",
                 tab_tips: "Boat Tips",
                 tab_rules: "Rules",
-                dest_section_title: "Single Destinations & GPS Points",
+                dest_section_title: "Where to go",
+                tips_header: "On-board tips",
+                rules_header: "Navigation rules",
                 dest_section_desc: "Choose a destination to start the GPS navigator.",
                 itin_section_title: "Recommended Time-Based Itineraries",
                 itin_section_desc: "Grouped tours connecting 2 or more destinations to make the most of your time on board.",
@@ -731,16 +735,16 @@
                 tip3_p: "Secure the canopy only when stationary or moving very slowly to prevent structural damage.",
                 rules_title: "Strict Onboard Rules",
                 rule1_h: "Swimmer Distance",
-                rule1_p: "PROHIBITED to approach closer than 200 meters to beaches with swimmers.",
+                rule1_p: "Do not go closer than 200 meters to beaches with swimmers.",
                 rule2_h: "Cave Speed",
-                rule2_p: "PROHIBITED to enter caves at high speed. Proceed only at idle speed or with oars.",
+                rule2_p: "Do not enter caves at speed. Proceed only at idle speed or with oars.",
                 rule3_h: "Seabed Protection",
-                rule3_p: "PROHIBITED to drop anchor on protected Posidonia oceanica beds.",
-                share_title: "Capture & Share Your Moments",
+                rule3_p: "Do not drop anchor on protected Posidonia oceanica beds.",
+                share_title: "Capture and share your moments",
                 share_desc: "Tag us in your Instagram Stories or leave us a review upon return!",
                 btn_review: "Review",
                 btn_sos_gps: "🆘 SOS: send my location",
-                modal_title: "Start GPS Navigation?",
+                modal_title: "Start GPS navigation?",
                 modal_sub: "Confirm starting real-time navigation to:",
                 btn_cancel: "Cancel",
                 btn_start_confirm: "Yes, Start!",
@@ -783,7 +787,9 @@
                 tab_map: "Mapa GPS",
                 tab_tips: "Tips Barco",
                 tab_rules: "Prohibiciones",
-                dest_section_title: "Destinos Individuales y Puntos GPS",
+                dest_section_title: "Adónde ir",
+                tips_header: "Consejos a bordo",
+                rules_header: "Reglas de navegación",
                 dest_section_desc: "Elige un destino para iniciar el navegador GPS.",
                 btn_start_gps: "Iniciar navegador GPS",
                 itin_section_title: "Itinerarios Recomendados por Tiempo",
@@ -815,16 +821,16 @@
                 tip3_p: "Fijar el toldo solo con el barco parado o navegando a muy baja velocidad para evitar daños.",
                 rules_title: "Reglas Estrictas de Bordo",
                 rule1_h: "Distancia a Bañistas",
-                rule1_p: "PROHIBIDO acercarse a menos de 200 metros de las playas con bañistas.",
+                rule1_p: "Prohibido acercarse a menos de 200 metros de las playas con bañistas.",
                 rule2_h: "Velocidad en Cuevas",
-                rule2_p: "PROHIBIDO entrar rápido en las cuevas. Avanzar solo con motor al mínimo o a remos.",
+                rule2_p: "Prohibido entrar rápido en las cuevas. Avanzar solo con motor al mínimo o a remos.",
                 rule3_h: "Protección de Fondos",
-                rule3_p: "PROHIBIDO echar el ancla sobre las praderas protegidas de Posidonia oceanica.",
-                share_title: "Captura y Comparte tus Momentos",
+                rule3_p: "Prohibido echar el ancla sobre las praderas protegidas de Posidonia oceanica.",
+                share_title: "Captura y comparte tus momentos",
                 share_desc: "¡Etiquétanos en tus Stories de Instagram o déjanos una reseña al regresar!",
                 btn_review: "Reseña",
                 btn_sos_gps: "🆘 SOS: enviar mi ubicación",
-                modal_title: "¿Iniciar Navegador GPS?",
+                modal_title: "¿Iniciar el navegador GPS?",
                 modal_sub: "Confirmas que deseas iniciar la navegación en tiempo real hacia:",
                 btn_cancel: "Cancelar",
                 btn_start_confirm: "¡Sí, Iniciar!",
@@ -1115,7 +1121,7 @@
             if (divietiContainer) {
                 if (!divietiList || divietiList.length === 0) {
                     divietiContainer.innerHTML = `
-                        <ul class="text-xs space-y-3 text-slate-700">
+                        <ul class="text-[15px] space-y-3 text-slate-700">
                             <li class="flex items-start gap-2.5 p-2 bg-red-50 rounded-lg border border-red-100">
                                 <i class="fa-solid fa-ban text-red-500 text-sm mt-0.5"></i>
                                 <span><b data-i18n="rule1_h">${translations[currentLang].rule1_h}:</b> <span data-i18n="rule1_p">${translations[currentLang].rule1_p}</span></span>
@@ -2049,13 +2055,36 @@
             destinazioneSelezionata = poiList.find(p => String(p.id) === String(idPoi));
             if(destinazioneSelezionata) {
                 document.getElementById('modal-target-name').innerText = destinazioneSelezionata.titolo;
-                document.getElementById('confirm-modal').classList.remove('hidden');
+                apriFinestra('confirm-modal');
             }
         }
 
-        function chiudiModale() {
-            document.getElementById('confirm-modal').classList.add('hidden');
+        function chiudiModale() { chiudiFinestra('confirm-modal'); }
+
+        // Finestre a comparsa: focus dentro all'apertura, Esc per chiudere, focus restituito alla chiusura
+        let focusPrimaFinestra = null;
+        function apriFinestra(id) {
+            const m = document.getElementById(id); if (!m) return;
+            if (m.classList.contains('hidden')) focusPrimaFinestra = document.activeElement;
+            m.classList.remove('hidden');
+            const primo = m.querySelector('button, a[href]');
+            if (primo) setTimeout(() => primo.focus(), 30);
         }
+        function chiudiFinestra(id) {
+            const m = document.getElementById(id); if (!m || m.classList.contains('hidden')) return;
+            m.classList.add('hidden');
+            if (focusPrimaFinestra && focusPrimaFinestra.focus) focusPrimaFinestra.focus();
+            focusPrimaFinestra = null;
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { chiudiFinestra('sos-modal'); chiudiFinestra('confirm-modal'); return; }
+            if (e.key !== 'Tab') return;
+            const m = ['sos-modal', 'confirm-modal'].map(i => document.getElementById(i)).find(x => x && !x.classList.contains('hidden'));
+            if (!m) return;
+            const f = [...m.querySelectorAll('button, a[href]')]; if (!f.length) return;
+            if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+            else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+        });
 
         function confermaAvvioNavigazione() {
             chiudiModale();
@@ -3116,13 +3145,13 @@ function calcolaRotta(lat, lng, tLat, tLng) {
             primoTocco();
             const c = document.getElementById('sos-coord');
             if (c) c.textContent = (lastLat != null) ? testoCoordinate(lastLat, lastLng) : t2('sos_attesa');
-            document.getElementById('sos-modal').classList.remove('hidden');
+            apriFinestra('sos-modal');
             if (lastLat == null && 'geolocation' in navigator) navigator.geolocation.getCurrentPosition(pos => {
                 lastLat = pos.coords.latitude; lastLng = pos.coords.longitude;
                 if (c) c.textContent = testoCoordinate(lastLat, lastLng);
             }, () => {}, { enableHighAccuracy: true, timeout: 10000 });
         }
-        function chiudiSOS() { document.getElementById('sos-modal').classList.add('hidden'); }
+        function chiudiSOS() { chiudiFinestra('sos-modal'); }
 
         // ---- Mete: posti singoli o giri completi
         window.modoMete = 'posti';

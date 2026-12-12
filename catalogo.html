@@ -86,9 +86,9 @@
 
             <!-- Bandiere Lingua -->
             <div class="flex gap-1.5">
-                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇮🇹</button>
-                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇬🇧</button>
-                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇪🇸</button>
+                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇮🇹</button>
+                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇬🇧</button>
+                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇪🇸</button>
             </div>
         </div>
     </header>
@@ -140,12 +140,12 @@
         <!-- 2. WIDGET CALCOLATORE STIMA CARBURANTE -->
         <div class="bg-white p-6 rounded-[2rem] shadow-lg space-y-3">
             <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-1.5">
-                <i class="fa-solid fa-calculator text-cyan-600"></i> <span data-i18n="calc_title">Calcolatore Indicativo Carburante (Motore 40CV)</span>
+                <i class="fa-solid fa-calculator text-cyan-600"></i> <span data-i18n="calc_title">Quanto carburante serve (motore 40 CV)</span>
             </h3>
             <p class="text-[13px] text-slate-500" data-i18n="calc_sub">Stima basata su un costo medio indicativo di 2,50 €/L con partenza da Praia a Mare.</p>
 
             <div class="space-y-2 text-sm">
-                <label class="block font-bold text-slate-700" data-i18n="calc_label">Scegli l'itinerario:</label>
+                <label for="calc-rotta" class="block font-bold text-slate-700" data-i18n="calc_label">Scegli l'itinerario:</label>
                 <select id="calc-rotta" onchange="calcolaCarburante()" class="w-full p-3 border rounded-lg bg-slate-50 font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-cyan-500 text-base">
                     <option value="dino" id="opt-dino">Giro Isola di Dino</option>
                     <option value="arcomagno" id="opt-arcomagno">Isola di Dino + Arco Magno</option>
@@ -235,7 +235,7 @@
                 open_title: "Scafi Open Poseidon 40 CV (Senza Patente)",
                 lancia_tag: "Lancia Tradizionale • Max 4 Persone",
                 lancia_title: "Lancia Tradizionale 30 CV (Senza Patente)",
-                low_season: "Bassa stagione <span class='text-slate-500 font-normal'>giu/set</span>",
+                low_season: "Bassa stagione <span class='text-slate-600 font-normal'>giu/set</span>",
                 half_day: "Mezza",
                 filter_all: "Tutte",
                 closing_title: "Ci vediamo in banchina",
@@ -243,9 +243,9 @@
                 price_from: "da",
                 full_day: "Intera",
                 terms_link: "Caparra 50% · Garanzia meteo · Carburante escluso",
-                high_season: "Alta stagione <span class='text-slate-500 font-normal'>lug/ago</span>",
+                high_season: "Alta stagione <span class='text-slate-600 font-normal'>lug/ago</span>",
                 btn_wa: "Chiedi informazioni su WhatsApp",
-                calc_title: "Calcolatore Indicativo Carburante (Motore 40CV)",
+                calc_title: "Quanto carburante serve (motore 40 CV)",
                 calc_sub: "Stima basata su un costo medio indicativo di 2,50 €/L con partenza da Praia a Mare.",
                 calc_label: "Scegli l'itinerario:",
                 opt_dino: "Giro Isola di Dino",
@@ -275,7 +275,7 @@
                 open_title: "Poseidon Open Boat 40 HP (No License)",
                 lancia_tag: "Traditional Lancia • Max 4 People",
                 lancia_title: "Traditional Lancia 30 HP (No License)",
-                low_season: "Low season <span class='text-slate-500 font-normal'>Jun/Sep</span>",
+                low_season: "Low season <span class='text-slate-600 font-normal'>Jun/Sep</span>",
                 half_day: "Half day",
                 filter_all: "All",
                 closing_title: "See you at the dock",
@@ -283,9 +283,9 @@
                 price_from: "from",
                 full_day: "Full day",
                 terms_link: "50% deposit · Weather guarantee · Fuel extra",
-                high_season: "High season <span class='text-slate-500 font-normal'>Jul/Aug</span>",
+                high_season: "High season <span class='text-slate-600 font-normal'>Jul/Aug</span>",
                 btn_wa: "Ask Info on WhatsApp",
-                calc_title: "Fuel Cost Estimator (40HP Engine)",
+                calc_title: "How much fuel you need (40 HP engine)",
                 calc_sub: "Estimated cost calculated at ~€2.50/L departing from Praia a Mare.",
                 calc_label: "Select Route:",
                 opt_dino: "Dino Island Tour",
@@ -315,7 +315,7 @@
                 open_title: "Lancha Poseidon Open 40 CV (Sin Licencia)",
                 lancia_tag: "Lancha Tradicional • Máx 4 Personas",
                 lancia_title: "Lancha Tradicional 30 CV (Sin Licencia)",
-                low_season: "Temporada baja <span class='text-slate-500 font-normal'>jun/sep</span>",
+                low_season: "Temporada baja <span class='text-slate-600 font-normal'>jun/sep</span>",
                 half_day: "Medio día",
                 filter_all: "Todas",
                 closing_title: "Nos vemos en el muelle",
@@ -323,9 +323,9 @@
                 price_from: "desde",
                 full_day: "Día completo",
                 terms_link: "Señal 50% · Garantía meteo · Combustible aparte",
-                high_season: "Temporada alta <span class='text-slate-500 font-normal'>jul/ago</span>",
+                high_season: "Temporada alta <span class='text-slate-600 font-normal'>jul/ago</span>",
                 btn_wa: "Consultar por WhatsApp",
-                calc_title: "Calculadora de Combustible (Motor 40CV)",
+                calc_title: "Cuánto combustible necesitas (motor 40 CV)",
                 calc_sub: "Estimación calculada a ~2,50 €/L saliendo desde Praia a Mare.",
                 calc_label: "Selecciona Itinerario:",
                 opt_dino: "Vuelta a la Isla de Dino",
@@ -473,8 +473,8 @@
                                 <img id="fl-img-${idx}" src="${esc(foto[0])}" alt="${esc(item.titolo)}" class="ft">
                                 <span class="absolute left-3 top-3 bg-onda text-slate-900 text-[13px] font-bold px-3 py-1.5 rounded-full shadow-lg"><span data-i18n="price_from">da</span> <b class="font-display text-xl font-black leading-none">€${esc(Math.min(pBassaMezza, pBassaIntera, pAltaMezza, pAltaIntera))}</b></span>
                                 ${multi ? `
-                                <button type="button" onclick="flottaSlide(${idx}, -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-left"></i></button>
-                                <button type="button" onclick="flottaSlide(${idx}, 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-right"></i></button>
+                                <button type="button" aria-label="Foto precedente" onclick="flottaSlide(${idx}, -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button type="button" aria-label="Foto successiva" onclick="flottaSlide(${idx}, 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-right"></i></button>
                                 <div class="absolute bottom-2 right-3 flex gap-1.5">
                                     ${foto.map((u, i) => `<span data-fd="${idx}" class="w-2.5 h-2.5 rounded-full shadow ${i === 0 ? 'bg-white' : 'bg-white/50'}"></span>`).join('')}
                                 </div>` : ''}
@@ -490,12 +490,12 @@
 
                                 <div class="bg-slate-100 px-4 py-2.5 rounded-2xl text-sm grid grid-cols-[1fr_auto_auto] gap-x-4 items-center">
                                     <span></span>
-                                    <span class="text-xs text-slate-500 font-bold text-right" data-i18n="half_day">Mezza</span>
-                                    <span class="text-xs text-slate-500 font-bold text-right" data-i18n="full_day">Intera</span>
-                                    <span class="text-slate-700 font-bold py-1.5 border-t border-slate-200" data-i18n="low_season">Bassa stagione <span class="text-slate-500 font-normal">giu/set</span></span>
+                                    <span class="text-xs text-slate-600 font-bold text-right" data-i18n="half_day">Mezza</span>
+                                    <span class="text-xs text-slate-600 font-bold text-right" data-i18n="full_day">Intera</span>
+                                    <span class="text-slate-700 font-bold py-1.5 border-t border-slate-200" data-i18n="low_season">Bassa stagione <span class="text-slate-600 font-normal">giu/set</span></span>
                                     <span class="font-display text-2xl font-black text-slate-900 text-right py-1.5 border-t border-slate-200">€${esc(pBassaMezza)}</span>
                                     <span class="font-display text-2xl font-black text-slate-900 text-right py-1.5 border-t border-slate-200">€${esc(pBassaIntera)}</span>
-                                    <span class="text-slate-700 font-bold py-1.5 border-t border-slate-200" data-i18n="high_season">Alta stagione <span class="text-slate-500 font-normal">lug/ago</span></span>
+                                    <span class="text-slate-700 font-bold py-1.5 border-t border-slate-200" data-i18n="high_season">Alta stagione <span class="text-slate-600 font-normal">lug/ago</span></span>
                                     <span class="font-display text-2xl font-black text-emerald-700 text-right py-1.5 border-t border-slate-200">€${esc(pAltaMezza)}</span>
                                     <span class="font-display text-2xl font-black text-emerald-700 text-right py-1.5 border-t border-slate-200">€${esc(pAltaIntera)}</span>
                                 </div>

@@ -88,14 +88,14 @@
     <header id="hero-dest" class="hero-dest text-white pt-5 pb-16 md:pb-24 px-5 border-b-4 border-onda relative">
         <div class="max-w-md md:max-w-5xl mx-auto flex justify-between items-center mb-6 relative z-30">
             <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1.5 bg-slate-800/80 px-3 py-3 rounded-xl border border-slate-700 shadow min-h-[44px]">
-                <i class="fa-solid fa-arrow-left"></i> Home
+                <i class="fa-solid fa-house"></i> Home
             </a>
 
             <!-- Bandiere Lingua -->
             <div class="flex gap-2">
-                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Italiano">🇮🇹</button>
-                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="English">🇬🇧</button>
-                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Español">🇪🇸</button>
+                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Italiano">🇮🇹</button>
+                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="English">🇬🇧</button>
+                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Español">🇪🇸</button>
             </div>
         </div>
 
@@ -133,10 +133,10 @@
                     <h2 id="dino-title-txt" class="text-lg font-extrabold" data-i18n="dino_card_title">Isola di Dino e le sue grotte</h2>
                 </div>
 
-                <button onclick="prevImage('dino')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
+                <button aria-label="Foto precedente" onclick="prevImage('dino')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
-                <button onclick="nextImage('dino')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
+                <button aria-label="Foto successiva" onclick="nextImage('dino')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
 
@@ -188,10 +188,10 @@
                     <h2 id="arcomagno-title-txt" class="text-lg font-extrabold" data-i18n="arcomagno_card_title">Arco Magno & Grotta del Saraceno</h2>
                 </div>
 
-                <button onclick="prevImage('arcomagno')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
+                <button aria-label="Foto precedente" onclick="prevImage('arcomagno')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
-                <button onclick="nextImage('arcomagno')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
+                <button aria-label="Foto successiva" onclick="nextImage('arcomagno')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
 
@@ -340,8 +340,8 @@
                                 </div>
                                 
                                 ${multi ? `
-                                <button onclick="prevImage('${keyId}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-left"></i></button>
-                                <button onclick="nextImage('${keyId}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-right"></i></button>
+                                <button aria-label="Foto precedente" onclick="prevImage('${keyId}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button aria-label="Foto successiva" onclick="nextImage('${keyId}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-right"></i></button>
                                 <div class="absolute bottom-2 right-4 flex gap-1.5 z-10">
                                     ${foto.map((u, i) => `<span id="dot-${keyId}-${i}" class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
                                 </div>` : ''}

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAUTICOVI - Web Check-in Imbarco Rapido</title>
+    <title>Nauticovi · Check-in online</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tema.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,13 +51,13 @@
             </div>
             <!-- Selettore Lingua -->
             <div class="flex gap-1.5">
-                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
+                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
                     <span class="text-xs">IT</span>
                 </button>
-                <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
-                    <span class="text-xs">GB</span>
+                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
+                    <span class="text-xs">EN</span>
                 </button>
-                <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
+                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
                     <span class="text-xs">ES</span>
                 </button>
             </div>
@@ -69,9 +69,9 @@
         <!-- Banner Benvenuto / Imbarco Prioritario -->
         <div id="checkin-hero" class="rounded-[2rem] p-6 pt-28 text-white shadow-xl overflow-hidden">
             <span class="bg-onda text-slate-900 text-xs px-3 py-1 rounded-full font-bold" data-i18n="badge_fast">
-                ⚡ Imbarco Prioritario
+                Prima di arrivare
             </span>
-            <h2 class="font-display font-black uppercase text-[40px] leading-[0.9] mt-3" data-i18n="banner_title">Check-in in 1 minuto</h2>
+            <h1 class="font-display font-black uppercase text-[40px] leading-[0.9] mt-3" data-i18n="banner_title">Check-in in 1 minuto</h1>
             <p class="text-[16px] text-slate-100 mt-2 leading-relaxed" data-i18n="banner_desc">
                 Compila i dati anagrafici e fiscali prima di arrivare al punto di noleggio per risparmiare tempo ed evitare attese in banchina.
             </p>
@@ -85,13 +85,13 @@
             </h3>
 
             <div>
-                <label class="block font-bold text-slate-700 uppercase" data-i18n="label_nome">Nome e Cognome / Ragione Sociale *</label>
+                <label for="checkin-nome" class="block font-bold text-slate-700 uppercase" data-i18n="label_nome">Nome e cognome (o ragione sociale) *</label>
                 <input type="text" id="checkin-nome" required placeholder="Es. Mario Rossi" autocomplete="name" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
             </div>
 
             <div>
                 <div>
-                    <label class="block font-bold text-slate-700 uppercase" data-i18n="label_cf">Codice Fiscale *</label>
+                    <label for="checkin-cf" class="block font-bold text-slate-700 uppercase" data-i18n="label_cf">Codice Fiscale *</label>
                     <input type="text" id="checkin-cf" required maxlength="16" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Es. RSSMRA80A01H501U" oninput="validaCampo('cf', false)" onblur="validaCampo('cf', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 placeholder:normal-case uppercase text-base">
                     <p id="err-cf" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 </div>
@@ -107,12 +107,12 @@
             </h3>
 
             <div>
-                <label class="block font-bold text-slate-700 uppercase" data-i18n="label_tel">Telefono *</label>
+                <label for="checkin-tel" class="block font-bold text-slate-700 uppercase" data-i18n="label_tel">Telefono *</label>
                 <input type="tel" id="checkin-tel" required autocomplete="tel" placeholder="Es. +39 333 1234567" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
             </div>
 
             <div>
-                <label class="block font-bold text-slate-700 uppercase" data-i18n="label_email">Email (per Invio Fattura/Ricevuta) *</label>
+                <label for="checkin-email" class="block font-bold text-slate-700 uppercase" data-i18n="label_email">Email (ti mandiamo la ricevuta) *</label>
                 <input type="email" id="checkin-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Es. mario.rossi@email.it" oninput="emailModificata()" onblur="validaCampo('email', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 <p id="err-email" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 <div id="sugg-email" class="hidden mt-1.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm text-amber-900 space-y-2"></div>
@@ -124,22 +124,22 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-2">
                 <div class="sm:col-span-2">
-                    <label class="block font-bold text-slate-700 uppercase" data-i18n="label_indirizzo">Indirizzo di Residenza *</label>
+                    <label for="checkin-indirizzo" class="block font-bold text-slate-700 uppercase" data-i18n="label_indirizzo">Indirizzo di residenza *</label>
                     <input type="text" id="checkin-indirizzo" required placeholder="Es. Via Roma 12" autocomplete="street-address" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 uppercase" data-i18n="label_cap">CAP *</label>
+                    <label for="checkin-cap" class="block font-bold text-slate-700 uppercase" data-i18n="label_cap">CAP *</label>
                     <input type="text" id="checkin-cap" required inputmode="numeric" autocomplete="postal-code" placeholder="Es. 87028" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-2">
                 <div>
-                    <label class="block font-bold text-slate-700 uppercase" data-i18n="label_citta">Città *</label>
+                    <label for="checkin-citta" class="block font-bold text-slate-700 uppercase" data-i18n="label_citta">Città *</label>
                     <input type="text" id="checkin-citta" required placeholder="Es. Praia a Mare" autocomplete="address-level2" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 uppercase" data-i18n="label_doc">Num. Carta d'Identità / Patente *</label>
+                    <label for="checkin-doc" class="block font-bold text-slate-700 uppercase" data-i18n="label_doc">Numero di carta d'identità o patente *</label>
                     <input type="text" id="checkin-doc" required placeholder="Es. CA12345AA" autocomplete="off" autocapitalize="characters" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
             </div>
@@ -154,9 +154,7 @@
         <div id="checkin-success" class="hidden bg-slate-900 text-white p-7 rounded-[2rem] shadow-xl text-center space-y-3 border-t-8 border-onda">
             <i class="fa-solid fa-circle-check text-4xl"></i>
             <h3 class="text-lg font-extrabold" data-i18n="success_title">Check-in completato!</h3>
-            <p class="text-[15px] opacity-95 leading-relaxed" data-i18n="success_desc">
-                Grazie! I tuoi dati sono stati registrati con successo. Al tuo arrivo in banchina dovrai unicamente firmare il contratto cartaceo e prendere le chiavi dell'imbarcazione!
-            </p>
+            <p class="text-[15px] opacity-95 leading-relaxed" data-i18n="success_desc">Fatto! In banchina ti resta solo da firmare il contratto e prendere la barca.</p>
             <div class="flex flex-col items-center gap-2 pt-1">
                 <a id="btn-guest-portal" href="guest.html" class="inline-block bg-white text-slate-900 font-bold px-5 py-3 rounded-xl text-sm shadow hover:bg-cyan-50 transition min-h-[44px]">
                     <i class="fa-solid fa-compass text-cyan-600"></i> <span data-i18n="btn_guest">Apri il tuo Guest Portal</span>
@@ -187,14 +185,14 @@
         const translations = {
             it: {
                 header_sub: "WEB CHECK-IN RAPIDO",
-                badge_fast: "⚡ Imbarco Prioritario",
+                badge_fast: "Prima di arrivare",
                 banner_title: "Check-in in 1 minuto",
                 grp_chi: "Chi firma il contratto",
                 grp_contatti: "Contatti",
                 grp_residenza: "Residenza e documento",
                 banner_desc: "Compila i dati anagrafici e fiscali prima di arrivare al punto di noleggio per risparmiare tempo ed evitare attese in banchina.",
                 form_header: "Dati Intestatario Contratto & Fattura",
-                label_nome: "Nome e Cognome / Ragione Sociale *",
+                label_nome: "Nome e cognome (o ragione sociale) *",
                 label_cf: "Codice Fiscale *",
                 chk_straniero: "Non ho un codice fiscale italiano (residente all'estero)",
                 err_cf_vuoto: "Inserisci il codice fiscale (o spunta la casella se non ne hai uno italiano).",
@@ -205,15 +203,15 @@
                 btn_correggi: "Sì, correggi",
                 btn_no_giusta: "No, è giusta così",
                 label_tel: "Telefono *",
-                label_email: "Email (per Invio Fattura/Ricevuta) *",
-                label_indirizzo: "Indirizzo di Residenza *",
+                label_email: "Email (ti mandiamo la ricevuta) *",
+                label_indirizzo: "Indirizzo di residenza *",
                 label_cap: "CAP *",
                 label_citta: "Città *",
-                label_doc: "Num. Carta d'Identità / Patente *",
+                label_doc: "Numero di carta d'identità o patente *",
                 btn_submit: "Conferma il check-in",
                 privacy_note: "I tuoi dati servono solo per il contratto di noleggio e la fattura, e li tratta Nauticovi.",
                 success_title: "Check-in completato!",
-                success_desc: "Grazie! I tuoi dati sono stati registrati con successo. Al tuo arrivo in banchina dovrai unicamente firmare il contratto cartaceo e prendere le chiavi dell'imbarcazione!",
+                success_desc: "Fatto! In banchina ti resta solo da firmare il contratto e prendere la barca.",
                 btn_home: "Torna alla Home",
                 btn_guest: "Apri il tuo Guest Portal",
                 invio_in_corso: "Invio in corso…",
@@ -221,14 +219,14 @@
             },
             en: {
                 header_sub: "FAST WEB CHECK-IN",
-                badge_fast: "⚡ Priority Boarding",
+                badge_fast: "Before you arrive",
                 banner_title: "Check-in in 1 minute",
                 grp_chi: "Who signs the contract",
                 grp_contatti: "Contact details",
                 grp_residenza: "Address and ID",
                 banner_desc: "Fill in your personal and tax details before arriving at the rental point to save time and avoid waiting on the dock.",
                 form_header: "Contract Holder & Invoice Details",
-                label_nome: "Full Name / Company Name *",
+                label_nome: "Full name (or company name) *",
                 label_cf: "Italian Tax Code (Codice Fiscale) *",
                 chk_straniero: "I don't have an Italian tax code (resident abroad)",
                 err_cf_vuoto: "Enter your Italian tax code (or tick the box if you don't have one).",
@@ -239,15 +237,15 @@
                 btn_correggi: "Yes, fix it",
                 btn_no_giusta: "No, it's correct",
                 label_tel: "Phone Number *",
-                label_email: "Email (for Invoice/Receipt) *",
-                label_indirizzo: "Residential Address *",
+                label_email: "Email (we send your receipt here) *",
+                label_indirizzo: "Home address *",
                 label_cap: "ZIP / Postal Code *",
                 label_citta: "City *",
-                label_doc: "ID Card / Driver License Number *",
+                label_doc: "ID card or driving licence number *",
                 btn_submit: "Confirm Check-in",
                 privacy_note: "Your details are used only for the rental contract and the invoice, and are handled by Nauticovi.",
                 success_title: "Web Check-in Completed!",
-                success_desc: "Thank you! Your details have been successfully registered. Upon arrival at the dock, you will only need to sign the paper contract and collect your boat keys!",
+                success_desc: "Done! At the dock you just sign the contract and take the boat.",
                 btn_home: "Back to Home",
                 btn_guest: "Open your Guest Portal",
                 invio_in_corso: "Sending…",
@@ -255,14 +253,14 @@
             },
             es: {
                 header_sub: "WEB CHECK-IN RÁPIDO",
-                badge_fast: "⚡ Embarque Prioritario",
+                badge_fast: "Antes de llegar",
                 banner_title: "Check-in en 1 minuto",
                 grp_chi: "Quién firma el contrato",
                 grp_contatti: "Contacto",
                 grp_residenza: "Dirección y documento",
                 banner_desc: "Rellena tus datos personales y fiscales antes de llegar al punto de alquiler para ahorrar tiempo y evitar esperas en el muelle.",
                 form_header: "Datos del Titular del Contrato y Factura",
-                label_nome: "Nombre y Apellidos / Razón Social *",
+                label_nome: "Nombre y apellidos (o razón social) *",
                 label_cf: "Código fiscal italiano (Codice Fiscale) *",
                 chk_straniero: "No tengo código fiscal italiano (resido en el extranjero)",
                 err_cf_vuoto: "Introduce tu código fiscal italiano (o marca la casilla si no tienes uno).",
@@ -273,15 +271,15 @@
                 btn_correggi: "Sí, corregir",
                 btn_no_giusta: "No, es correcto",
                 label_tel: "Teléfono *",
-                label_email: "Correo Electrónico (para Factura) *",
-                label_indirizzo: "Dirección de Residencia *",
+                label_email: "Correo electrónico (te enviamos el recibo) *",
+                label_indirizzo: "Dirección de residencia *",
                 label_cap: "Código Postal *",
                 label_citta: "Ciudad *",
-                label_doc: "Nº DNI / Pasaporte / Carnet *",
+                label_doc: "Nº de DNI, pasaporte o carné *",
                 btn_submit: "Confirmar check-in",
                 privacy_note: "Tus datos se usan solo para el contrato de alquiler y la factura, y los trata Nauticovi.",
                 success_title: "¡Web Check-in Completado!",
-                success_desc: "¡Gracias! Tus datos se han registrado correctamente. A tu llegada al muelle, únicamente tendrás que firmar el contrato en papel y recoger las llaves del barco.",
+                success_desc: "¡Listo! En el muelle solo tienes que firmar el contrato y llevarte el barco.",
                 btn_home: "Volver al Inicio",
                 btn_guest: "Abre tu Guest Portal",
                 invio_in_corso: "Enviando…",

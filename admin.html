@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAUTICOVI - Gestione Admin & Dashboard Cloud</title>
+    <title>Nauticovi · Gestione</title>
     <!-- PWA dell'area privata: installata da qui si apre direttamente su admin.html -->
     <link rel="manifest" href="manifest-admin.json">
     <meta name="theme-color" content="#0A2430">
@@ -114,7 +114,7 @@
                 <button type="button" id="btn-login" onclick="eseguiLogin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow transition text-xs cursor-pointer active:scale-95 flex items-center justify-center gap-2">
                     <i class="fa-solid fa-right-to-bracket"></i> Accedi al Gestionale
                 </button>
-                <button type="button" onclick="passwordDimenticata()" class="w-full text-[11px] text-cyan-700 font-bold hover:underline">Password dimenticata?</button>
+                <button type="button" onclick="passwordDimenticata()" class="w-full text-xs text-cyan-700 font-bold hover:underline">Password dimenticata?</button>
             </div>
             <p id="login-error" class="text-xs text-red-500 hidden font-bold mt-2 bg-red-50 p-2.5 rounded-xl border border-red-200 text-center"></p>
         </div>
@@ -129,14 +129,14 @@
                     <img src="logo.png" alt="Nauticovi" class="h-8 w-auto object-contain">
                     <span class="font-display text-2xl font-black uppercase tracking-wide text-onda leading-none">Nauticovi</span>
                 </div>
-                <span class="hidden sm:flex text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded font-bold uppercase items-center gap-1">
+                <span class="hidden sm:flex text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded font-bold uppercase items-center gap-1">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span id="nav-oggi">ONLINE</span>
                 </span>
             </div>
             <div class="flex gap-3 items-center">
                 <a href="index.html" aria-label="Sito pubblico" title="Sito pubblico" class="text-xs text-cyan-400 hover:text-white font-bold min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1"><i class="fa-solid fa-house"></i> <span class="hidden sm:inline">Home</span></a>
                 <button type="button" onclick="toggleContrasto()" title="Alto contrasto (pieno sole)" aria-label="Alto contrasto (pieno sole)" class="text-sm text-slate-300 hover:text-white min-h-[44px] min-w-[44px]"><i class="fa-solid fa-circle-half-stroke"></i></button>
-                <button type="button" onclick="logout()" class="text-xs text-slate-300 hover:text-white font-bold min-h-[44px] px-2">Esci</button>
+                <button type="button" onclick="logout()" class="text-xs text-slate-300 hover:text-white font-bold min-h-[44px] min-w-[44px] px-3">Esci</button>
             </div>
         </nav>
 
@@ -310,7 +310,7 @@
 
                         <details id="box-orfani" class="hidden bg-white rounded-2xl shadow border border-amber-200 p-3.5">
                             <summary class="cursor-pointer font-bold text-sm text-slate-700"><i class="fa-solid fa-user-slash text-amber-500"></i> Check-in senza noleggio (<span id="n-orfani">0</span>)</summary>
-                            <p class="text-[11px] text-slate-500 mt-2">Sono i dati compilati dai clienti i cui noleggi sono stati eliminati. Restano nel database finché non li elimini qui.</p>
+                            <p class="text-xs text-slate-500 mt-2">Sono i dati compilati dai clienti i cui noleggi sono stati eliminati. Restano nel database finché non li elimini qui.</p>
                             <div id="lista-orfani" class="space-y-2 mt-2"></div>
                             <button type="button" onclick="eliminaTuttiCheckinOrfani()" class="mt-3 w-full min-h-[44px] rounded-xl bg-white border border-red-300 text-red-600 hover:bg-red-50 font-bold text-sm"><i class="fa-solid fa-trash"></i> Elimina tutti</button>
                         </details>
@@ -335,7 +335,7 @@
                     </div>
                     <div id="cal-filtri" class="cal-hscroll flex gap-1.5 overflow-x-auto pb-1"></div>
                     <div id="cal-barche-modo" class="hidden flex gap-2 text-xs font-bold"></div>
-                    <p id="cal-riepilogo" class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2"></p>
+                    <p id="cal-riepilogo" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2"></p>
                 </div>
 
                 <div id="cal-contenuto"></div>
@@ -366,7 +366,7 @@
                                     <input type="date" id="fs_al" class="w-full mt-1 p-2 border rounded-lg outline-none">
                                 </div>
                             </div>
-                            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
                                 <button type="button" onclick="fsFine(0)" class="px-2.5 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-50">Solo quel giorno</button>
                                 <button type="button" onclick="fsFine(2)" class="px-2.5 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-50">3 giorni</button>
                                 <button type="button" onclick="fsFine(6)" class="px-2.5 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-50">1 settimana</button>
@@ -425,7 +425,7 @@
                             al <input type="date" id="dash_a" onchange="dashCambiaPeriodo()" class="p-1.5 border rounded-lg bg-slate-50 outline-none">
                         </span>
                     </div>
-                    <p id="dash-nota" class="text-[11px] text-slate-500"></p>
+                    <p id="dash-nota" class="text-xs text-slate-500"></p>
                 </div>
                 <div id="dash-contenuto" class="space-y-4"></div>
             </div>
@@ -440,12 +440,12 @@
                         <p class="text-xs text-slate-500">Scegli la pagina, poi il tipo di contenuto, e compila i campi che compaiono.</p>
                     </div>
                     <div id="macro-tabs" class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs font-extrabold"></div>
-                    <p id="macro-hint" class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2"></p>
+                    <p id="macro-hint" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2"></p>
                     <!-- Migrazione una tantum: compare solo finché ci sono foto salvate in base64 nel database -->
                     <div id="box-migra-foto" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 space-y-2 text-xs">
                         <p class="text-amber-900 font-semibold"><i class="fa-solid fa-triangle-exclamation"></i> Ci sono <b id="n-foto-base64">0</b> foto salvate dentro il database: rendono lente le pagine del sito. Spostale nello Storage con un tocco (serve farlo una volta sola).</p>
                         <button type="button" id="btn-migra-foto" onclick="migraFotoStorage()" class="w-full sm:w-auto min-h-[44px] px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold shadow disabled:opacity-50"><i class="fa-solid fa-cloud-arrow-up"></i> Sposta foto nello Storage</button>
-                        <p id="stato-migra-foto" class="text-[11px] text-amber-800 font-bold"></p>
+                        <p id="stato-migra-foto" class="text-xs text-amber-800 font-bold"></p>
                     </div>
                 </div>
 
@@ -454,7 +454,7 @@
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                         <h3 class="text-xs font-extrabold uppercase text-slate-700 flex flex-wrap items-center justify-between gap-2">
                             <span class="flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square text-cyan-600"></i> Aggiungi o modifica</span>
-                            <span id="macro-tab-label-badge" class="bg-cyan-100 text-cyan-800 text-[10px] px-2 py-0.5 rounded-full font-bold"></span>
+                            <span id="macro-tab-label-badge" class="bg-cyan-100 text-cyan-800 text-xs px-2 py-0.5 rounded-full font-bold"></span>
                         </h3>
                         <form id="cmsForm" onsubmit="salvaContenutoCMS(event)" class="space-y-3 text-xs">
                             <input type="hidden" id="cms_edit_id" value="">
@@ -490,7 +490,7 @@
                             <!-- FOTO -->
                             <div id="box-foto-cms" class="space-y-2 p-3 bg-slate-100 rounded-xl border border-slate-200">
                                 <b class="block text-slate-800 font-bold uppercase text-xs"><i class="fa-solid fa-image text-cyan-600"></i> Foto principale</b>
-                                <p class="text-[11px] text-slate-500">Carica la foto così com'è, orizzontale o verticale: niente ritaglio. Il sito la adatta da solo ai riquadri.</p>
+                                <p class="text-xs text-slate-500">Carica la foto così com'è, orizzontale o verticale: niente ritaglio. Il sito la adatta da solo ai riquadri.</p>
                                 <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_immagine_url')" class="f-file">
                                 <input type="url" id="cms_immagine_url" oninput="aggiornaAnteprimeFoto()" placeholder="oppure incolla un URL https://..." class="f-in text-xs">
                                 <div id="box-galleria-extra" class="pt-2 border-t border-slate-300/60 space-y-2 hidden">
@@ -512,9 +512,9 @@
                                     <input type="number" step="any" id="cms_lng" placeholder="Longitudine es. 15.7735" class="f-in font-mono">
                                 </div>
                                 <div id="subbox-audio-cms" class="space-y-2 pt-2 border-t border-cyan-200/60 hidden">
-                                    <label class="f-lbl text-[11px]">Testo audioguida (voce di sistema)</label>
-                                    <textarea id="cms_audioguida" rows="2" class="f-in text-[11px]"></textarea>
-                                    <label class="f-lbl text-[11px]">URL audio MP3 (ha la precedenza sul testo)</label>
+                                    <label class="f-lbl text-xs">Testo audioguida (voce di sistema)</label>
+                                    <textarea id="cms_audioguida" rows="2" class="f-in text-xs"></textarea>
+                                    <label class="f-lbl text-xs">URL audio MP3 (ha la precedenza sul testo)</label>
                                     <input type="url" id="cms_audio_url" placeholder="https://..." class="f-in text-xs">
                                 </div>
                             </div>
@@ -531,7 +531,7 @@
                                 <label class="f-lbl">Colore nel calendario</label>
                                 <div id="cms_colori" class="flex flex-wrap gap-2"></div>
                                 <input type="hidden" id="cms_colore" value="">
-                                <label class="flex items-center gap-2 text-[11px] font-bold text-slate-700">
+                                <label class="flex items-center gap-2 text-xs font-bold text-slate-700">
                                     <input type="checkbox" id="cms_ritirata" class="w-4 h-4"> Ritirata dalla flotta (venduta o dismessa: sparisce da menu e catalogo, resta nello storico)
                                 </label>
                             </div>
@@ -730,8 +730,8 @@
             { k: 'noleggi',   label: 'Noleggi',   ico: 'fa-ship' },
             { k: 'calendario', label: 'Calendario', ico: 'fa-calendar-days' },
             { k: 'flotta',    label: 'Flotta',    ico: 'fa-anchor' },
-            { k: 'dashboard', label: 'Dashboard', corto: 'Numeri', ico: 'fa-chart-line' },
-            { k: 'cms',       label: 'CMS',       ico: 'fa-layer-group' }
+            { k: 'dashboard', label: 'Numeri', ico: 'fa-chart-line' },
+            { k: 'cms',       label: 'Contenuti', ico: 'fa-layer-group' }
         ];
         let tabCorrente = 'oggi';
         // Collaboratori: vista semplice (la scheda Noleggi resta raggiungibile solo per "Cambia orario, barca o prezzo")
@@ -744,8 +744,8 @@
 
         function renderTabs() {
             const bdg = (k, mobile) => (BADGE[k] > 0)
-                ? (mobile ? `<span title="Cose da sistemare" class="absolute top-1 right-[18%] min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[10px] font-black flex items-center justify-center">${BADGE[k]}</span>`
-                          : `<span class="ml-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[11px] font-black inline-flex items-center justify-center">${BADGE[k]}</span>`)
+                ? (mobile ? `<span title="Cose da sistemare" class="absolute top-1 right-[18%] min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-xs font-black flex items-center justify-center">${BADGE[k]}</span>`
+                          : `<span class="ml-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-xs font-black inline-flex items-center justify-center">${BADGE[k]}</span>`)
                 : '';
             const mobile = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
@@ -1144,7 +1144,7 @@
                 warn: 'bg-amber-50 border-amber-300 text-amber-800',
                 ok: 'bg-emerald-50 border-emerald-300 text-emerald-800'
             };
-            box.className = 'text-[11px] font-semibold rounded-lg p-2.5 border ' + (stili[tipo] || stili.err);
+            box.className = 'text-xs font-semibold rounded-lg p-2.5 border ' + (stili[tipo] || stili.err);
             box.innerText = testo;
         }
 
@@ -1269,7 +1269,7 @@
                     const x = FLOTTA.find(f => f.titolo === nome);
                     if (!x) return '';
                     const c = coloriBarca(x), sel = String(x.id) === val('barca');
-                    return `<button type="button" onclick="scegliBarcaLibera('${esc(x.id)}')" class="px-3 py-1.5 rounded-full border-2 text-[11px] font-bold ${sel ? 'ring-2 ring-offset-1 ring-slate-500' : ''}" style="background:${c.light};color:${c.text};border-color:${c.solid}">${esc(nome)}</button>`;
+                    return `<button type="button" onclick="scegliBarcaLibera('${esc(x.id)}')" class="px-3 py-1.5 rounded-full border-2 text-xs font-bold ${sel ? 'ring-2 ring-offset-1 ring-slate-500' : ''}" style="background:${c.light};color:${c.text};border-color:${c.solid}">${esc(nome)}</button>`;
                 }).join('');
             }
             box.className = 'text-xs rounded-lg p-2 font-semibold border ' + stile;
@@ -1615,7 +1615,7 @@
         const MOTIVI_ANNULLO = { meteo: 'Maltempo', cliente: 'Richiesta del cliente', guasto: 'Guasto / barca non disponibile', altro: 'Altro' };
 
         const btnN = (cls, onclick, ico, label, title) =>
-            `<button type="button" onclick="${onclick}" title="${esc(title || label)}" class="${cls} px-2.5 py-1.5 rounded-lg font-bold text-[11px] flex items-center gap-1 shadow whitespace-nowrap disabled:opacity-50"><i class="fa-solid ${ico} text-xs"></i> ${label}</button>`;
+            `<button type="button" onclick="${onclick}" title="${esc(title || label)}" class="${cls} px-2.5 py-1.5 rounded-lg font-bold text-xs flex items-center gap-1 shadow whitespace-nowrap disabled:opacity-50"><i class="fa-solid ${ico} text-xs"></i> ${label}</button>`;
 
         // ---------- Scheda del noleggio: un'azione principale + "Altre azioni" ----------
         const btnG = (cls, onclick, ico, label) =>
@@ -1623,7 +1623,7 @@
         const linkG = (cls, href, ico, label) =>
             `<a href="${href}" target="_blank" class="${cls} flex-1 min-h-[48px] px-3 rounded-xl font-extrabold text-sm shadow flex items-center justify-center gap-2"><i class="${ico}"></i> ${label}</a>`;
         const linkP = (cls, href, ico, label, title) =>
-            `<a href="${href}" target="_blank" title="${esc(title || label)}" class="${cls} px-2.5 py-1.5 rounded-lg font-bold text-[11px] flex items-center gap-1 shadow whitespace-nowrap"><i class="${ico} text-xs"></i> ${label}</a>`;
+            `<a href="${href}" target="_blank" title="${esc(title || label)}" class="${cls} px-2.5 py-1.5 rounded-lg font-bold text-xs flex items-center gap-1 shadow whitespace-nowrap"><i class="${ico} text-xs"></i> ${label}</a>`;
 
         // Quale azione serve adesso? Dipende dalla fase: prima del noleggio, il giorno stesso, dopo l'uscita
         function azioniNoleggio(n, oggi) {
@@ -1673,7 +1673,7 @@
             const rientro = n.ora_rientro ? String(n.ora_rientro).slice(0, 5) : '';
             const fuoriServ = !ann && n.barca_id && periodoFuoriServizio(n.barca_id, n.data_noleggio);
 
-            const badge = (cls, t) => `<span class="${cls} text-[10px] font-bold px-2 py-0.5 rounded-full uppercase whitespace-nowrap">${t}</span>`;
+            const badge = (cls, t) => `<span class="${cls} text-xs font-bold px-2 py-0.5 rounded-full uppercase whitespace-nowrap">${t}</span>`;
             const badges = [];
             if (ann) badges.push(badge('bg-red-100 text-red-800', 'Annullato'));
             if (!n.tipo_uscita && !ann) badges.push(badge('bg-slate-200 text-slate-600', 'Senza slot (test)'));
@@ -1685,16 +1685,16 @@
             let azioni;
             if (ann) {
                 azioni = `<div class="flex gap-2 mt-3">${btnG('bg-slate-700 hover:bg-slate-800 text-white', `riattivaNoleggio('${id}')`, 'fa-rotate-left', 'Riattiva noleggio')}</div>
-                          <details class="mt-2 ${isCollab() ? 'hidden' : ''}"><summary class="text-[11px] font-bold text-slate-500 cursor-pointer py-1.5">Altre azioni ▾</summary><div class="flex flex-wrap gap-1.5 pt-2">${btnN('bg-white border border-red-200 text-red-500 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina')}</div></details>`;
+                          <details class="mt-2 ${isCollab() ? 'hidden' : ''}"><summary class="text-xs font-bold text-slate-500 cursor-pointer py-1.5">Altre azioni ▾</summary><div class="flex flex-wrap gap-1.5 pt-2">${btnN('bg-white border border-red-200 text-red-500 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina')}</div></details>`;
             } else {
                 const a = azioniNoleggio(n, oggi);
                 const completo = `<div class="flex-1 min-h-[48px] rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-circle-check"></i> Tutto completo</div>`;
                 azioni = `<div class="flex gap-2 mt-3">${a.primarie || completo}<button type="button" onclick="modificaNoleggio('${id}')" aria-label="Modifica" title="Modifica" class="w-12 min-h-[48px] rounded-xl bg-white border border-cyan-200 text-cyan-700 hover:bg-cyan-50 flex-shrink-0"><i class="fa-solid fa-pen"></i></button></div>
-                          <details class="mt-2"><summary class="text-[11px] font-bold text-slate-500 cursor-pointer py-1.5">Altre azioni ▾</summary><div class="flex flex-wrap gap-1.5 pt-2">${a.menu}</div></details>`;
+                          <details class="mt-2"><summary class="text-xs font-bold text-slate-500 cursor-pointer py-1.5">Altre azioni ▾</summary><div class="flex flex-wrap gap-1.5 pt-2">${a.menu}</div></details>`;
             }
 
             const infoAnnullo = ann
-                ? `<p class="text-[11px] text-red-700 bg-red-50 border border-red-100 rounded-lg p-2 mt-2">Motivo: <b>${esc(MOTIVI_ANNULLO[n.motivo_annullamento] || n.motivo_annullamento || '—')}</b> · Caparra ${n.caparra_rimborsata ? '<b>rimborsata</b>' : '<b>non rimborsata</b>'}${n.nota_annullamento ? ' · ' + esc(n.nota_annullamento) : ''}</p>`
+                ? `<p class="text-xs text-red-700 bg-red-50 border border-red-100 rounded-lg p-2 mt-2">Motivo: <b>${esc(MOTIVI_ANNULLO[n.motivo_annullamento] || n.motivo_annullamento || '—')}</b> · Caparra ${n.caparra_rimborsata ? '<b>rimborsata</b>' : '<b>non rimborsata</b>'}${n.nota_annullamento ? ' · ' + esc(n.nota_annullamento) : ''}</p>`
                 : '';
 
             return `<div class="bg-white rounded-[1.5rem] shadow-md p-4 ${ann ? 'opacity-75' : ''}" style="border-left:8px solid ${coloriBarca(barcaPerId(n.barca_id)).solid}">
@@ -1919,7 +1919,7 @@
             if (!box) return;
             if (!testo) { box.className = 'hidden'; box.innerText = ''; return; }
             const stili = { err: 'bg-red-50 border-red-300 text-red-800', ok: 'bg-emerald-50 border-emerald-300 text-emerald-800' };
-            box.className = 'text-[11px] font-semibold rounded-lg p-2.5 border ' + (stili[tipo] || stili.err);
+            box.className = 'text-xs font-semibold rounded-lg p-2.5 border ' + (stili[tipo] || stili.err);
             box.innerText = testo;
         }
 
@@ -1975,15 +1975,15 @@
                     else if (p) { stato = `⛔ Fuori servizio dal ${formattaDataIT(p.dal)}${p.al ? ' al ' + formattaDataIT(p.al) : ''}`; cls = 'bg-red-100 text-red-800'; }
                     else { stato = '✓ In servizio'; cls = 'bg-emerald-100 text-emerald-800'; }
                     const azione = b.ritirata ? '' : (p
-                        ? `<button type="button" onclick="rimettiInServizio('${esc(p.id)}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg font-bold text-[11px] shadow"><i class="fa-solid fa-circle-check"></i> Rimetti in servizio</button>`
-                        : `<button type="button" onclick="preparaFuoriServizio('${esc(b.id)}')" class="bg-white border border-red-200 text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg font-bold text-[11px] shadow"><i class="fa-solid fa-ban"></i> Metti fuori servizio</button>`);
+                        ? `<button type="button" onclick="rimettiInServizio('${esc(p.id)}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg font-bold text-xs shadow"><i class="fa-solid fa-circle-check"></i> Rimetti in servizio</button>`
+                        : `<button type="button" onclick="preparaFuoriServizio('${esc(b.id)}')" class="bg-white border border-red-200 text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg font-bold text-xs shadow"><i class="fa-solid fa-ban"></i> Metti fuori servizio</button>`);
                     return `<div class="bg-white rounded-2xl shadow border border-slate-200 p-3.5 space-y-2" style="border-left:5px solid ${coloriBarca(b).solid}">
                         <div class="flex justify-between items-start gap-2">
                             <b class="text-slate-900 text-sm">${esc(b.titolo)}</b>
-                            ${b.tipo_barca ? `<span class="bg-cyan-100 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">${esc(MOTIVO_TIPO[b.tipo_barca] || b.tipo_barca)}</span>` : '<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Senza categoria</span>'}
+                            ${b.tipo_barca ? `<span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase">${esc(MOTIVO_TIPO[b.tipo_barca] || b.tipo_barca)}</span>` : '<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase">Senza categoria</span>'}
                         </div>
-                        <span class="${cls} text-[11px] font-bold px-2 py-0.5 rounded-full inline-block">${esc(stato)}</span>
-                        <p class="text-[11px] text-slate-500">Giorni fuori servizio nel ${annoScelto}: <b class="text-slate-800">${persi}</b></p>
+                        <span class="${cls} text-xs font-bold px-2 py-0.5 rounded-full inline-block">${esc(stato)}</span>
+                        <p class="text-xs text-slate-500">Giorni fuori servizio nel ${annoScelto}: <b class="text-slate-800">${persi}</b></p>
                         ${azione}
                     </div>`;
                 }).join('');
@@ -1992,19 +1992,19 @@
             // Periodi (più recenti per primi) con totale annuale
             const totale = giorniPersi(null, annoScelto);
             const righe = INDISP.slice().sort((a, b) => String(b.dal).localeCompare(String(a.dal)));
-            elenco.innerHTML = `<p class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2">Giorni persi in totale nel ${annoScelto} (tutte le barche): <b>${totale}</b></p>` +
+            elenco.innerHTML = `<p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2">Giorni persi in totale nel ${annoScelto} (tutte le barche): <b>${totale}</b></p>` +
                 (righe.length ? righe.map(p => {
                     const b = barcaPerId(p.barca_id);
                     const inCorso = p.dal <= oggi && (!p.al || p.al >= oggi);
                     const futuro = p.dal > oggi;
-                    const stato = inCorso ? '<span class="bg-red-100 text-red-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">In corso</span>'
-                        : futuro ? '<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Programmato</span>'
-                        : '<span class="bg-slate-200 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Concluso</span>';
+                    const stato = inCorso ? '<span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase">In corso</span>'
+                        : futuro ? '<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase">Programmato</span>'
+                        : '<span class="bg-slate-200 text-slate-600 text-xs font-bold px-2 py-0.5 rounded-full uppercase">Concluso</span>';
                     const durata = p.al ? giorniTraISO(p.dal, p.al) + ' gg' : 'aperto';
                     return `<div class="bg-white rounded-xl border border-slate-200 p-3 flex justify-between items-center gap-2 text-xs">
                         <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap"><b class="text-slate-800">${esc(b ? b.titolo : 'Barca eliminata')}</b>${stato}</div>
-                            <p class="text-slate-600 text-[11px] mt-0.5">${esc(formattaDataIT(p.dal))} → ${p.al ? esc(formattaDataIT(p.al)) : 'in corso'} (${durata})${p.motivo ? ' · ' + esc(p.motivo) : ''}</p>
+                            <p class="text-slate-600 text-xs mt-0.5">${esc(formattaDataIT(p.dal))} → ${p.al ? esc(formattaDataIT(p.al)) : 'in corso'} (${durata})${p.motivo ? ' · ' + esc(p.motivo) : ''}</p>
                         </div>
                         <div class="flex items-center gap-1 flex-shrink-0">
                             ${(inCorso || futuro) ? `<button type="button" onclick="rimettiInServizio('${esc(p.id)}')" class="text-emerald-600 hover:text-emerald-800 p-1.5" title="Rimetti in servizio"><i class="fa-solid fa-circle-check"></i></button>` : ''}
@@ -2314,7 +2314,7 @@
         const dBarra = (pct, colore) => `<div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-2 rounded-full" style="width:${Math.max(0, Math.min(100, pct))}%;background:${colore}"></div></div>`;
         const dSezione = (titolo, ico, corpo, nota) => `<section class="bg-white rounded-[1.75rem] shadow-md p-5 space-y-4"><h3 class="uppercase flex items-center gap-2"><i class="fa-solid ${ico} text-cyan-600"></i> ${titolo}</h3>${corpo}${nota ? `<p class="text-xs text-slate-500">${nota}</p>` : ''}</section>`;
         const dKpi = (label, valore, bordo, sub) => `<div class="bg-slate-900 text-white p-4 rounded-[1.5rem] shadow-lg border-t-4 ${bordo}"><p class="text-[13px] text-slate-300 font-bold leading-tight">${label}</p><h4 class="font-display text-4xl font-black mt-1 leading-none">${valore}</h4>${sub ? `<p class="text-xs text-slate-400">${sub}</p>` : ''}</div>`;
-        const dTile = (n, label, sub, filtro, colore) => `<button type="button" onclick="dashVaiANoleggi('${filtro}')" class="text-left rounded-[1.5rem] border-0 p-4 ${colore} hover:shadow-lg transition"><b class="font-display text-5xl font-black block leading-none">${n}</b><span class="text-sm font-bold block mt-2">${label}</span>${sub ? `<span class="text-xs opacity-80">${sub}</span>` : ''}</button>`;
+        const dTile = (n, label, sub, filtro, colore) => `<button type="button" onclick="dashVaiANoleggi('${filtro}')" class="text-left rounded-[1.5rem] border-0 p-4 ${colore} hover:shadow-lg transition"><b class="font-display text-5xl font-black block leading-none ${Number(n) > 0 ? 'text-cyan-700' : 'text-slate-400'}">${n}</b><span class="text-sm font-bold block mt-2">${label}</span>${sub ? `<span class="text-xs opacity-80">${sub}</span>` : ''}</button>`;
         const fmtEuro = v => '€' + (Math.round((Number(v) || 0) * 100) / 100).toLocaleString('it-IT', { maximumFractionDigits: 2 });
 
         function dashImpostaOrdine(v) { dashOrdine = v; aggiornaDashboardKPI(); }
@@ -2348,16 +2348,16 @@
             const c = (typeof coloriBarca === 'function') ? coloriBarca(barcaPerId(n.barca_id)) : { solid: '#94a3b8' };
             const pag = (typeof statoPagamento === 'function') ? statoPagamento(n) : null;
             const click = (typeof apriDettaglioNoleggio === 'function') ? `onclick="apriDettaglioNoleggio('${esc(n.id)}')"` : '';
-            return `<button type="button" ${click} class="w-full flex items-stretch gap-3 text-left bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 p-2.5"><span class="w-1.5 rounded-full flex-shrink-0" style="background:${c.solid}"></span><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><b class="text-sm text-slate-900 truncate">${esc(n.nome_cliente)}</b><span class="text-[11px] font-bold text-slate-600 flex-shrink-0">${esc(n.barca)}</span></div><p class="text-[11px] text-slate-600">${esc(etichettaSlot(n.tipo_uscita))}${n.ora_rientro ? ' · rientro ' + esc(String(n.ora_rientro).slice(0, 5)) : ''}</p><div class="flex flex-wrap gap-1 mt-1"><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${n.stato_checkin === 'completato' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${n.stato_checkin === 'completato' ? '✓ check-in' : '⌛ check-in'}</span>${pag ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${pag.cls}">${esc(pag.label)}</span>` : ''}</div></div></button>`;
+            return `<button type="button" ${click} class="w-full flex items-stretch gap-3 text-left bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 p-2.5"><span class="w-1.5 rounded-full flex-shrink-0" style="background:${c.solid}"></span><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><b class="text-sm text-slate-900 truncate">${esc(n.nome_cliente)}</b><span class="text-xs font-bold text-slate-600 flex-shrink-0">${esc(n.barca)}</span></div><p class="text-xs text-slate-600">${esc(etichettaSlot(n.tipo_uscita))}${n.ora_rientro ? ' · rientro ' + esc(String(n.ora_rientro).slice(0, 5)) : ''}</p><div class="flex flex-wrap gap-1 mt-1"><span class="text-xs font-bold px-1.5 py-0.5 rounded-full ${n.stato_checkin === 'completato' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${n.stato_checkin === 'completato' ? '✓ check-in' : '⌛ check-in'}</span>${pag ? `<span class="text-xs font-bold px-1.5 py-0.5 rounded-full ${pag.cls}">${esc(pag.label)}</span>` : ''}</div></div></button>`;
         }
 
         function sezDaFare(op, oggi) {
             const tiles = `<div class="grid grid-cols-2 md:grid-cols-4 gap-2">` +
-                dTile(op.checkin, 'Check-in mancanti', 'uscite da oggi in poi', 'checkin_mancante', 'bg-amber-50 border-amber-200 text-amber-900') +
-                dTile(op.caparre.length, 'Caparre da ricevere', 'uscite da oggi in poi', 'caparra_da_ricevere', 'bg-blue-50 border-blue-200 text-blue-900') +
-                dTile(op.saldi.n, 'Saldi da incassare', `${fmtEuro(op.saldi.importo)} · uscite passate`, 'saldo_da_incassare', 'bg-rose-50 border-rose-200 text-rose-900') +
-                dTile(op.daFatturare, 'Da fatturare', 'saldati senza bozza', 'da_fatturare', 'bg-emerald-50 border-emerald-200 text-emerald-900') + `</div>`;
-            const giorno = (titolo, lista) => `<div class="space-y-1.5"><b class="text-xs text-slate-700">${titolo} <span class="font-normal text-slate-400">(${lista.length})</span></b>${lista.length ? lista.map(rigaUscita).join('') : '<p class="text-[11px] text-slate-400 italic">Nessuna uscita.</p>'}</div>`;
+                dTile(op.checkin, 'Check-in mancanti', 'uscite da oggi in poi', 'checkin_mancante', 'bg-white text-slate-900 shadow-sm') +
+                dTile(op.caparre.length, 'Caparre da ricevere', 'uscite da oggi in poi', 'caparra_da_ricevere', 'bg-white text-slate-900 shadow-sm') +
+                dTile(op.saldi.n, 'Saldi da incassare', `${fmtEuro(op.saldi.importo)} · uscite passate`, 'saldo_da_incassare', 'bg-white text-slate-900 shadow-sm') +
+                dTile(op.daFatturare, 'Da fatturare', 'saldati senza bozza', 'da_fatturare', 'bg-white text-slate-900 shadow-sm') + `</div>`;
+            const giorno = (titolo, lista) => `<div class="space-y-1.5"><b class="text-xs text-slate-700">${titolo} <span class="font-normal text-slate-400">(${lista.length})</span></b>${lista.length ? lista.map(rigaUscita).join('') : '<p class="text-xs text-slate-400 italic">Nessuna uscita.</p>'}</div>`;
             return dSezione('Da fare e prossime uscite', 'fa-list-check', tiles + `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${giorno('Oggi', op.oggi)}${giorno('Domani', op.domani)}</div>`, 'Questi numeri non dipendono dal periodo scelto. Tocca un riquadro per vedere i noleggi.');
         }
 
@@ -2379,20 +2379,20 @@
             const ord = { noleggi: (a, b) => b.n - a.n, ricavo: (a, b) => b.ricavo - a.ricavo, occupazione: (a, b) => (b.occPct ?? -1) - (a.occPct ?? -1) }[dashOrdine];
             const righe = d.barche.slice().sort((a, b) => ord(a, b) || String(a.barca.titolo).localeCompare(String(b.barca.titolo), 'it', { numeric: true }));
             const max = Math.max(1, ...righe.map(r => r.n));
-            const cella = (k, v) => `<div class="bg-slate-50 rounded-lg p-1.5"><span class="block text-[11px] text-slate-500 uppercase font-bold">${k}</span><b class="text-slate-800 text-xs">${v}</b></div>`;
+            const cella = (k, v) => `<div class="bg-slate-50 rounded-lg p-1.5"><span class="block text-xs text-slate-500 uppercase font-bold">${k}</span><b class="text-slate-800 text-xs">${v}</b></div>`;
             const corpo = righe.length ? righe.map((r, i) => {
                 const c = (typeof coloriBarca === 'function') ? coloriBarca(r.barca) : { solid: '#94a3b8', light: '#f1f5f9', text: '#475569' };
                 return `<div class="rounded-xl border border-slate-200 p-3 space-y-2" style="border-left:5px solid ${c.solid}">
-                    <div class="flex justify-between items-center gap-2"><b class="text-sm text-slate-900">${i + 1}. ${esc(r.barca.titolo)}${r.barca.ritirata ? ' <span class="text-[11px] text-slate-400">(ritirata)</span>' : ''}</b><span class="text-sm font-black" style="color:${c.text}">${r.n} <span class="text-xs font-bold">noleggi</span></span></div>
+                    <div class="flex justify-between items-center gap-2"><b class="text-sm text-slate-900">${i + 1}. ${esc(r.barca.titolo)}${r.barca.ritirata ? ' <span class="text-xs text-slate-400">(ritirata)</span>' : ''}</b><span class="text-sm font-black" style="color:${c.text}">${r.n} <span class="text-xs font-bold">noleggi</span></span></div>
                     ${dBarra(dPct(r.n, max), c.solid)}
                     <div class="grid grid-cols-3 gap-1.5">${cella('Ricavo', fmtEuro(r.ricavo))}${cella('Occupazione', r.occPct == null ? '—' : r.occPct + '%')}${cella('Medio/uscita', fmtEuro(r.ricavoMedio))}</div>
-                    <div class="grid grid-cols-3 gap-1.5">${cella('Intere', r.intere)}${cella('Mezze', `${r.mattina + r.pomeriggio} <span class="font-normal text-[11px] text-slate-500">(${r.mattina} mat · ${r.pomeriggio} pom)</span>`)}${cella('Fuori servizio', r.fsGiorni + ' gg')}</div>
-                    ${r.nCarb ? `<p class="text-[11px] text-slate-600">⛽ ${Math.round(r.litri * 10) / 10} L in ${r.nCarb} uscite · media ${Math.round(r.litriMedi * 10) / 10} L/uscita</p>` : ''}
+                    <div class="grid grid-cols-3 gap-1.5">${cella('Intere', r.intere)}${cella('Mezze', `${r.mattina + r.pomeriggio} <span class="font-normal text-xs text-slate-500">(${r.mattina} mat · ${r.pomeriggio} pom)</span>`)}${cella('Fuori servizio', r.fsGiorni + ' gg')}</div>
+                    ${r.nCarb ? `<p class="text-xs text-slate-600">⛽ ${Math.round(r.litri * 10) / 10} L in ${r.nCarb} uscite · media ${Math.round(r.litriMedi * 10) / 10} L/uscita</p>` : ''}
                 </div>`;
             }).join('') : '<p class="text-xs text-slate-400 italic">Nessuna barca in flotta.</p>';
-            const sel = `<select onchange="dashImpostaOrdine(this.value)" class="p-1.5 border rounded-lg bg-white text-[11px] font-bold text-slate-700 outline-none"><option value="noleggi" ${dashOrdine === 'noleggi' ? 'selected' : ''}>Per noleggi</option><option value="ricavo" ${dashOrdine === 'ricavo' ? 'selected' : ''}>Per ricavo</option><option value="occupazione" ${dashOrdine === 'occupazione' ? 'selected' : ''}>Per occupazione</option></select>`;
+            const sel = `<select onchange="dashImpostaOrdine(this.value)" class="p-1.5 border rounded-lg bg-white text-xs font-bold text-slate-700 outline-none"><option value="noleggi" ${dashOrdine === 'noleggi' ? 'selected' : ''}>Per noleggi</option><option value="ricavo" ${dashOrdine === 'ricavo' ? 'selected' : ''}>Per ricavo</option><option value="occupazione" ${dashOrdine === 'occupazione' ? 'selected' : ''}>Per occupazione</option></select>`;
             const fsTot = d.barche.reduce((s, r) => s + r.fsGiorni, 0);
-            return dSezione('Barche: le più noleggiate', 'fa-ranking-star', `<div class="flex justify-between items-center gap-2"><span class="text-[11px] text-slate-500">Giorni fuori servizio totali nel periodo: <b>${fsTot}</b></span>${sel}</div><div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${corpo}</div>`,
+            return dSezione('Barche: le più noleggiate', 'fa-ranking-star', `<div class="flex justify-between items-center gap-2"><span class="text-xs text-slate-500">Giorni fuori servizio totali nel periodo: <b>${fsTot}</b></span>${sel}</div><div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${corpo}</div>`,
                 `Occupazione = slot prenotati / slot disponibili (${d.periodo.giorniStagione} giorni considerati; i giorni fuori servizio non contano come disponibili).`);
         }
 
@@ -2402,15 +2402,15 @@
             const barra = tot ? `<div class="flex h-4 rounded-full overflow-hidden">${[['intera', '#0891b2'], ['mezza_mattina', '#f59e0b'], ['mezza_pomeriggio', '#6366f1']].map(([k, c]) => t[k].n ? `<div style="width:${dPct(t[k].n, tot)}%;background:${c}"></div>` : '').join('')}</div>` : '<p class="text-xs text-slate-400 italic">Nessun noleggio nel periodo.</p>';
             const mezze = t.mezza_mattina.n + t.mezza_pomeriggio.n;
             return dSezione('Mezza giornata o intera?', 'fa-chart-pie', barra + voce('intera', 'Intera giornata', '#0891b2') + voce('mezza_mattina', 'Mezza mattina', '#f59e0b') + voce('mezza_pomeriggio', 'Mezza pomeriggio', '#6366f1') +
-                (tot ? `<p class="text-[11px] text-slate-600">Intere <b>${dPct(t.intera.n, tot)}%</b> · mezze <b>${dPct(mezze, tot)}%</b>${mezze ? ` (mattina ${dPct(t.mezza_mattina.n, mezze)}% · pomeriggio ${dPct(t.mezza_pomeriggio.n, mezze)}% delle mezze)` : ''}</p>` : ''),
+                (tot ? `<p class="text-xs text-slate-600">Intere <b>${dPct(t.intera.n, tot)}%</b> · mezze <b>${dPct(mezze, tot)}%</b>${mezze ? ` (mattina ${dPct(t.mezza_mattina.n, mezze)}% · pomeriggio ${dPct(t.mezza_pomeriggio.n, mezze)}% delle mezze)` : ''}</p>` : ''),
                 d.senzaSlot ? `${d.senzaSlot} noleggi senza fascia (dati di test) non sono inclusi.` : '');
         }
 
         function sezStagione(d) {
             const s = d.stagionalita, tot = s.alta.n + s.bassa.n;
-            const blocco = (label, v, colore) => `<div class="rounded-xl p-3 text-white" style="background:${colore}"><span class="text-xs font-bold uppercase opacity-90">${label}</span><b class="block text-xl">${v.n} <span class="text-xs font-bold">noleggi</span></b><span class="text-[11px]">${fmtEuro(v.ricavo)} · medio ${fmtEuro(v.n ? v.ricavo / v.n : 0)}</span></div>`;
+            const blocco = (label, v, colore) => `<div class="rounded-xl p-3 text-white" style="background:${colore}"><span class="text-xs font-bold uppercase opacity-90">${label}</span><b class="block text-xl">${v.n} <span class="text-xs font-bold">noleggi</span></b><span class="text-xs">${fmtEuro(v.ricavo)} · medio ${fmtEuro(v.n ? v.ricavo / v.n : 0)}</span></div>`;
             const maxM = Math.max(1, ...d.mesi.map(m => m.n));
-            const mesi = d.mesi.length ? `<div class="flex items-end gap-1 h-28">${d.mesi.map(m => `<div class="flex-1 flex flex-col items-center justify-end h-full min-w-0"><span class="text-[11px] font-bold text-slate-700">${m.n || ''}</span><div class="w-full rounded-t bg-cyan-500" style="height:${Math.max(m.n ? 4 : 1, m.n * 80 / maxM)}px"></div><span class="text-[11px] text-slate-500 mt-0.5">${MESI_DASH[parseInt(m.ym.slice(5, 7), 10) - 1].slice(0, 3)}</span></div>`).join('')}</div>` : '';
+            const mesi = d.mesi.length ? `<div class="flex items-end gap-1 h-28">${d.mesi.map(m => `<div class="flex-1 flex flex-col items-center justify-end h-full min-w-0"><span class="text-xs font-bold text-slate-700">${m.n || ''}</span><div class="w-full rounded-t bg-cyan-500" style="height:${Math.max(m.n ? 4 : 1, m.n * 80 / maxM)}px"></div><span class="text-xs text-slate-500 mt-0.5">${MESI_DASH[parseInt(m.ym.slice(5, 7), 10) - 1].slice(0, 3)}</span></div>`).join('')}</div>` : '';
             return dSezione('Alta e bassa stagione', 'fa-sun', `<div class="grid grid-cols-2 gap-2">${blocco('Alta (Lug–Ago)', s.alta, '#ea580c')}${blocco('Bassa (altri mesi)', s.bassa, '#0891b2')}</div>${tot ? mesi : '<p class="text-xs text-slate-400 italic">Nessun noleggio nel periodo.</p>'}`, 'Il grafico mostra i noleggi per mese (fino a 24 mesi).');
         }
 
@@ -2419,7 +2419,7 @@
             const migliore = d.settimana.reduce((b, x, i) => x.n > d.settimana[b].n ? i : b, 0);
             const bars = `<div class="flex items-end gap-2 h-24">${d.settimana.map((x, i) => `<div class="flex-1 flex flex-col items-center justify-end h-full"><span class="text-xs font-bold text-slate-700">${x.n || ''}</span><div class="w-full rounded-t ${i === migliore && x.n ? 'bg-emerald-500' : 'bg-slate-300'}" style="height:${Math.max(x.n ? 4 : 1, x.n * 64 / maxS)}px"></div><span class="text-xs text-slate-500 mt-0.5">${GIORNI_DASH[i]}</span></div>`).join('')}</div>`;
             const v = d.vuoti;
-            const vuoti = `<div class="space-y-1"><b class="text-xs text-slate-700">Giorni senza uscite: ${v.length}</b>${v.length ? `<div class="flex flex-wrap gap-1">${v.slice(-12).reverse().map(iso => `<span class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${esc(GIORNI_DASH[(dDate(iso).getDay() + 6) % 7])} ${esc(formattaDataIT(iso).slice(0, 5))}</span>`).join('')}</div>${v.length > 12 ? '<p class="text-xs text-slate-400">Mostrati gli ultimi 12.</p>' : ''}` : '<p class="text-[11px] text-slate-400 italic">Nessun giorno vuoto (solo giorni già trascorsi, di stagione).</p>'}</div>`;
+            const vuoti = `<div class="space-y-1"><b class="text-xs text-slate-700">Giorni senza uscite: ${v.length}</b>${v.length ? `<div class="flex flex-wrap gap-1">${v.slice(-12).reverse().map(iso => `<span class="text-xs font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${esc(GIORNI_DASH[(dDate(iso).getDay() + 6) % 7])} ${esc(formattaDataIT(iso).slice(0, 5))}</span>`).join('')}</div>${v.length > 12 ? '<p class="text-xs text-slate-400">Mostrati gli ultimi 12.</p>' : ''}` : '<p class="text-xs text-slate-400 italic">Nessun giorno vuoto (solo giorni già trascorsi, di stagione).</p>'}</div>`;
             return dSezione('Giorni della settimana e giorni vuoti', 'fa-calendar-week', (d.tot.n ? bars : '<p class="text-xs text-slate-400 italic">Nessun noleggio nel periodo.</p>') + vuoti, d.tot.n ? `Il giorno più forte è il ${GIORNI_DASH[migliore]} (in verde).` : '');
         }
 
@@ -2462,13 +2462,13 @@
             setTxt('oggi-sottotitolo', `${op.oggi.length} uscit${op.oggi.length === 1 ? 'a' : 'e'} oggi` + (fsOggi.length ? ` · fuori servizio: ${fsOggi.map(b => b.titolo).join(', ')}` : ''));
 
             const tiles = (typeof dTile === 'function') ? `<div class="grid grid-cols-2 md:grid-cols-4 gap-2">` +
-                dTile(op.checkin, 'Check-in mancanti', 'uscite da oggi in poi', 'checkin_mancante', 'bg-amber-50 border-amber-200 text-amber-900') +
-                dTile(op.caparre.length, 'Caparre da ricevere', 'uscite da oggi in poi', 'caparra_da_ricevere', 'bg-blue-50 border-blue-200 text-blue-900') +
-                dTile(op.saldi.n, 'Saldi da incassare', `€${Math.round(op.saldi.importo)} · uscite passate`, 'saldo_da_incassare', 'bg-rose-50 border-rose-200 text-rose-900') +
-                dTile(op.daFatturare, 'Da fatturare', 'saldati senza bozza', 'da_fatturare', 'bg-emerald-50 border-emerald-200 text-emerald-900') + `</div>` : '';
+                dTile(op.checkin, 'Check-in mancanti', 'uscite da oggi in poi', 'checkin_mancante', 'bg-white text-slate-900 shadow-sm') +
+                dTile(op.caparre.length, 'Caparre da ricevere', 'uscite da oggi in poi', 'caparra_da_ricevere', 'bg-white text-slate-900 shadow-sm') +
+                dTile(op.saldi.n, 'Saldi da incassare', `€${Math.round(op.saldi.importo)} · uscite passate`, 'saldo_da_incassare', 'bg-white text-slate-900 shadow-sm') +
+                dTile(op.daFatturare, 'Da fatturare', 'saldati senza bozza', 'da_fatturare', 'bg-white text-slate-900 shadow-sm') + `</div>` : '';
 
-            const vuoto = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-5 text-center text-xs text-slate-500 space-y-3"><p>Nessuna uscita.</p>${typeof nuovoNoleggioDa === 'function' ? `<button type="button" onclick="nuovoNoleggioDa('', '${oggi}', null)" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold px-4 py-2.5 rounded-xl shadow"><i class="fa-solid fa-plus"></i> Nuovo noleggio</button>` : ''}</div>`;
-            const blocco = (titolo, lista) => `<section class="space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 px-1">${titolo} <span class="ml-1 font-normal text-slate-400">(${lista.length})</span></h3>${lista.length ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${lista.map(n => schedaNoleggio(n, oggi)).join('')}</div>` : vuoto}</section>`;
+            const vuoto = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-5 text-center text-xs text-slate-500 space-y-3"><p>Nessuna uscita.</p>${typeof nuovoNoleggioDa === 'function' ? `<button type="button" onclick="nuovoNoleggioDa('', '${oggi}', null)" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold px-4 min-h-[44px] rounded-xl shadow"><i class="fa-solid fa-plus"></i> Nuovo noleggio</button>` : ''}</div>`;
+            const blocco = (titolo, lista) => `<section class="space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 px-1">${titolo} <span class="ml-1 font-normal text-slate-600">(${lista.length})</span></h3>${lista.length ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${lista.map(n => schedaNoleggio(n, oggi)).join('')}</div>` : vuoto}</section>`;
 
             // Stato della flotta oggi (solo se il calendario è disponibile)
             let flotta = '';
@@ -2483,7 +2483,7 @@
                     else if (st.M) stato = 'mattina occupata · pomeriggio libero';
                     else if (st.P) stato = 'mattina libera · pomeriggio occupato';
                     else stato = '✓ libera tutto il giorno';
-                    return `<div class="rounded-xl px-3 py-2 text-[11px] ${extra}" style="background:${c.light};color:${c.text};border-left:4px solid ${c.solid}"><b class="block text-xs">${esc(b.titolo)}</b>${esc(stato)}</div>`;
+                    return `<div class="rounded-xl px-3 py-2 text-xs ${extra}" style="background:${c.light};color:${c.text};border-left:4px solid ${c.solid}"><b class="block text-xs">${esc(b.titolo)}</b>${esc(stato)}</div>`;
                 };
                 const attive = FLOTTA.filter(b => !b.ritirata);
                 if (attive.length) flotta = `<section class="space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 px-1">Flotta oggi</h3><div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">${attive.map(chip).join('')}</div></section>`;
@@ -2509,7 +2509,7 @@
                 if (isNaN(vento) && isNaN(onde)) { box.innerHTML = ''; return; }
                 const mosso = onde > 1.25 || vento >= 20, pocoMosso = onde > 0.5 || vento >= 15;
                 const stato = mosso ? ['Mare mosso', 'bg-red-100 text-red-800'] : (pocoMosso ? ['Poco mosso', 'bg-amber-100 text-amber-800'] : ['Condizioni buone', 'bg-emerald-100 text-emerald-800']);
-                const html = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"><b class="text-slate-700"><i class="fa-solid fa-water text-cyan-600"></i> Mare adesso</b><span>🌊 ${isNaN(onde) ? '—' : onde.toFixed(1) + ' m'}</span><span>💨 ${isNaN(vento) ? '—' : vento + ' nodi'}</span><span>🌡️ ${isNaN(temp) ? '—' : temp + '°C'}</span><span class="${stato[1]} text-[11px] font-bold px-2 py-0.5 rounded-full">${stato[0]}</span>${mosso ? '<span class="text-[11px] text-red-700 font-semibold">Valuta le uscite di oggi (annullamento per meteo).</span>' : ''}</div>`;
+                const html = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"><b class="text-slate-700"><i class="fa-solid fa-water text-cyan-600"></i> Mare adesso</b><span>🌊 ${isNaN(onde) ? '—' : onde.toFixed(1) + ' m'}</span><span>💨 ${isNaN(vento) ? '—' : vento + ' nodi'}</span><span>🌡️ ${isNaN(temp) ? '—' : temp + '°C'}</span><span class="${stato[1]} text-xs font-bold px-2 py-0.5 rounded-full">${stato[0]}</span>${mosso ? '<span class="text-xs text-red-700 font-semibold">Valuta le uscite di oggi (annullamento per meteo).</span>' : ''}</div>`;
                 _meteoCache = { t: Date.now(), html };
                 box.innerHTML = html;
             } catch (e) { box.innerHTML = ''; }
@@ -2564,7 +2564,7 @@
             if (n.litri_carburante != null || n.quota_carburante != null) {
                 p.push(`⛽ ${n.litri_carburante != null ? esc(n.litri_carburante) + ' L' : ''}${n.quota_carburante != null ? ' · ' + esc(euro(n.quota_carburante)) : ''}`);
             }
-            return p.length ? `<p class="text-[11px] text-slate-600 mt-2">${p.join(' · ')}</p>` : '';
+            return p.length ? `<p class="text-xs text-slate-600 mt-2">${p.join(' · ')}</p>` : '';
         }
 
         function bottoniDettaglioPagamento(n) {
@@ -2603,7 +2603,7 @@
             const box = E('rientro-msg');
             if (!box) return;
             if (!testo) { box.className = 'hidden'; box.innerText = ''; return; }
-            box.className = 'text-[11px] font-semibold rounded-lg p-2.5 border ' + (tipo === 'ok' ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-red-50 border-red-300 text-red-800');
+            box.className = 'text-xs font-semibold rounded-lg p-2.5 border ' + (tipo === 'ok' ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-red-50 border-red-300 text-red-800');
             box.innerText = testo;
         }
 
@@ -2903,7 +2903,7 @@
                 <p>${!lista.length ? 'Nessuna uscita oggi.' : (lista.length === 1 ? '1 uscita' : lista.length + ' uscite') + (mancano ? ` · <span class="text-amber-300">${mancano === 1 ? '1 check-in da fare' : mancano + ' check-in da fare'}</span>` : '')}</p>
 `;
             E('sem-uscite').innerHTML = lista.length ? lista.map((n, k) => semCard(n, k, lista.length)).join('')
-                : `<div class="bg-white rounded-2xl shadow border border-slate-200 p-6 text-center space-y-4"><i class="fa-solid fa-anchor text-3xl text-cyan-600" aria-hidden="true"></i><p class="text-lg font-bold text-slate-700">Oggi nessuna barca esce.</p><button type="button" onclick="selezionaTab('mese')" class="w-full min-h-[56px] rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-lg font-black shadow"><i class="fa-solid fa-calendar-days"></i> Vedi i prossimi giorni</button></div>`;
+                : `<div class="bg-white rounded-2xl shadow border border-slate-200 p-6 text-center space-y-4"><i class="fa-solid fa-anchor text-3xl text-cyan-600" aria-hidden="true"></i><button type="button" onclick="selezionaTab('mese')" class="w-full min-h-[56px] rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-lg font-black shadow"><i class="fa-solid fa-calendar-days"></i> Vedi i prossimi giorni</button></div>`;
         }
 
         function renderMese() {
@@ -3165,7 +3165,7 @@
             E('dett-body').innerHTML = `
                 <div class="flex justify-between items-start gap-2">
                     <div><h3 class="font-extrabold text-base text-slate-900">${esc(n.nome_cliente)}</h3>
-                    <span class="inline-block mt-0.5 text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:${c.light};color:${c.text}">${esc(nomeBarcaDi(n))}</span></div>
+                    <span class="inline-block mt-0.5 text-xs font-bold px-2 py-0.5 rounded-full" style="background:${c.light};color:${c.text}">${esc(nomeBarcaDi(n))}</span></div>
                     <button type="button" onclick="chiudiDettaglio()" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div>
@@ -3176,7 +3176,7 @@
                     ${riga('Pagamento', (typeof statoPagamento === 'function') ? esc(statoPagamento(n).label) : '—')}
                     ${riga('Telefono', esc(tel))}
                 </div>
-                <div class="grid grid-cols-2 gap-2 font-bold text-[11px]">
+                <div class="grid grid-cols-2 gap-2 font-bold text-xs">
                     <a href="tel:${esc(tel)}" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-center"><i class="fa-solid fa-phone"></i> Chiama</a>
                     <a href="https://wa.me/${telWa}?text=${encodeURIComponent(messaggioPrenotazione(n))}" target="_blank" class="p-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-center"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
                     <button type="button" onclick="chiudiDettaglio(); modificaNoleggio('${esc(n.id)}')" class="p-2.5 bg-white border border-cyan-300 text-cyan-700 hover:bg-cyan-50 rounded-xl"><i class="fa-solid fa-pen"></i> Modifica</button>
@@ -3202,10 +3202,10 @@
             setV('cal_vai', calData);
 
             // filtro barche (chip colorati, come i calendari di Google)
-            E('cal-filtri').innerHTML = tutte.length ? `<button type="button" onclick="calTutte()" class="flex-shrink-0 px-3 py-1.5 rounded-full border text-[11px] font-bold ${calNascoste.size ? 'bg-white text-slate-600 border-slate-300' : 'bg-slate-900 text-white border-slate-900'}">Tutte</button>` +
+            E('cal-filtri').innerHTML = tutte.length ? `<button type="button" onclick="calTutte()" class="flex-shrink-0 px-3 py-1.5 rounded-full border text-xs font-bold ${calNascoste.size ? 'bg-white text-slate-600 border-slate-300' : 'bg-slate-900 text-white border-slate-900'}">Tutte</button>` +
                 tutte.map(b => {
                     const c = coloriBarca(b), on = !calNascoste.has(String(b.id));
-                    return `<button type="button" onclick="calToggleBarca('${esc(b.id)}')" ondblclick="calSoloBarca('${esc(b.id)}')" class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11px] font-bold ${on ? '' : 'opacity-50'}" style="${on ? `background:${c.light};color:${c.text};border-color:${c.solid}` : 'background:#fff;color:#64748b;border-color:#cbd5e1'}"><i class="inline-block w-2.5 h-2.5 rounded-full" style="background:${on ? c.solid : '#fff'};border:2px solid ${c.solid}"></i>${esc(b.titolo)}</button>`;
+                    return `<button type="button" onclick="calToggleBarca('${esc(b.id)}')" ondblclick="calSoloBarca('${esc(b.id)}')" class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold ${on ? '' : 'opacity-50'}" style="${on ? `background:${c.light};color:${c.text};border-color:${c.solid}` : 'background:#fff;color:#64748b;border-color:#cbd5e1'}"><i class="inline-block w-2.5 h-2.5 rounded-full" style="background:${on ? c.solid : '#fff'};border:2px solid ${c.solid}"></i>${esc(b.titolo)}</button>`;
                 }).join('') : '';
 
             // intervallo e titolo
@@ -3257,12 +3257,12 @@
         }
 
         // ---------- Componenti ----------
-        const badgeCat = b => { const t = { gommone: 'Gommone', scafo: 'Scafo', lancia: 'Lancia' }[b.tipo_barca]; return t ? `<span class="bg-white/70 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">${t}</span>` : ''; };
+        const badgeCat = b => { const t = { gommone: 'Gommone', scafo: 'Scafo', lancia: 'Lancia' }[b.tipo_barca]; return t ? `<span class="bg-white/70 text-slate-600 text-xs font-bold px-2 py-0.5 rounded-full uppercase">${t}</span>` : ''; };
 
         function chipEvento(n, extra) {
             const c = coloriBarca(barcaPerId(n.barca_id));
             const suff = n.tipo_uscita === 'mezza_mattina' ? ' · mat.' : (n.tipo_uscita === 'mezza_pomeriggio' ? ' · pom.' : '');
-            return `<button type="button" onclick="event.stopPropagation(); apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full text-left truncate rounded px-1.5 py-0.5 text-[11px] font-bold leading-tight ${extra || ''}" style="background:${c.light};color:${c.text};border-left:3px solid ${c.solid}" title="${esc(nomeBarcaDi(n))} · ${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(nomeBarcaDi(n))} · ${esc(primoNomeCal(n))}${suff}</button>`;
+            return `<button type="button" onclick="event.stopPropagation(); apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full text-left truncate rounded px-1.5 py-0.5 text-xs font-bold leading-tight ${extra || ''}" style="background:${c.light};color:${c.text};border-left:3px solid ${c.solid}" title="${esc(nomeBarcaDi(n))} · ${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(nomeBarcaDi(n))} · ${esc(primoNomeCal(n))}${suff}</button>`;
         }
 
         // ---------- MESE + pannello del giorno ----------
@@ -3278,7 +3278,7 @@
                 const iso = aggiungiGiorni(inizio, i), g = statoGiorno(barche, idx, iso);
                 const fuori = iso.slice(0, 7) !== meseCorr, selezionato = iso === calSel, eOggi = iso === oggi;
                 const d = isoToDate(iso).getDate();
-                const num = `<span class="inline-flex items-center justify-center min-w-[22px] h-[22px] rounded-full text-[11px] font-bold ${eOggi ? 'bg-cyan-600 text-white' : (g.pieno ? 'text-rose-600' : 'text-slate-700')}">${d}</span>`;
+                const num = `<span class="inline-flex items-center justify-center min-w-[22px] h-[22px] rounded-full text-xs font-bold ${eOggi ? 'bg-cyan-600 text-white' : (g.pieno ? 'text-rose-600' : 'text-slate-700')}">${d}</span>`;
                 let corpo;
                 if (largo) {
                     corpo = g.eventi.slice(0, 3).map(n => chipEvento(n, 'mt-0.5')).join('') +
@@ -3294,7 +3294,7 @@
             }
 
             const griglia = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-2 lg:col-span-2"><div class="grid grid-cols-7 gap-1">${intest}</div><div class="grid grid-cols-7 gap-1">${celle}</div>
-                <p class="text-xs text-slate-500 mt-2 px-1 pr-16 lg:pr-1">Un pallino per ogni noleggio, nel colore della barca; pallino vuoto = barca fuori servizio; giorno rosato = tutti gli slot occupati. Tocca un giorno per vederlo qui sotto.</p></div>`;
+                <p class="text-xs text-slate-600 mt-2 px-1 pr-16 lg:pr-1 flex flex-wrap gap-x-4 gap-y-1 items-center"><span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-700"></span> noleggio (colore della barca)</span><span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border-2 border-slate-500"></span> fuori servizio</span><span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-100 border border-rose-300"></span> tutto pieno</span><span>Tocca un giorno per i dettagli.</span></p></div>`;
             return `<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">${griglia}<div id="cal-pannello-giorno" class="lg:col-span-1 space-y-3">${pannelloGiorno(barche, idx, calSel)}</div></div>`;
         }
 
@@ -3302,7 +3302,7 @@
             const d = isoToDate(iso), g = statoGiorno(barche, idx, iso);
             const intesta = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-3 flex items-center justify-between gap-2">
                 <div><b class="text-slate-900 text-sm">${GIORNI_LUNGHI[d.getDay()]} ${d.getDate()} ${MESI_IT[d.getMonth()]}</b>
-                <p class="text-[11px] text-slate-500">${g.eventi.length} uscite · ${g.occ}/${g.disp} slot occupati${g.fs ? ' · ' + g.fs + ' fuori servizio' : ''}</p></div>
+                <p class="text-xs text-slate-500">${g.eventi.length} uscite · ${g.occ}/${g.disp} slot occupati${g.fs ? ' · ' + g.fs + ' fuori servizio' : ''}</p></div>
                 <button type="button" onclick="nuovoNoleggioDa('', '${iso}', null)" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow whitespace-nowrap"><i class="fa-solid fa-plus"></i> Nuovo</button></div>`;
 
             const cards = barche.map(b => {
@@ -3314,7 +3314,7 @@
                     const occ = n => {
                         const rientro = n.ora_rientro ? ' · rientro ' + String(n.ora_rientro).slice(0, 5) : '';
                         const pag = (typeof statoPagamento === 'function') ? statoPagamento(n) : null;
-                        return `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="w-full text-left rounded-xl p-2.5 shadow text-white" style="background:${c.solid}"><b class="block text-sm truncate">${esc(n.nome_cliente)}</b><span class="text-[11px] opacity-95">${iconaSlot(n.tipo_uscita)} ${esc(etichettaSlot(n.tipo_uscita))}${esc(rientro)}</span><span class="block text-xs opacity-90 mt-0.5">${n.stato_checkin === 'completato' ? '✓' : '⌛'} check-in${pag ? ' · ' + esc(pag.label.replace(/^[^\wÀ-ú]+/, '')) : ''}</span></button>`;
+                        return `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="w-full text-left rounded-xl p-2.5 shadow text-white" style="background:${c.solid}"><b class="block text-sm truncate">${esc(n.nome_cliente)}</b><span class="text-xs opacity-95">${iconaSlot(n.tipo_uscita)} ${esc(etichettaSlot(n.tipo_uscita))}${esc(rientro)}</span><span class="block text-xs opacity-90 mt-0.5">${n.stato_checkin === 'completato' ? '✓' : '⌛'} check-in${pag ? ' · ' + esc(pag.label.replace(/^[^\wÀ-ú]+/, '')) : ''}</span></button>`;
                     };
                     const libero = (slot, label) => `<button type="button" onclick="nuovoNoleggioDa('${esc(b.id)}','${iso}','${slot}')" class="w-full rounded-xl p-2.5 border-2 border-dashed border-slate-300 hover:border-cyan-400 hover:bg-cyan-50 text-slate-500 text-xs font-bold text-center"><i class="fa-solid fa-plus"></i> ${label}<span class="block font-normal text-xs">libera</span></button>`;
                     corpo = (st.M && st.P && st.M.id === st.P.id) ? occ(st.M)
@@ -3333,7 +3333,7 @@
             // riepilogo dei fuori servizio nel periodo
             const a = aggiungiGiorni(da, calProgrammaGiorni - 1);
             const periodi = INDISP.filter(p => barche.some(b => String(b.id) === String(p.barca_id)) && p.dal <= a && (!p.al || p.al >= da));
-            if (periodi.length) html += `<div class="rounded-xl p-2.5 text-[11px] font-semibold" style="${FS_STILE}">⛔ Fuori servizio: ${periodi.map(p => { const b = barcaPerId(p.barca_id); return esc(b ? b.titolo : '?') + ' (' + dataBreve(p.dal) + (p.al ? '–' + dataBreve(p.al) : ' in corso') + ')'; }).join(' · ')}</div>`;
+            if (periodi.length) html += `<div class="rounded-xl p-2.5 text-xs font-semibold" style="${FS_STILE}">⛔ Fuori servizio: ${periodi.map(p => { const b = barcaPerId(p.barca_id); return esc(b ? b.titolo : '?') + ' (' + dataBreve(p.dal) + (p.al ? '–' + dataBreve(p.al) : ' in corso') + ')'; }).join(' · ')}</div>`;
 
             for (let i = 0; i < calProgrammaGiorni; i++) {
                 const iso = aggiungiGiorni(da, i), g = statoGiorno(barche, idx, iso);
@@ -3345,7 +3345,7 @@
                     g.eventi.map(n => {
                         const c = coloriBarca(barcaPerId(n.barca_id)), pag = (typeof statoPagamento === 'function') ? statoPagamento(n) : null;
                         const rientro = n.ora_rientro ? ' · rientro ' + String(n.ora_rientro).slice(0, 5) : '';
-                        return `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="w-full flex items-stretch gap-3 text-left bg-white rounded-xl border border-slate-200 shadow-sm p-2.5"><span class="w-1.5 rounded-full flex-shrink-0" style="background:${c.solid}"></span><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><b class="text-sm text-slate-900 truncate">${esc(n.nome_cliente)}</b><span class="text-[11px] font-bold flex-shrink-0" style="color:${c.text}">${esc(nomeBarcaDi(n))}</span></div><p class="text-[11px] text-slate-600">${iconaSlot(n.tipo_uscita)} ${esc(nomeSlotBreve(n.tipo_uscita))}${esc(rientro)}</p><div class="flex flex-wrap gap-1 mt-1"><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${n.stato_checkin === 'completato' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${n.stato_checkin === 'completato' ? '✓ check-in' : '⌛ check-in'}</span>${pag ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${pag.cls}">${esc(pag.label)}</span>` : ''}</div></div></button>`;
+                        return `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="w-full flex items-stretch gap-3 text-left bg-white rounded-xl border border-slate-200 shadow-sm p-2.5"><span class="w-1.5 rounded-full flex-shrink-0" style="background:${c.solid}"></span><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><b class="text-sm text-slate-900 truncate">${esc(n.nome_cliente)}</b><span class="text-xs font-bold flex-shrink-0" style="color:${c.text}">${esc(nomeBarcaDi(n))}</span></div><p class="text-xs text-slate-600">${iconaSlot(n.tipo_uscita)} ${esc(nomeSlotBreve(n.tipo_uscita))}${esc(rientro)}</p><div class="flex flex-wrap gap-1 mt-1"><span class="text-xs font-bold px-1.5 py-0.5 rounded-full ${n.stato_checkin === 'completato' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${n.stato_checkin === 'completato' ? '✓ check-in' : '⌛ check-in'}</span>${pag ? `<span class="text-xs font-bold px-1.5 py-0.5 rounded-full ${pag.cls}">${esc(pag.label)}</span>` : ''}</div></div></button>`;
                     }).join('') + '</div>';
             }
             if (!conta) html += `<div class="bg-white rounded-2xl shadow border border-slate-200 p-6 text-center text-xs text-slate-500 space-y-3"><p>Nessuna uscita in questo periodo.</p><button type="button" onclick="nuovoNoleggioDa('', '${da}', null)" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold px-4 py-2 rounded-xl shadow"><i class="fa-solid fa-plus"></i> Nuovo noleggio</button></div>`;
@@ -3363,7 +3363,7 @@
             let html = '<div class="bg-white"></div>';
             html += dati.map(({ iso, g }) => {
                 const d = isoToDate(iso), on = iso === oggi;
-                return `<div ${on ? 'data-oggi' : ''} onclick="calApriGiorno('${iso}')" class="cursor-pointer border-l border-slate-100 text-center py-1.5 ${on ? 'bg-cyan-50' : 'bg-white'}"><span class="block text-xs font-bold text-slate-500 uppercase">${GIORNI_BREVI[d.getDay()]}</span><span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-sm font-bold ${on ? 'bg-cyan-600 text-white' : 'text-slate-800'}">${d.getDate()}</span><span class="block text-[11px] ${g.pieno ? 'text-rose-600 font-bold' : 'text-slate-400'}">${g.pieno ? 'esaurito' : (g.disp - g.occ) + ' slot liberi'}</span></div>`;
+                return `<div ${on ? 'data-oggi' : ''} onclick="calApriGiorno('${iso}')" class="cursor-pointer border-l border-slate-100 text-center py-1.5 ${on ? 'bg-cyan-50' : 'bg-white'}"><span class="block text-xs font-bold text-slate-500 uppercase">${GIORNI_BREVI[d.getDay()]}</span><span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-sm font-bold ${on ? 'bg-cyan-600 text-white' : 'text-slate-800'}">${d.getDate()}</span><span class="block text-xs ${g.pieno ? 'text-rose-600 font-bold' : 'text-slate-400'}">${g.pieno ? 'esaurito' : (g.disp - g.occ) + ' slot liberi'}</span></div>`;
             }).join('');
 
             const righe = [['Tutto il giorno', n => n.tipo_uscita === 'intera'], ['Mattina', n => n.tipo_uscita === 'mezza_mattina'], ['Pomeriggio', n => n.tipo_uscita === 'mezza_pomeriggio']];
@@ -3371,7 +3371,7 @@
                 html += `<div class="sticky left-0 z-10 bg-white border-t border-slate-100 text-xs font-bold text-slate-500 uppercase p-1 flex items-start">${label}</div>`;
                 html += dati.map(({ iso, g }) => {
                     let c = g.eventi.filter(filtro).map(n => chipEvento(n)).join('');
-                    if (r === 0 && g.fsBarche.length) c += g.fsBarche.map(b => `<span class="block rounded px-1.5 py-0.5 text-[11px] font-bold truncate" style="${FS_STILE}">⛔ ${esc(b.titolo)}</span>`).join('');
+                    if (r === 0 && g.fsBarche.length) c += g.fsBarche.map(b => `<span class="block rounded px-1.5 py-0.5 text-xs font-bold truncate" style="${FS_STILE}">⛔ ${esc(b.titolo)}</span>`).join('');
                     return cella(c, iso, iso === oggi ? 'bg-cyan-50/40' : '');
                 }).join('');
             });
@@ -3383,8 +3383,8 @@
         function cellaBarca(b, iso, st, c) {
             const passato = iso < dataLocaleISO();
             if (st.fs) return `<div class="h-[50px] rounded flex items-center justify-center text-xs" style="${FS_STILE}" title="Fuori servizio${st.fs.motivo ? ': ' + esc(st.fs.motivo) : ''}">⛔</div>`;
-            const occ = (n, extra) => `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full ${extra} rounded px-1 text-left truncate font-bold text-[11px] text-white" style="background:${c.solid}" title="${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(primoNomeCal(n))}</button>`;
-            const libero = slot => `<button type="button" onclick="nuovoNoleggioDa('${esc(b.id)}','${iso}','${slot}')" class="block w-full h-6 rounded border border-dashed border-slate-300 hover:border-cyan-400 hover:bg-cyan-50 text-slate-400 text-[11px] ${passato ? 'opacity-50' : ''}">+</button>`;
+            const occ = (n, extra) => `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full ${extra} rounded px-1 text-left truncate font-bold text-xs text-white" style="background:${c.solid}" title="${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(primoNomeCal(n))}</button>`;
+            const libero = slot => `<button type="button" onclick="nuovoNoleggioDa('${esc(b.id)}','${iso}','${slot}')" class="block w-full h-6 rounded border border-dashed border-slate-300 hover:border-cyan-400 hover:bg-cyan-50 text-slate-400 text-xs ${passato ? 'opacity-50' : ''}">+</button>`;
             if (st.M && st.P && st.M.id === st.P.id) return occ(st.M, 'h-[50px] pt-1');
             return `<div class="flex flex-col gap-0.5">${st.M ? occ(st.M, 'h-6 leading-6') : libero('M')}${st.P ? occ(st.P, 'h-6 leading-6') : libero('P')}</div>`;
         }
@@ -3397,7 +3397,7 @@
             }).join('');
             const righe = barche.map(b => {
                 const c = coloriBarca(b);
-                return `<tr><td class="sticky left-0 z-10 bg-white px-2 py-1 border-t border-slate-100 font-bold text-[11px] align-middle whitespace-nowrap" style="color:${c.text};border-left:5px solid ${c.solid}">${esc(b.titolo)}</td>${giorni.map(iso => `<td class="px-0.5 py-1 border-t border-slate-100 align-top">${cellaBarca(b, iso, statoCella(idx, b.id, iso), c)}</td>`).join('')}</tr>`;
+                return `<tr><td class="sticky left-0 z-10 bg-white px-2 py-1 border-t border-slate-100 font-bold text-xs align-middle whitespace-nowrap" style="color:${c.text};border-left:5px solid ${c.solid}">${esc(b.titolo)}</td>${giorni.map(iso => `<td class="px-0.5 py-1 border-t border-slate-100 align-top">${cellaBarca(b, iso, statoCella(idx, b.id, iso), c)}</td>`).join('')}</tr>`;
             }).join('');
             return `<div id="cal-scroll" class="cal-hscroll relative overflow-x-auto bg-white rounded-2xl shadow border border-slate-200"><table class="w-full border-separate border-spacing-0"><thead><tr><th class="sticky left-0 z-10 bg-white text-left px-2 py-1 text-xs text-slate-500 uppercase">Barca</th>${th}</tr></thead><tbody>${righe}</tbody></table></div>
                 <p class="text-xs text-slate-500 px-1">Metà alta di ogni giorno = mattina, metà bassa = pomeriggio. Tocca "+" per prenotare quello slot.</p>`;
@@ -3442,10 +3442,10 @@
         const ORDINATI = ['index_slot', 'guida_destinazione'];
 
         const MACRO = {
-            guest:        { label: 'Guest Portal', ico: 'fa-compass', color: 'text-cyan-500', tipi: ['destinazioni', 'base', 'pericoli', 'itinerari', 'tips', 'divieti'], hint: 'Il portale che il cliente usa in barca: punti GPS, base, pericoli, itinerari, consigli e divieti. Non compaiono nel sito pubblico.' },
-            catalogo:     { label: 'Catalogo Flotta', ico: 'fa-ship', color: 'text-emerald-500', tipi: ['flotta'], hint: 'Pagina Flotta e prezzi — le barche mostrate sopra a quelle fisse della pagina, con foto, specifiche e tariffe.' },
-            home:         { label: 'Home Page', ico: 'fa-house', color: 'text-amber-500', tipi: ['index_slot', 'index_faq'], hint: 'Home del sito — i 3 slot "Le meraviglie da esplorare" (foto, titolo, breve descrizione) e le FAQ (aggiungi, modifica, elimina).' },
-            destinazioni: { label: 'Destinazioni', ico: 'fa-map-location-dot', color: 'text-purple-500', tipi: ['guida_destinazione'], hint: 'Pagina Destinazioni — guida pubblica con galleria fino a 3 foto. Aggiungi quante destinazioni vuoi: le schede si dispongono da sole nella pagina.' }
+            guest:        { label: 'Portale di bordo', ico: 'fa-compass', color: 'text-cyan-600', tipi: ['destinazioni', 'base', 'pericoli', 'itinerari', 'tips', 'divieti'], hint: 'Il portale che il cliente usa in barca: punti GPS, base, pericoli, itinerari, consigli e divieti. Non compaiono nel sito pubblico.' },
+            catalogo:     { label: 'Catalogo', ico: 'fa-ship', color: 'text-cyan-600', tipi: ['flotta'], hint: 'Pagina Flotta e prezzi — le barche mostrate sopra a quelle fisse della pagina, con foto, specifiche e tariffe.' },
+            home:         { label: 'Home', ico: 'fa-house', color: 'text-cyan-600', tipi: ['index_slot', 'index_faq'], hint: 'Home del sito — i 3 slot "Le meraviglie da esplorare" (foto, titolo, breve descrizione) e le FAQ (aggiungi, modifica, elimina).' },
+            destinazioni: { label: 'Destinazioni', ico: 'fa-map-location-dot', color: 'text-cyan-600', tipi: ['guida_destinazione'], hint: 'Pagina Destinazioni — guida pubblica con galleria fino a 3 foto. Aggiungi quante destinazioni vuoi: le schede si dispongono da sole nella pagina.' }
         };
 
         let currentMacroTab = 'guest', filtroTipo = '', listaCMSCache = [], cmsCaricato = false;
@@ -3455,8 +3455,8 @@
         function renderMacroTabs() {
             E('macro-tabs').innerHTML = Object.entries(MACRO).map(([k, m], i) =>
                 `<button type="button" id="macro-tab-${k}" onclick="selezionaMacroTab('${k}')" class="macro-tab-btn ${k === currentMacroTab ? 'active' : ''} p-3 rounded-xl border border-slate-200 text-slate-700 bg-slate-50 flex items-center justify-center gap-2">
-                    <i class="fa-solid ${m.ico} ${m.color}"></i> ${i + 1}. ${m.label}
-                    <span class="text-[11px] bg-slate-200 text-slate-700 rounded-full px-1.5">${itemsDelTab(k).length}</span>
+                    <i class="fa-solid ${m.ico} ${m.color}"></i> ${m.label}
+                    <span class="text-xs bg-slate-200 text-slate-700 rounded-full px-1.5">${itemsDelTab(k).length}</span>
                 </button>`).join('');
         }
 
@@ -3539,7 +3539,7 @@
                 ov.innerHTML = `
                     <p style="color:#fff;font-weight:700;font-size:15px;text-align:center">Trascina la foto su o giù<br><span style="font-weight:400;font-size:12px;color:#94a3b8">Si vedrà solo la parte dentro il riquadro</span></p>
                     <div data-f style="position:relative;width:min(92vw,480px);aspect-ratio:${ratio};overflow:hidden;border-radius:12px;outline:2px solid #22d3ee;touch-action:none;cursor:grab;background:#0f172a">
-                        <img src="${url}" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:auto;user-select:none;pointer-events:none">
+                        <img src="${url}" alt="Foto da ritagliare" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:auto;user-select:none;pointer-events:none">
                     </div>
                     <div style="display:flex;gap:10px;width:min(92vw,480px)">
                         <button data-no type="button" style="flex:1;padding:12px;border-radius:12px;font-weight:700;background:#334155;color:#fff">Annulla</button>
@@ -3695,7 +3695,7 @@
             const m = MACRO[currentMacroTab], tutti = itemsDelTab(currentMacroTab);
             E('cms-chips').innerHTML = m.tipi.length > 1 ? [''].concat(m.tipi).map(t => {
                 const n = t ? tutti.filter(i => catNorm(i.categoria) === t).length : tutti.length;
-                return `<button type="button" onclick="filtraTipoCMS('${t}')" class="px-2.5 py-1 rounded-full border text-[11px] font-bold ${t === filtroTipo ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">${t ? TIPI[t].ico + ' ' + TIPI[t].nome : 'Tutti'} (${n})</button>`;
+                return `<button type="button" onclick="filtraTipoCMS('${t}')" class="px-2.5 py-1 rounded-full border text-xs font-bold ${t === filtroTipo ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">${t ? TIPI[t].ico + ' ' + TIPI[t].nome : 'Tutti'} (${n})</button>`;
             }).join('') : '';
 
             const righe = (filtroTipo ? tutti.filter(i => catNorm(i.categoria) === filtroTipo) : tutti.slice()).sort((a, b) => {
@@ -3716,14 +3716,14 @@
                 if (it.audio_url) ex.push('🔊 MP3'); else if (it.testo_audioguida) ex.push('🔊 voce di sistema');
                 if (it.foto_2 || it.foto_3) ex.push('🖼 galleria');
                 const testo = String(it.descrizione || '').replace(/<[^>]*>/g, '');
-                const th = it.immagine_url ? `<img src="${esc(it.immagine_url)}" class="w-12 h-12 object-cover rounded-lg border flex-shrink-0">` : '';
+                const th = it.immagine_url ? `<img src="${esc(it.immagine_url)}" alt="" class="w-12 h-12 object-cover rounded-lg border flex-shrink-0">` : '';
                 return `<div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex justify-between items-center text-xs gap-3">
                     <div class="flex items-center gap-3 min-w-0">${th}
                         <div class="min-w-0">
-                            <div class="flex items-center gap-2 flex-wrap"><span class="bg-slate-200 text-slate-800 text-[10px] px-2 py-0.5 rounded-full font-bold">${T.ico} ${esc(T.nome)}</span><b class="text-slate-800">${esc(it.titolo)}</b></div>
+                            <div class="flex items-center gap-2 flex-wrap"><span class="bg-slate-200 text-slate-800 text-xs px-2 py-0.5 rounded-full font-bold">${T.ico} ${esc(T.nome)}</span><b class="text-slate-800">${esc(it.titolo)}</b></div>
                             ${it.sottotitolo ? `<p class="text-xs text-cyan-700 font-semibold mt-0.5">${esc(it.sottotitolo)}</p>` : ''}
-                            <p class="text-slate-600 text-[11px] mt-0.5">${esc(testo.length > 130 ? testo.slice(0, 130) + '…' : testo)}</p>
-                            ${ex.filter(Boolean).length ? `<p class="text-[11px] text-slate-500 font-mono mt-1">${ex.filter(Boolean).join(' • ')}</p>` : ''}
+                            <p class="text-slate-600 text-xs mt-0.5">${esc(testo.length > 130 ? testo.slice(0, 130) + '…' : testo)}</p>
+                            ${ex.filter(Boolean).length ? `<p class="text-xs text-slate-500 font-mono mt-1">${ex.filter(Boolean).join(' • ')}</p>` : ''}
                         </div>
                     </div>
                     <div class="flex items-center gap-1 flex-shrink-0">
@@ -3768,7 +3768,7 @@
             const box = E('cms_colori');
             if (!box) return;
             const sel = (val('cms_colore') || '').toLowerCase();
-            box.innerHTML = `<button type="button" onclick="scegliColoreBarca('')" class="px-2.5 py-1 rounded-full border text-[11px] font-bold ${!sel ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300'}">Auto</button>` +
+            box.innerHTML = `<button type="button" onclick="scegliColoreBarca('')" class="px-2.5 py-1 rounded-full border text-xs font-bold ${!sel ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300'}">Auto</button>` +
                 PALETTE_BARCHE.map(c => `<button type="button" onclick="scegliColoreBarca('${c}')" class="w-7 h-7 rounded-full border-2 ${sel === c ? 'border-slate-900 ring-2 ring-offset-1 ring-slate-400' : 'border-white shadow'}" style="background:${c}" aria-label="Colore ${c}"></button>`).join('');
         }
         function scegliColoreBarca(c) { setV('cms_colore', c); renderSwatchColori(); }
