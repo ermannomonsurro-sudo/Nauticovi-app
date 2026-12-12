@@ -103,3 +103,5 @@ body { background: #EAF0F1; }
 #admin-panel .text-slate-400.italic { color: #5F737A; }
 /* Verde dei pulsanti WhatsApp/CSV: più scuro per leggere il testo bianco */
 #admin-panel .bg-emerald-500, #admin-panel .bg-emerald-600, .fixed .bg-emerald-500, .fixed .bg-emerald-600 { background-color: #047857; }
+/* Barra in basso: 6 voci su telefono, etichette compatte */
+#tabs-mobile .text-xs { font-size: 12px; line-height: 1rem; }
