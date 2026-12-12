@@ -603,7 +603,8 @@ function distanza(a1, o1, a2, o2) { const R = 6371000, r = Math.PI / 180, dA = (
 function rilevamento(a1, o1, a2, o2) { const r = Math.PI / 180, dO = (o2 - o1) * r; const y = Math.sin(dO) * Math.cos(a2 * r), x = Math.cos(a1 * r) * Math.sin(a2 * r) - Math.sin(a1 * r) * Math.cos(a2 * r) * Math.cos(dO); return (Math.atan2(y, x) / r + 360) % 360; }
 function coord(lat, lng, extra) { const n = (`${lat || ''} ${lng || ''} ${extra || ''}`.replace(/,/g, '.').match(/[-+]?\d*\.\d+|\d+/g) || []).map(parseFloat); let a = null, o = null; n.forEach(v => { if (v >= 38 && v <= 41.5) a = v; else if (v >= 14 && v <= 17.5) o = v; }); return { lat: a, lng: o }; }
 function inPoligono(lat, lng, an) { let d = false; for (let i = 0, j = an.length - 1; i < an.length; j = i++) { const xi = an[i][0], yi = an[i][1], xj = an[j][0], yj = an[j][1]; if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi)) d = !d; } return d; }
-function inZonaVietata(lat, lng) { return geoJsonFascia200m.features.some(f => { const g = f.geometry || {}; const P = g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : []; return P.some(p => p[0] && inPoligono(lat, lng, p[0])); }); }
+function inZonaVietata(lat, lng) { if (typeof G !== 'undefined' && G) { const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); if (x < 0 || y < 0 || x >= G.w || y >= G.h) return false; const i = y * G.w + x; return !!(G.zona[i] || G.canale[i]); }
+  return geoJsonFascia200m.features.some(f => { const g = f.geometry || {}; const P = g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : []; return P.some(p => p[0] && inPoligono(lat, lng, p[0])); }); }
 
 // Rotta sui corridoi (stessa logica di calcolaRotta in guest.html)
 function calcolaRotta(lat, lng, tLat, tLng) {
@@ -628,7 +629,8 @@ function calcolaRotta(lat, lng, tLat, tLng) {
 // Regole: mai sulla terra; fuori dai 200 m dalla costa (si entra solo per partire/arrivare); mai nel canale
 // tra Dino e la costa (si gira all'esterno); pericoli del CMS evitati di 100 m; zone protette solo all'arrivo.
 const AREA = { nord: 40.03, sud: 39.66, ovest: 15.62, est: 15.86 }, ZG = 12;
-const FASCIA_M = 200, PERICOLO_M = 100, ARRIVO_LIBERO_M = 500;
+const FASCIA_M = 150, PERICOLO_M = 100, ARRIVO_LIBERO_M = 500, R_ARCO_M = 800;
+const ARCO = { lat: 39.8553, lng: 15.7892 }; // usato solo se la meta Arco Magno non è nel CMS
 const COL_MARE = '#A9E3E8', COL_FASCIA = '#FFD7AE', COL_ZONA = '#FFB4BC';
 const DINO = { lat: 39.8735, lng: 15.7725 };
 let G = null, rottaCache = null;
@@ -651,7 +653,7 @@ async function costruisciGriglia() {
     // 1. Mare e terra
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     const cx = cv.getContext('2d'); cx.fillStyle = '#000'; cx.fillRect(0, 0, w, h); cx.fillStyle = '#fff';
-    const lavori = [];
+    const lavori = [], anelli = [];
     for (let tx = Math.floor(x0 / 256); tx <= Math.floor((x0 + w - 1) / 256); tx++)
       for (let ty = Math.floor(y0 / 256); ty <= Math.floor((y0 + h - 1) / 256); ty++)
         lavori.push(fetch(modello.replace('{z}', ZG).replace('{x}', tx).replace('{y}', ty)).then(r => { if (!r.ok) throw new Error('tessera ' + tx + '/' + ty); return r.arrayBuffer(); }).then(buf => {
@@ -661,7 +663,9 @@ async function costruisciGriglia() {
           for (let i = 0; i < lay.length; i++) {
             const f = lay.feature(i); if (f.type !== 3) continue;
             cx.beginPath();
-            f.loadGeometry().forEach(an => an.forEach((p, j) => j ? cx.lineTo(ox + p.x * k, oy + p.y * k) : cx.moveTo(ox + p.x * k, oy + p.y * k)));
+            const geom = f.loadGeometry();
+            geom.forEach(an => anelli.push(an.map(p => [ox + p.x * k, oy + p.y * k])));
+            geom.forEach(an => an.forEach((p, j) => j ? cx.lineTo(ox + p.x * k, oy + p.y * k) : cx.moveTo(ox + p.x * k, oy + p.y * k)));
             cx.fill('evenodd');
           }
           cx.restore();
@@ -669,19 +673,15 @@ async function costruisciGriglia() {
     await Promise.all(lavori);
     const pix = cx.getImageData(0, 0, w, h).data;
     const terra = new Uint8Array(N); for (let i = 0; i < N; i++) terra[i] = pix[i * 4] < 128 ? 1 : 0;
-    // 2. Zone protette del GeoJSON (stesso disegno, su un'altra tela)
-    cx.fillStyle = '#000'; cx.fillRect(0, 0, w, h); cx.fillStyle = '#fff';
-    geoJsonFascia200m.features.forEach(f => { const g = f.geometry || {}; const P = g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : [];
-      P.forEach(pol => { cx.beginPath(); pol.forEach(an => an.forEach(([lo, la], j) => j ? cx.lineTo(lng2px(lo) - x0, lat2px(la) - y0) : cx.moveTo(lng2px(lo) - x0, lat2px(la) - y0))); cx.fill('evenodd'); }); });
-    const pz = cx.getImageData(0, 0, w, h).data;
-    const zona = new Uint8Array(N); for (let i = 0; i < N; i++) zona[i] = pz[i * 4] > 127 ? 1 : 0;
     // 3. Distanza dalla terra (in celle, due passate)
-    const dist = new Float32Array(N).fill(1e9); for (let i = 0; i < N; i++) if (terra[i]) dist[i] = 0;
     const R2 = Math.SQRT2;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; let d = dist[i];
-      if (x > 0) d = Math.min(d, dist[i - 1] + 1); if (y > 0) { d = Math.min(d, dist[i - w] + 1); if (x > 0) d = Math.min(d, dist[i - w - 1] + R2); if (x < w - 1) d = Math.min(d, dist[i - w + 1] + R2); } dist[i] = d; }
-    for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) { const i = y * w + x; let d = dist[i];
-      if (x < w - 1) d = Math.min(d, dist[i + 1] + 1); if (y < h - 1) { d = Math.min(d, dist[i + w] + 1); if (x < w - 1) d = Math.min(d, dist[i + w + 1] + R2); if (x > 0) d = Math.min(d, dist[i + w - 1] + R2); } dist[i] = d; }
+    const distanzaDa = sorgente => { const dist = new Float32Array(N).fill(1e9); for (let i = 0; i < N; i++) if (sorgente(i)) dist[i] = 0;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; let d = dist[i];
+        if (x > 0) d = Math.min(d, dist[i - 1] + 1); if (y > 0) { d = Math.min(d, dist[i - w] + 1); if (x > 0) d = Math.min(d, dist[i - w - 1] + R2); if (x < w - 1) d = Math.min(d, dist[i - w + 1] + R2); } dist[i] = d; }
+      for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) { const i = y * w + x; let d = dist[i];
+        if (x < w - 1) d = Math.min(d, dist[i + 1] + 1); if (y < h - 1) { d = Math.min(d, dist[i + w] + 1); if (x < w - 1) d = Math.min(d, dist[i + w + 1] + R2); if (x > 0) d = Math.min(d, dist[i + w - 1] + R2); } dist[i] = d; }
+      return dist; };
+    const dist = distanzaDa(i => terra[i]);
     // 4. Isole (gruppi di terra) e canale Dino-costa
     const comp = new Int32Array(N).fill(-1), dimensioni = []; const coda = new Int32Array(N);
     for (let s = 0; s < N; s++) { if (!terra[s] || comp[s] >= 0) continue; const id = dimensioni.length; let a = 0, b = 0; coda[b++] = s; comp[s] = id;
@@ -696,6 +696,14 @@ async function costruisciGriglia() {
     if (dino >= 0) for (let y = 0; y < h; y++) { let e = -1; for (let x = 0; x < w; x++) if (comp[y * w + x] === dino) e = x; if (e < 0) continue;
       let x = e + 1; while (x < w && !terra[y * w + x] && (x - e) * cella < 2000) x++;
       if (x < w && comp[y * w + x] === continente) for (let c = e + 1; c < x; c++) { canale[y * w + c] = 1; celleCanale++; } }
+    // 4b. Zone rosse (vietate): fascia attorno a Dino e fascia vicino all'Arco Magno
+    const fr = FASCIA_M / cella;
+    const dDino = dino >= 0 ? distanzaDa(i => comp[i] === dino) : new Float32Array(N).fill(1e9);
+    const mArco = mete.find(m => /arco/i.test(m.titolo || '')) || ARCO;
+    const ax = lng2px(mArco.lng) - x0, ay = lat2px(mArco.lat) - y0, rA = R_ARCO_M / cella;
+    const zona = new Uint8Array(N);
+    for (let i = 0; i < N; i++) { if (terra[i]) continue; const x = i % w, y = (i - x) / w;
+      if (dDino[i] < fr || (dist[i] < fr && (x - ax) ** 2 + (y - ay) ** 2 < rA * rA)) zona[i] = 1; }
     // 5. Pericoli del CMS
     const pericolo = new Uint8Array(N), rp = Math.ceil(PERICOLO_M / cella);
     pericoli.forEach(p => { const px = Math.floor(lng2px(p.lng) - x0), py = Math.floor(lat2px(p.lat) - y0);
@@ -704,7 +712,6 @@ async function costruisciGriglia() {
     // 6. Disegno vettoriale (bordi lisci, colori pieni): l'acqua della mappa diventa arancio (fascia),
     //    sopra si stende l'azzurro del mare oltre i 200 m; fuori dall'area di calcolo resta tutto azzurro.
     const { contours } = await import('https://cdn.jsdelivr.net/npm/d3-contour@4/+esm');
-    const fr = FASCIA_M / cella;
     const aLngLat = mp => ({ type: 'MultiPolygon', coordinates: mp.coordinates.map(pol => pol.map(an => an.map(([x, y]) => [px2lng(x0 + x), px2lat(y0 + y)]))) });
     const largo = aLngLat(contours().size([w, h]).thresholds([fr])(dist)[0]);
     // canale: campo sfumato per un contorno morbido
@@ -715,12 +722,26 @@ async function costruisciGriglia() {
     fuori.coordinates[1] = [[px2lng(x0), px2lat(y0 + h)], [px2lng(x0 + w), px2lat(y0 + h)], [px2lng(x0 + w), px2lat(y0)], [px2lng(x0), px2lat(y0)], [px2lng(x0), px2lat(y0 + h)]];
     const primoSimbolo = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
     map.addSource('mare-largo', { type: 'geojson', data: { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: largo }, { type: 'Feature', properties: {}, geometry: fuori }] } });
-    map.addSource('canale', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: canaleGeo } });
     map.getStyle().layers.forEach(l => { if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', COL_FASCIA); });
     map.addLayer({ id: 'mare-largo', type: 'fill', source: 'mare-largo', paint: { 'fill-color': COL_MARE, 'fill-antialias': true } }, primoSimbolo);
     map.addLayer({ id: 'fascia-bordo', type: 'line', source: 'mare-largo', paint: { 'line-color': '#F08A24', 'line-width': 1.5 } }, primoSimbolo);
-    map.addLayer({ id: 'canale-fill', type: 'fill', source: 'canale', paint: { 'fill-color': COL_ZONA } }, 'zone-fill');
-    map.addLayer({ id: 'canale-linea', type: 'line', source: 'canale', paint: { 'line-color': '#E11D48', 'line-width': 2 } }, 'zone-fill');
+    // Rosso: Dino (con l'isola vera della mappa come buco), Arco Magno (a filo costa) e canale
+    const vD = new Float32Array(N); for (let i = 0; i < N; i++) vD[i] = -dDino[i];
+    const vA = new Float32Array(N); for (let i = 0; i < N; i++) { const x = i % w, y = (i - x) / w; vA[i] = Math.min(dist[i] - 0.15, fr - dist[i], rA - Math.hypot(x - ax, y - ay)); }
+    const rossi = [];
+    if (dino >= 0) {
+      const mp = contours().size([w, h]).thresholds([-fr])(vD)[0];
+      let sx = 0, sy = 0, n = 0; for (let i = 0; i < N; i++) if (comp[i] === dino) { sx += i % w; sy += Math.floor(i / w); n++; }
+      const cxD = sx / n, cyD = sy / n, area = a => { let t = 0; for (let k = 0, l = a.length - 1; k < a.length; l = k++) t += (a[l][0] - a[k][0]) * (a[l][1] + a[k][1]); return Math.abs(t / 2); };
+      const dentroBox = a => { let x1 = 1e9, x2 = -1e9, y1 = 1e9, y2 = -1e9; a.forEach(([x, y]) => { x1 = Math.min(x1, x); x2 = Math.max(x2, x); y1 = Math.min(y1, y); y2 = Math.max(y2, y); }); return cxD > x1 && cxD < x2 && cyD > y1 && cyD < y2; };
+      const isola = anelli.filter(a => a.length > 3 && dentroBox(a) && area(a) < 4e6 / cella / cella).sort((a, b) => area(a) - area(b))[0];
+      if (isola) { const pol = mp.coordinates.find(pl => { let x1 = 1e9, x2 = -1e9; pl[0].forEach(([x]) => { x1 = Math.min(x1, x); x2 = Math.max(x2, x); }); return cxD > x1 && cxD < x2; }); if (pol) pol.push(isola); }
+      rossi.push(aLngLat(mp));
+    }
+    rossi.push(aLngLat(contours().size([w, h]).thresholds([0])(vA)[0]), canaleGeo);
+    map.addSource('rosso', { type: 'geojson', data: { type: 'FeatureCollection', features: rossi.map(g => ({ type: 'Feature', properties: {}, geometry: g })) } });
+    map.addLayer({ id: 'rosso-fill', type: 'fill', source: 'rosso', paint: { 'fill-color': COL_ZONA } }, primoSimbolo);
+    map.addLayer({ id: 'rosso-linea', type: 'line', source: 'rosso', paint: { 'line-color': '#E11D48', 'line-width': 1.5 } }, primoSimbolo);
     console.info('[rotta] griglia pronta', w + 'x' + h, 'cella ' + cella.toFixed(1) + ' m', 'canale Dino celle', celleCanale);
     rottaCache = null; aggiorna();
   } catch (e) { console.warn('[rotta] griglia non disponibile, uso i corridoi', e); }
@@ -812,9 +833,6 @@ map.on('load', () => {
   map.addSource('seamark', { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256, minzoom: 12, attribution: '© OpenSeaMap' });
   map.addLayer({ id: 'seamark', type: 'raster', source: 'seamark', minzoom: 12 });
   // Fascia 200 m (sotto i segnaposti, che sono elementi HTML sopra la mappa)
-  map.addSource('zone', { type: 'geojson', data: geoJsonFascia200m });
-  map.addLayer({ id: 'zone-fill', type: 'fill', source: 'zone', paint: { 'fill-color': COL_ZONA, 'fill-opacity': .75 } });
-  map.addLayer({ id: 'zone-linea', type: 'line', source: 'zone', paint: { 'line-color': '#E11D48', 'line-width': 2 } });
   // Rotta
   map.addSource('rotta', { type: 'geojson', data: vuoto() });
   map.addLayer({ id: 'rotta-bordo', type: 'line', source: 'rotta', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0A2430', 'line-width': 9 } });
@@ -890,8 +908,8 @@ function inquadra() {
 
 function aggiorna() {
   const msg = document.getElementById('msg');
-  if (barca && inZonaVietata(barca[0], barca[1])) { msg.className = 'rosso'; msg.textContent = '⚠ Sei dentro la fascia dei 200 m: rallenta e allontanati dalla costa'; if (navigator.vibrate) navigator.vibrate([300, 150, 300]); }
-  else if (barca && entro200m(barca[0], barca[1])) { msg.className = 'info'; msg.textContent = 'Entro 200 m dalla costa: procedi piano e allontanati'; }
+  if (barca && inZonaVietata(barca[0], barca[1])) { msg.className = 'rosso'; msg.textContent = '⚠ Zona vietata (Dino / Arco Magno): rallenta ed esci verso il largo'; if (navigator.vibrate) navigator.vibrate([300, 150, 300]); }
+  else if (barca && entro200m(barca[0], barca[1])) { msg.className = 'info'; msg.textContent = 'Entro ' + FASCIA_M + ' m dalla costa: procedi piano e allontanati'; }
   else msg.className = '';
   if (!barca || !meta) { map.getSource('rotta') && map.getSource('rotta').setData(vuoto()); map.getSource('rotta-fine') && map.getSource('rotta-fine').setData(vuoto()); return; }
   const r = rottaMigliore(barca[0], barca[1], meta.lat, meta.lng);
