@@ -466,7 +466,8 @@
         function dataLunga(iso) {
             const d = new Date(iso + 'T12:00:00');
             if (isNaN(d)) return iso || '';
-            return d.toLocaleDateString(currentLang === 'en' ? 'en-GB' : currentLang, { weekday: 'long', day: 'numeric', month: 'long' });
+            const t0 = d.toLocaleDateString(currentLang === 'en' ? 'en-GB' : currentLang, { weekday: 'long', day: 'numeric', month: 'long' });
+            return t0.charAt(0).toUpperCase() + t0.slice(1);
         }
         function mostraPrenotazione() {
             const box = document.getElementById('checkin-prenotazione');

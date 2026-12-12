@@ -824,7 +824,7 @@
                 : '';
             const mobile = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
-                return `<button type="button" onclick="selezionaTab('${t.k}')" class="relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-xs font-bold ${on ? 'text-onda' : 'text-slate-300'}"><i class="fa-solid ${t.ico} text-lg"></i><span class="whitespace-nowrap">${t.corto || t.label}</span>${bdg(t.k, true)}</button>`;
+                return `<button type="button" onclick="selezionaTab('${t.k}')" class="relative flex-auto px-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-xs font-bold ${on ? 'text-onda' : 'text-slate-300'}"><i class="fa-solid ${t.ico} text-lg"></i><span class="whitespace-nowrap">${t.corto || t.label}</span>${bdg(t.k, true)}</button>`;
             }).join('');
             const desktop = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
@@ -1808,10 +1808,10 @@
             } else {
                 const a = azioniNoleggio(n, oggi);
                 const completo = `<div class="flex-1 min-h-[48px] rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-circle-check"></i> Tutto completo</div>`;
-                // Azione principale a tutta larghezza; le altre, Chiama e Modifica nella riga sotto (niente scritte su due righe)
+                // Riga 1: azione principale + Chiama + Modifica; riga 2: le altre azioni a metà larghezza (niente scritte su due righe)
                 const modifica = `<button type="button" onclick="modificaNoleggio('${id}')" aria-label="Modifica" title="Modifica" class="w-12 min-h-[48px] rounded-xl bg-white border border-cyan-200 text-cyan-700 hover:bg-cyan-50 flex-shrink-0"><i class="fa-solid fa-pen"></i></button>`;
                 const prima = a.listaP[0] || completo, resto = a.listaP.slice(1).join('');
-                azioni = `<div class="flex mt-3">${prima}</div><div class="flex flex-wrap gap-2 mt-2">${resto}${chiama}${modifica}</div>
+                azioni = `<div class="flex gap-2 mt-3">${prima}${chiama}${modifica}</div>${resto ? `<div class="flex gap-2 mt-2">${resto}</div>` : ''}
                           <details class="mt-2"><summary class="text-xs font-bold text-slate-500 cursor-pointer py-1.5">Altre azioni ▾</summary><div class="flex flex-wrap gap-1.5 pt-2">${a.menu}</div></details>`;
             }
 

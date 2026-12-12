@@ -270,7 +270,8 @@
             guidaCache.forEach((item, idx) => {
                 const id = `cms-${idx}`;
                 const t = document.getElementById(`tit-${id}`); if (t) t.textContent = trCMS(item, 'titolo') || '';
-                document.querySelectorAll(`[id^="img-${id}-"]`).forEach(im => im.alt = trCMS(item, 'titolo') || '');
+                const imgs = document.querySelectorAll(`[id^="img-${id}-"]`);
+                imgs.forEach((im, i) => im.alt = (trCMS(item, 'titolo') || '') + ' · ' + tt('a_foto').replace('{i}', i + 1).replace('{n}', imgs.length));
                 const c = document.getElementById(`com-${id}`); if (c) c.textContent = (trCMS(item, 'sottotitolo') || '').trim();
                 const d = document.getElementById(`desc-${id}`); if (d) d.innerHTML = trCMS(item, 'descrizione') || '';
             });
