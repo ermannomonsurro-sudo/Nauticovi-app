@@ -2902,8 +2902,7 @@ function calcolaRotta(lat, lng, tLat, tLng) {
         const pericoliAvvisati = new Set();
         function controllaSicurezza(lat, lng) {
             const fuori = !inAreaNauticovi(lat, lng);
-            if (fuori && !eraFuoriZona && document.body.classList.contains('nav-on')) mostraAllarme(t2('fuori_zona'), 'ambra');
-            eraFuoriZona = fuori;
+            if (document.body.classList.contains('nav-on')) { if (fuori && !eraFuoriZona) mostraAllarme(t2('fuori_zona'), 'ambra'); eraFuoriZona = fuori; }
             const ora = inZonaVietata(lat, lng);
             if (ora && !eraInZona) mostraAllarme(t2('zona'), 'rosso');
             eraInZona = ora;
