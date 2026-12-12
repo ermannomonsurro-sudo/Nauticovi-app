@@ -2417,7 +2417,7 @@
             const blocco = (label, v, colore) => `<div class="rounded-xl p-3 text-white" style="background:${colore}"><span class="text-xs font-bold uppercase opacity-90">${label}</span><b class="block text-xl">${v.n} <span class="text-xs font-bold">noleggi</span></b><span class="text-xs">${fmtEuro(v.ricavo)} · medio ${fmtEuro(v.n ? v.ricavo / v.n : 0)}</span></div>`;
             const maxM = Math.max(1, ...d.mesi.map(m => m.n));
             const mesi = d.mesi.length ? `<div class="flex items-end gap-1 h-28">${d.mesi.map(m => `<div class="flex-1 flex flex-col items-center justify-end h-full min-w-0"><span class="text-xs font-bold text-slate-700">${m.n || ''}</span><div class="w-full rounded-t bg-cyan-500" style="height:${Math.max(m.n ? 4 : 1, m.n * 80 / maxM)}px"></div><span class="text-xs text-slate-500 mt-0.5">${MESI_DASH[parseInt(m.ym.slice(5, 7), 10) - 1].slice(0, 3)}</span></div>`).join('')}</div>` : '';
-            return dSezione('Alta e bassa stagione', 'fa-sun', `<div class="grid grid-cols-2 gap-2">${blocco('Alta (Lug–Ago)', s.alta, '#ea580c')}${blocco('Bassa (altri mesi)', s.bassa, '#0891b2')}</div>${tot ? mesi : '<p class="text-xs text-slate-400 italic">Nessun noleggio nel periodo.</p>'}`, 'Il grafico mostra i noleggi per mese (fino a 24 mesi).');
+            return dSezione('Alta e bassa stagione', 'fa-sun', `<div class="grid grid-cols-2 gap-2">${blocco('Alta (Lug–Ago)', s.alta, '#C2410C')}${blocco('Bassa (altri mesi)', s.bassa, '#0E7490')}</div>${tot ? mesi : '<p class="text-xs text-slate-400 italic">Nessun noleggio nel periodo.</p>'}`, 'Il grafico mostra i noleggi per mese (fino a 24 mesi).');
         }
 
         function sezGiorni(d) {

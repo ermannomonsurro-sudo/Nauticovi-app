@@ -99,3 +99,7 @@ body { background: #EAF0F1; }
 #admin-panel .bg-white .text-slate-400, #admin-panel .bg-slate-50 .text-slate-400, .fixed .bg-white .text-slate-400 { color: #5F737A; }
 /* Focus da tastiera visibile su fondo chiaro e scuro */
 #admin-panel :focus-visible, .fixed :focus-visible { outline: 3px solid #0A2430; outline-offset: 2px; box-shadow: 0 0 0 6px #3CD6C6; }
+#admin-panel .bg-slate-900 .text-slate-400, .fixed .bg-slate-900 .text-slate-400 { color: #85999F; }
+#admin-panel .text-slate-400.italic { color: #5F737A; }
+/* Verde dei pulsanti WhatsApp/CSV: più scuro per leggere il testo bianco */
+#admin-panel .bg-emerald-500, #admin-panel .bg-emerald-600, .fixed .bg-emerald-500, .fixed .bg-emerald-600 { background-color: #047857; }
