@@ -12,6 +12,9 @@
     <link rel="stylesheet" href="tema.css">
     <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
     <style>
+        .arco { border-radius: 999px 999px 1.5rem 1.5rem; }
+        .arco img.ft.ft-intera { object-fit: cover; }
+        .arco img.ft-bg { display: none; }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
         :focus-visible { outline: 3px solid #E4EA6E; outline-offset: 2px; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
@@ -81,7 +84,7 @@
 <body class="bg-slate-100 text-slate-800 font-sans pb-16">
 
     <!-- HEADER CON BANDIERE & NAVIGAZIONE -->
-    <header id="hero-dest" class="hero-dest text-white pt-6 pb-12 px-4 shadow-xl border-b-4 border-cyan-500 relative">
+    <header id="hero-dest" class="hero-dest text-white pt-5 pb-16 md:pb-24 px-5 border-b-4 border-cedro relative">
         <div class="max-w-md md:max-w-5xl mx-auto flex justify-between items-center mb-6 relative z-30">
             <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1.5 bg-slate-800/80 px-3 py-3 rounded-xl border border-slate-700 shadow min-h-[44px]">
                 <i class="fa-solid fa-arrow-left"></i> Home
@@ -95,21 +98,21 @@
             </div>
         </div>
 
-        <div class="max-w-md md:max-w-2xl mx-auto text-center space-y-3 relative z-10">
-            <img src="logo.png" alt="Nauticovi Logo" class="h-16 w-auto object-contain mx-auto drop-shadow-md">
-            <p class="text-xs tracking-widest text-cyan-300 font-extrabold uppercase bg-cyan-950/80 inline-block px-3.5 py-1 rounded-full border border-cyan-400/30 shadow" data-i18n="tagline">
+        <div class="max-w-md md:max-w-5xl mx-auto space-y-3 relative z-10 pt-16 md:pt-28">
+            
+            <p class="text-cedro font-bold text-sm md:text-base" data-i18n="tagline">
                 GUIDA AL MARE • PRAIA A MARE & DINTORNI
             </p>
-            <h1 class="text-2xl font-black text-white leading-tight" data-i18n="main_title">
+            <h1 class="font-display font-black uppercase text-[56px] md:text-[104px] leading-[0.86] max-w-[12ch]" data-i18n="main_title">
                 Scopri le meraviglie della costa
             </h1>
-            <p class="text-[15px] text-slate-300 max-w-xs mx-auto leading-relaxed" data-i18n="main_desc">
+            <p class="text-[17px] md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed" data-i18n="main_desc">
                 Cosa vedere, dove fare snorkeling e la storia dei posti più belli della Riviera dei Cedri e della Costa Lucana.
             </p>
         </div>
     </header>
 
-    <main class="max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-6 -mt-6 relative z-20">
+    <main class="max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-10 pt-10 relative z-20">
 
         <!-- SCHEDE FISSE DI RIPIEGO (nascoste quando il CMS contiene schede) -->
         <div id="destinazioni-statiche" class="space-y-6 md:space-y-0 md:grid md:grid-cols-2 md:gap-6 md:items-start">
@@ -218,15 +221,15 @@
         </div>
 
         <!-- SCHEDE DINAMICHE DAL CMS -->
-        <div id="destinazioni-extra-cms" class="space-y-6 md:space-y-0 md:grid md:grid-cols-2 md:gap-6 md:items-start"></div>
+        <div id="destinazioni-extra-cms" class="space-y-12 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:gap-y-14 md:items-start"></div>
 
         <!-- CHIUSURA: dalla guida alla prenotazione -->
-        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-cyan-900 rounded-2xl p-6 text-white text-center space-y-3 shadow-lg md:max-w-2xl md:mx-auto">
-            <h2 class="text-xl font-black" data-i18n="closing_title">Hai scelto dove andare?</h2>
+        <div class="bg-cyan-800 rounded-[2rem] p-6 md:p-10 text-white space-y-3">
+            <h2 class="font-display font-black uppercase text-[44px] md:text-6xl leading-[0.88]" data-i18n="closing_title">Hai scelto dove andare?</h2>
             <p class="text-[15px] text-slate-300" data-i18n="closing_desc">Le barche sono senza patente e partono da Praia a Mare.</p>
-            <div class="flex flex-col sm:flex-row gap-2 justify-center pt-1">
-                <a href="catalogo.html" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-700 hover:to-emerald-700 text-white font-black px-6 min-h-[52px] rounded-xl"><i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_fleet">Scopri flotta e prezzi</span></a>
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 font-bold px-6 min-h-[52px] rounded-xl"><i class="fa-brands fa-whatsapp text-emerald-400 text-lg" aria-hidden="true"></i> WhatsApp</a>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <a href="catalogo.html" class="inline-flex items-center justify-center gap-2 bg-cedro hover:bg-cedro-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full"><i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_fleet">Scopri flotta e prezzi</span></a>
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full"><i class="fa-brands fa-whatsapp text-emerald-400 text-lg" aria-hidden="true"></i> WhatsApp</a>
             </div>
         </div>
 
@@ -326,18 +329,15 @@
                     currentSlide[keyId] = 0;
                     const multi = foto.length > 1;
                     const comune = (item.sottotitolo || '').trim();
-                    const badge = comune ? `<span class="text-xs bg-cyan-500 text-slate-900 font-black uppercase px-2 py-0.5 rounded w-max mb-1">📍 ${esc(comune)}</span>` : '';
+                    const badge = comune ? `<span class="inline-flex items-center gap-1 text-sm bg-cedro text-slate-900 font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(comune)}</span>` : '';
 
                     container.innerHTML += `
-                        <article class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden space-y-3">
-                            <div class="relative aspect-[4/3] group" data-swipe="${keyId}">
-                                <div class="absolute inset-0 ft-box">
+                        <article class="space-y-4">
+                            <div class="relative aspect-[4/5] md:aspect-[4/5] group" data-swipe="${keyId}">
+                                <div class="absolute inset-0 ft-box arco shadow-xl">
                                     ${foto.map((u, i) => `<img id="img-${keyId}-${i}" src="${esc(u)}" alt="${esc(item.titolo)}" class="ft transition-opacity duration-500 ${i === 0 ? 'block' : 'hidden'}">`).join('')}
                                 </div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent p-4 flex flex-col justify-end text-white pointer-events-none">
-                                    ${badge}
-                                    <h2 class="text-lg font-extrabold">${esc(item.titolo)}</h2>
-                                </div>
+                                
                                 ${multi ? `
                                 <button onclick="prevImage('${keyId}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-left"></i></button>
                                 <button onclick="nextImage('${keyId}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-right"></i></button>
@@ -345,14 +345,16 @@
                                     ${foto.map((u, i) => `<span id="dot-${keyId}-${i}" class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
                                 </div>` : ''}
                             </div>
-                            <div class="p-4 space-y-3 text-[16px] leading-relaxed text-slate-700">
+                            <div class="px-1 space-y-3 text-[16px] leading-relaxed text-slate-700">
+                                ${badge}
+                                <h2 class="font-display font-black uppercase text-[34px] leading-[0.92] text-slate-900">${esc(item.titolo)}</h2>
                                 <p id="desc-${keyId}" class="whitespace-pre-line line-clamp-4">${item.descrizione || ''}</p>
                                 <button type="button" onclick="espandiDesc('${keyId}', this)" aria-expanded="false" class="text-cyan-800 font-bold min-h-[44px] -mt-1" data-i18n="read_more">Leggi tutto</button>
                                 <div class="flex gap-2">
-                                    <a href="catalogo.html" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[52px] rounded-xl shadow transition text-center flex items-center justify-center gap-2">
-                                        <i class="fa-solid fa-ship text-cyan-400" aria-hidden="true"></i> <span data-i18n="btn_book_generic">Vedi barche e prezzi</span>
+                                    <a href="catalogo.html" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[52px] rounded-full transition text-center flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-ship text-cedro" aria-hidden="true"></i> <span data-i18n="btn_book_generic">Vedi barche e prezzi</span>
                                     </a>
-                                    <a href="https://wa.me/393484364498?text=${encodeURIComponent('Ciao! Vorrei una barca per andare a ' + (item.titolo || '') + '.\nData: \nPersone: ')}" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp per questa meta" class="w-[52px] min-h-[52px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
+                                    <a href="https://wa.me/393484364498?text=${encodeURIComponent('Ciao! Vorrei una barca per andare a ' + (item.titolo || '') + '.\nData: \nPersone: ')}" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp per questa meta" class="w-[52px] min-h-[52px] rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
                                         <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
                                     </a>
                                 </div>
@@ -362,7 +364,7 @@
                 setLanguage(localStorage.getItem('nauticovi_lang') || 'it');
                 const primaFoto = data.find(d => d.immagine_url)?.immagine_url;
                 const hero = document.getElementById('hero-dest');
-                if (primaFoto && hero) hero.style.backgroundImage = `linear-gradient(to bottom, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.92)), url('${primaFoto.replace(/'/g, '%27')}')`;
+                if (primaFoto && hero) hero.style.backgroundImage = `linear-gradient(to top, rgba(5, 24, 32, 0.95) 0%, rgba(5, 24, 32, 0.55) 55%, rgba(5, 24, 32, 0.35) 100%), url('${primaFoto.replace(/'/g, '%27')}')`;
                 data.forEach((item, idx) => {
                     const p = document.getElementById(`desc-cms-${idx}`);
                     if (p && p.scrollHeight <= p.clientHeight + 2) p.nextElementSibling?.classList.add('hidden');
