@@ -86,9 +86,9 @@
 
             <!-- Bandiere Lingua -->
             <div class="flex gap-1.5">
-                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇮🇹</button>
-                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇬🇧</button>
-                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇪🇸</button>
+                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">IT</span></button>
+                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">EN</span></button>
+                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">ES</span></button>
             </div>
         </div>
     </header>
@@ -97,7 +97,7 @@
 
         <!-- Titolo pagina -->
         <div class="largo pt-4 pb-2">
-            <span class="inline-block bg-onda text-slate-900 text-xs px-3 py-1 rounded-full font-bold" data-i18n="banner_tag">100% Guida Senza Patente</span>
+            <span class="inline-block bg-onda text-slate-900 text-[13px] px-3 py-1 rounded-full font-bold" data-i18n="banner_tag">100% Guida Senza Patente</span>
             <h1 class="font-display font-black uppercase text-5xl md:text-7xl leading-[0.9] text-slate-900 mt-3" data-i18n="banner_title">Noleggio barche a Praia a Mare</h1>
             <p class="text-base md:text-lg text-slate-600 mt-2 max-w-xl" data-i18n="banner_desc">Scopri l'Isola di Dino, l'Arco Magno e la costa di Maratea in totale autonomia.</p>
         </div>
@@ -109,7 +109,7 @@
                 <i class="fa-solid fa-circle-info text-cyan-700" aria-hidden="true"></i> <span data-i18n="terms_link">Caparra 50% · Garanzia meteo · Carburante escluso</span> <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
             </a>
 
-            <div id="filtro-flotta" class="flex gap-2 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0 pb-1 scrollbar-nascosta" aria-label="Filtra per tipo di barca"></div>
+            <div id="filtro-flotta" class="flex gap-2 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0 pb-1 scrollbar-nascosta" aria-label="Filtra per tipo di barca" data-i18n-attr="aria-label:a_filtro"></div>
 
             <!-- Contenitore Imbarcazioni Dinamiche aggiunte da CMS (Catalogo Flotta) -->
             <div id="flotta-dinamica-cms" class="space-y-4 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-5 md:items-start"></div>
@@ -121,7 +121,7 @@
         <div class="bg-cyan-800 text-white rounded-[2rem] p-6 space-y-3 flex flex-col">
             <div class="flex justify-between items-start">
                 <div>
-                    <span class="bg-onda text-slate-900 text-xs font-bold px-3 py-1 rounded-full" data-i18n="sup_tag">Attività oraria</span>
+                    <span class="bg-onda text-slate-900 text-[13px] font-bold px-3 py-1 rounded-full" data-i18n="sup_tag">Attività oraria</span>
                     <h3 class="font-display font-black uppercase text-[34px] leading-[0.95] mt-3" data-i18n="sup_title">Noleggio Stand Up Paddle (SUP)</h3>
                 </div>
                 <div class="text-right">
@@ -223,12 +223,14 @@
             const v = o && o.traduzioni && o.traduzioni[currentLang] && o.traduzioni[currentLang][k];
             return (v != null && String(v).trim() !== '') ? v : (o ? o[k] : '');
         }
+        const tt = k => (translations[currentLang] && translations[currentLang][k]) || translations.it[k] || k;
         function esc(v) {
             return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
         const translations = {
             it: {
+                a_filtro: "Filtra per tipo di barca", a_prev: "Foto precedente", a_next: "Foto successiva", err_flotta: "Non riusciamo a caricare la flotta in questo momento.", vuota_flotta: "La flotta è in aggiornamento.", cta_wa_dispo: "Scrivici su WhatsApp per disponibilità e prezzi.", btn_wa_chiedi: "Chiedi su WhatsApp",
                 nav_sub: "NOLEGGIO BARCHE & SUP",
                 banner_tag: "100% Guida Senza Patente",
                 no_licence_badge: "Senza patente",
@@ -270,6 +272,7 @@
                 weather_body: "In caso di mare mosso o condizioni meteo avverse che impediscono la navigazione in sicurezza, la caparra verrà <b>interamente rimborsata</b> oppure recuperata in un'altra data a tua scelta."
             },
             en: {
+                a_filtro: "Filter by boat type", a_prev: "Previous photo", a_next: "Next photo", err_flotta: "We can't load the fleet right now.", vuota_flotta: "The fleet is being updated.", cta_wa_dispo: "Message us on WhatsApp for availability and prices.", btn_wa_chiedi: "Ask on WhatsApp",
                 nav_sub: "BOAT & SUP RENTAL",
                 banner_tag: "100% No License Required",
                 no_licence_badge: "No licence needed",
@@ -291,7 +294,7 @@
                 full_day: "Full day",
                 terms_link: "50% deposit · Weather guarantee · Fuel extra",
                 high_season: "High season <span class='text-slate-600 font-normal'>Jul/Aug</span>",
-                btn_wa: "Ask Info on WhatsApp",
+                btn_wa: "Ask on WhatsApp",
                 calc_title: "How much fuel you need (40 HP engine)",
                 calc_sub: "Estimated cost calculated at ~€2.50/L departing from Praia a Mare.",
                 calc_label: "Select Route:",
@@ -311,6 +314,7 @@
                 weather_body: "In case of rough sea or severe weather preventing safe navigation, your deposit will be <b>100% refunded</b> or rescheduled for free."
             },
             es: {
+                a_filtro: "Filtrar por tipo de barco", a_prev: "Foto anterior", a_next: "Foto siguiente", err_flotta: "No podemos cargar la flota en este momento.", vuota_flotta: "La flota se está actualizando.", cta_wa_dispo: "Escríbenos por WhatsApp para disponibilidad y precios.", btn_wa_chiedi: "Pregunta por WhatsApp",
                 nav_sub: "ALQUILER DE BARCOS & SUP",
                 banner_tag: "100% Sin Titulación",
                 no_licence_badge: "Sin titulación",
@@ -360,10 +364,11 @@
             const box = document.getElementById('filtro-flotta');
             const schede = [...document.querySelectorAll('.scheda-barca')];
             const tipi = [...new Set(schede.map(el => el.dataset.cat).filter(Boolean))];
+            const etichetta = t => { const el = schede.find(x => x.dataset.cat === t); const v = (el && el.dataset.catLabel) || t; return v === v.toUpperCase() && v.length <= 4 ? v : v.charAt(0).toUpperCase() + v.slice(1).toLowerCase(); };
             if (!box || tipi.length < 2) { if (box) box.innerHTML = ''; return; }
             const chip = (val, label, on) => `<button type="button" data-filtro="${val}" aria-pressed="${on}" class="px-4 min-h-[44px] rounded-full font-bold text-[15px] whitespace-nowrap border-2 transition ${on ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'}">${label}</button>`;
             const tutte = (translations[currentLang] || translations.it).filter_all || 'Tutte';
-            box.innerHTML = chip('', tutte, true) + tipi.map(t => chip(t, t.charAt(0).toUpperCase() + t.slice(1), false)).join('');
+            box.innerHTML = chip('', tutte, true) + tipi.map(t => chip(t, etichetta(t), false)).join('');
             box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
                 box.querySelectorAll('button').forEach(x => {
                     const on = x === b;
@@ -388,6 +393,9 @@
                     el.innerHTML = translations[lang][key];
                 }
             });
+            document.querySelectorAll('[data-i18n-attr]').forEach(el => el.getAttribute('data-i18n-attr').split(';').forEach(p => {
+                const [a, k] = p.split(':'); const v = translations[lang] && translations[lang][k]; if (v) el.setAttribute(a, v);
+            }));
 
             document.getElementById('opt-dino').innerText = translations[lang].opt_dino;
             document.getElementById('opt-arcomagno').innerText = translations[lang].opt_arcomagno;
@@ -456,8 +464,8 @@
 
                 if (error || flottaData.length === 0) {
                     container.innerHTML = `<div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 text-center text-[15px] text-slate-600 space-y-3">
-                        <p>${error ? 'Non riusciamo a caricare la flotta in questo momento.' : 'La flotta è in aggiornamento.'} Scrivici su WhatsApp per disponibilità e prezzi.</p>
-                        <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio" target="_blank" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl shadow"><i class="fa-brands fa-whatsapp"></i> Chiedi su WhatsApp</a>
+                        <p>${esc(tt(error ? 'err_flotta' : 'vuota_flotta'))} ${esc(tt('cta_wa_dispo'))}</p>
+                        <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio" target="_blank" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl shadow"><i class="fa-brands fa-whatsapp"></i> ${esc(tt('btn_wa_chiedi'))}</a>
                     </div>`;
                     return;
                 }
@@ -483,13 +491,13 @@
                     const pAltaIntera = item.prezzo_alta_intera || 220;
 
                     container.innerHTML += `
-                        <div data-cat="${esc(categoria.toLowerCase())}" class="scheda-barca bg-white rounded-[2rem] p-2.5 shadow-lg">
+                        <div data-cat="${esc(categoria.toLowerCase())}" data-cat-label="${esc(categoria)}" class="scheda-barca bg-white rounded-[2rem] p-2.5 shadow-lg">
                             <div class="relative aspect-[4/3] ft-box rounded-[1.6rem]">
                                 <img id="fl-img-${idx}" src="${esc(foto[0])}" alt="${esc(item.titolo)}" class="ft">
                                 <span class="absolute left-3 top-3 bg-onda text-slate-900 text-[13px] font-bold px-3 py-1.5 rounded-full shadow-lg"><span data-i18n="price_from">da</span> <b class="font-display text-xl font-black leading-none">€${esc(Math.min(pBassaMezza, pBassaIntera, pAltaMezza, pAltaIntera))}</b></span>
                                 ${multi ? `
-                                <button type="button" aria-label="Foto precedente" onclick="flottaSlide(${idx}, -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-left"></i></button>
-                                <button type="button" aria-label="Foto successiva" onclick="flottaSlide(${idx}, 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-right"></i></button>
+                                <button type="button" aria-label="${esc(tt('a_prev'))}" onclick="flottaSlide(${idx}, -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button type="button" aria-label="${esc(tt('a_next'))}" onclick="flottaSlide(${idx}, 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-right"></i></button>
                                 <div class="absolute bottom-2 right-3 flex gap-1.5">
                                     ${foto.map((u, i) => `<span data-fd="${idx}" class="w-2.5 h-2.5 rounded-full shadow ${i === 0 ? 'bg-white' : 'bg-white/50'}"></span>`).join('')}
                                 </div>` : ''}
@@ -497,16 +505,16 @@
 
                             <div class="px-2.5 pt-4 pb-2 space-y-3">
                                 <div class="flex flex-wrap gap-1.5">
-                                    <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2.5 py-1 rounded-full uppercase">${esc(categoria)}</span>
-                                    ${mMax ? `<span class="bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-user-group text-cyan-700" aria-hidden="true"></i> max ${esc(mMax[1])}</span>` : ''}
+                                    <span class="bg-cyan-100 text-cyan-800 text-[13px] font-bold px-2.5 py-1 rounded-full uppercase">${esc(categoria)}</span>
+                                    ${mMax ? `<span class="bg-slate-100 text-slate-700 text-[13px] font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-user-group text-cyan-700" aria-hidden="true"></i> max ${esc(mMax[1])}</span>` : ''}
                                 </div>
                                 <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${esc(trCMS(item, 'titolo'))}</h4>
                                 <p class="text-[15px] text-slate-600 leading-relaxed whitespace-pre-line">${esc(trCMS(item, 'descrizione'))}</p>
 
                                 <div class="bg-slate-100 px-4 py-2.5 rounded-2xl text-sm grid grid-cols-[1fr_auto_auto] gap-x-4 items-center">
                                     <span></span>
-                                    <span class="text-xs text-slate-600 font-bold text-right" data-i18n="half_day">Mezza</span>
-                                    <span class="text-xs text-slate-600 font-bold text-right" data-i18n="full_day">Intera</span>
+                                    <span class="text-[13px] text-slate-600 font-bold text-right" data-i18n="half_day">Mezza</span>
+                                    <span class="text-[13px] text-slate-600 font-bold text-right" data-i18n="full_day">Intera</span>
                                     <span class="text-slate-700 font-bold py-1.5 border-t border-slate-200" data-i18n="low_season">Bassa stagione <span class="text-slate-600 font-normal">giu/set</span></span>
                                     <span class="font-display text-2xl font-black text-slate-900 text-right py-1.5 border-t border-slate-200">€${esc(pBassaMezza)}</span>
                                     <span class="font-display text-2xl font-black text-slate-900 text-right py-1.5 border-t border-slate-200">€${esc(pBassaIntera)}</span>

@@ -52,13 +52,13 @@
             <!-- Selettore Lingua -->
             <div class="flex gap-1.5">
                 <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
-                    <span class="text-xs">IT</span>
+                    <span class="text-sm font-bold" aria-hidden="true">IT</span>
                 </button>
                 <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
-                    <span class="text-xs">EN</span>
+                    <span class="text-sm font-bold" aria-hidden="true">EN</span>
                 </button>
                 <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
-                    <span class="text-xs">ES</span>
+                    <span class="text-sm font-bold" aria-hidden="true">ES</span>
                 </button>
             </div>
         </div>
@@ -68,7 +68,7 @@
 
         <!-- Banner Benvenuto / Imbarco Prioritario -->
         <div id="checkin-hero" class="rounded-[2rem] p-6 pt-28 text-white shadow-xl overflow-hidden">
-            <span class="bg-onda text-slate-900 text-xs px-3 py-1 rounded-full font-bold" data-i18n="badge_fast">
+            <span class="bg-onda text-slate-900 text-[13px] px-3 py-1 rounded-full font-bold" data-i18n="badge_fast">
                 Prima di arrivare
             </span>
             <h1 class="font-display font-black uppercase text-[40px] leading-[0.9] mt-3" data-i18n="banner_title">Check-in in 1 minuto</h1>
@@ -86,13 +86,13 @@
 
             <div>
                 <label for="checkin-nome" class="block font-bold text-slate-700 uppercase" data-i18n="label_nome">Nome e cognome (o ragione sociale) *</label>
-                <input type="text" id="checkin-nome" required placeholder="Es. Mario Rossi" autocomplete="name" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
+                <input type="text" id="checkin-nome" required placeholder="Es. Mario Rossi" data-i18n-attr="placeholder:ph_nome" autocomplete="name" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
             </div>
 
             <div>
                 <div>
                     <label for="checkin-cf" class="block font-bold text-slate-700 uppercase" data-i18n="label_cf">Codice Fiscale *</label>
-                    <input type="text" id="checkin-cf" required maxlength="16" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Es. RSSMRA80A01H501U" oninput="validaCampo('cf', false)" onblur="validaCampo('cf', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 placeholder:normal-case uppercase text-base">
+                    <input type="text" id="checkin-cf" required maxlength="16" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Es. RSSMRA80A01H501U" data-i18n-attr="placeholder:ph_cf" oninput="validaCampo('cf', false)" onblur="validaCampo('cf', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 placeholder:normal-case uppercase text-base">
                     <p id="err-cf" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 </div>
             </div>
@@ -108,12 +108,12 @@
 
             <div>
                 <label for="checkin-tel" class="block font-bold text-slate-700 uppercase" data-i18n="label_tel">Telefono *</label>
-                <input type="tel" id="checkin-tel" required autocomplete="tel" placeholder="Es. +39 333 1234567" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
+                <input type="tel" id="checkin-tel" required autocomplete="tel" placeholder="Es. +39 333 1234567" data-i18n-attr="placeholder:ph_tel" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
             </div>
 
             <div>
                 <label for="checkin-email" class="block font-bold text-slate-700 uppercase" data-i18n="label_email">Email (ti mandiamo la ricevuta) *</label>
-                <input type="email" id="checkin-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Es. mario.rossi@email.it" oninput="emailModificata()" onblur="validaCampo('email', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
+                <input type="email" id="checkin-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Es. mario.rossi@email.it" data-i18n-attr="placeholder:ph_email" oninput="emailModificata()" onblur="validaCampo('email', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 <p id="err-email" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 <div id="sugg-email" class="hidden mt-1.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm text-amber-900 space-y-2"></div>
             </div>
@@ -125,22 +125,22 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-2">
                 <div class="sm:col-span-2">
                     <label for="checkin-indirizzo" class="block font-bold text-slate-700 uppercase" data-i18n="label_indirizzo">Indirizzo di residenza *</label>
-                    <input type="text" id="checkin-indirizzo" required placeholder="Es. Via Roma 12" autocomplete="street-address" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
+                    <input type="text" id="checkin-indirizzo" required placeholder="Es. Via Roma 12" data-i18n-attr="placeholder:ph_indirizzo" autocomplete="street-address" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
                 <div>
                     <label for="checkin-cap" class="block font-bold text-slate-700 uppercase" data-i18n="label_cap">CAP *</label>
-                    <input type="text" id="checkin-cap" required inputmode="numeric" autocomplete="postal-code" placeholder="Es. 87028" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
+                    <input type="text" id="checkin-cap" required inputmode="numeric" autocomplete="postal-code" placeholder="Es. 87028" data-i18n-attr="placeholder:ph_cap" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-2">
                 <div>
                     <label for="checkin-citta" class="block font-bold text-slate-700 uppercase" data-i18n="label_citta">Città *</label>
-                    <input type="text" id="checkin-citta" required placeholder="Es. Praia a Mare" autocomplete="address-level2" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
+                    <input type="text" id="checkin-citta" required placeholder="Es. Praia a Mare" data-i18n-attr="placeholder:ph_citta" autocomplete="address-level2" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
                 <div>
                     <label for="checkin-doc" class="block font-bold text-slate-700 uppercase" data-i18n="label_doc">Numero di carta d'identità o patente *</label>
-                    <input type="text" id="checkin-doc" required placeholder="Es. CA12345AA" autocomplete="off" autocapitalize="characters" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
+                    <input type="text" id="checkin-doc" required placeholder="Es. CA12345AA" data-i18n-attr="placeholder:ph_doc" autocomplete="off" autocapitalize="characters" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
             </div>
 
@@ -184,6 +184,7 @@
         // TRADUZIONI MULTILINGUA
         const translations = {
             it: {
+                ph_nome: "Es. Mario Rossi", ph_cf: "Es. RSSMRA80A01H501U", ph_tel: "Es. +39 333 1234567", ph_email: "Es. mario.rossi@email.it", ph_indirizzo: "Es. Via Roma 12", ph_cap: "Es. 87028", ph_citta: "Es. Praia a Mare", ph_doc: "Es. CA12345AA", err_salva: "Registrazione non riuscita. Riprova o scrivici su WhatsApp. Dettaglio: ", err_rete: "Connessione non riuscita. Controlla la rete e riprova tra poco.",
                 header_sub: "WEB CHECK-IN RAPIDO",
                 badge_fast: "Prima di arrivare",
                 banner_title: "Check-in in 1 minuto",
@@ -218,6 +219,7 @@
                 tip_home: "Il Guest Portal si attiva il giorno del noleggio. Salvalo nella schermata Home del telefono per ritrovarlo subito in mare."
             },
             en: {
+                ph_nome: "e.g. John Smith", ph_cf: "e.g. RSSMRA80A01H501U", ph_tel: "e.g. +44 7700 900123", ph_email: "e.g. john.smith@email.com", ph_indirizzo: "e.g. 10 High Street", ph_cap: "e.g. SW1A 1AA", ph_citta: "e.g. London", ph_doc: "e.g. 123456789", err_salva: "Registration failed. Try again or message us on WhatsApp. Details: ", err_rete: "Connection failed. Check your network and try again shortly.",
                 header_sub: "FAST WEB CHECK-IN",
                 badge_fast: "Before you arrive",
                 banner_title: "Check-in in 1 minute",
@@ -252,6 +254,7 @@
                 tip_home: "The Guest Portal unlocks on your rental day. Add it to your phone Home Screen to find it quickly at sea."
             },
             es: {
+                ph_nome: "Ej. Juan García", ph_cf: "Ej. RSSMRA80A01H501U", ph_tel: "Ej. +34 612 345 678", ph_email: "Ej. juan.garcia@email.es", ph_indirizzo: "Ej. Calle Mayor 10", ph_cap: "Ej. 28013", ph_citta: "Ej. Madrid", ph_doc: "Ej. 12345678Z", err_salva: "No se pudo completar el registro. Inténtalo de nuevo o escríbenos por WhatsApp. Detalle: ", err_rete: "Error de conexión. Revisa la red y vuelve a intentarlo en un momento.",
                 header_sub: "WEB CHECK-IN RÁPIDO",
                 badge_fast: "Antes de llegar",
                 banner_title: "Check-in en 1 minuto",
@@ -408,6 +411,9 @@
                     el.innerHTML = translations[lang][key];
                 }
             });
+            document.querySelectorAll('[data-i18n-attr]').forEach(el => el.getAttribute('data-i18n-attr').split(';').forEach(p => {
+                const [a, k] = p.split(':'); const v = translations[lang] && translations[lang][k]; if (v) el.setAttribute(a, v);
+            }));
         }
 
        async function inviaCheckin(e) {
@@ -451,7 +457,7 @@
 
             if (error) {
                 console.error("Errore salvataggio check-in via RPC:", error);
-                alert("Si è verificato un errore durante la registrazione: " + error.message);
+                alert(t('err_salva') + error.message);
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fa-solid fa-check-circle text-base"></i> ${t('btn_submit')}`;
                 return;
@@ -459,7 +465,7 @@
         }
     } catch (err) {
         console.error("Eccezione durante il salvataggio:", err);
-        alert("Errore di connessione. Riprova tra qualche istante.");
+        alert(t('err_rete'));
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-check-circle text-base"></i> ${t('btn_submit')}`;
         return;

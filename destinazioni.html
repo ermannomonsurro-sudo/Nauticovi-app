@@ -93,9 +93,9 @@
 
             <!-- Bandiere Lingua -->
             <div class="flex gap-2">
-                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Italiano">🇮🇹</button>
-                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="English">🇬🇧</button>
-                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Español">🇪🇸</button>
+                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Italiano"><span class="text-sm font-bold" aria-hidden="true">IT</span></button>
+                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="English"><span class="text-sm font-bold" aria-hidden="true">EN</span></button>
+                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Español"><span class="text-sm font-bold" aria-hidden="true">ES</span></button>
             </div>
         </div>
 
@@ -133,10 +133,10 @@
                     <h2 id="dino-title-txt" class="text-lg font-extrabold" data-i18n="dino_card_title">Isola di Dino e le sue grotte</h2>
                 </div>
 
-                <button aria-label="Foto precedente" onclick="prevImage('dino')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
+                <button aria-label="Foto precedente" data-i18n-attr="aria-label:a_prev" onclick="prevImage('dino')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
-                <button aria-label="Foto successiva" onclick="nextImage('dino')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
+                <button aria-label="Foto successiva" data-i18n-attr="aria-label:a_next" onclick="nextImage('dino')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
 
@@ -188,10 +188,10 @@
                     <h2 id="arcomagno-title-txt" class="text-lg font-extrabold" data-i18n="arcomagno_card_title">Arco Magno & Grotta del Saraceno</h2>
                 </div>
 
-                <button aria-label="Foto precedente" onclick="prevImage('arcomagno')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
+                <button aria-label="Foto precedente" data-i18n-attr="aria-label:a_prev" onclick="prevImage('arcomagno')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
-                <button aria-label="Foto successiva" onclick="nextImage('arcomagno')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
+                <button aria-label="Foto successiva" data-i18n-attr="aria-label:a_next" onclick="nextImage('arcomagno')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
 
@@ -238,7 +238,7 @@
 
     <footer class="mt-8 text-center pb-8 border-t border-slate-200 pt-6 bg-white">
         <p class="text-[15px] font-bold text-slate-700">NAUTICOVI • Praia a Mare (CS)</p>
-        <p class="text-[13px] text-slate-500 mt-0.5">Noleggio Barche & SUP senza patente</p>
+        <p class="text-[13px] text-slate-500 mt-0.5" data-i18n="footer_sub">Noleggio Barche & SUP senza patente</p>
     </footer>
 
     <!-- LOGICA CAROSELLO, SUPABASE & TRADUZIONI -->
@@ -261,6 +261,7 @@
             guidaCache.forEach((item, idx) => {
                 const id = `cms-${idx}`;
                 const t = document.getElementById(`tit-${id}`); if (t) t.textContent = trCMS(item, 'titolo') || '';
+                document.querySelectorAll(`[id^="img-${id}-"]`).forEach(im => im.alt = trCMS(item, 'titolo') || '');
                 const c = document.getElementById(`com-${id}`); if (c) c.textContent = (trCMS(item, 'sottotitolo') || '').trim();
                 const d = document.getElementById(`desc-${id}`); if (d) d.innerHTML = trCMS(item, 'descrizione') || '';
             });
@@ -353,26 +354,26 @@
                         <article class="space-y-4">
                             <div class="relative aspect-[4/3] group" data-swipe="${keyId}">
                                 <div class="absolute inset-0 ft-box arco shadow-xl">
-                                    ${foto.map((u, i) => `<img id="img-${keyId}-${i}" src="${esc(u)}" alt="${esc(item.titolo)}" class="ft transition-opacity duration-500 ${i === 0 ? 'block' : 'hidden'}">`).join('')}
+                                    ${foto.map((u, i) => `<img id="img-${keyId}-${i}" src="${esc(u)}" alt="${esc(trCMS(item, 'titolo'))}" class="ft transition-opacity duration-500 ${i === 0 ? 'block' : 'hidden'}">`).join('')}
                                 </div>
                                 
                                 ${multi ? `
-                                <button aria-label="Foto precedente" onclick="prevImage('${keyId}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-left"></i></button>
-                                <button aria-label="Foto successiva" onclick="nextImage('${keyId}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-right"></i></button>
+                                <button aria-label="Foto precedente" data-i18n-attr="aria-label:a_prev" onclick="prevImage('${keyId}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button aria-label="Foto successiva" data-i18n-attr="aria-label:a_next" onclick="nextImage('${keyId}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-right"></i></button>
                                 <div class="absolute bottom-2 right-4 flex gap-1.5 z-10">
                                     ${foto.map((u, i) => `<span id="dot-${keyId}-${i}" class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
                                 </div>` : ''}
                             </div>
                             <div class="px-1 space-y-3 text-[16px] leading-relaxed text-slate-700">
                                 ${badge}
-                                <h2 id="tit-${keyId}" class="font-display font-black uppercase text-[34px] leading-[0.92] text-slate-900">${esc(item.titolo)}</h2>
+                                <h2 id="tit-${keyId}" class="font-display font-black uppercase text-[34px] leading-[0.92] text-slate-900">${esc(trCMS(item, 'titolo'))}</h2>
                                 <p id="desc-${keyId}" class="whitespace-pre-line line-clamp-4">${item.descrizione || ''}</p>
                                 <button type="button" onclick="espandiDesc('${keyId}', this)" aria-expanded="false" class="text-cyan-800 font-bold min-h-[44px] -mt-1" data-i18n="read_more">Leggi tutto</button>
                                 <div class="flex gap-2">
                                     <a href="catalogo.html" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[52px] rounded-full transition text-center flex items-center justify-center gap-2">
                                         <i class="fa-solid fa-ship text-onda" aria-hidden="true"></i> <span data-i18n="btn_book_generic">Vedi barche e prezzi</span>
                                     </a>
-                                    <a href="https://wa.me/393484364498?text=${encodeURIComponent('Ciao! Vorrei una barca per andare a ' + (item.titolo || '') + '.\nData: \nPersone: ')}" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp per questa meta" class="w-[52px] min-h-[52px] rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
+                                    <a href="https://wa.me/393484364498?text=${encodeURIComponent('Ciao! Vorrei una barca per andare a ' + (item.titolo || '') + '.\nData: \nPersone: ')}" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp per questa meta" data-i18n-attr="aria-label:a_wa_meta" class="w-[52px] min-h-[52px] rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
                                         <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
                                     </a>
                                 </div>
@@ -396,6 +397,7 @@
 
         const translations = {
             it: {
+                footer_sub: "Noleggio Barche & SUP senza patente", a_prev: "Foto precedente", a_next: "Foto successiva", a_wa_meta: "Chiedi su WhatsApp per questa meta",
                 tagline: "Guida al mare di Praia a Mare e dintorni",
                 main_title: "Scopri le meraviglie della costa",
                 main_desc: "Cosa vedere, dove fare snorkeling e la storia dei posti più belli della Riviera dei Cedri e della Costa Lucana.",
@@ -411,6 +413,7 @@
                 btn_fleet: "Scopri flotta e prezzi"
             },
             en: {
+                footer_sub: "Boat & SUP rental, no licence needed", a_prev: "Previous photo", a_next: "Next photo", a_wa_meta: "Ask on WhatsApp about this place",
                 tagline: "Sea guide to Praia a Mare and around",
                 main_title: "Discover the Wonders of the Coast",
                 main_desc: "What to see, where to snorkel and the history of the most beautiful spots along the coast.",
@@ -426,6 +429,7 @@
                 btn_fleet: "See boats and prices"
             },
             es: {
+                footer_sub: "Alquiler de barcos y SUP sin titulación", a_prev: "Foto anterior", a_next: "Foto siguiente", a_wa_meta: "Pregunta por WhatsApp sobre este lugar",
                 tagline: "Guía del mar de Praia a Mare y alrededores",
                 main_title: "Descubre las maravillas de la costa",
                 main_desc: "Qué ver, dónde hacer snorkel y la historia de las mejores calas de la costa.",
@@ -456,6 +460,9 @@
                     el.innerHTML = translations[lang][key];
                 }
             });
+            document.querySelectorAll('[data-i18n-attr]').forEach(el => el.getAttribute('data-i18n-attr').split(';').forEach(p => {
+                const [a, k] = p.split(':'); const v = translations[lang] && translations[lang][k]; if (v) el.setAttribute(a, v);
+            }));
             aggiornaTestiGuida();
         }
 

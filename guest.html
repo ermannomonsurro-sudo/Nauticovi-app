@@ -212,10 +212,10 @@
 
             <!-- Bandiere Lingua + pieno sole -->
             <div class="flex gap-1">
-                <button type="button" onclick="cambiaPienoSole()" id="btn-sole" aria-pressed="false" class="bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-onda" title="Pieno sole" aria-label="Pieno sole"><i class="fa-solid fa-sun"></i></button>
-                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇮🇹</button>
-                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇬🇧</button>
-                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇪🇸</button>
+                <button type="button" onclick="cambiaPienoSole()" id="btn-sole" aria-pressed="false" class="bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-onda" title="Pieno sole" aria-label="Pieno sole" data-i18n-attr="aria-label:a_sole;title:a_sole"><i class="fa-solid fa-sun"></i></button>
+                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">IT</span></button>
+                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">EN</span></button>
+                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">ES</span></button>
             </div>
         </div>
     </header>
@@ -225,15 +225,15 @@
         <!-- Banner Benvenuto Personalizzato, Tasto Rientro Banchina & Promemoria -->
         <div id="guest-hero" class="rounded-[2rem] p-5 pt-24 text-white shadow-xl space-y-3 overflow-hidden">
             <div>
-                    <span class="bg-onda text-slate-900 text-xs px-3 py-1 rounded-full font-bold" data-i18n="active_rental">Noleggio attivo</span>
+                    <span class="bg-onda text-slate-900 text-[13px] px-3 py-1 rounded-full font-bold" data-i18n="active_rental">Noleggio attivo</span>
                     <h1 class="font-display font-black uppercase text-[40px] leading-[0.9] mt-3" id="welcome-nome" data-i18n="welcome_title">Benvenuto a bordo!</h1>
                     <p class="riga-barca text-[15px] text-slate-300 mt-0.5"><span data-i18n="boat_label">Barca:</span> <span class="font-bold text-cyan-300" id="welcome-barca"></span></p>
             </div>
             <div class="grid grid-cols-2 gap-2">
-                <a href="tel:+393484364498" class="bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 shadow min-h-[48px]" title="Chiama Assistenza">
+                <a href="tel:+393484364498" class="bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 shadow min-h-[48px]" title="Chiama Assistenza" data-i18n-attr="title:a_chiama">
                     <i class="fa-solid fa-phone"></i> <span data-i18n="btn_call">Chiama</span>
                 </a>
-                <a href="https://wa.me/393484364498?text=Ciao!%20Sono%20in%20mare%20con%20una%20vostra%20barca." target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 shadow min-h-[48px]" title="Scrivi su WhatsApp">
+                <a href="https://wa.me/393484364498?text=Ciao!%20Sono%20in%20mare%20con%20una%20vostra%20barca." target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 shadow min-h-[48px]" title="Scrivi su WhatsApp" data-i18n-attr="title:a_wa">
                     <i class="fa-brands fa-whatsapp text-lg"></i> <span>WhatsApp</span>
                 </a>
             </div>
@@ -264,30 +264,30 @@
                 <h3 class="font-extrabold text-slate-800 flex items-center gap-1.5 uppercase text-sm">
                     <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Meteo e mare</span>
                 </h3>
-                <span id="weather-status-badge" class="text-xs bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full uppercase">…</span>
+                <span id="weather-status-badge" class="text-[13px] bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full uppercase">…</span>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-1.5 text-center pt-1">
                 <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-xs text-slate-500 uppercase font-bold block" data-i18n="weather_sea">Stato Mare</span>
+                    <span class="text-[13px] text-slate-600 uppercase font-bold block" data-i18n="weather_sea">Stato Mare</span>
                     <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-sea">
                         🌊 <span id="live-sea-val">--</span>
                     </b>
                 </div>
                 <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-xs text-slate-500 uppercase font-bold block" data-i18n="weather_wind">Vento</span>
+                    <span class="text-[13px] text-slate-600 uppercase font-bold block" data-i18n="weather_wind">Vento</span>
                     <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-wind">
                         💨 <span id="live-wind-val">--</span>
                     </b>
                 </div>
                 <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-xs text-slate-500 uppercase font-bold block" data-i18n="weather_air">Temp. Aria</span>
+                    <span class="text-[13px] text-slate-600 uppercase font-bold block" data-i18n="weather_air">Temp. Aria</span>
                     <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-air">
                         ☀️ <span id="live-air-val">--°C</span>
                     </b>
                 </div>
                 <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-xs text-slate-500 uppercase font-bold block" data-i18n="weather_water">Temp. Acqua</span>
+                    <span class="text-[13px] text-slate-600 uppercase font-bold block" data-i18n="weather_water">Temp. Acqua</span>
                     <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-water">
                         🌡️ <span id="live-water-val">--°C</span>
                     </b>
@@ -418,7 +418,7 @@
             <!-- Mappa GPS Live -->
             <div class="bg-white p-2.5 rounded-2xl shadow-md border border-slate-200 relative">
                 <div id="map"></div>
-                <button onclick="ricentraGPS()" class="absolute bottom-6 right-6 z-20 bg-slate-900 text-cyan-400 p-3 rounded-full shadow-2xl border border-cyan-500/40 text-sm" title="Ricentra Posizione Barca">
+                <button onclick="ricentraGPS()" class="absolute bottom-6 right-6 z-20 bg-slate-900 text-cyan-400 p-3 rounded-full shadow-2xl border border-cyan-500/40 text-sm" title="Ricentra Posizione Barca" data-i18n-attr="title:a_ricentra">
                     <i class="fa-solid fa-crosshairs"></i>
                 </button>
             </div>
@@ -497,8 +497,8 @@
             <i class="fa-solid fa-crosshairs" aria-hidden="true"></i> <span data-t2="ricentra">Segui la barca</span>
         </button>
         <div id="hud-vista" class="fixed right-4 z-[70] flex-col gap-2" style="top: 50%; transform: translateY(-50%);">
-            <button type="button" id="b-orient" onclick="cambiaOrientamento()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl flex flex-col items-center justify-center" aria-label="Orientamento mappa"><i class="fa-solid fa-location-arrow"></i><small class="block text-[9px] font-extrabold">ROTTA</small></button>
-            <button type="button" id="b-3d" onclick="cambia3D()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl font-display font-extrabold text-lg" aria-label="Vista inclinata">3D</button>
+            <button type="button" id="b-orient" onclick="cambiaOrientamento()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl flex flex-col items-center justify-center" aria-label="Orientamento mappa" data-i18n-attr="aria-label:a_orient"><i class="fa-solid fa-location-arrow"></i><small class="block text-[9px] font-extrabold">ROTTA</small></button>
+            <button type="button" id="b-3d" onclick="cambia3D()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl font-display font-extrabold text-lg" aria-label="Vista inclinata" data-i18n-attr="aria-label:a_3d">3D</button>
         </div>
         <button type="button" id="hud-audio" onclick="riproduciAudioguida()" class="hidden fixed left-4 z-[70] bg-onda text-slate-900 font-bold rounded-full shadow-2xl px-4 min-h-[48px] flex items-center gap-2" style="bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));">
             <i class="fa-solid fa-headphones" aria-hidden="true"></i> <span data-t2="ascolta">Audioguida</span>
@@ -528,7 +528,7 @@
     <div id="allarme" role="alert" class="hidden fixed inset-x-3 z-[80] max-w-xl mx-auto rounded-[1.5rem] p-4 shadow-2xl text-white flex items-start gap-3" style="top: calc(8.5rem + env(safe-area-inset-top, 0px));">
         <i id="allarme-ico" class="fa-solid fa-triangle-exclamation text-2xl mt-0.5" aria-hidden="true"></i>
         <p id="allarme-testo" class="flex-1 text-[16px] font-bold leading-snug"></p>
-        <button type="button" onclick="chiudiAllarme()" class="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center shrink-0" aria-label="Chiudi avviso"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button type="button" onclick="chiudiAllarme()" class="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center shrink-0" aria-label="Chiudi avviso" data-i18n-attr="aria-label:a_chiudi_avviso"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     </div>
 
     <!-- FINESTRA SOS -->
@@ -536,7 +536,7 @@
         <div class="bg-white rounded-[2rem] p-5 w-full max-w-md space-y-3 shadow-2xl">
             <div class="flex items-center justify-between">
                 <h2 class="font-display font-black uppercase text-[38px] leading-none text-red-600" id="sos-titolo" data-t2="sos_titolo">Emergenza</h2>
-                <button type="button" onclick="chiudiSOS()" class="w-11 h-11 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center" aria-label="Chiudi"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                <button type="button" onclick="chiudiSOS()" class="w-11 h-11 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center" aria-label="Chiudi" data-i18n-attr="aria-label:a_chiudi"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </div>
             <div class="bg-slate-100 rounded-2xl p-3">
                 <p class="text-[14px] text-slate-600" data-t2="sos_coord">La tua posizione, da leggere al telefono:</p>
@@ -585,6 +585,7 @@
 
         const translations = {
             it: {
+                a_sole: "Pieno sole", a_chiama: "Chiama l'assistenza", a_wa: "Scrivi su WhatsApp", a_ricentra: "Ricentra sulla barca", a_orient: "Orientamento della mappa", a_3d: "Vista inclinata", a_chiudi_avviso: "Chiudi avviso", a_chiudi: "Chiudi",
                 header_sub: "Il tuo portale di bordo",
                 unit_kn: "nodi",
                 active_rental: "Noleggio attivo",
@@ -671,6 +672,7 @@
                 route_active_prefix: "Rotta attiva verso: "
             },
             en: {
+                a_sole: "Bright sun mode", a_chiama: "Call assistance", a_wa: "Message us on WhatsApp", a_ricentra: "Centre on the boat", a_orient: "Map orientation", a_3d: "Tilted view", a_chiudi_avviso: "Close alert", a_chiudi: "Close",
                 header_sub: "Your onboard portal",
                 unit_kn: "kn",
                 active_rental: "Active Rental",
@@ -757,6 +759,7 @@
                 route_active_prefix: "Active route to: "
             },
             es: {
+                a_sole: "Modo pleno sol", a_chiama: "Llamar a asistencia", a_wa: "Escríbenos por WhatsApp", a_ricentra: "Centrar en el barco", a_orient: "Orientación del mapa", a_3d: "Vista inclinada", a_chiudi_avviso: "Cerrar aviso", a_chiudi: "Cerrar",
                 header_sub: "Tu portal de a bordo",
                 unit_kn: "nudos",
                 active_rental: "Alquiler Activo",
@@ -934,6 +937,9 @@
                     el.innerHTML = translations[lang][key];
                 }
             });
+            document.querySelectorAll('[data-i18n-attr]').forEach(el => el.getAttribute('data-i18n-attr').split(';').forEach(p => {
+                const [a, k] = p.split(':'); const v = translations[lang] && translations[lang][k]; if (v) el.setAttribute(a, v);
+            }));
 
             // Gestione del saluto personalizzato in base alla lingua (IT, EN, ES)
             const welcomeEl = document.getElementById('welcome-nome');
@@ -952,6 +958,12 @@
             renderPoiCards();
             renderItinerariCards();
             renderTipsAndDivieti();
+            document.querySelectorAll('.pin-meta-foto[data-poi]').forEach(d => {
+                const poi = (poiList || []).find(p => String(p.id) === d.dataset.poi);
+                const lab = d.parentElement && d.parentElement.querySelector('.pin-etichetta');
+                if (poi && lab) lab.textContent = trCMS(poi, 'titolo');
+            });
+            document.querySelectorAll('.pin-base-etichetta').forEach(el => { el.textContent = typeof t2 === 'function' ? t2('banchina') : el.textContent; });
         }
 
         // Altezza dell'intestazione fissa: le linguette si fermano subito sotto
@@ -1157,7 +1169,7 @@
             };
             const elBase = document.createElement('div');
             elBase.className = 'pin-base'; elBase.style.width = elBase.style.height = '44px';
-            elBase.innerHTML = `<div class="pin-base-cerchio" title="Banchina Nauticovi"><img src="logo.png" alt="Nauticovi"></div><span class="pin-etichetta">Banchina Nauticovi</span>`;
+            elBase.innerHTML = `<div class="pin-base-cerchio"><img src="logo.png" alt="Nauticovi"></div><span class="pin-etichetta pin-base-etichetta">${escH(t2('banchina'))}</span>`;
             aggiungiSegnaposto(elBase, coordsBase.lat, coordsBase.lng, `
                     <div class="text-xs p-1 text-center">
                         <b class="text-cyan-700 block text-sm">⚓ ${escH((baseCMS && trCMS(baseCMS, 'titolo')) || BANCHINA_PARTENZA.nome)}</b>
@@ -1757,11 +1769,11 @@
                 if (glifi) font.forEach(f => ['0-255', '256-511', '8192-8447'].forEach(r => urls.push(glifi.replace('{fontstack}', encodeURIComponent(f)).replace('{range}', r))));
                 const el = document.getElementById('mappa-offline'); let fatti = 0;
                 const mostra = t => { if (el) { el.textContent = t; el.classList.remove('hidden'); } };
-                mostra('Scarico la mappa per il mare: 0%');
-                const lavora = async () => { while (urls.length) { const u = urls.shift(); try { await fetch(u); } catch (e) {} fatti++; if (fatti % 10 === 0) mostra(`Scarico la mappa per il mare: ${Math.round(fatti / (fatti + urls.length) * 100)}%`); } };
+                mostra(t2('mappa_scarico', { p: 0 }));
+                const lavora = async () => { while (urls.length) { const u = urls.shift(); try { await fetch(u); } catch (e) {} fatti++; if (fatti % 10 === 0) mostra(t2('mappa_scarico', { p: Math.round(fatti / (fatti + urls.length) * 100) })); } };
                 await Promise.all([lavora(), lavora(), lavora(), lavora()]);
                 localStorage.setItem('nauticovi_mappa_offline', String(Date.now()));
-                mostra('Mappa pronta anche senza campo ✓'); setTimeout(() => el && el.classList.add('hidden'), 6000);
+                mostra(t2('mappa_pronta')); setTimeout(() => el && el.classList.add('hidden'), 6000);
             } catch (e) { console.warn('[mappa] offline non completata', e); }
         }
 
@@ -1940,7 +1952,7 @@
             if (!coords.lat || !coords.lng) return;
             const r = calcolaRotta(posBarca[0], posBarca[1], coords.lat, coords.lng);
             const percorso = r.punti && r.punti.length ? r.punti : [posBarca, [coords.lat, coords.lng]];
-            notaRotta = r.auto ? (r.via ? r.via.replace('Virata tra', t2('virata_tra')).replace(/ · \d+ virat[ae]$/, '') : null) : null;
+            notaRotta = r.auto ? (r.via ? r.via.replace('Virata tra', t2('virata_tra')).replace('Fermati al limite della zona protetta', t2('sosta_via')).replace(/ · \d+ virat[ae]$/, '') : null) : null;
             if (r.fuoriZona) notaRotta = t2('fuori_zona').split(':')[0];
             sostaAttiva = !!r.sosta;
             // la rotta automatica non entra mai nelle zone vietate; quella di riserva (corridoi) può: la segnaliamo in rosso
@@ -2349,6 +2361,7 @@
 
         const TESTI_STATO = {
             it: {
+                scad_t: 'Noleggio terminato', scad_p: 'L\'accesso al portale e al navigatore di questa barca era valido fino alle 22:00 del {data}.', scad_p22: 'Il noleggio di oggi ({data}) è terminato: le attività chiudono alle 22:00.', rec_t: 'Ti è piaciuta l\'uscita con Nauticovi?', rec_p: 'Lasciaci una recensione su Google: ci aiuta molto.', rec_btn: 'Scrivi una recensione su Google',
                 ciao: 'Ciao {nome}! ',
                 attesa_t: 'Il navigatore si attiva il {data}',
                 attesa_p: 'Il tuo Guest Portal (navigatore GPS, meteo e audioguide) si sblocca il giorno del noleggio{barca}. Salva questa pagina nella schermata Home del telefono per ritrovarla subito.',
@@ -2360,6 +2373,7 @@
                 wa: 'Scrivi su WhatsApp', riprova: 'Riprova', home: 'Torna alla Home'
             },
             en: {
+                scad_t: 'Rental ended', scad_p: 'Access to this boat\'s portal and navigator was valid until 22:00 on {data}.', scad_p22: 'Today\'s rental ({data}) has ended: we close at 22:00.', rec_t: 'Did you enjoy your day with Nauticovi?', rec_p: 'Leave us a Google review: it really helps.', rec_btn: 'Write a Google review',
                 ciao: 'Hi {nome}! ',
                 attesa_t: 'Your navigator unlocks on {data}',
                 attesa_p: 'Your Guest Portal (GPS navigator, weather and audio guides) unlocks on your rental day{barca}. Add this page to your phone Home Screen to find it quickly.',
@@ -2371,6 +2385,7 @@
                 wa: 'Message us on WhatsApp', riprova: 'Try again', home: 'Back to Home'
             },
             es: {
+                scad_t: 'Alquiler finalizado', scad_p: 'El acceso al portal y al navegador de este barco era válido hasta las 22:00 del {data}.', scad_p22: 'El alquiler de hoy ({data}) ha terminado: cerramos a las 22:00.', rec_t: '¿Te ha gustado la salida con Nauticovi?', rec_p: 'Déjanos una reseña en Google: nos ayuda mucho.', rec_btn: 'Escribe una reseña en Google',
                 ciao: '¡Hola {nome}! ',
                 attesa_t: 'El navegador se activa el {data}',
                 attesa_p: 'Tu Guest Portal (navegador GPS, tiempo y audioguías) se desbloquea el día del alquiler{barca}. Añade esta página a la pantalla de inicio del teléfono para encontrarla enseguida.',
@@ -2488,11 +2503,8 @@
         }
 
         function mostraSchermataNoleggioScaduto(dataPassata, motivo) {
-            let messaggioDettaglio = `L'accesso al <b>Guest Portal</b> e al <b>Navigatore GPS</b> per questa imbarcazione era valido fino alle ore 22:00 del giorno <b>${dataPassata}</b>.`;
-            
-            if (motivo === "ore_22") {
-                messaggioDettaglio = `Il noleggio per la giornata di oggi (<b>${dataPassata}</b>) è giunto al termine con la chiusura delle attività alle ore 22:00.`;
-            }
+            const T = TESTI_STATO[localStorage.getItem('nauticovi_lang') || 'it'] || TESTI_STATO.it;
+            const messaggioDettaglio = escH(motivo === 'ore_22' ? T.scad_p22 : T.scad_p).replace('{data}', '<b>' + escH(dataPassata) + '</b>');
 
             document.body.innerHTML = `
                 <div class="min-h-screen bg-slate-900 text-white flex items-center justify-center p-4 font-sans text-center">
@@ -2500,20 +2512,20 @@
                         <div class="w-16 h-16 bg-red-500/20 text-red-400 rounded-full flex items-center justify-center mx-auto text-2xl border border-red-500/30">
                             <i class="fa-solid fa-clock-rotate-left"></i>
                         </div>
-                        <h2 class="text-xl font-black text-white" data-i18n="exp_title">Noleggio Terminato</h2>
+                        <h2 class="text-xl font-black text-white">${escH(T.scad_t)}</h2>
                         <p class="text-[15px] text-slate-300 leading-relaxed">
                             ${messaggioDettaglio}
                         </p>
                         <div class="p-3 bg-slate-900/80 rounded-2xl border border-slate-700 text-xs text-slate-300 space-y-2">
-                            <p class="font-bold text-cyan-400">Ti è piaciuta l'esperienza con Nauticovi?</p>
-                            <p class="text-[13px] text-slate-400">Lasciaci una recensione ufficiale su Google per aiutarci a crescere!</p>
+                            <p class="font-bold text-cyan-400">${escH(T.rec_t)}</p>
+                            <p class="text-[13px] text-slate-300">${escH(T.rec_p)}</p>
                             <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-gradient-to-r from-cyan-600 to-emerald-600 px-4 py-3 rounded-xl shadow-md hover:opacity-90 transition mt-1 min-h-[44px]">
-                                <i class="fa-brands fa-google text-red-400"></i> Lascia una Recensione Google
+                                <i class="fa-brands fa-google" aria-hidden="true"></i> ${escH(T.rec_btn)}
                             </a>
                         </div>
                         <div class="pt-1">
-                            <a href="index.html" class="inline-block w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-xl transition text-sm min-h-[44px]" data-i18n="exp_btn_home">
-                                Torna alla Home
+                            <a href="index.html" class="inline-block w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-xl transition text-sm min-h-[44px]" >
+                                ${escH(T.home)}
                             </a>
                         </div>
                     </div>
@@ -2539,6 +2551,7 @@
     <script>
         const T2 = {
             it: {
+                banchina: 'Banchina Nauticovi', sosta_via: 'Fermati al limite della zona protetta', mappa_scarico: 'Scarico la mappa per il mare: {p}%', mappa_pronta: 'Mappa pronta anche senza campo ✓',
                 tab_mete: 'Mete', tab_mappa: 'Mappa', tab_regole: 'Regole',
                 lento: 'Parti piano: sto calcolando la direzione', dritto: 'Dritto così', destra: 'Gira a destra', sinistra: 'Gira a sinistra', arrivato: 'Sei arrivato!', vicino: 'Quasi arrivato: meno di 200 m',
                 attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua', si_termina: 'Sì, termina', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
@@ -2552,6 +2565,7 @@
                 sos_wa: 'Invia la posizione su WhatsApp', sos_chiama: 'Chiama Nauticovi', sos_gc: 'Guardia Costiera 1530', nodi: 'nodi'
             },
             en: {
+                banchina: 'Nauticovi pier', sosta_via: 'Stop at the edge of the protected zone', mappa_scarico: 'Downloading the sea map: {p}%', mappa_pronta: 'Map ready, even without signal ✓',
                 tab_mete: 'Places', tab_mappa: 'Map', tab_regole: 'Rules',
                 lento: 'Move off slowly: working out your heading', dritto: 'Keep straight', destra: 'Turn right', sinistra: 'Turn left', arrivato: 'You have arrived!', vicino: 'Almost there: under 200 m',
                 attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep going', si_termina: 'Yes, stop', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
@@ -2565,6 +2579,7 @@
                 sos_wa: 'Send my position on WhatsApp', sos_chiama: 'Call Nauticovi', sos_gc: 'Coast Guard 1530', nodi: 'kn'
             },
             es: {
+                banchina: 'Muelle Nauticovi', sosta_via: 'Detente en el límite de la zona protegida', mappa_scarico: 'Descargando el mapa del mar: {p}%', mappa_pronta: 'Mapa listo, incluso sin cobertura ✓',
                 tab_mete: 'Destinos', tab_mappa: 'Mapa', tab_regole: 'Normas',
                 lento: 'Avanza despacio: calculando la dirección', dritto: 'Sigue recto', destra: 'Gira a la derecha', sinistra: 'Gira a la izquierda', arrivato: '¡Has llegado!', vicino: 'Casi has llegado: menos de 200 m',
                 attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir', si_termina: 'Sí, terminar', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
