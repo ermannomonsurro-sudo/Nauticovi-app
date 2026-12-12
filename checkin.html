@@ -9,6 +9,10 @@
     <!-- Supabase Client JS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
+        /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
+        :focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
+        html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .flag-btn {
             cursor: pointer;
             filter: grayscale(40%);

@@ -8,6 +8,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
     <style>
+        /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
+        :focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
+        html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .ft-box{position:relative;overflow:hidden;background:#0f172a}
         img.ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
         img.ft.ft-intera{object-fit:contain}
@@ -220,6 +224,7 @@
                 lancia_title: "Lancia Tradizionale 30 CV (Senza Patente)",
                 low_season: "Bassa stagione <span class='text-slate-500 font-normal'>giu/set</span>",
                 half_day: "Mezza",
+                price_from: "da",
                 full_day: "Intera",
                 terms_link: "Caparra 50% · Garanzia meteo · Carburante escluso",
                 high_season: "Alta stagione <span class='text-slate-500 font-normal'>lug/ago</span>",
@@ -256,6 +261,7 @@
                 lancia_title: "Traditional Lancia 30 HP (No License)",
                 low_season: "Low season <span class='text-slate-500 font-normal'>Jun/Sep</span>",
                 half_day: "Half day",
+                price_from: "from",
                 full_day: "Full day",
                 terms_link: "50% deposit · Weather guarantee · Fuel extra",
                 high_season: "High season <span class='text-slate-500 font-normal'>Jul/Aug</span>",
@@ -292,6 +298,7 @@
                 lancia_title: "Lancha Tradicional 30 CV (Sin Licencia)",
                 low_season: "Temporada baja <span class='text-slate-500 font-normal'>jun/sep</span>",
                 half_day: "Medio día",
+                price_from: "desde",
                 full_day: "Día completo",
                 terms_link: "Señal 50% · Garantía meteo · Combustible aparte",
                 high_season: "Temporada alta <span class='text-slate-500 font-normal'>jul/ago</span>",
@@ -409,6 +416,8 @@
                     const multi = foto.length > 1;
 
                     const sottotitolo = item.sottotitolo || 'Senza Patente';
+                    const mMax = /max\s*(\d+)/i.exec(sottotitolo);
+                    const categoria = mMax ? sottotitolo.split(/\s+[-●•·]\s+/)[0].trim() : sottotitolo;
                     const msgWa = encodeURIComponent(`Ciao! Vorrei informazioni per il noleggio della barca ${item.titolo}.\nData: \nPersone: \nMezza o intera giornata: `);
 
                     // Lettura dei prezzi personalizzati dal CMS o utilizzo dei valori di default
@@ -421,6 +430,7 @@
                         <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200">
                             <div class="relative aspect-[4/3] ft-box">
                                 <img id="fl-img-${idx}" src="${esc(foto[0])}" alt="${esc(item.titolo)}" class="ft">
+                                <span class="absolute left-3 top-3 bg-slate-900/85 text-white text-[13px] font-bold px-3 py-1.5 rounded-full shadow border border-white/15"><span data-i18n="price_from">da</span> <b class="text-base font-black">€${esc(Math.min(pBassaMezza, pBassaIntera, pAltaMezza, pAltaIntera))}</b></span>
                                 ${multi ? `
                                 <button type="button" onclick="flottaSlide(${idx}, -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-left"></i></button>
                                 <button type="button" onclick="flottaSlide(${idx}, 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-right"></i></button>
@@ -430,7 +440,10 @@
                             </div>
 
                             <div class="p-4 space-y-2">
-                                <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2.5 py-0.5 rounded-full uppercase">${esc(sottotitolo)}</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2.5 py-1 rounded-full uppercase">${esc(categoria)}</span>
+                                    ${mMax ? `<span class="bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-user-group text-cyan-700" aria-hidden="true"></i> max ${esc(mMax[1])}</span>` : ''}
+                                </div>
                                 <h4 class="font-extrabold text-slate-800 text-base">${esc(item.titolo)}</h4>
                                 <p class="text-[15px] text-slate-600 leading-relaxed whitespace-pre-line">${esc(item.descrizione)}</p>
 

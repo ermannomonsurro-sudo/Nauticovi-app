@@ -89,11 +89,11 @@
             <!-- Contenitore isolato -->
             <div class="space-y-3 pt-2 text-left">
                 <div>
-                    <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Email Admin</label>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Email Admin</label>
                     <input type="email" id="admin-email" placeholder="admin@nauticovi.it" autocomplete="username" class="w-full p-2.5 border rounded-xl text-center text-sm focus:ring-2 focus:ring-cyan-500 outline-none bg-slate-50">
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Password</label>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Password</label>
                     <input type="password" id="admin-pass" placeholder="••••••••" autocomplete="current-password" onkeyup="if(event.key === 'Enter') eseguiLogin()" class="w-full p-2.5 border rounded-xl text-center text-sm focus:ring-2 focus:ring-cyan-500 outline-none bg-slate-50">
                 </div>
                 <button type="button" id="btn-login" onclick="eseguiLogin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow transition text-xs cursor-pointer active:scale-95 flex items-center justify-center gap-2">
@@ -114,7 +114,7 @@
                     <img src="logo.png" alt="Nauticovi" class="h-8 w-auto object-contain">
                     <span class="text-lg font-black tracking-widest text-cyan-400">NAUTICOVI</span>
                 </div>
-                <span class="hidden sm:flex text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded font-bold uppercase items-center gap-1">
+                <span class="hidden sm:flex text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded font-bold uppercase items-center gap-1">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span id="nav-oggi">ONLINE</span>
                 </span>
             </div>
@@ -212,7 +212,7 @@
                                 </div>
                             </div>
 
-                            <p id="hint-disponibilita" class="hidden text-[10px] rounded-lg p-2 font-semibold border"></p>
+                            <p id="hint-disponibilita" class="hidden text-xs rounded-lg p-2 font-semibold border"></p>
 
                             <div class="grid grid-cols-2 gap-2">
                                 <div class="col-span-2">
@@ -242,7 +242,7 @@
                                 </div>
                             </div>
 
-                            <p id="hint-prezzo" class="hidden text-[10px] text-cyan-800 bg-cyan-50 border border-cyan-200 rounded-lg p-2 font-medium"></p>
+                            <p id="hint-prezzo" class="hidden text-xs text-cyan-800 bg-cyan-50 border border-cyan-200 rounded-lg p-2 font-medium"></p>
 
                             <div>
                                 <label class="block font-bold text-slate-600 uppercase">Nome e Cognome Cliente</label>
@@ -324,7 +324,7 @@
                 </div>
 
                 <div id="cal-contenuto"></div>
-                <p id="cal-nota" class="text-[10px] text-amber-700 font-semibold px-1"></p>
+                <p id="cal-nota" class="text-xs text-amber-700 font-semibold px-1"></p>
 
                 <button type="button" onclick="nuovoNoleggioDa('', calSel, null)" class="lg:hidden fixed right-4 bottom-20 z-30 w-14 h-14 rounded-full bg-cyan-600 hover:bg-cyan-700 text-white text-2xl shadow-2xl border-2 border-white" aria-label="Nuovo noleggio"><i class="fa-solid fa-plus"></i></button>
             </div>
@@ -359,7 +359,7 @@
                                 <button type="button" onclick="fsFine(29)" class="px-2.5 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-50">30 giorni</button>
                                 <button type="button" onclick="fsFine(null)" class="px-2.5 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-50">Senza fine</button>
                             </div>
-                            <p class="text-[10px] text-slate-500">"Al" è l'ultimo giorno fuori servizio. Se non sai quando tornerà, scegli "Senza fine": il periodo resta aperto finché non premi "Rimetti in servizio".</p>
+                            <p class="text-xs text-slate-500">"Al" è l'ultimo giorno fuori servizio. Se non sai quando tornerà, scegli "Senza fine": il periodo resta aperto finché non premi "Rimetti in servizio".</p>
                             <div>
                                 <label class="block font-bold text-slate-600 uppercase">Motivo</label>
                                 <input type="text" id="fs_motivo" placeholder="es. guasto motore, tagliando, rimessaggio" class="w-full mt-1 p-2 border rounded-lg outline-none">
@@ -439,7 +439,7 @@
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                         <h3 class="text-xs font-extrabold uppercase text-slate-700 flex items-center justify-between">
                             <span class="flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square text-cyan-600"></i> Inserimento / Modifica</span>
-                            <span id="macro-tab-label-badge" class="bg-cyan-100 text-cyan-800 text-[9px] px-2 py-0.5 rounded-full font-bold"></span>
+                            <span id="macro-tab-label-badge" class="bg-cyan-100 text-cyan-800 text-[10px] px-2 py-0.5 rounded-full font-bold"></span>
                         </h3>
                         <form id="cmsForm" onsubmit="salvaContenutoCMS(event)" class="space-y-3 text-xs">
                             <input type="hidden" id="cms_edit_id" value="">
@@ -447,7 +447,7 @@
                             <div>
                                 <label class="f-lbl">Tipo di contenuto</label>
                                 <select id="cms_categoria" onchange="toggleCampiCMS()" class="f-in font-semibold"></select>
-                                <p id="cms-dove" class="text-[10px] text-cyan-700 font-bold mt-1"></p>
+                                <p id="cms-dove" class="text-xs text-cyan-700 font-bold mt-1"></p>
                             </div>
 
                             <div id="box-slot" class="hidden">
@@ -474,12 +474,12 @@
 
                             <!-- FOTO -->
                             <div id="box-foto-cms" class="space-y-2 p-3 bg-slate-100 rounded-xl border border-slate-200">
-                                <b class="block text-slate-800 font-bold uppercase text-[10px]"><i class="fa-solid fa-image text-cyan-600"></i> Foto principale</b>
+                                <b class="block text-slate-800 font-bold uppercase text-xs"><i class="fa-solid fa-image text-cyan-600"></i> Foto principale</b>
                                 <p class="text-[11px] text-slate-500">Carica la foto così com'è, orizzontale o verticale: niente ritaglio. Il sito la adatta da solo ai riquadri.</p>
                                 <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_immagine_url')" class="f-file">
                                 <input type="url" id="cms_immagine_url" oninput="aggiornaAnteprimeFoto()" placeholder="oppure incolla un URL https://..." class="f-in text-xs">
                                 <div id="box-galleria-extra" class="pt-2 border-t border-slate-300/60 space-y-2 hidden">
-                                    <b class="block text-purple-900 font-bold uppercase text-[10px]">📸 Galleria (foto 2 e 3, facoltative)</b>
+                                    <b class="block text-purple-900 font-bold uppercase text-xs">📸 Galleria (foto 2 e 3, facoltative)</b>
                                     <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_foto_2')" class="f-file">
                                     <input type="url" id="cms_foto_2" oninput="aggiornaAnteprimeFoto()" placeholder="Foto 2 — URL" class="f-in text-xs">
                                     <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_foto_3')" class="f-file">
@@ -491,15 +491,15 @@
 
                             <!-- GPS & AUDIO -->
                             <div id="box-gps-cms" class="p-3 bg-cyan-50/60 border border-cyan-200 rounded-xl space-y-2 hidden">
-                                <b class="block text-cyan-900 font-bold uppercase text-[10px]">📍 Coordinate GPS</b>
+                                <b class="block text-cyan-900 font-bold uppercase text-xs">📍 Coordinate GPS</b>
                                 <div class="grid grid-cols-2 gap-2">
                                     <input type="number" step="any" id="cms_lat" placeholder="Latitudine es. 39.8731" class="f-in font-mono">
                                     <input type="number" step="any" id="cms_lng" placeholder="Longitudine es. 15.7735" class="f-in font-mono">
                                 </div>
                                 <div id="subbox-audio-cms" class="space-y-2 pt-2 border-t border-cyan-200/60 hidden">
-                                    <label class="f-lbl text-[9px]">Testo audioguida (voce di sistema)</label>
+                                    <label class="f-lbl text-[11px]">Testo audioguida (voce di sistema)</label>
                                     <textarea id="cms_audioguida" rows="2" class="f-in text-[11px]"></textarea>
-                                    <label class="f-lbl text-[9px]">URL audio MP3 (ha la precedenza sul testo)</label>
+                                    <label class="f-lbl text-[11px]">URL audio MP3 (ha la precedenza sul testo)</label>
                                     <input type="url" id="cms_audio_url" placeholder="https://..." class="f-in text-xs">
                                 </div>
                             </div>
@@ -523,7 +523,7 @@
 
                             <!-- PREZZI -->
                             <div id="box-prezzi-cms" class="hidden p-3 bg-cyan-50 border border-cyan-200 rounded-xl space-y-2">
-                                <b class="block text-cyan-900 font-bold uppercase text-[10px]">💶 Tariffe (€)</b>
+                                <b class="block text-cyan-900 font-bold uppercase text-xs">💶 Tariffe (€)</b>
                                 <div class="grid grid-cols-2 gap-2">
                                     <input type="number" id="cms_bassa_mezza" placeholder="Bassa mezza (120)" class="f-in">
                                     <input type="number" id="cms_bassa_intera" placeholder="Bassa intera (200)" class="f-in">
@@ -598,7 +598,7 @@
                     <input type="number" id="rientro_quota" step="0.01" min="0" inputmode="decimal" placeholder="—" oninput="rientroQuotaCambiata()" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
                 </div>
             </div>
-            <p class="text-[10px] text-slate-500">La quota si calcola da sola (litri × <span id="rientro-prezzo-litro"></span> €/L) e resta modificabile. Il carburante è solo tracciato: non entra nella bozza di fattura.</p>
+            <p class="text-xs text-slate-500">La quota si calcola da sola (litri × <span id="rientro-prezzo-litro"></span> €/L) e resta modificabile. Il carburante è solo tracciato: non entra nella bozza di fattura.</p>
 
             <div id="rientro-riepilogo" class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1"></div>
 
@@ -649,7 +649,7 @@
             <label class="flex items-center gap-2 font-bold text-slate-700">
                 <input type="checkbox" id="annulla_rimborso" class="w-4 h-4"> Caparra rimborsata al cliente
             </label>
-            <p class="text-[10px] text-slate-500">Lo slot torna libero. Per spostare la data usa "Modifica" invece di annullare.</p>
+            <p class="text-xs text-slate-500">Lo slot torna libero. Per spostare la data usa "Modifica" invece di annullare.</p>
             <div class="grid grid-cols-2 gap-2 font-bold">
                 <button type="button" onclick="chiudiAnnulla()" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Indietro</button>
                 <button type="button" id="btn-conferma-annulla" onclick="confermaAnnulla()" class="p-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl shadow">Conferma annullamento</button>
@@ -729,12 +729,12 @@
 
         function renderTabs() {
             const bdg = (k, mobile) => (BADGE[k] > 0)
-                ? (mobile ? `<span title="Cose da sistemare" class="absolute top-1 right-[18%] min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[9px] font-black flex items-center justify-center">${BADGE[k]}</span>`
-                          : `<span class="ml-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-black inline-flex items-center justify-center">${BADGE[k]}</span>`)
+                ? (mobile ? `<span title="Cose da sistemare" class="absolute top-1 right-[18%] min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[10px] font-black flex items-center justify-center">${BADGE[k]}</span>`
+                          : `<span class="ml-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[11px] font-black inline-flex items-center justify-center">${BADGE[k]}</span>`)
                 : '';
             const mobile = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
-                return `<button type="button" onclick="selezionaTab('${t.k}')" class="relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-[10px] font-bold ${on ? 'text-cyan-400' : 'text-slate-400'}"><i class="fa-solid ${t.ico} text-lg"></i>${t.label}${bdg(t.k, true)}</button>`;
+                return `<button type="button" onclick="selezionaTab('${t.k}')" class="relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-xs font-bold ${on ? 'text-cyan-400' : 'text-slate-400'}"><i class="fa-solid ${t.ico} text-lg"></i>${t.label}${bdg(t.k, true)}</button>`;
             }).join('');
             const desktop = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
@@ -1257,7 +1257,7 @@
                     return `<button type="button" onclick="scegliBarcaLibera('${esc(x.id)}')" class="px-3 py-1.5 rounded-full border-2 text-[11px] font-bold ${sel ? 'ring-2 ring-offset-1 ring-slate-500' : ''}" style="background:${c.light};color:${c.text};border-color:${c.solid}">${esc(nome)}</button>`;
                 }).join('');
             }
-            box.className = 'text-[10px] rounded-lg p-2 font-semibold border ' + stile;
+            box.className = 'text-xs rounded-lg p-2 font-semibold border ' + stile;
             box.innerHTML = `<span class="block">${esc(testo)}</span>` + (chips ? `<div class="flex flex-wrap gap-1.5 mt-1.5">${chips}</div>` : '');
         }
 
@@ -1482,7 +1482,7 @@
             const box = E('lista-orfani');
             if (!box) return;
             box.innerHTML = checkinOrfani.map(c => `<div class="flex justify-between items-center gap-2 bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-xs">
-                <div class="min-w-0"><b class="text-slate-800 block truncate">${esc(c.nome_cognome)}</b><span class="text-slate-500 block truncate">${esc(c.email || '')}${c.telefono ? ' · ' + esc(c.telefono) : ''}</span><span class="text-[10px] text-slate-400">compilato il ${esc(formattaDataIT(String(c.created_at).slice(0, 10)))}</span></div>
+                <div class="min-w-0"><b class="text-slate-800 block truncate">${esc(c.nome_cognome)}</b><span class="text-slate-500 block truncate">${esc(c.email || '')}${c.telefono ? ' · ' + esc(c.telefono) : ''}</span><span class="text-xs text-slate-400">compilato il ${esc(formattaDataIT(String(c.created_at).slice(0, 10)))}</span></div>
                 <button type="button" onclick="eliminaCheckinOrfano('${esc(c.id)}')" class="text-red-500 hover:text-red-700 p-2 flex-shrink-0" title="Elimina questo check-in" aria-label="Elimina"><i class="fa-solid fa-trash"></i></button></div>`).join('');
         }
 
@@ -1658,7 +1658,7 @@
             const rientro = n.ora_rientro ? String(n.ora_rientro).slice(0, 5) : '';
             const fuoriServ = !ann && n.barca_id && periodoFuoriServizio(n.barca_id, n.data_noleggio);
 
-            const badge = (cls, t) => `<span class="${cls} text-[9px] font-bold px-2 py-0.5 rounded-full uppercase whitespace-nowrap">${t}</span>`;
+            const badge = (cls, t) => `<span class="${cls} text-[10px] font-bold px-2 py-0.5 rounded-full uppercase whitespace-nowrap">${t}</span>`;
             const badges = [];
             if (ann) badges.push(badge('bg-red-100 text-red-800', 'Annullato'));
             if (!n.tipo_uscita && !ann) badges.push(badge('bg-slate-200 text-slate-600', 'Senza slot (test)'));
@@ -1690,7 +1690,7 @@
                     </div>
                     <div class="text-right flex-shrink-0">
                         <b class="text-emerald-600 text-sm">€${esc(n.importo)}</b>
-                        <p class="text-[10px] text-slate-400">caparra €${esc(n.caparra)}</p>
+                        <p class="text-xs text-slate-400">caparra €${esc(n.caparra)}</p>
                     </div>
                 </div>
                 ${badges.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${badges.join('')}</div>` : ''}
@@ -1955,9 +1955,9 @@
                     return `<div class="bg-white rounded-2xl shadow border border-slate-200 p-3.5 space-y-2" style="border-left:5px solid ${coloriBarca(b).solid}">
                         <div class="flex justify-between items-start gap-2">
                             <b class="text-slate-900 text-sm">${esc(b.titolo)}</b>
-                            ${b.tipo_barca ? `<span class="bg-cyan-100 text-cyan-800 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">${esc(MOTIVO_TIPO[b.tipo_barca] || b.tipo_barca)}</span>` : '<span class="bg-amber-100 text-amber-800 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">Senza categoria</span>'}
+                            ${b.tipo_barca ? `<span class="bg-cyan-100 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">${esc(MOTIVO_TIPO[b.tipo_barca] || b.tipo_barca)}</span>` : '<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Senza categoria</span>'}
                         </div>
-                        <span class="${cls} text-[10px] font-bold px-2 py-0.5 rounded-full inline-block">${esc(stato)}</span>
+                        <span class="${cls} text-[11px] font-bold px-2 py-0.5 rounded-full inline-block">${esc(stato)}</span>
                         <p class="text-[11px] text-slate-500">Giorni fuori servizio nel ${annoScelto}: <b class="text-slate-800">${persi}</b></p>
                         ${azione}
                     </div>`;
@@ -1972,9 +1972,9 @@
                     const b = barcaPerId(p.barca_id);
                     const inCorso = p.dal <= oggi && (!p.al || p.al >= oggi);
                     const futuro = p.dal > oggi;
-                    const stato = inCorso ? '<span class="bg-red-100 text-red-800 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">In corso</span>'
-                        : futuro ? '<span class="bg-amber-100 text-amber-800 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">Programmato</span>'
-                        : '<span class="bg-slate-200 text-slate-600 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">Concluso</span>';
+                    const stato = inCorso ? '<span class="bg-red-100 text-red-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">In corso</span>'
+                        : futuro ? '<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Programmato</span>'
+                        : '<span class="bg-slate-200 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Concluso</span>';
                     const durata = p.al ? giorniTraISO(p.dal, p.al) + ' gg' : 'aperto';
                     return `<div class="bg-white rounded-xl border border-slate-200 p-3 flex justify-between items-center gap-2 text-xs">
                         <div class="min-w-0">
@@ -2287,9 +2287,9 @@
         // ---------- Rendering ----------
         const dPct = (v, tot) => tot ? Math.round(v * 100 / tot) : 0;
         const dBarra = (pct, colore) => `<div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-2 rounded-full" style="width:${Math.max(0, Math.min(100, pct))}%;background:${colore}"></div></div>`;
-        const dSezione = (titolo, ico, corpo, nota) => `<section class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 space-y-3"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-700 flex items-center gap-2"><i class="fa-solid ${ico} text-cyan-600"></i> ${titolo}</h3>${corpo}${nota ? `<p class="text-[10px] text-slate-500">${nota}</p>` : ''}</section>`;
-        const dKpi = (label, valore, bordo, sub) => `<div class="bg-slate-900 text-white p-3 rounded-xl shadow border-l-4 ${bordo}"><p class="text-[10px] text-slate-400 font-bold uppercase leading-tight">${label}</p><h4 class="text-xl font-black mt-0.5">${valore}</h4>${sub ? `<p class="text-[10px] text-slate-400">${sub}</p>` : ''}</div>`;
-        const dTile = (n, label, sub, filtro, colore) => `<button type="button" onclick="dashVaiANoleggi('${filtro}')" class="text-left rounded-xl border p-3 ${colore} hover:shadow"><b class="text-2xl block leading-none">${n}</b><span class="text-[11px] font-bold block mt-1">${label}</span>${sub ? `<span class="text-[10px] opacity-80">${sub}</span>` : ''}</button>`;
+        const dSezione = (titolo, ico, corpo, nota) => `<section class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 space-y-3"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-700 flex items-center gap-2"><i class="fa-solid ${ico} text-cyan-600"></i> ${titolo}</h3>${corpo}${nota ? `<p class="text-xs text-slate-500">${nota}</p>` : ''}</section>`;
+        const dKpi = (label, valore, bordo, sub) => `<div class="bg-slate-900 text-white p-3 rounded-xl shadow border-l-4 ${bordo}"><p class="text-xs text-slate-400 font-bold uppercase leading-tight">${label}</p><h4 class="text-xl font-black mt-0.5">${valore}</h4>${sub ? `<p class="text-xs text-slate-400">${sub}</p>` : ''}</div>`;
+        const dTile = (n, label, sub, filtro, colore) => `<button type="button" onclick="dashVaiANoleggi('${filtro}')" class="text-left rounded-xl border p-3 ${colore} hover:shadow"><b class="text-2xl block leading-none">${n}</b><span class="text-[11px] font-bold block mt-1">${label}</span>${sub ? `<span class="text-xs opacity-80">${sub}</span>` : ''}</button>`;
         const fmtEuro = v => '€' + (Math.round((Number(v) || 0) * 100) / 100).toLocaleString('it-IT', { maximumFractionDigits: 2 });
 
         function dashImpostaOrdine(v) { dashOrdine = v; aggiornaDashboardKPI(); }
@@ -2323,7 +2323,7 @@
             const c = (typeof coloriBarca === 'function') ? coloriBarca(barcaPerId(n.barca_id)) : { solid: '#94a3b8' };
             const pag = (typeof statoPagamento === 'function') ? statoPagamento(n) : null;
             const click = (typeof apriDettaglioNoleggio === 'function') ? `onclick="apriDettaglioNoleggio('${esc(n.id)}')"` : '';
-            return `<button type="button" ${click} class="w-full flex items-stretch gap-3 text-left bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 p-2.5"><span class="w-1.5 rounded-full flex-shrink-0" style="background:${c.solid}"></span><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><b class="text-sm text-slate-900 truncate">${esc(n.nome_cliente)}</b><span class="text-[11px] font-bold text-slate-600 flex-shrink-0">${esc(n.barca)}</span></div><p class="text-[11px] text-slate-600">${esc(etichettaSlot(n.tipo_uscita))}${n.ora_rientro ? ' · rientro ' + esc(String(n.ora_rientro).slice(0, 5)) : ''}</p><div class="flex flex-wrap gap-1 mt-1"><span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${n.stato_checkin === 'completato' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${n.stato_checkin === 'completato' ? '✓ check-in' : '⌛ check-in'}</span>${pag ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${pag.cls}">${esc(pag.label)}</span>` : ''}</div></div></button>`;
+            return `<button type="button" ${click} class="w-full flex items-stretch gap-3 text-left bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 p-2.5"><span class="w-1.5 rounded-full flex-shrink-0" style="background:${c.solid}"></span><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><b class="text-sm text-slate-900 truncate">${esc(n.nome_cliente)}</b><span class="text-[11px] font-bold text-slate-600 flex-shrink-0">${esc(n.barca)}</span></div><p class="text-[11px] text-slate-600">${esc(etichettaSlot(n.tipo_uscita))}${n.ora_rientro ? ' · rientro ' + esc(String(n.ora_rientro).slice(0, 5)) : ''}</p><div class="flex flex-wrap gap-1 mt-1"><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${n.stato_checkin === 'completato' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${n.stato_checkin === 'completato' ? '✓ check-in' : '⌛ check-in'}</span>${pag ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${pag.cls}">${esc(pag.label)}</span>` : ''}</div></div></button>`;
         }
 
         function sezDaFare(op, oggi) {
@@ -2354,14 +2354,14 @@
             const ord = { noleggi: (a, b) => b.n - a.n, ricavo: (a, b) => b.ricavo - a.ricavo, occupazione: (a, b) => (b.occPct ?? -1) - (a.occPct ?? -1) }[dashOrdine];
             const righe = d.barche.slice().sort((a, b) => ord(a, b) || String(a.barca.titolo).localeCompare(String(b.barca.titolo), 'it', { numeric: true }));
             const max = Math.max(1, ...righe.map(r => r.n));
-            const cella = (k, v) => `<div class="bg-slate-50 rounded-lg p-1.5"><span class="block text-[9px] text-slate-500 uppercase font-bold">${k}</span><b class="text-slate-800 text-xs">${v}</b></div>`;
+            const cella = (k, v) => `<div class="bg-slate-50 rounded-lg p-1.5"><span class="block text-[11px] text-slate-500 uppercase font-bold">${k}</span><b class="text-slate-800 text-xs">${v}</b></div>`;
             const corpo = righe.length ? righe.map((r, i) => {
                 const c = (typeof coloriBarca === 'function') ? coloriBarca(r.barca) : { solid: '#94a3b8', light: '#f1f5f9', text: '#475569' };
                 return `<div class="rounded-xl border border-slate-200 p-3 space-y-2" style="border-left:5px solid ${c.solid}">
-                    <div class="flex justify-between items-center gap-2"><b class="text-sm text-slate-900">${i + 1}. ${esc(r.barca.titolo)}${r.barca.ritirata ? ' <span class="text-[9px] text-slate-400">(ritirata)</span>' : ''}</b><span class="text-sm font-black" style="color:${c.text}">${r.n} <span class="text-[10px] font-bold">noleggi</span></span></div>
+                    <div class="flex justify-between items-center gap-2"><b class="text-sm text-slate-900">${i + 1}. ${esc(r.barca.titolo)}${r.barca.ritirata ? ' <span class="text-[11px] text-slate-400">(ritirata)</span>' : ''}</b><span class="text-sm font-black" style="color:${c.text}">${r.n} <span class="text-xs font-bold">noleggi</span></span></div>
                     ${dBarra(dPct(r.n, max), c.solid)}
                     <div class="grid grid-cols-3 gap-1.5">${cella('Ricavo', fmtEuro(r.ricavo))}${cella('Occupazione', r.occPct == null ? '—' : r.occPct + '%')}${cella('Medio/uscita', fmtEuro(r.ricavoMedio))}</div>
-                    <div class="grid grid-cols-3 gap-1.5">${cella('Intere', r.intere)}${cella('Mezze', `${r.mattina + r.pomeriggio} <span class="font-normal text-[9px] text-slate-500">(${r.mattina} mat · ${r.pomeriggio} pom)</span>`)}${cella('Fuori servizio', r.fsGiorni + ' gg')}</div>
+                    <div class="grid grid-cols-3 gap-1.5">${cella('Intere', r.intere)}${cella('Mezze', `${r.mattina + r.pomeriggio} <span class="font-normal text-[11px] text-slate-500">(${r.mattina} mat · ${r.pomeriggio} pom)</span>`)}${cella('Fuori servizio', r.fsGiorni + ' gg')}</div>
                     ${r.nCarb ? `<p class="text-[11px] text-slate-600">⛽ ${Math.round(r.litri * 10) / 10} L in ${r.nCarb} uscite · media ${Math.round(r.litriMedi * 10) / 10} L/uscita</p>` : ''}
                 </div>`;
             }).join('') : '<p class="text-xs text-slate-400 italic">Nessuna barca in flotta.</p>';
@@ -2383,18 +2383,18 @@
 
         function sezStagione(d) {
             const s = d.stagionalita, tot = s.alta.n + s.bassa.n;
-            const blocco = (label, v, colore) => `<div class="rounded-xl p-3 text-white" style="background:${colore}"><span class="text-[10px] font-bold uppercase opacity-90">${label}</span><b class="block text-xl">${v.n} <span class="text-xs font-bold">noleggi</span></b><span class="text-[11px]">${fmtEuro(v.ricavo)} · medio ${fmtEuro(v.n ? v.ricavo / v.n : 0)}</span></div>`;
+            const blocco = (label, v, colore) => `<div class="rounded-xl p-3 text-white" style="background:${colore}"><span class="text-xs font-bold uppercase opacity-90">${label}</span><b class="block text-xl">${v.n} <span class="text-xs font-bold">noleggi</span></b><span class="text-[11px]">${fmtEuro(v.ricavo)} · medio ${fmtEuro(v.n ? v.ricavo / v.n : 0)}</span></div>`;
             const maxM = Math.max(1, ...d.mesi.map(m => m.n));
-            const mesi = d.mesi.length ? `<div class="flex items-end gap-1 h-28">${d.mesi.map(m => `<div class="flex-1 flex flex-col items-center justify-end h-full min-w-0"><span class="text-[9px] font-bold text-slate-700">${m.n || ''}</span><div class="w-full rounded-t bg-cyan-500" style="height:${Math.max(m.n ? 4 : 1, m.n * 80 / maxM)}px"></div><span class="text-[9px] text-slate-500 mt-0.5">${MESI_DASH[parseInt(m.ym.slice(5, 7), 10) - 1].slice(0, 3)}</span></div>`).join('')}</div>` : '';
+            const mesi = d.mesi.length ? `<div class="flex items-end gap-1 h-28">${d.mesi.map(m => `<div class="flex-1 flex flex-col items-center justify-end h-full min-w-0"><span class="text-[11px] font-bold text-slate-700">${m.n || ''}</span><div class="w-full rounded-t bg-cyan-500" style="height:${Math.max(m.n ? 4 : 1, m.n * 80 / maxM)}px"></div><span class="text-[11px] text-slate-500 mt-0.5">${MESI_DASH[parseInt(m.ym.slice(5, 7), 10) - 1].slice(0, 3)}</span></div>`).join('')}</div>` : '';
             return dSezione('Alta e bassa stagione', 'fa-sun', `<div class="grid grid-cols-2 gap-2">${blocco('Alta (Lug–Ago)', s.alta, '#ea580c')}${blocco('Bassa (altri mesi)', s.bassa, '#0891b2')}</div>${tot ? mesi : '<p class="text-xs text-slate-400 italic">Nessun noleggio nel periodo.</p>'}`, 'Il grafico mostra i noleggi per mese (fino a 24 mesi).');
         }
 
         function sezGiorni(d) {
             const maxS = Math.max(1, ...d.settimana.map(x => x.n));
             const migliore = d.settimana.reduce((b, x, i) => x.n > d.settimana[b].n ? i : b, 0);
-            const bars = `<div class="flex items-end gap-2 h-24">${d.settimana.map((x, i) => `<div class="flex-1 flex flex-col items-center justify-end h-full"><span class="text-[10px] font-bold text-slate-700">${x.n || ''}</span><div class="w-full rounded-t ${i === migliore && x.n ? 'bg-emerald-500' : 'bg-slate-300'}" style="height:${Math.max(x.n ? 4 : 1, x.n * 64 / maxS)}px"></div><span class="text-[10px] text-slate-500 mt-0.5">${GIORNI_DASH[i]}</span></div>`).join('')}</div>`;
+            const bars = `<div class="flex items-end gap-2 h-24">${d.settimana.map((x, i) => `<div class="flex-1 flex flex-col items-center justify-end h-full"><span class="text-xs font-bold text-slate-700">${x.n || ''}</span><div class="w-full rounded-t ${i === migliore && x.n ? 'bg-emerald-500' : 'bg-slate-300'}" style="height:${Math.max(x.n ? 4 : 1, x.n * 64 / maxS)}px"></div><span class="text-xs text-slate-500 mt-0.5">${GIORNI_DASH[i]}</span></div>`).join('')}</div>`;
             const v = d.vuoti;
-            const vuoti = `<div class="space-y-1"><b class="text-xs text-slate-700">Giorni senza uscite: ${v.length}</b>${v.length ? `<div class="flex flex-wrap gap-1">${v.slice(-12).reverse().map(iso => `<span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${esc(GIORNI_DASH[(dDate(iso).getDay() + 6) % 7])} ${esc(formattaDataIT(iso).slice(0, 5))}</span>`).join('')}</div>${v.length > 12 ? '<p class="text-[10px] text-slate-400">Mostrati gli ultimi 12.</p>' : ''}` : '<p class="text-[11px] text-slate-400 italic">Nessun giorno vuoto (solo giorni già trascorsi, di stagione).</p>'}</div>`;
+            const vuoti = `<div class="space-y-1"><b class="text-xs text-slate-700">Giorni senza uscite: ${v.length}</b>${v.length ? `<div class="flex flex-wrap gap-1">${v.slice(-12).reverse().map(iso => `<span class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${esc(GIORNI_DASH[(dDate(iso).getDay() + 6) % 7])} ${esc(formattaDataIT(iso).slice(0, 5))}</span>`).join('')}</div>${v.length > 12 ? '<p class="text-xs text-slate-400">Mostrati gli ultimi 12.</p>' : ''}` : '<p class="text-[11px] text-slate-400 italic">Nessun giorno vuoto (solo giorni già trascorsi, di stagione).</p>'}</div>`;
             return dSezione('Giorni della settimana e giorni vuoti', 'fa-calendar-week', (d.tot.n ? bars : '<p class="text-xs text-slate-400 italic">Nessun noleggio nel periodo.</p>') + vuoti, d.tot.n ? `Il giorno più forte è il ${GIORNI_DASH[migliore]} (in verde).` : '');
         }
 
@@ -3078,7 +3078,7 @@
                         <input type="checkbox" name="straniero" ${straniero ? 'checked' : ''} onchange="E('ck-wrap-cf_piva').classList.toggle('hidden', this.checked)" class="w-5 h-5 flex-shrink-0">
                         <span class="text-sm font-bold text-slate-700">Cliente straniero (senza codice fiscale italiano)</span>
                     </label>
-                    ${CAMPI_CHECKIN.map(([k, l, t, obbl, mezza]) => `<label id="ck-wrap-${k}" class="block ${mezza ? '' : 'col-span-2'} ${k === 'cf_piva' && straniero ? 'hidden' : ''}"><span class="f-lbl text-[10px]">${l}${obbl ? ' *' : ''}</span>
+                    ${CAMPI_CHECKIN.map(([k, l, t, obbl, mezza]) => `<label id="ck-wrap-${k}" class="block ${mezza ? '' : 'col-span-2'} ${k === 'cf_piva' && straniero ? 'hidden' : ''}"><span class="f-lbl text-xs">${l}${obbl ? ' *' : ''}</span>
                         <input type="${t}" name="${k}" value="${esc(v(k))}" class="f-in text-sm" ${CK_ATTR[k] || ''}></label>`).join('')}
                     <p id="checkin-err" class="col-span-2 text-xs text-red-600 font-bold hidden"></p>
                     <div class="col-span-2 grid grid-cols-2 gap-2 font-bold pt-1">
@@ -3139,7 +3139,7 @@
             E('dett-body').innerHTML = `
                 <div class="flex justify-between items-start gap-2">
                     <div><h3 class="font-extrabold text-base text-slate-900">${esc(n.nome_cliente)}</h3>
-                    <span class="inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:${c.light};color:${c.text}">${esc(nomeBarcaDi(n))}</span></div>
+                    <span class="inline-block mt-0.5 text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:${c.light};color:${c.text}">${esc(nomeBarcaDi(n))}</span></div>
                     <button type="button" onclick="chiudiDettaglio()" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div>
@@ -3231,12 +3231,12 @@
         }
 
         // ---------- Componenti ----------
-        const badgeCat = b => { const t = { gommone: 'Gommone', scafo: 'Scafo', lancia: 'Lancia' }[b.tipo_barca]; return t ? `<span class="bg-white/70 text-slate-600 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">${t}</span>` : ''; };
+        const badgeCat = b => { const t = { gommone: 'Gommone', scafo: 'Scafo', lancia: 'Lancia' }[b.tipo_barca]; return t ? `<span class="bg-white/70 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">${t}</span>` : ''; };
 
         function chipEvento(n, extra) {
             const c = coloriBarca(barcaPerId(n.barca_id));
             const suff = n.tipo_uscita === 'mezza_mattina' ? ' · mat.' : (n.tipo_uscita === 'mezza_pomeriggio' ? ' · pom.' : '');
-            return `<button type="button" onclick="event.stopPropagation(); apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full text-left truncate rounded px-1.5 py-0.5 text-[10px] font-bold leading-tight ${extra || ''}" style="background:${c.light};color:${c.text};border-left:3px solid ${c.solid}" title="${esc(nomeBarcaDi(n))} · ${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(nomeBarcaDi(n))} · ${esc(primoNomeCal(n))}${suff}</button>`;
+            return `<button type="button" onclick="event.stopPropagation(); apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full text-left truncate rounded px-1.5 py-0.5 text-[11px] font-bold leading-tight ${extra || ''}" style="background:${c.light};color:${c.text};border-left:3px solid ${c.solid}" title="${esc(nomeBarcaDi(n))} · ${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(nomeBarcaDi(n))} · ${esc(primoNomeCal(n))}${suff}</button>`;
         }
 
         // ---------- MESE + pannello del giorno ----------
@@ -3246,7 +3246,7 @@
             const inizio = aggiungiGiorni(primo, -offset);
             const totale = Math.ceil((offset + giorniDelMese(primo)) / 7) * 7;
 
-            const intest = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'].map(g => `<div class="text-center text-[10px] font-bold text-slate-500 uppercase py-1">${g}</div>`).join('');
+            const intest = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'].map(g => `<div class="text-center text-xs font-bold text-slate-500 uppercase py-1">${g}</div>`).join('');
             let celle = '';
             for (let i = 0; i < totale; i++) {
                 const iso = aggiungiGiorni(inizio, i), g = statoGiorno(barche, idx, iso);
@@ -3256,8 +3256,8 @@
                 let corpo;
                 if (largo) {
                     corpo = g.eventi.slice(0, 3).map(n => chipEvento(n, 'mt-0.5')).join('') +
-                        (g.eventi.length > 3 ? `<span class="block text-[10px] text-slate-500 font-bold mt-0.5">+${g.eventi.length - 3} altri</span>` : '') +
-                        (g.fs ? `<span class="block text-[10px] text-slate-500 mt-0.5">⛔ ${g.fs} fuori servizio</span>` : '');
+                        (g.eventi.length > 3 ? `<span class="block text-xs text-slate-500 font-bold mt-0.5">+${g.eventi.length - 3} altri</span>` : '') +
+                        (g.fs ? `<span class="block text-xs text-slate-500 mt-0.5">⛔ ${g.fs} fuori servizio</span>` : '');
                 } else {
                     const dots = g.eventi.slice(0, 6).map(n => `<i class="inline-block w-2 h-2 rounded-full" style="background:${coloriBarca(barcaPerId(n.barca_id)).solid}"></i>`).join('') +
                         (g.eventi.length > 6 ? '<span class="text-[8px] text-slate-500 font-bold leading-none">+</span>' : '') +
@@ -3288,9 +3288,9 @@
                     const occ = n => {
                         const rientro = n.ora_rientro ? ' · rientro ' + String(n.ora_rientro).slice(0, 5) : '';
                         const pag = (typeof statoPagamento === 'function') ? statoPagamento(n) : null;
-                        return `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="w-full text-left rounded-xl p-2.5 shadow text-white" style="background:${c.solid}"><b class="block text-sm truncate">${esc(n.nome_cliente)}</b><span class="text-[11px] opacity-95">${iconaSlot(n.tipo_uscita)} ${esc(etichettaSlot(n.tipo_uscita))}${esc(rientro)}</span><span class="block text-[10px] opacity-90 mt-0.5">${n.stato_checkin === 'completato' ? '✓' : '⌛'} check-in${pag ? ' · ' + esc(pag.label.replace(/^[^\wÀ-ú]+/, '')) : ''}</span></button>`;
+                        return `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="w-full text-left rounded-xl p-2.5 shadow text-white" style="background:${c.solid}"><b class="block text-sm truncate">${esc(n.nome_cliente)}</b><span class="text-[11px] opacity-95">${iconaSlot(n.tipo_uscita)} ${esc(etichettaSlot(n.tipo_uscita))}${esc(rientro)}</span><span class="block text-xs opacity-90 mt-0.5">${n.stato_checkin === 'completato' ? '✓' : '⌛'} check-in${pag ? ' · ' + esc(pag.label.replace(/^[^\wÀ-ú]+/, '')) : ''}</span></button>`;
                     };
-                    const libero = (slot, label) => `<button type="button" onclick="nuovoNoleggioDa('${esc(b.id)}','${iso}','${slot}')" class="w-full rounded-xl p-2.5 border-2 border-dashed border-slate-300 hover:border-cyan-400 hover:bg-cyan-50 text-slate-500 text-xs font-bold text-center"><i class="fa-solid fa-plus"></i> ${label}<span class="block font-normal text-[10px]">libera</span></button>`;
+                    const libero = (slot, label) => `<button type="button" onclick="nuovoNoleggioDa('${esc(b.id)}','${iso}','${slot}')" class="w-full rounded-xl p-2.5 border-2 border-dashed border-slate-300 hover:border-cyan-400 hover:bg-cyan-50 text-slate-500 text-xs font-bold text-center"><i class="fa-solid fa-plus"></i> ${label}<span class="block font-normal text-xs">libera</span></button>`;
                     corpo = (st.M && st.P && st.M.id === st.P.id) ? occ(st.M)
                         : `<div class="grid grid-cols-2 gap-2">${st.M ? occ(st.M) : libero('M', 'Mattina')}${st.P ? occ(st.P) : libero('P', 'Pomeriggio')}</div>`;
                 }
@@ -3315,11 +3315,11 @@
                 conta += g.eventi.length;
                 const d = isoToDate(iso);
                 const etichetta = iso === oggi ? 'Oggi' : (iso === domani ? 'Domani' : GIORNI_LUNGHI[d.getDay()]);
-                html += `<div class="space-y-1.5"><div class="flex items-baseline justify-between px-1 pt-2"><b class="text-sm ${iso === oggi ? 'text-cyan-700' : 'text-slate-800'}">${etichetta} <span class="font-normal text-slate-500">${d.getDate()} ${MESI_IT[d.getMonth()].slice(0, 3)}</span></b><span class="text-[10px] text-slate-400">${g.occ}/${g.disp} slot</span></div>` +
+                html += `<div class="space-y-1.5"><div class="flex items-baseline justify-between px-1 pt-2"><b class="text-sm ${iso === oggi ? 'text-cyan-700' : 'text-slate-800'}">${etichetta} <span class="font-normal text-slate-500">${d.getDate()} ${MESI_IT[d.getMonth()].slice(0, 3)}</span></b><span class="text-xs text-slate-400">${g.occ}/${g.disp} slot</span></div>` +
                     g.eventi.map(n => {
                         const c = coloriBarca(barcaPerId(n.barca_id)), pag = (typeof statoPagamento === 'function') ? statoPagamento(n) : null;
                         const rientro = n.ora_rientro ? ' · rientro ' + String(n.ora_rientro).slice(0, 5) : '';
-                        return `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="w-full flex items-stretch gap-3 text-left bg-white rounded-xl border border-slate-200 shadow-sm p-2.5"><span class="w-1.5 rounded-full flex-shrink-0" style="background:${c.solid}"></span><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><b class="text-sm text-slate-900 truncate">${esc(n.nome_cliente)}</b><span class="text-[11px] font-bold flex-shrink-0" style="color:${c.text}">${esc(nomeBarcaDi(n))}</span></div><p class="text-[11px] text-slate-600">${iconaSlot(n.tipo_uscita)} ${esc(nomeSlotBreve(n.tipo_uscita))}${esc(rientro)}</p><div class="flex flex-wrap gap-1 mt-1"><span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${n.stato_checkin === 'completato' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${n.stato_checkin === 'completato' ? '✓ check-in' : '⌛ check-in'}</span>${pag ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full ${pag.cls}">${esc(pag.label)}</span>` : ''}</div></div></button>`;
+                        return `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="w-full flex items-stretch gap-3 text-left bg-white rounded-xl border border-slate-200 shadow-sm p-2.5"><span class="w-1.5 rounded-full flex-shrink-0" style="background:${c.solid}"></span><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><b class="text-sm text-slate-900 truncate">${esc(n.nome_cliente)}</b><span class="text-[11px] font-bold flex-shrink-0" style="color:${c.text}">${esc(nomeBarcaDi(n))}</span></div><p class="text-[11px] text-slate-600">${iconaSlot(n.tipo_uscita)} ${esc(nomeSlotBreve(n.tipo_uscita))}${esc(rientro)}</p><div class="flex flex-wrap gap-1 mt-1"><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${n.stato_checkin === 'completato' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${n.stato_checkin === 'completato' ? '✓ check-in' : '⌛ check-in'}</span>${pag ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${pag.cls}">${esc(pag.label)}</span>` : ''}</div></div></button>`;
                     }).join('') + '</div>';
             }
             if (!conta) html += `<div class="bg-white rounded-2xl shadow border border-slate-200 p-6 text-center text-xs text-slate-500 space-y-3"><p>Nessuna uscita in questo periodo.</p><button type="button" onclick="nuovoNoleggioDa('', '${da}', null)" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold px-4 py-2 rounded-xl shadow"><i class="fa-solid fa-plus"></i> Nuovo noleggio</button></div>`;
@@ -3337,28 +3337,28 @@
             let html = '<div class="bg-white"></div>';
             html += dati.map(({ iso, g }) => {
                 const d = isoToDate(iso), on = iso === oggi;
-                return `<div ${on ? 'data-oggi' : ''} onclick="calApriGiorno('${iso}')" class="cursor-pointer border-l border-slate-100 text-center py-1.5 ${on ? 'bg-cyan-50' : 'bg-white'}"><span class="block text-[10px] font-bold text-slate-500 uppercase">${GIORNI_BREVI[d.getDay()]}</span><span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-sm font-bold ${on ? 'bg-cyan-600 text-white' : 'text-slate-800'}">${d.getDate()}</span><span class="block text-[9px] ${g.pieno ? 'text-rose-600 font-bold' : 'text-slate-400'}">${g.pieno ? 'esaurito' : (g.disp - g.occ) + ' slot liberi'}</span></div>`;
+                return `<div ${on ? 'data-oggi' : ''} onclick="calApriGiorno('${iso}')" class="cursor-pointer border-l border-slate-100 text-center py-1.5 ${on ? 'bg-cyan-50' : 'bg-white'}"><span class="block text-xs font-bold text-slate-500 uppercase">${GIORNI_BREVI[d.getDay()]}</span><span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-sm font-bold ${on ? 'bg-cyan-600 text-white' : 'text-slate-800'}">${d.getDate()}</span><span class="block text-[11px] ${g.pieno ? 'text-rose-600 font-bold' : 'text-slate-400'}">${g.pieno ? 'esaurito' : (g.disp - g.occ) + ' slot liberi'}</span></div>`;
             }).join('');
 
             const righe = [['Tutto il giorno', n => n.tipo_uscita === 'intera'], ['Mattina', n => n.tipo_uscita === 'mezza_mattina'], ['Pomeriggio', n => n.tipo_uscita === 'mezza_pomeriggio']];
             righe.forEach(([label, filtro], r) => {
-                html += `<div class="sticky left-0 z-10 bg-white border-t border-slate-100 text-[10px] font-bold text-slate-500 uppercase p-1 flex items-start">${label}</div>`;
+                html += `<div class="sticky left-0 z-10 bg-white border-t border-slate-100 text-xs font-bold text-slate-500 uppercase p-1 flex items-start">${label}</div>`;
                 html += dati.map(({ iso, g }) => {
                     let c = g.eventi.filter(filtro).map(n => chipEvento(n)).join('');
-                    if (r === 0 && g.fsBarche.length) c += g.fsBarche.map(b => `<span class="block rounded px-1.5 py-0.5 text-[10px] font-bold truncate" style="${FS_STILE}">⛔ ${esc(b.titolo)}</span>`).join('');
+                    if (r === 0 && g.fsBarche.length) c += g.fsBarche.map(b => `<span class="block rounded px-1.5 py-0.5 text-[11px] font-bold truncate" style="${FS_STILE}">⛔ ${esc(b.titolo)}</span>`).join('');
                     return cella(c, iso, iso === oggi ? 'bg-cyan-50/40' : '');
                 }).join('');
             });
             return `<div id="cal-scroll" class="cal-hscroll relative overflow-x-auto bg-white rounded-2xl shadow border border-slate-200"><div class="grid" style="min-width:820px;grid-template-columns:72px repeat(7,minmax(108px,1fr))">${html}</div></div>
-                <p class="text-[10px] text-slate-500 px-1">Tocca un giorno per aprirlo con le barche libere; tocca un'etichetta per il dettaglio del noleggio.</p>`;
+                <p class="text-xs text-slate-500 px-1">Tocca un giorno per aprirlo con le barche libere; tocca un'etichetta per il dettaglio del noleggio.</p>`;
         }
 
         // ---------- BARCHE (barche × giorni: dove posso mettere un cliente?) ----------
         function cellaBarca(b, iso, st, c) {
             const passato = iso < dataLocaleISO();
             if (st.fs) return `<div class="h-[50px] rounded flex items-center justify-center text-xs" style="${FS_STILE}" title="Fuori servizio${st.fs.motivo ? ': ' + esc(st.fs.motivo) : ''}">⛔</div>`;
-            const occ = (n, extra) => `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full ${extra} rounded px-1 text-left truncate font-bold text-[10px] text-white" style="background:${c.solid}" title="${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(primoNomeCal(n))}</button>`;
-            const libero = slot => `<button type="button" onclick="nuovoNoleggioDa('${esc(b.id)}','${iso}','${slot}')" class="block w-full h-6 rounded border border-dashed border-slate-300 hover:border-cyan-400 hover:bg-cyan-50 text-slate-400 text-[10px] ${passato ? 'opacity-50' : ''}">+</button>`;
+            const occ = (n, extra) => `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full ${extra} rounded px-1 text-left truncate font-bold text-[11px] text-white" style="background:${c.solid}" title="${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(primoNomeCal(n))}</button>`;
+            const libero = slot => `<button type="button" onclick="nuovoNoleggioDa('${esc(b.id)}','${iso}','${slot}')" class="block w-full h-6 rounded border border-dashed border-slate-300 hover:border-cyan-400 hover:bg-cyan-50 text-slate-400 text-[11px] ${passato ? 'opacity-50' : ''}">+</button>`;
             if (st.M && st.P && st.M.id === st.P.id) return occ(st.M, 'h-[50px] pt-1');
             return `<div class="flex flex-col gap-0.5">${st.M ? occ(st.M, 'h-6 leading-6') : libero('M')}${st.P ? occ(st.P, 'h-6 leading-6') : libero('P')}</div>`;
         }
@@ -3367,14 +3367,14 @@
             const oggi = dataLocaleISO();
             const th = giorni.map(iso => {
                 const d = isoToDate(iso), on = iso === oggi;
-                return `<th ${on ? 'data-oggi' : ''} class="px-0.5 py-1" style="min-width:${larg}px"><button type="button" onclick="calApriGiorno('${iso}')" class="w-full rounded-lg py-1 font-bold text-[10px] ${on ? 'bg-cyan-600 text-white' : (d.getDay() === 0 || d.getDay() === 6 ? 'bg-slate-200 text-slate-700' : 'bg-slate-100 text-slate-700')}">${GIORNI_BREVI[d.getDay()]}<br>${d.getDate()}</button></th>`;
+                return `<th ${on ? 'data-oggi' : ''} class="px-0.5 py-1" style="min-width:${larg}px"><button type="button" onclick="calApriGiorno('${iso}')" class="w-full rounded-lg py-1 font-bold text-xs ${on ? 'bg-cyan-600 text-white' : (d.getDay() === 0 || d.getDay() === 6 ? 'bg-slate-200 text-slate-700' : 'bg-slate-100 text-slate-700')}">${GIORNI_BREVI[d.getDay()]}<br>${d.getDate()}</button></th>`;
             }).join('');
             const righe = barche.map(b => {
                 const c = coloriBarca(b);
                 return `<tr><td class="sticky left-0 z-10 bg-white px-2 py-1 border-t border-slate-100 font-bold text-[11px] align-middle whitespace-nowrap" style="color:${c.text};border-left:5px solid ${c.solid}">${esc(b.titolo)}</td>${giorni.map(iso => `<td class="px-0.5 py-1 border-t border-slate-100 align-top">${cellaBarca(b, iso, statoCella(idx, b.id, iso), c)}</td>`).join('')}</tr>`;
             }).join('');
-            return `<div id="cal-scroll" class="cal-hscroll relative overflow-x-auto bg-white rounded-2xl shadow border border-slate-200"><table class="w-full border-separate border-spacing-0"><thead><tr><th class="sticky left-0 z-10 bg-white text-left px-2 py-1 text-[10px] text-slate-500 uppercase">Barca</th>${th}</tr></thead><tbody>${righe}</tbody></table></div>
-                <p class="text-[10px] text-slate-500 px-1">Metà alta di ogni giorno = mattina, metà bassa = pomeriggio. Tocca "+" per prenotare quello slot.</p>`;
+            return `<div id="cal-scroll" class="cal-hscroll relative overflow-x-auto bg-white rounded-2xl shadow border border-slate-200"><table class="w-full border-separate border-spacing-0"><thead><tr><th class="sticky left-0 z-10 bg-white text-left px-2 py-1 text-xs text-slate-500 uppercase">Barca</th>${th}</tr></thead><tbody>${righe}</tbody></table></div>
+                <p class="text-xs text-slate-500 px-1">Metà alta di ogni giorno = mattina, metà bassa = pomeriggio. Tocca "+" per prenotare quello slot.</p>`;
         }
 
         const vistaBarcheSettimana = (barche, idx, lun) => tabellaBarche(barche, idx, Array.from({ length: 7 }, (_, i) => aggiungiGiorni(lun, i)), 70);
@@ -3430,7 +3430,7 @@
             E('macro-tabs').innerHTML = Object.entries(MACRO).map(([k, m], i) =>
                 `<button type="button" id="macro-tab-${k}" onclick="selezionaMacroTab('${k}')" class="macro-tab-btn ${k === currentMacroTab ? 'active' : ''} p-3 rounded-xl border border-slate-200 text-slate-700 bg-slate-50 flex items-center justify-center gap-2">
                     <i class="fa-solid ${m.ico} ${m.color}"></i> ${i + 1}. ${m.label}
-                    <span class="text-[10px] bg-slate-200 text-slate-700 rounded-full px-1.5">${itemsDelTab(k).length}</span>
+                    <span class="text-[11px] bg-slate-200 text-slate-700 rounded-full px-1.5">${itemsDelTab(k).length}</span>
                 </button>`).join('');
         }
 
@@ -3551,7 +3551,7 @@
             const T = TIPI[val('cms_categoria')] || {};
             const campi = [['cms_immagine_url', 'Foto 1']].concat(T.galleria ? [['cms_foto_2', 'Foto 2'], ['cms_foto_3', 'Foto 3']] : []);
             const voci = campi.map(([id, label]) => ({ url: val(id).trim(), label })).filter(v => /^https?:\/\//.test(v.url));
-            box.innerHTML = voci.map(v => `<figure class="space-y-0.5"><div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-800 border border-slate-300"><img src="${esc(v.url)}" alt="${esc(v.label)}" class="w-full h-full object-contain"></div><figcaption class="text-[10px] text-slate-500 font-bold text-center">${v.label}</figcaption></figure>`).join('');
+            box.innerHTML = voci.map(v => `<figure class="space-y-0.5"><div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-800 border border-slate-300"><img src="${esc(v.url)}" alt="${esc(v.label)}" class="w-full h-full object-contain"></div><figcaption class="text-xs text-slate-500 font-bold text-center">${v.label}</figcaption></figure>`).join('');
             box.classList.toggle('hidden', !voci.length);
         }
 
@@ -3669,7 +3669,7 @@
             const m = MACRO[currentMacroTab], tutti = itemsDelTab(currentMacroTab);
             E('cms-chips').innerHTML = m.tipi.length > 1 ? [''].concat(m.tipi).map(t => {
                 const n = t ? tutti.filter(i => catNorm(i.categoria) === t).length : tutti.length;
-                return `<button type="button" onclick="filtraTipoCMS('${t}')" class="px-2.5 py-1 rounded-full border text-[10px] font-bold ${t === filtroTipo ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">${t ? TIPI[t].ico + ' ' + TIPI[t].nome : 'Tutti'} (${n})</button>`;
+                return `<button type="button" onclick="filtraTipoCMS('${t}')" class="px-2.5 py-1 rounded-full border text-[11px] font-bold ${t === filtroTipo ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">${t ? TIPI[t].ico + ' ' + TIPI[t].nome : 'Tutti'} (${n})</button>`;
             }).join('') : '';
 
             const righe = (filtroTipo ? tutti.filter(i => catNorm(i.categoria) === filtroTipo) : tutti.slice()).sort((a, b) => {
@@ -3694,10 +3694,10 @@
                 return `<div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex justify-between items-center text-xs gap-3">
                     <div class="flex items-center gap-3 min-w-0">${th}
                         <div class="min-w-0">
-                            <div class="flex items-center gap-2 flex-wrap"><span class="bg-slate-200 text-slate-800 text-[9px] px-2 py-0.5 rounded-full font-bold">${T.ico} ${esc(T.nome)}</span><b class="text-slate-800">${esc(it.titolo)}</b></div>
-                            ${it.sottotitolo ? `<p class="text-[10px] text-cyan-700 font-semibold mt-0.5">${esc(it.sottotitolo)}</p>` : ''}
+                            <div class="flex items-center gap-2 flex-wrap"><span class="bg-slate-200 text-slate-800 text-[10px] px-2 py-0.5 rounded-full font-bold">${T.ico} ${esc(T.nome)}</span><b class="text-slate-800">${esc(it.titolo)}</b></div>
+                            ${it.sottotitolo ? `<p class="text-xs text-cyan-700 font-semibold mt-0.5">${esc(it.sottotitolo)}</p>` : ''}
                             <p class="text-slate-600 text-[11px] mt-0.5">${esc(testo.length > 130 ? testo.slice(0, 130) + '…' : testo)}</p>
-                            ${ex.filter(Boolean).length ? `<p class="text-[9px] text-slate-500 font-mono mt-1">${ex.filter(Boolean).join(' • ')}</p>` : ''}
+                            ${ex.filter(Boolean).length ? `<p class="text-[11px] text-slate-500 font-mono mt-1">${ex.filter(Boolean).join(' • ')}</p>` : ''}
                         </div>
                     </div>
                     <div class="flex items-center gap-1 flex-shrink-0">
@@ -3742,7 +3742,7 @@
             const box = E('cms_colori');
             if (!box) return;
             const sel = (val('cms_colore') || '').toLowerCase();
-            box.innerHTML = `<button type="button" onclick="scegliColoreBarca('')" class="px-2.5 py-1 rounded-full border text-[10px] font-bold ${!sel ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300'}">Auto</button>` +
+            box.innerHTML = `<button type="button" onclick="scegliColoreBarca('')" class="px-2.5 py-1 rounded-full border text-[11px] font-bold ${!sel ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300'}">Auto</button>` +
                 PALETTE_BARCHE.map(c => `<button type="button" onclick="scegliColoreBarca('${c}')" class="w-7 h-7 rounded-full border-2 ${sel === c ? 'border-slate-900 ring-2 ring-offset-1 ring-slate-400' : 'border-white shadow'}" style="background:${c}" aria-label="Colore ${c}"></button>`).join('');
         }
         function scegliColoreBarca(c) { setV('cms_colore', c); renderSwatchColori(); }

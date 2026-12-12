@@ -7,6 +7,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
     <style>
+        /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
+        :focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
+        html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .ft-box{position:relative;overflow:hidden;background:#0f172a}
         img.ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
         img.ft.ft-intera{object-fit:contain}
