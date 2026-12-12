@@ -20,7 +20,7 @@
             main.pagina > :not(.largo) { max-width: 48rem; margin-left: auto; margin-right: auto; }
         }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
-        :focus-visible { outline: 3px solid #E4EA6E; outline-offset: 2px; }
+        :focus-visible { outline: 3px solid #3CD6C6; outline-offset: 2px; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .ft-box{position:relative;overflow:hidden;background:#0f172a}
@@ -97,7 +97,7 @@
 
         <!-- Titolo pagina -->
         <div class="largo pt-4 pb-2">
-            <span class="inline-block bg-cedro text-slate-900 text-xs px-3 py-1 rounded-full font-bold" data-i18n="banner_tag">100% Guida Senza Patente</span>
+            <span class="inline-block bg-onda text-slate-900 text-xs px-3 py-1 rounded-full font-bold" data-i18n="banner_tag">100% Guida Senza Patente</span>
             <h1 class="font-display font-black uppercase text-5xl md:text-7xl leading-[0.9] text-slate-900 mt-3" data-i18n="banner_title">Noleggio barche a Praia a Mare</h1>
             <p class="text-base md:text-lg text-slate-600 mt-2 max-w-xl" data-i18n="banner_desc">Scopri l'Isola di Dino, l'Arco Magno e la costa di Maratea in totale autonomia.</p>
         </div>
@@ -121,18 +121,18 @@
         <div class="bg-cyan-800 text-white rounded-[2rem] p-6 space-y-3 flex flex-col">
             <div class="flex justify-between items-start">
                 <div>
-                    <span class="bg-cedro text-slate-900 text-xs font-bold px-3 py-1 rounded-full" data-i18n="sup_tag">Attività oraria</span>
+                    <span class="bg-onda text-slate-900 text-xs font-bold px-3 py-1 rounded-full" data-i18n="sup_tag">Attività oraria</span>
                     <h3 class="font-display font-black uppercase text-[34px] leading-[0.95] mt-3" data-i18n="sup_title">Noleggio Stand Up Paddle (SUP)</h3>
                 </div>
                 <div class="text-right">
-                    <span class="font-display text-5xl font-black text-cedro leading-none">€10</span>
+                    <span class="font-display text-5xl font-black text-onda leading-none">€10</span>
                     <span class="text-sm text-cyan-100 block" data-i18n="per_hour">/ ora</span>
                 </div>
             </div>
             <p class="text-[16px] text-cyan-50 leading-relaxed flex-1" data-i18n="sup_desc">
                 Noleggio indipendente ad ore per esplorare la costa in totale relax.
             </p>
-            <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20sul%20noleggio%20SUP" target="_blank" class="w-full bg-cedro hover:bg-cedro-300 text-slate-900 font-bold rounded-full transition flex justify-center items-center gap-2 text-[15px] min-h-[52px]">
+            <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20sul%20noleggio%20SUP" target="_blank" class="w-full bg-onda hover:bg-onda-300 text-slate-900 font-bold rounded-full transition flex justify-center items-center gap-2 text-[15px] min-h-[52px]">
                 <i class="fa-brands fa-whatsapp text-base"></i> <span data-i18n="btn_sup_wa">Prenota SUP su WhatsApp</span>
             </a>
         </div>
@@ -166,7 +166,7 @@
         </div>
 
         <!-- Condizioni: caparra e meteo in un unico riquadro -->
-        <section class="largo bg-white rounded-[2rem] p-6 md:p-8 shadow-lg grid md:grid-cols-2 gap-6 md:gap-10 border-l-[10px] border-cedro">
+        <section class="largo bg-white rounded-[2rem] p-6 md:p-8 shadow-lg grid md:grid-cols-2 gap-6 md:gap-10 border-l-[10px] border-onda">
         <!-- 4. CONDOTTE DI PRENOTAZIONE E CAPARRA -->
         <div id="info-caparra" class="space-y-2 scroll-mt-24">
             <div class="font-display font-black uppercase text-2xl text-slate-900 flex items-center gap-2">
@@ -195,7 +195,7 @@
         <section class="largo rounded-[2rem] bg-slate-900 text-white p-6 md:p-10">
             <h2 class="font-display font-black uppercase text-[44px] md:text-6xl leading-[0.88]" data-i18n="closing_title">Ci vediamo in banchina</h2>
             <div class="mt-5 flex flex-col sm:flex-row gap-3">
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-cedro hover:bg-cedro-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full">
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full">
                     <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> WhatsApp
                 </a>
                 <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/50 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full">
@@ -471,7 +471,7 @@
                         <div data-cat="${esc(categoria.toLowerCase())}" class="scheda-barca bg-white rounded-[2rem] p-2.5 shadow-lg">
                             <div class="relative aspect-[4/3] ft-box rounded-[1.6rem]">
                                 <img id="fl-img-${idx}" src="${esc(foto[0])}" alt="${esc(item.titolo)}" class="ft">
-                                <span class="absolute left-3 top-3 bg-cedro text-slate-900 text-[13px] font-bold px-3 py-1.5 rounded-full shadow-lg"><span data-i18n="price_from">da</span> <b class="font-display text-xl font-black leading-none">€${esc(Math.min(pBassaMezza, pBassaIntera, pAltaMezza, pAltaIntera))}</b></span>
+                                <span class="absolute left-3 top-3 bg-onda text-slate-900 text-[13px] font-bold px-3 py-1.5 rounded-full shadow-lg"><span data-i18n="price_from">da</span> <b class="font-display text-xl font-black leading-none">€${esc(Math.min(pBassaMezza, pBassaIntera, pAltaMezza, pAltaIntera))}</b></span>
                                 ${multi ? `
                                 <button type="button" onclick="flottaSlide(${idx}, -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-left"></i></button>
                                 <button type="button" onclick="flottaSlide(${idx}, 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-right"></i></button>
@@ -501,7 +501,7 @@
                                 </div>
 
                                 <a href="https://wa.me/393484364498?text=${msgWa}" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-full transition flex justify-center items-center gap-2 text-[15px] min-h-[52px]">
-                                    <i class="fa-brands fa-whatsapp text-lg text-cedro"></i> <span data-i18n="btn_wa">Chiedi informazioni su WhatsApp</span>
+                                    <i class="fa-brands fa-whatsapp text-lg text-onda"></i> <span data-i18n="btn_wa">Chiedi informazioni su WhatsApp</span>
                                 </a>
                             </div>
                         </div>

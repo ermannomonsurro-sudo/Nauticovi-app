@@ -1,4 +1,4 @@
-// Tema "Riviera dei Cedri" (anteprima design-libero): ridefinisce i colori di Tailwind
+// Tema "Mare di Praia" (anteprima design-libero): ridefinisce i colori di Tailwind
 // usati dalle pagine pubbliche e aggiunge i due caratteri. Va caricato subito dopo cdn.tailwindcss.com.
 tailwind.config = {
     theme: {
@@ -8,8 +8,8 @@ tailwind.config = {
                 display: ['"Big Shoulders Display"', '"Figtree"', 'sans-serif']
             },
             colors: {
-                // Cedro: il giallo-verde degli agrumi della Riviera, unico accento caldo
-                cedro: { DEFAULT: '#E4EA6E', 200: '#F1F4B4', 300: '#EBEF92', 400: '#E4EA6E', 500: '#D3DA4C', 600: '#B4BB2C' },
+                // Onda: il turchese dell'acqua sotto costa, unico accento chiaro (testo blu notte sopra)
+                onda: { DEFAULT: '#3CD6C6', 200: '#B4F0EA', 300: '#7DE5DA', 400: '#3CD6C6', 500: '#22BFAE', 600: '#149C8E' },
                 // Mare della Grotta Azzurra (sostituisce il ciano)
                 cyan: { 50: '#EEF8FA', 100: '#D3EEF3', 200: '#A9DDE7', 300: '#74C6D6', 400: '#3FAFC5', 500: '#1898B2', 600: '#0E7F97', 700: '#0C6779', 800: '#0B5262', 900: '#0A4250', 950: '#062A33' },
                 // Neutri con una punta di mare (sostituiscono il grigio ardesia)

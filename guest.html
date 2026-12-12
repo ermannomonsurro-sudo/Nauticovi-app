@@ -12,25 +12,36 @@
     <link rel="stylesheet" href="tema.css">
     <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
     <style>
+        /* Modalità navigazione: la mappa occupa tutto lo schermo sotto i comandi */
+        body.nav-on { overflow: hidden; }
+        body.nav-on #map { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 60; border-radius: 0 !important; }
+        body.nav-on header, body.nav-on #tabs-bar { visibility: hidden; }
+        #allarme.rosso { background: #DC2626; } #allarme.ambra { background: #B45309; }
+        /* Pieno sole: più contrasto e testi più grandi */
+        html.pieno-sole body { background: #fff !important; }
+        html.pieno-sole .text-slate-400, html.pieno-sole .text-slate-500, html.pieno-sole .text-slate-600 { color: #0A2430 !important; }
+        html.pieno-sole #meteo-card .text-slate-500, html.pieno-sole .bg-slate-900 .text-slate-400 { color: #fff !important; }
+        html.pieno-sole main { font-size: 1.06em; }
+        html.pieno-sole #btn-sole { background: #3CD6C6; color: #0A2430; }
         #guest-hero { background: linear-gradient(to top, rgba(5,24,32,.97) 0%, rgba(5,24,32,.75) 45%, rgba(5,24,32,.25) 100%), url('https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg') center 60%/cover; }
         #meteo-card h3 { color: #fff !important; }
         #meteo-card .bg-slate-50 { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.1) !important; }
         #meteo-card .text-slate-500 { color: #B5C4C8 !important; }
         #meteo-card b.text-slate-800 { color: #fff !important; font-family: "Big Shoulders Display", sans-serif; font-size: 1.2rem; font-weight: 800; white-space: nowrap; }
-        #sec-navigatore .font-mono b { font-family: "Big Shoulders Display", sans-serif; font-size: 2.6rem; color: #E4EA6E; }
-        #sec-tips .bg-cyan-600, #sec-divieti .bg-cyan-600 { background: #E4EA6E; color: #0A2430; border-radius: 9999px; min-width: 2.25rem; text-align: center; font-family: "Big Shoulders Display", sans-serif; font-size: 1.2rem; }
+        #live-speed, #live-dist, #live-eta { font-family: "Big Shoulders Display", sans-serif; font-size: 2.6rem !important; color: #3CD6C6 !important; }
+        #sec-tips .bg-cyan-600, #sec-divieti .bg-cyan-600 { background: #3CD6C6; color: #0A2430; border-radius: 9999px; min-width: 2.25rem; text-align: center; font-family: "Big Shoulders Display", sans-serif; font-size: 1.2rem; }
         #sec-tips .rounded-xl, #sec-divieti .rounded-xl { border-radius: 1.25rem; background: #fff; }
         main > .rounded-2xl, main .bg-white.rounded-2xl { border-radius: 1.75rem; border-color: transparent; }
         #map { border-radius: 1.75rem; }
         body { background: #EAF0F1; }
-        /* Stile nuovo: foto ad arco basso, linguetta attiva color cedro, pulsanti tondi nel riquadro di benvenuto */
-        .arco-basso { border-radius: 9rem 9rem 1.5rem 1.5rem; }
-        .tab-btn.bg-white { background: #E4EA6E !important; color: #0A2430 !important; }
+        /* Stile nuovo: foto ad arco basso, linguetta attiva turchese, pulsanti tondi nel riquadro di benvenuto */
+        .arco-basso { border-radius: 1.75rem; }
+        .tab-btn.bg-white { background: #3CD6C6 !important; color: #0A2430 !important; }
         main > div:first-child a, main > div:first-child button { border-radius: 9999px !important; }
         main > div:first-child { border-radius: 2rem; }
         #punti-esatti-lista { display: grid; gap: 2.25rem; }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
-        :focus-visible { outline: 3px solid #E4EA6E; outline-offset: 2px; }
+        :focus-visible { outline: 3px solid #3CD6C6; outline-offset: 2px; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .ft-box{position:relative;overflow:hidden;background:#0f172a}
@@ -156,17 +167,18 @@
 <body class="bg-slate-100 text-slate-800 pb-20 font-sans">
 
     <!-- Header Brand con Bandiere (niente tasto Home: in mare non si esce dal portale per sbaglio) -->
-    <header class="bg-slate-900 text-white py-3 px-4 shadow-xl border-b-[3px] border-cedro sticky top-0 z-50">
+    <header class="bg-slate-900 text-white py-3 px-4 shadow-xl border-b-[3px] border-onda sticky top-0 z-50">
         <div class="flex items-center justify-between max-w-md md:max-w-2xl mx-auto w-full">
             <div class="text-center">
                 <div class="flex items-center justify-center gap-2">
                     <img src="logo.png" alt="Nauticovi" class="h-9 w-auto object-contain">
                 </div>
-                <p class="font-display text-lg font-black uppercase text-cedro leading-none hidden min-[400px]:block" data-i18n="header_sub">Il tuo portale di bordo</p>
+                <p class="font-display text-lg font-black uppercase text-onda leading-none hidden min-[400px]:block" data-i18n="header_sub">Il tuo portale di bordo</p>
             </div>
 
-            <!-- Bandiere Lingua -->
+            <!-- Bandiere Lingua + pieno sole -->
             <div class="flex gap-1">
+                <button type="button" onclick="cambiaPienoSole()" id="btn-sole" aria-pressed="false" class="bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-onda" title="Pieno sole" aria-label="Pieno sole"><i class="fa-solid fa-sun"></i></button>
                 <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇮🇹</button>
                 <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇬🇧</button>
                 <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg">🇪🇸</button>
@@ -196,7 +208,7 @@
                 <i class="fa-solid fa-anchor"></i> <span data-i18n="btn_return_base">Torna in banchina</span>
             </button>
             <!-- SOS con posizione GPS, sempre a portata di mano -->
-            <button onclick="inviaSOSPosizioneGPS()" class="w-full bg-transparent hover:bg-red-600/20 text-white font-extrabold px-4 rounded-xl border-2 border-red-500 flex items-center justify-center gap-2 text-base transition active:scale-95 min-h-[48px]">
+            <button onclick="apriSOS()" class="w-full bg-transparent hover:bg-red-600/20 text-white font-extrabold px-4 rounded-xl border-2 border-red-500 flex items-center justify-center gap-2 text-base transition active:scale-95 min-h-[48px]">
                 <span data-i18n="btn_sos_gps">🆘 SOS: invia la mia posizione</span>
             </button>
 
@@ -208,6 +220,7 @@
                 </div>
                 <b id="return-time-val" class="text-cyan-300 font-mono text-xs bg-slate-800 px-2 py-0.5 rounded border border-cyan-500/30">--:--</b>
             </div>
+            <p id="rientro-consiglio" class="hidden text-[15px] font-bold text-onda" aria-live="polite"></p>
         </div>
 
         <!-- WIDGET METEO & MARE LIVE (OPEN-METEO) -->
@@ -251,21 +264,15 @@
 
         <!-- TAB NAVIGAZIONE INTERNA (5 TAB COMPLETI), fissi sotto l'intestazione durante lo scorrimento -->
         <div id="tabs-anchor"></div>
-        <div id="tabs-bar" class="sticky z-40 grid grid-cols-5 bg-slate-900 p-1.5 rounded-full text-[11px] leading-tight hyphens-auto font-bold text-slate-200 gap-1 shadow-xl">
-            <button onclick="switchTab('destinazioni')" id="tab-destinazioni" class="tab-btn py-2 rounded-full bg-white text-slate-900 shadow flex flex-col sm:flex-row items-center justify-center gap-1">
-                <i class="fa-solid fa-location-dot text-cyan-600"></i> <span data-i18n="tab_dest">Destinazioni</span>
+        <div id="tabs-bar" class="sticky z-40 grid grid-cols-3 bg-slate-900 p-1.5 rounded-full text-[15px] leading-tight hyphens-auto font-bold text-slate-200 gap-1 shadow-xl">
+            <button onclick="switchTab('destinazioni')" id="tab-destinazioni" class="tab-btn py-2.5 rounded-full bg-white text-slate-900 shadow flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-location-dot"></i> <span data-t2="tab_mete">Mete</span>
             </button>
-            <button onclick="switchTab('itinerari')" id="tab-itinerari" class="tab-btn py-2 rounded-full hover:text-slate-900 flex flex-col sm:flex-row items-center justify-center gap-1">
-                <i class="fa-solid fa-route text-purple-600"></i> <span data-i18n="tab_itineraries">Itinerari</span>
+            <button onclick="switchTab('navigatore')" id="tab-navigatore" class="tab-btn py-2.5 rounded-full hover:text-slate-900 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-compass"></i> <span data-t2="tab_naviga">Naviga</span>
             </button>
-            <button onclick="switchTab('navigatore')" id="tab-navigatore" class="tab-btn py-2 rounded-full hover:text-slate-900 flex flex-col sm:flex-row items-center justify-center gap-1">
-                <i class="fa-solid fa-compass text-cyan-600"></i> <span data-i18n="tab_map">Mappa GPS</span>
-            </button>
-            <button onclick="switchTab('tips')" id="tab-tips" class="tab-btn py-2 rounded-full hover:text-slate-900 flex flex-col sm:flex-row items-center justify-center gap-1">
-                <i class="fa-solid fa-lightbulb text-amber-500"></i> Tips
-            </button>
-            <button onclick="switchTab('divieti')" id="tab-divieti" class="tab-btn py-2 rounded-full hover:text-slate-900 flex flex-col sm:flex-row items-center justify-center gap-1">
-                <i class="fa-solid fa-ban text-red-500"></i> <span data-i18n="tab_rules">Divieti</span>
+            <button onclick="switchTab('tips')" id="tab-tips" class="tab-btn py-2.5 rounded-full hover:text-slate-900 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-life-ring"></i> <span data-t2="tab_regole">Regole</span>
             </button>
         </div>
 
@@ -282,7 +289,7 @@
         </div>
 
         <!-- SEZIONE 2: LISTA ITINERARI & TOUR A TEMPO DAL CMS -->
-        <div id="sec-itinerari" class="tab-content hidden space-y-3">
+        <div id="sec-itinerari" class="tab-content space-y-3">
             <h3 class="font-black text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5 px-1">
                 <i class="fa-solid fa-route text-purple-600"></i> <span data-i18n="itin_section_title">Itinerari consigliati in base al tempo</span>
             </h3>
@@ -426,6 +433,63 @@
         </div>
 
     </main>
+
+    <!-- ============ MODALITÀ NAVIGAZIONE A SCHERMO INTERO ============ -->
+    <div id="nav-hud" class="hidden">
+        <div class="fixed top-0 inset-x-0 z-[70] px-3" style="padding-top: calc(.75rem + env(safe-area-inset-top, 0px));">
+            <div class="max-w-xl mx-auto bg-slate-900/95 text-white rounded-[1.75rem] p-4 shadow-2xl flex items-center gap-4 backdrop-blur">
+                <div class="w-20 h-20 rounded-full bg-onda flex items-center justify-center shrink-0 shadow-lg">
+                    <i id="hud-freccia" class="fa-solid fa-arrow-up text-slate-900 text-[40px] transition-transform duration-500" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p id="hud-meta" class="text-onda font-bold text-[15px] truncate">—</p>
+                    <p class="font-display font-black leading-none mt-1 whitespace-nowrap"><span id="hud-dist" class="text-[52px]">---</span><span id="hud-dist-u" class="text-2xl ml-1"></span><span class="text-slate-500 text-2xl mx-2">·</span><span id="hud-eta" class="text-4xl">--</span><span class="text-xl ml-1">min</span></p>
+                    <p id="hud-msg" aria-live="polite" class="text-[15px] font-bold mt-1 text-slate-100">…</p>
+                </div>
+            </div>
+            <p id="hud-rientro" class="hidden max-w-xl mx-auto mt-2 bg-slate-900/90 text-onda font-bold text-[14px] rounded-full px-4 py-2 text-center shadow-lg"></p>
+        </div>
+        <button type="button" id="hud-ricentra" onclick="seguiBarca(true)" class="hidden fixed right-4 z-[70] bg-white text-slate-900 font-bold rounded-full shadow-2xl px-4 min-h-[48px] flex items-center gap-2" style="bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));">
+            <i class="fa-solid fa-crosshairs" aria-hidden="true"></i> <span data-t2="ricentra">Segui la barca</span>
+        </button>
+        <button type="button" id="hud-audio" onclick="riproduciAudioguida()" class="hidden fixed left-4 z-[70] bg-onda text-slate-900 font-bold rounded-full shadow-2xl px-4 min-h-[48px] flex items-center gap-2" style="bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));">
+            <i class="fa-solid fa-headphones" aria-hidden="true"></i> <span data-t2="ascolta">Audioguida</span>
+        </button>
+        <div class="fixed bottom-0 inset-x-0 z-[70] px-3" style="padding-bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));">
+            <div class="max-w-xl mx-auto grid grid-cols-3 gap-2 bg-slate-900/95 p-2 rounded-full shadow-2xl backdrop-blur">
+                <button type="button" onclick="annullaNavigazione()" class="min-h-[56px] rounded-full bg-white/10 text-white font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-xmark" aria-hidden="true"></i> <span data-t2="termina">Termina</span></button>
+                <button type="button" onclick="rottaRientroBanchina()" class="min-h-[56px] rounded-full bg-cyan-700 text-white font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-anchor" aria-hidden="true"></i> <span data-t2="banchina">Banchina</span></button>
+                <button type="button" onclick="apriSOS()" class="min-h-[56px] rounded-full bg-red-600 text-white font-black flex items-center justify-center gap-2">SOS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AVVISO DI SICUREZZA (zona vietata, pericolo, rientro) -->
+    <div id="allarme" role="alert" class="hidden fixed inset-x-3 z-[80] max-w-xl mx-auto rounded-[1.5rem] p-4 shadow-2xl text-white flex items-start gap-3" style="top: calc(8.5rem + env(safe-area-inset-top, 0px));">
+        <i id="allarme-ico" class="fa-solid fa-triangle-exclamation text-2xl mt-0.5" aria-hidden="true"></i>
+        <p id="allarme-testo" class="flex-1 text-[16px] font-bold leading-snug"></p>
+        <button type="button" onclick="chiudiAllarme()" class="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center shrink-0" aria-label="Chiudi avviso"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+
+    <!-- FINESTRA SOS -->
+    <div id="sos-modal" class="hidden fixed inset-0 z-[90] bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiSOS()">
+        <div class="bg-white rounded-[2rem] p-5 w-full max-w-md space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h2 class="font-display font-black uppercase text-[38px] leading-none text-red-600" data-t2="sos_titolo">Emergenza</h2>
+                <button type="button" onclick="chiudiSOS()" class="w-11 h-11 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center" aria-label="Chiudi"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <div class="bg-slate-100 rounded-2xl p-3">
+                <p class="text-[14px] text-slate-600" data-t2="sos_coord">La tua posizione, da leggere al telefono:</p>
+                <p id="sos-coord" class="font-display font-black text-2xl text-slate-900 tracking-wide">…</p>
+            </div>
+            <button type="button" onclick="inviaSOSPosizioneGPS()" class="w-full min-h-[56px] rounded-full bg-emerald-700 text-white font-bold text-[17px] flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> <span data-t2="sos_wa">Invia la posizione su WhatsApp</span></button>
+            <a href="tel:+393484364498" class="w-full min-h-[56px] rounded-full bg-slate-900 text-white font-bold text-[17px] flex items-center justify-center gap-2"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-t2="sos_chiama">Chiama Nauticovi</span></a>
+            <div class="grid grid-cols-2 gap-2">
+                <a href="tel:1530" class="min-h-[56px] rounded-full bg-red-600 text-white font-bold flex items-center justify-center gap-2 text-[15px]"><i class="fa-solid fa-life-ring" aria-hidden="true"></i> <span data-t2="sos_gc">Guardia Costiera 1530</span></a>
+                <a href="tel:112" class="min-h-[56px] rounded-full bg-red-700 text-white font-bold flex items-center justify-center gap-2 text-[15px]"><i class="fa-solid fa-phone" aria-hidden="true"></i> 112</a>
+            </div>
+        </div>
+    </div>
 
     <!-- MODALE DI CONFERMA AVVIO NAVIGATORE -->
     <div id="confirm-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
@@ -841,7 +905,12 @@
                 el.classList.add('hover:text-slate-900');
             });
 
+            // Tre linguette: "Mete" mostra destinazioni e itinerari, "Regole" consigli e divieti
+            if (tab === 'itinerari') tab = 'destinazioni';
+            if (tab === 'divieti') tab = 'tips';
             document.getElementById('sec-' + tab).classList.remove('hidden');
+            if (tab === 'destinazioni') document.getElementById('sec-itinerari')?.classList.remove('hidden');
+            if (tab === 'tips') document.getElementById('sec-divieti')?.classList.remove('hidden');
             const activeTabBtn = document.getElementById('tab-' + tab);
             if (activeTabBtn) activeTabBtn.classList.add('bg-white', 'text-slate-900', 'shadow');
 
@@ -930,7 +999,7 @@
                         <div class="aspect-[4/3] ft-box arco-basso shadow-lg"><img src="${img}" alt="${itin.titolo}" class="ft"></div>
                         <div class="px-1 space-y-2">
                             <div class="flex justify-between items-start">
-                                <span class="bg-cedro text-slate-900 text-xs font-bold px-3 py-1 rounded-full">${itin.sottotitolo || 'Tour'}</span>
+                                <span class="bg-onda text-slate-900 text-xs font-bold px-3 py-1 rounded-full">${itin.sottotitolo || 'Tour'}</span>
                             </div>
                             <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${itin.titolo}</h4>
                             <p class="text-[15px] text-slate-600 leading-relaxed">${itin.descrizione}</p>
@@ -1635,7 +1704,10 @@
             avviaGeolocalizzazione();
         }
 
+        let gpsAvviato = false;
         function avviaGeolocalizzazione() {
+            if (gpsAvviato) return;
+            gpsAvviato = true;
             const boatIcon = L.divIcon({
                 className: 'boat-marker-container',
                 html: `<div id="boat-icon-inner" class="boat-marker-icon" style="transform: rotate(0deg);">
@@ -1665,6 +1737,7 @@
 
                 lastLat = lat;
                 lastLng = lng;
+                if (typeof dopoPosizione === 'function') dopoPosizione(lat, lng, pos.coords.speed || 0);
 
                 const rawSpeed = pos.coords.speed || 0;
                 const speedKts = (rawSpeed * 1.94384).toFixed(1);
@@ -1725,6 +1798,10 @@
                                 if (guidanceBg) guidanceBg.className = "w-11 h-11 bg-cyan-500/40 border border-cyan-400 rounded-xl flex items-center justify-center text-cyan-200 text-xl font-bold animate-pulse";
                                 if (guidanceIcon) guidanceIcon.className = "fa-solid fa-headphones";
                                 guidanceMsg.innerText = translations[currentLang].prox_banner_msg;
+                            } else if ((rawSpeed || 0) < 0.8) {
+                                if (guidanceBg) guidanceBg.className = "w-11 h-11 bg-amber-500/30 border border-amber-400 rounded-xl flex items-center justify-center text-amber-300 text-xl font-bold";
+                                if (guidanceIcon) guidanceIcon.className = "fa-solid fa-gauge-simple";
+                                guidanceMsg.innerText = t2('lento');
                             } else if (Math.abs(angleDiff) <= 25) {
                                 if (guidanceBg) guidanceBg.className = "w-11 h-11 bg-emerald-500/30 border border-emerald-400 rounded-xl flex items-center justify-center text-emerald-400 text-xl font-bold";
                                 if (guidanceIcon) guidanceIcon.className = "fa-solid fa-arrow-up";
@@ -1741,6 +1818,7 @@
                         }
 
                         tracciaRottaSullaMappa();
+                        if (typeof aggiornaHud === 'function') aggiornaHud(distToTarget, etaMinutes, angleDiff, rawSpeed);
                     }
                 }
             }
@@ -1781,8 +1859,10 @@
 
             if(routePolyline) map.removeLayer(routePolyline);
 
+            const vietata = (typeof rottaInZonaVietata === 'function') && rottaInZonaVietata(userLatLng.lat, userLatLng.lng, coords.lat, coords.lng);
+            if (typeof segnalaRottaVietata === 'function') segnalaRottaVietata(vietata);
             routePolyline = L.polyline([userLatLng, targetLatLng], {
-                color: '#06b6d4',
+                color: vietata ? '#ef4444' : '#0A2430',
                 weight: 4,
                 dashArray: '8, 8',
                 opacity: 0.9
@@ -1909,6 +1989,7 @@
             }
 
             tracciaRottaSullaMappa();
+            if (typeof entraModalitaNav === 'function') entraModalitaNav();
         }
 
         function annullaNavigazione() {
@@ -1942,6 +2023,7 @@
             }
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
             if(routePolyline) map.removeLayer(routePolyline);
+            if (typeof esciModalitaNav === 'function') esciModalitaNav();
         }
 
         function avviaNavigazionePoi(poiId) {
@@ -2341,5 +2423,243 @@
             caricaMeteoRealeOpenMeteo();
         });
     </script>
+    <!-- NAVIGATORE DI BORDO: schermo intero, avvisi di sicurezza, rientro intelligente, SOS, pieno sole -->
+    <script>
+        const T2 = {
+            it: {
+                tab_mete: 'Mete', tab_naviga: 'Naviga', tab_regole: 'Regole',
+                lento: 'Parti piano: sto calcolando la direzione', dritto: 'Dritto così', destra: 'Gira a destra', sinistra: 'Gira a sinistra', arrivato: 'Sei arrivato!', vicino: 'Quasi arrivato: meno di 200 m',
+                attesa_gps: 'Cerco il segnale GPS…', termina: 'Termina', banchina: 'Banchina', ricentra: 'Segui la barca', ascolta: 'Audioguida',
+                zona: 'Sei in una zona di rispetto: vietato ancorare e navigare a motore. Allontanati verso il largo.',
+                pericolo: 'Attenzione: {nome} a {m} m. Rallenta e tieniti a distanza.',
+                rotta_vietata: 'La linea dritta passa in una zona vietata (rossa): tieniti al largo e aggirala.',
+                rientro_tra: 'Rientro alle {ora}, tra {t}', parti_entro: 'Per essere puntuale parti entro le {ora}',
+                ora_rientrare: 'È ora di rientrare: tocca "Banchina" per la rotta.', avviso_rientro: 'Tra {n} minuti devi partire per rientrare in tempo.',
+                sos_titolo: 'Emergenza', sos_coord: 'La tua posizione, da leggere al telefono:', sos_attesa: 'Posizione in acquisizione…',
+                sos_wa: 'Invia la posizione su WhatsApp', sos_chiama: 'Chiama Nauticovi', sos_gc: 'Guardia Costiera 1530', nodi: 'nodi'
+            },
+            en: {
+                tab_mete: 'Places', tab_naviga: 'Navigate', tab_regole: 'Rules',
+                lento: 'Move off slowly: working out your heading', dritto: 'Keep straight', destra: 'Turn right', sinistra: 'Turn left', arrivato: 'You have arrived!', vicino: 'Almost there: under 200 m',
+                attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Dock', ricentra: 'Follow the boat', ascolta: 'Audio guide',
+                zona: 'You are in a protected zone: no anchoring and no motor. Head out to open sea.',
+                pericolo: 'Caution: {nome} {m} m away. Slow down and keep your distance.',
+                rotta_vietata: 'The straight line crosses a no-go zone (red): stay offshore and go around it.',
+                rientro_tra: 'Back at {ora}, in {t}', parti_entro: 'To be on time, head back by {ora}',
+                ora_rientrare: 'Time to head back: tap "Dock" for the route.', avviso_rientro: 'In {n} minutes you need to head back to be on time.',
+                sos_titolo: 'Emergency', sos_coord: 'Your position, to read out on the phone:', sos_attesa: 'Getting your position…',
+                sos_wa: 'Send my position on WhatsApp', sos_chiama: 'Call Nauticovi', sos_gc: 'Coast Guard 1530', nodi: 'kn'
+            },
+            es: {
+                tab_mete: 'Destinos', tab_naviga: 'Navegar', tab_regole: 'Normas',
+                lento: 'Avanza despacio: calculando la dirección', dritto: 'Sigue recto', destra: 'Gira a la derecha', sinistra: 'Gira a la izquierda', arrivato: '¡Has llegado!', vicino: 'Casi has llegado: menos de 200 m',
+                attesa_gps: 'Buscando señal GPS…', termina: 'Terminar', banchina: 'Muelle', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
+                zona: 'Estás en una zona protegida: prohibido fondear y navegar a motor. Aléjate mar adentro.',
+                pericolo: 'Atención: {nome} a {m} m. Reduce la velocidad y mantén la distancia.',
+                rotta_vietata: 'La línea recta cruza una zona prohibida (roja): mantente mar adentro y rodéala.',
+                rientro_tra: 'Regreso a las {ora}, dentro de {t}', parti_entro: 'Para llegar a tiempo sal antes de las {ora}',
+                ora_rientrare: 'Es hora de volver: toca "Muelle" para la ruta.', avviso_rientro: 'En {n} minutos debes salir para volver a tiempo.',
+                sos_titolo: 'Emergencia', sos_coord: 'Tu posición, para leer por teléfono:', sos_attesa: 'Obteniendo tu posición…',
+                sos_wa: 'Enviar mi posición por WhatsApp', sos_chiama: 'Llamar a Nauticovi', sos_gc: 'Guardia Costera 1530', nodi: 'nudos'
+            }
+        };
+        function t2(k, vars) {
+            let v = (T2[currentLang] || T2.it)[k] || T2.it[k] || k;
+            if (vars) Object.keys(vars).forEach(x => { v = v.replace('{' + x + '}', vars[x]); });
+            return v;
+        }
+        function applicaT2() { document.querySelectorAll('[data-t2]').forEach(el => { el.textContent = t2(el.dataset.t2); }); }
+        const _setLanguageOrig = setLanguage;
+        setLanguage = function (lang) { _setLanguageOrig(lang); applicaT2(); aggiornaRientroUI(); };
+
+        // ---- Primo tocco: sblocca suono e avvia il GPS (la richiesta di posizione arriva con un gesto del cliente)
+        let audioCtx = null;
+        function primoTocco() {
+            try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+            avviaGeolocalizzazione();
+        }
+        document.addEventListener('pointerdown', primoTocco, { once: true });
+        function suona() {
+            try {
+                if (!audioCtx) return;
+                [0, 0.35].forEach(dt => {
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.frequency.value = 880; o.connect(g); g.connect(audioCtx.destination);
+                    g.gain.setValueAtTime(0.25, audioCtx.currentTime + dt);
+                    o.start(audioCtx.currentTime + dt); o.stop(audioCtx.currentTime + dt + 0.22);
+                });
+            } catch (e) {}
+        }
+
+        // ---- Avvisi
+        function mostraAllarme(testo, tipo) {
+            const el = document.getElementById('allarme');
+            document.getElementById('allarme-testo').textContent = testo;
+            el.classList.remove('hidden', 'rosso', 'ambra'); el.classList.add(tipo === 'ambra' ? 'ambra' : 'rosso');
+            if (navigator.vibrate) navigator.vibrate(tipo === 'ambra' ? [200, 100, 200] : [400, 150, 400, 150, 400]);
+            suona();
+        }
+        function chiudiAllarme() { document.getElementById('allarme').classList.add('hidden'); }
+
+        // ---- Zone vietate (fascia dei 200 m) e pericoli del CMS
+        function puntoInPoligono(lat, lng, anello) {
+            let dentro = false;
+            for (let i = 0, j = anello.length - 1; i < anello.length; j = i++) {
+                const xi = anello[i][0], yi = anello[i][1], xj = anello[j][0], yj = anello[j][1];
+                if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi)) dentro = !dentro;
+            }
+            return dentro;
+        }
+        function inZonaVietata(lat, lng) {
+            return (geoJsonFascia200m.features || []).some(f => {
+                const g = f.geometry || {};
+                const poligoni = g.type === 'MultiPolygon' ? g.coordinates : (g.type === 'Polygon' ? [g.coordinates] : []);
+                return poligoni.some(pol => pol[0] && puntoInPoligono(lat, lng, pol[0]));
+            });
+        }
+        function rottaInZonaVietata(lat1, lng1, lat2, lng2) {
+            for (let k = 1; k < 40; k++) {
+                const t = k / 40;
+                if (inZonaVietata(lat1 + (lat2 - lat1) * t, lng1 + (lng2 - lng1) * t)) return true;
+            }
+            return false;
+        }
+        let rottaVietataSegnalata = false;
+        function segnalaRottaVietata(si) {
+            if (si && !rottaVietataSegnalata && document.body.classList.contains('nav-on')) mostraAllarme(t2('rotta_vietata'), 'ambra');
+            rottaVietataSegnalata = si;
+        }
+        let eraInZona = false;
+        const pericoliAvvisati = new Set();
+        function controllaSicurezza(lat, lng) {
+            const ora = inZonaVietata(lat, lng);
+            if (ora && !eraInZona) mostraAllarme(t2('zona'), 'rosso');
+            eraInZona = ora;
+            (pericoliList || []).forEach(p => {
+                const c = parseSmartCoords(p.latitudine, p.longitudine, p.sottotitolo);
+                if (c.lat == null || c.lng == null) return;
+                const d = calculateDistanceMeters(lat, lng, c.lat, c.lng);
+                if (d <= 150 && !pericoliAvvisati.has(p.id)) { pericoliAvvisati.add(p.id); mostraAllarme(t2('pericolo', { nome: p.titolo || '', m: Math.round(d) }), 'rosso'); }
+                if (d > 300) pericoliAvvisati.delete(p.id);
+            });
+        }
+
+        // ---- Rientro intelligente
+        let posRientro = null;
+        const avvisiRientro = new Set();
+        function minutiA(hhmm) { const m = /^(\d{1,2}):(\d{2})$/.exec((hhmm || '').trim()); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+        function hhmm(min) { min = ((Math.round(min) % 1440) + 1440) % 1440; return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); }
+        function durata(min) { min = Math.max(0, Math.round(min)); const h = Math.floor(min / 60), m = min % 60; return h ? `${h} h ${String(m).padStart(2, '0')} min` : `${m} min`; }
+        function aggiornaRientroUI() {
+            const rientro = minutiA(datiNoleggio && datiNoleggio.rientro);
+            const box = document.getElementById('rientro-consiglio'), hud = document.getElementById('hud-rientro');
+            if (rientro == null) { box?.classList.add('hidden'); hud?.classList.add('hidden'); return; }
+            const ora = new Date(), oraMin = ora.getHours() * 60 + ora.getMinutes();
+            const oggi = `${ora.getFullYear()}-${String(ora.getMonth() + 1).padStart(2, '0')}-${String(ora.getDate()).padStart(2, '0')}`;
+            const dataN = ((datiNoleggio && datiNoleggio.date) || '').slice(0, 10);
+            if (dataN && dataN !== oggi) { box?.classList.add('hidden'); hud?.classList.add('hidden'); return; }
+            let testo = t2('rientro_tra', { ora: hhmm(rientro), t: durata(rientro - oraMin) });
+            let partiEntro = null;
+            if (posRientro && BANCHINA_PARTENZA && BANCHINA_PARTENZA.latitudine) {
+                const d = calculateDistanceMeters(posRientro.lat, posRientro.lng, BANCHINA_PARTENZA.latitudine, BANCHINA_PARTENZA.longitudine);
+                const vel = Math.max(posRientro.v || 0, 3.5); // almeno ~7 nodi
+                partiEntro = rientro - (d / vel) / 60 - 5;     // 5 minuti di margine per l'attracco
+                testo += ' · ' + t2('parti_entro', { ora: hhmm(partiEntro) });
+            }
+            if (box) { box.textContent = testo; box.classList.remove('hidden'); }
+            if (hud) { hud.textContent = testo; hud.classList.remove('hidden'); }
+            const riferimento = partiEntro != null ? partiEntro : rientro - 20;
+            const mancano = riferimento - oraMin;
+            [30, 15].forEach(n => { if (mancano <= n && mancano > n - 5 && !avvisiRientro.has(n)) { avvisiRientro.add(n); mostraAllarme(t2('avviso_rientro', { n }), 'ambra'); } });
+            if (mancano <= 0 && !avvisiRientro.has(0)) { avvisiRientro.add(0); mostraAllarme(t2('ora_rientrare'), 'ambra'); }
+        }
+        setInterval(aggiornaRientroUI, 60000);
+        window.addEventListener('load', () => setTimeout(aggiornaRientroUI, 1500));
+
+        // ---- Ogni nuova posizione
+        function dopoPosizione(lat, lng, v) {
+            posRientro = { lat, lng, v };
+            controllaSicurezza(lat, lng);
+            if (document.body.classList.contains('nav-on') && seguire && map) map.panTo([lat, lng], { animate: true });
+            if (!destinazioneAttiva) { const m = document.getElementById('hud-msg'); if (m) m.textContent = ''; }
+        }
+
+        // ---- Modalità navigazione a schermo intero
+        let seguire = true, wakeLock = null;
+        async function tieniSchermoAcceso() {
+            try { if ('wakeLock' in navigator && document.visibilityState === 'visible') wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+        }
+        document.addEventListener('visibilitychange', () => { if (document.body.classList.contains('nav-on')) tieniSchermoAcceso(); });
+        function seguiBarca(si) {
+            seguire = si;
+            document.getElementById('hud-ricentra')?.classList.toggle('hidden', si);
+            if (si && userMarker && map) map.setView(userMarker.getLatLng(), Math.max(map.getZoom(), 15));
+        }
+        function entraModalitaNav() {
+            document.body.classList.add('nav-on');
+            document.getElementById('nav-hud').classList.remove('hidden');
+            document.getElementById('hud-meta').textContent = destinazioneAttiva ? (destinazioneAttiva.titolo || destinazioneAttiva.nome || '') : '';
+            document.getElementById('hud-msg').textContent = lastLat == null ? t2('attesa_gps') : t2('lento');
+            document.getElementById('hud-audio').classList.toggle('hidden', !(destinazioneAttiva && (destinazioneAttiva.audio_url || destinazioneAttiva.testo_audioguida)));
+            primoTocco();
+            seguiBarca(true);
+            setTimeout(() => {
+                if (!map) return;
+                map.invalidateSize();
+                if (!map._seguiAgganciato) { map.on('dragstart', () => { if (document.body.classList.contains('nav-on')) seguiBarca(false); }); map._seguiAgganciato = true; }
+            }, 250);
+            tieniSchermoAcceso();
+            aggiornaRientroUI();
+        }
+        function esciModalitaNav() {
+            document.body.classList.remove('nav-on');
+            document.getElementById('nav-hud').classList.add('hidden');
+            rottaVietataSegnalata = false;
+            try { wakeLock && wakeLock.release(); } catch (e) {}
+            wakeLock = null;
+            setTimeout(() => map && map.invalidateSize(), 250);
+        }
+        function aggiornaHud(dist, eta, angolo, v) {
+            const d = document.getElementById('hud-dist'), u = document.getElementById('hud-dist-u');
+            if (d) d.textContent = dist > 1000 ? formattaDecimale((dist / 1000).toFixed(1)) : String(Math.round(dist));
+            if (u) u.textContent = dist > 1000 ? 'km' : 'm';
+            const e = document.getElementById('hud-eta'); if (e) e.textContent = String(eta);
+            const f = document.getElementById('hud-freccia'), m = document.getElementById('hud-msg');
+            let msg;
+            if (dist < 40) { msg = t2('arrivato'); if (f) { f.className = 'fa-solid fa-flag-checkered text-slate-900 text-[40px]'; f.style.transform = ''; } }
+            else {
+                if (f) { f.className = 'fa-solid fa-arrow-up text-slate-900 text-[40px] transition-transform duration-500'; f.style.transform = `rotate(${(v || 0) < 0.8 ? 0 : angolo}deg)`; }
+                msg = dist <= 200 ? t2('vicino') : ((v || 0) < 0.8 ? t2('lento') : (Math.abs(angolo) <= 25 ? t2('dritto') : (angolo > 0 ? t2('destra') : t2('sinistra'))));
+            }
+            if (m && m.textContent !== msg) m.textContent = msg + ((v || 0) >= 0.8 ? ` · ${formattaDecimale((v * 1.94384).toFixed(1))} ${t2('nodi')}` : '');
+        }
+
+        // ---- SOS
+        function apriSOS() {
+            primoTocco();
+            const c = document.getElementById('sos-coord');
+            if (c) c.textContent = (lastLat != null) ? `${lastLat.toFixed(5)} N  ${lastLng.toFixed(5)} E` : t2('sos_attesa');
+            document.getElementById('sos-modal').classList.remove('hidden');
+            if (lastLat == null && 'geolocation' in navigator) navigator.geolocation.getCurrentPosition(pos => {
+                lastLat = pos.coords.latitude; lastLng = pos.coords.longitude;
+                if (c) c.textContent = `${lastLat.toFixed(5)} N  ${lastLng.toFixed(5)} E`;
+            }, () => {}, { enableHighAccuracy: true, timeout: 10000 });
+        }
+        function chiudiSOS() { document.getElementById('sos-modal').classList.add('hidden'); }
+
+        // ---- Pieno sole
+        function cambiaPienoSole() {
+            const on = document.documentElement.classList.toggle('pieno-sole');
+            try { localStorage.setItem('nauticovi_sole', on ? '1' : '0'); } catch (e) {}
+            document.getElementById('btn-sole')?.setAttribute('aria-pressed', on);
+        }
+        try { if (localStorage.getItem('nauticovi_sole') === '1') { document.documentElement.classList.add('pieno-sole'); document.getElementById('btn-sole')?.setAttribute('aria-pressed', 'true'); } } catch (e) {}
+
+        // ---- Funziona anche senza campo: salva pagina e mappa già vista sul telefono
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+        applicaT2();
+    </script>
+
 </body>
 </html>

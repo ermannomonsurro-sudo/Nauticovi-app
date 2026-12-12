@@ -25,7 +25,7 @@
     <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
     <style>
         /* Foto ad arco (come l'Arco Magno e le grotte) e carosello senza barra */
-        .arco { border-radius: 999px 999px 1.5rem 1.5rem; }
+        .arco { border-radius: 2rem; }
         .arco img.ft.ft-intera { object-fit: cover; }
         .arco img.ft-bg { display: none; }
         .scrollbar-nascosta { scrollbar-width: none; }
@@ -36,7 +36,7 @@
             main.pagina > :not(.largo) { max-width: 48rem; margin-left: auto; margin-right: auto; }
         }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
-        :focus-visible { outline: 3px solid #E4EA6E; outline-offset: 2px; }
+        :focus-visible { outline: 3px solid #3CD6C6; outline-offset: 2px; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .ft-box{position:relative;overflow:hidden;background:#0f172a}
@@ -105,7 +105,7 @@
 <body class="bg-slate-100 text-slate-800 font-sans pb-16">
 
     <!-- HERO SECTION SCENOGRAFICA CON LOGO & COVER MARE -->
-    <header class="hero-bg text-white relative overflow-hidden border-b-4 border-cedro">
+    <header class="hero-bg text-white relative overflow-hidden border-b-4 border-onda">
         <!-- Barra: logo a sinistra, lingue a destra -->
         <div class="relative z-30 max-w-5xl mx-auto px-5 pt-4 flex items-center justify-between">
             <img src="logo.png" alt="Nauticovi" class="h-14 md:h-16 w-auto object-contain drop-shadow-lg">
@@ -124,13 +124,13 @@
 
         <!-- Titolo grande in basso a sinistra, sopra la foto della barca -->
         <div class="relative z-10 max-w-5xl mx-auto px-5 pt-24 pb-20 md:pt-40 md:pb-28 min-h-[82svh] md:min-h-[78vh] flex flex-col justify-end">
-            <p class="text-cedro font-bold text-sm md:text-base" data-i18n="tagline">Noleggio barche e SUP a Praia a Mare</p>
+            <p class="text-onda font-bold text-sm md:text-base" data-i18n="tagline">Noleggio barche e SUP a Praia a Mare</p>
             <h1 class="font-display font-black uppercase text-[64px] leading-[0.86] md:text-[120px] mt-3 max-w-[11ch]" data-i18n="hero_title">Il tuo mare, la tua barca, zero pensieri.</h1>
             <p class="text-[17px] md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed mt-5" data-i18n="hero_desc">
                 Noleggia gommoni e scafi nuovi <b>100% senza patente</b>. Vivi l'Isola di Dino, la Grotta Azzurra e l'Arco Magno in totale autonomia.
             </p>
             <div class="mt-7 flex flex-col sm:flex-row gap-3 max-w-md sm:max-w-none">
-                <a href="catalogo.html" class="inline-flex items-center justify-center gap-3 bg-cedro hover:bg-cedro-300 text-slate-900 text-lg font-bold px-7 min-h-[58px] rounded-full shadow-xl transition active:scale-95">
+                <a href="catalogo.html" class="inline-flex items-center justify-center gap-3 bg-onda hover:bg-onda-300 text-slate-900 text-lg font-bold px-7 min-h-[58px] rounded-full shadow-xl transition active:scale-95">
                     <i class="fa-solid fa-ship" aria-hidden="true"></i>
                     <span data-i18n="btn_catalog">Scopri flotta e prezzi</span>
                 </a>
@@ -179,13 +179,12 @@
                 <button onclick="toggleSlot('slot-dino')" aria-expanded="false" aria-controls="slot-dino" class="group w-full text-left block focus:outline-none">
                     <div class="arco ft-box aspect-[4/5] shadow-xl">
                         <img id="index-img-dino" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80" alt="Isola di Dino" class="ft transition duration-500 group-hover:scale-105">
-                        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/90 to-transparent"></div>
-                        <i id="icon-slot-dino" class="fa-solid fa-plus absolute right-4 bottom-4 w-11 h-11 rounded-full bg-cedro text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
+                        <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-dino" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_dino_title">Isola di Dino, Grotta Azzurra & Leone</b><span id="index-sub-dino" class="text-[15px] leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_dino_sub">A soli 5 minuti di navigazione dalla costa</span></div>
+                        <i id="icon-slot-dino" class="fa-solid fa-plus absolute right-4 top-4 w-11 h-11 rounded-full bg-onda text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
                     </div>
-                    <b id="index-title-dino" class="font-display uppercase text-[26px] leading-[0.95] text-slate-900 block mt-4" data-i18n="dest_dino_title">Isola di Dino, Grotta Azzurra & Leone</b>
-                    <span id="index-sub-dino" class="text-[15px] leading-snug text-slate-600 block mt-1.5" data-i18n="dest_dino_sub">A soli 5 minuti di navigazione dalla costa</span>
                 </button>
-                <div id="slot-dino" class="hidden mt-3 text-[15px] leading-relaxed text-slate-700 space-y-3 border-l-4 border-cedro pl-4">
+                <div id="slot-dino" class="hidden mt-3 text-[15px] leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
                     <p id="index-desc-dino" data-i18n="dest_dino_desc">L'Isola di Dino è il simbolo di Praia a Mare. Circumnavigandola potrai entrare nella maestosa <b>Grotta Azzurra</b> per fare il bagno in acque cristalline ed esplorare la spettacolare <b>Grotta del Leone</b>, famosa per la roccia naturale a forma di leone ruggente.</p>
                     <p class="text-[14px] font-bold text-cyan-800" data-i18n="dest_dino_time">Distanza: 5 minuti • Ideale per snorkeling e tuffi</p>
                 </div>
@@ -194,13 +193,12 @@
                 <button onclick="toggleSlot('slot-arcomagno')" aria-expanded="false" aria-controls="slot-arcomagno" class="group w-full text-left block focus:outline-none">
                     <div class="arco ft-box aspect-[4/5] shadow-xl">
                         <img id="index-img-arcomagno" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" alt="Arco Magno" class="ft transition duration-500 group-hover:scale-105">
-                        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/90 to-transparent"></div>
-                        <i id="icon-slot-arcomagno" class="fa-solid fa-plus absolute right-4 bottom-4 w-11 h-11 rounded-full bg-cedro text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
+                        <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-arcomagno" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_arcomagno_title">Arco Magno & Grotta del Saraceno</b><span id="index-sub-arcomagno" class="text-[15px] leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_arcomagno_sub">San Nicola Arcella • Laguna naturale incastonata nella roccia</span></div>
+                        <i id="icon-slot-arcomagno" class="fa-solid fa-plus absolute right-4 top-4 w-11 h-11 rounded-full bg-onda text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
                     </div>
-                    <b id="index-title-arcomagno" class="font-display uppercase text-[26px] leading-[0.95] text-slate-900 block mt-4" data-i18n="dest_arcomagno_title">Arco Magno & Grotta del Saraceno</b>
-                    <span id="index-sub-arcomagno" class="text-[15px] leading-snug text-slate-600 block mt-1.5" data-i18n="dest_arcomagno_sub">San Nicola Arcella • Laguna naturale incastonata nella roccia</span>
                 </button>
-                <div id="slot-arcomagno" class="hidden mt-3 text-[15px] leading-relaxed text-slate-700 space-y-3 border-l-4 border-cedro pl-4">
+                <div id="slot-arcomagno" class="hidden mt-3 text-[15px] leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
                     <p id="index-desc-arcomagno" data-i18n="dest_arcomagno_desc">L'<b>Arco Magno</b> è un maestoso arco di roccia naturale che racchiude un'incantevole caletta segreta accessibile via mare. Proseguendo scorgerai la suggestiva <b>Grotta del Saraceno</b> e la bellissima insenatura di San Nicola Arcella.</p>
                     <p class="text-[14px] font-bold text-cyan-800" data-i18n="dest_arcomagno_time">Distanza: 12 minuti • Scorcio fotografico unico</p>
                 </div>
@@ -209,20 +207,19 @@
                 <button onclick="toggleSlot('slot-maratea')" aria-expanded="false" aria-controls="slot-maratea" class="group w-full text-left block focus:outline-none">
                     <div class="arco ft-box aspect-[4/5] shadow-xl">
                         <img id="index-img-maratea" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Costa di Maratea" class="ft transition duration-500 group-hover:scale-105">
-                        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/90 to-transparent"></div>
-                        <i id="icon-slot-maratea" class="fa-solid fa-plus absolute right-4 bottom-4 w-11 h-11 rounded-full bg-cedro text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
+                        <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-maratea" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_maratea_title">Costa di Maratea & Secca della Sciabella</b><span id="index-sub-maratea" class="text-[15px] leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_maratea_sub">Calette incontaminate, insenature selvagge e Cristo Redentore</span></div>
+                        <i id="icon-slot-maratea" class="fa-solid fa-plus absolute right-4 top-4 w-11 h-11 rounded-full bg-onda text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
                     </div>
-                    <b id="index-title-maratea" class="font-display uppercase text-[26px] leading-[0.95] text-slate-900 block mt-4" data-i18n="dest_maratea_title">Costa di Maratea & Secca della Sciabella</b>
-                    <span id="index-sub-maratea" class="text-[15px] leading-snug text-slate-600 block mt-1.5" data-i18n="dest_maratea_sub">Calette incontaminate, insenature selvagge e Cristo Redentore</span>
                 </button>
-                <div id="slot-maratea" class="hidden mt-3 text-[15px] leading-relaxed text-slate-700 space-y-3 border-l-4 border-cedro pl-4">
+                <div id="slot-maratea" class="hidden mt-3 text-[15px] leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
                     <p id="index-desc-maratea" data-i18n="dest_maratea_desc">Navigando verso nord raggiungi la splendida <b>Costa Tirrenica Lucana di Maratea</b>. Scoprirai la Secca della Sciabella, le spiagge nere di Castrocucco e la vista mozzafiato sul gigantesco <b>Cristo Redentore</b> che domina il mare dall'alto.</p>
                     <p class="text-[14px] font-bold text-cyan-800" data-i18n="dest_maratea_time">Distanza: 20 minuti • Relax e acque incontaminate</p>
                 </div>
             </article>
             </div>
             <a href="destinazioni.html" class="md:hidden mt-2 inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 min-h-[52px] rounded-full w-full">
-                <i class="fa-solid fa-map-location-dot text-cedro" aria-hidden="true"></i> <span data-i18n="btn_full_guide">Scopri foto e guida dei posti</span>
+                <i class="fa-solid fa-map-location-dot text-onda" aria-hidden="true"></i> <span data-i18n="btn_full_guide">Scopri foto e guida dei posti</span>
             </a>
         </section>
 
@@ -231,19 +228,19 @@
             <h2 class="font-display font-black uppercase text-[40px] md:text-6xl leading-[0.9]" data-i18n="how_title">Come si prenota</h2>
             <ol class="mt-6 grid md:grid-cols-3 gap-6 md:gap-8">
                 <li class="flex md:block gap-4">
-                    <span class="font-display font-black text-6xl leading-none text-cedro shrink-0">1</span>
+                    <span class="font-display font-black text-6xl leading-none text-onda shrink-0">1</span>
                     <div><b class="block text-lg mt-1" data-i18n="how_1_t">Scrivici su WhatsApp</b><p class="text-slate-300 text-[15px] leading-relaxed mt-1" data-i18n="how_1_d">Dicci la data, quante persone siete e se preferisci mezza giornata o intera.</p></div>
                 </li>
                 <li class="flex md:block gap-4">
-                    <span class="font-display font-black text-6xl leading-none text-cedro shrink-0">2</span>
+                    <span class="font-display font-black text-6xl leading-none text-onda shrink-0">2</span>
                     <div><b class="block text-lg mt-1" data-i18n="how_2_t">Blocca con la caparra</b><p class="text-slate-300 text-[15px] leading-relaxed mt-1" data-i18n="how_2_d">Il 50% entro il giorno prima: bonifico istantaneo, PayPal o contanti in sede.</p></div>
                 </li>
                 <li class="flex md:block gap-4">
-                    <span class="font-display font-black text-6xl leading-none text-cedro shrink-0">3</span>
+                    <span class="font-display font-black text-6xl leading-none text-onda shrink-0">3</span>
                     <div><b class="block text-lg mt-1" data-i18n="how_3_t">Briefing e si parte</b><p class="text-slate-300 text-[15px] leading-relaxed mt-1" data-i18n="how_3_d">5 minuti per comandi, ancora e sicurezza. Poi il mare è tuo.</p></div>
                 </li>
             </ol>
-            <a href="catalogo.html" class="mt-8 inline-flex items-center justify-center gap-2 bg-cedro hover:bg-cedro-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full w-full md:w-auto">
+            <a href="catalogo.html" class="mt-8 inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full w-full md:w-auto">
                 <i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_catalog">Scopri flotta e prezzi</span>
             </a>
         </section>
@@ -292,7 +289,7 @@
             <h2 class="font-display font-black uppercase text-[48px] md:text-7xl leading-[0.88] max-w-[12ch]" data-i18n="closing_title">Ci vediamo in banchina</h2>
             <p class="text-cyan-50 text-[17px] leading-relaxed mt-3 max-w-md" data-i18n="closing_desc">Scrivici la data e quante persone siete: ti rispondiamo con le barche libere.</p>
             <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-cedro hover:bg-cedro-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full">
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full">
                     <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> <span data-i18n="btn_whatsapp">Scrivici su WhatsApp</span>
                 </a>
                 <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full">

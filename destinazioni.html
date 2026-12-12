@@ -12,12 +12,12 @@
     <link rel="stylesheet" href="tema.css">
     <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
     <style>
-        .arco { border-radius: 999px 999px 1.5rem 1.5rem; }
+        .arco { border-radius: 2rem; }
         .arco img.ft.ft-intera { object-fit: cover; }
         .arco img.ft-bg { display: none; }
         .line-clamp-4 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
-        :focus-visible { outline: 3px solid #E4EA6E; outline-offset: 2px; }
+        :focus-visible { outline: 3px solid #3CD6C6; outline-offset: 2px; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .ft-box{position:relative;overflow:hidden;background:#0f172a}
@@ -85,7 +85,7 @@
 <body class="bg-slate-100 text-slate-800 font-sans pb-16">
 
     <!-- HEADER CON BANDIERE & NAVIGAZIONE -->
-    <header id="hero-dest" class="hero-dest text-white pt-5 pb-16 md:pb-24 px-5 border-b-4 border-cedro relative">
+    <header id="hero-dest" class="hero-dest text-white pt-5 pb-16 md:pb-24 px-5 border-b-4 border-onda relative">
         <div class="max-w-md md:max-w-5xl mx-auto flex justify-between items-center mb-6 relative z-30">
             <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1.5 bg-slate-800/80 px-3 py-3 rounded-xl border border-slate-700 shadow min-h-[44px]">
                 <i class="fa-solid fa-arrow-left"></i> Home
@@ -101,7 +101,7 @@
 
         <div class="max-w-md md:max-w-5xl mx-auto space-y-3 relative z-10 pt-16 md:pt-28">
             
-            <p class="text-cedro font-bold text-sm md:text-base" data-i18n="tagline">
+            <p class="text-onda font-bold text-sm md:text-base" data-i18n="tagline">
                 GUIDA AL MARE • PRAIA A MARE & DINTORNI
             </p>
             <h1 class="font-display font-black uppercase text-[56px] md:text-[104px] leading-[0.86] max-w-[12ch]" data-i18n="main_title">
@@ -229,7 +229,7 @@
             <h2 class="font-display font-black uppercase text-[44px] md:text-6xl leading-[0.88]" data-i18n="closing_title">Hai scelto dove andare?</h2>
             <p class="text-[15px] text-slate-300" data-i18n="closing_desc">Le barche sono senza patente e partono da Praia a Mare.</p>
             <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                <a href="catalogo.html" class="inline-flex items-center justify-center gap-2 bg-cedro hover:bg-cedro-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full"><i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_fleet">Scopri flotta e prezzi</span></a>
+                <a href="catalogo.html" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full"><i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_fleet">Scopri flotta e prezzi</span></a>
                 <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full"><i class="fa-brands fa-whatsapp text-emerald-400 text-lg" aria-hidden="true"></i> WhatsApp</a>
             </div>
         </div>
@@ -330,11 +330,11 @@
                     currentSlide[keyId] = 0;
                     const multi = foto.length > 1;
                     const comune = (item.sottotitolo || '').trim();
-                    const badge = comune ? `<span class="inline-flex items-center gap-1 text-sm bg-cedro text-slate-900 font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(comune)}</span>` : '';
+                    const badge = comune ? `<span class="inline-flex items-center gap-1 text-sm bg-onda text-slate-900 font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(comune)}</span>` : '';
 
                     container.innerHTML += `
                         <article class="space-y-4">
-                            <div class="relative aspect-[4/5] md:aspect-[4/5] group" data-swipe="${keyId}">
+                            <div class="relative aspect-[4/3] group" data-swipe="${keyId}">
                                 <div class="absolute inset-0 ft-box arco shadow-xl">
                                     ${foto.map((u, i) => `<img id="img-${keyId}-${i}" src="${esc(u)}" alt="${esc(item.titolo)}" class="ft transition-opacity duration-500 ${i === 0 ? 'block' : 'hidden'}">`).join('')}
                                 </div>
@@ -353,7 +353,7 @@
                                 <button type="button" onclick="espandiDesc('${keyId}', this)" aria-expanded="false" class="text-cyan-800 font-bold min-h-[44px] -mt-1" data-i18n="read_more">Leggi tutto</button>
                                 <div class="flex gap-2">
                                     <a href="catalogo.html" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[52px] rounded-full transition text-center flex items-center justify-center gap-2">
-                                        <i class="fa-solid fa-ship text-cedro" aria-hidden="true"></i> <span data-i18n="btn_book_generic">Vedi barche e prezzi</span>
+                                        <i class="fa-solid fa-ship text-onda" aria-hidden="true"></i> <span data-i18n="btn_book_generic">Vedi barche e prezzi</span>
                                     </a>
                                     <a href="https://wa.me/393484364498?text=${encodeURIComponent('Ciao! Vorrei una barca per andare a ' + (item.titolo || '') + '.\nData: \nPersone: ')}" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp per questa meta" class="w-[52px] min-h-[52px] rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
                                         <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>

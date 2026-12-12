@@ -1,4 +1,4 @@
-/* Tema "Riviera dei Cedri" (anteprima design-libero) */
+/* Tema "Mare di Praia" (anteprima design-libero) */
 body { font-family: "Figtree", system-ui, sans-serif; }
 h1, h2, .font-display { font-family: "Big Shoulders Display", "Figtree", sans-serif; }
 
@@ -18,5 +18,5 @@ main h2.uppercase:not(.font-display) i, main h3.uppercase:not(.font-display) i {
 /* Titoli delle schede barca e destinazione */
 main h4 { font-family: "Big Shoulders Display", sans-serif; font-size: 1.5rem; letter-spacing: 0.01em; }
 
-:focus-visible { outline-color: #E4EA6E; }
-::selection { background: #E4EA6E; color: #0A2430; }
+:focus-visible { outline-color: #3CD6C6; }
+::selection { background: #3CD6C6; color: #0A2430; }

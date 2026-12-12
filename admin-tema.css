@@ -1,8 +1,8 @@
-/* ===== Admin "Riviera dei Cedri" (anteprima design-libero) — gestore e collaboratori ===== */
+/* ===== Admin "Mare di Praia" (anteprima design-libero) — gestore e collaboratori ===== */
 body { background: #EAF0F1; }
 
 /* Intestazione */
-#admin-panel > nav { background: #0A2430; border-bottom: 3px solid #E4EA6E; padding-top: .75rem; padding-bottom: .75rem; }
+#admin-panel > nav { background: #0A2430; border-bottom: 3px solid #3CD6C6; padding-top: .75rem; padding-bottom: .75rem; }
 
 /* Titoli di sezione: carattere da insegna, maiuscolo, più grandi */
 #admin-panel h2 { font-family: "Big Shoulders Display", "Figtree", sans-serif; text-transform: uppercase; font-weight: 900; font-size: 1.6rem !important; line-height: 1; letter-spacing: .01em; color: #0A2430; }
@@ -25,20 +25,20 @@ body { background: #EAF0F1; }
     border-radius: 1rem; background: #fff; border: 1.5px solid #D6E0E2; min-height: 48px;
 }
 #admin-panel input:focus, #admin-panel select:focus, #admin-panel textarea:focus,
-.fixed input:focus, .fixed select:focus, .fixed textarea:focus { border-color: #0A2430; box-shadow: 0 0 0 3px #E4EA6E; outline: none; }
+.fixed input:focus, .fixed select:focus, .fixed textarea:focus { border-color: #0A2430; box-shadow: 0 0 0 3px #3CD6C6; outline: none; }
 #admin-panel label { letter-spacing: .02em; }
 
 /* Finestre (dettaglio, rientro, check-in, dialoghi) */
 .fixed.inset-0 > div { border-radius: 2rem !important; }
 .fixed.inset-0 { background-color: rgba(5, 24, 32, .82) !important; backdrop-filter: blur(3px); }
 
-/* Barra in basso su telefono: galleggiante, voce attiva su pillola cedro */
+/* Barra in basso su telefono: galleggiante, voce attiva su pillola turchese */
 #tabs-mobile { left: .75rem !important; right: .75rem !important; bottom: .75rem !important; border-radius: 9999px; border: 0 !important; background: #0A2430 !important; box-shadow: 0 12px 30px -10px rgba(5, 24, 32, .6); padding: .35rem !important; margin-bottom: env(safe-area-inset-bottom, 0px); }
 #tabs-mobile button { border-radius: 9999px; padding-top: .45rem; padding-bottom: .45rem; }
-#tabs-mobile button.text-cedro { background: #E4EA6E; color: #0A2430 !important; }
+#tabs-mobile button.text-onda { background: #3CD6C6; color: #0A2430 !important; }
 #tabs-mobile button span.absolute { top: -2px; }
 
-/* Calendario: giorno scelto e oggi in cedro */
+/* Calendario: giorno scelto e oggi in turchese */
 #pane-calendario .ring-cyan-500, #pane-mese .ring-cyan-500 { --tw-ring-color: #0A2430; }
 
 /* Login */
