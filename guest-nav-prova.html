@@ -713,13 +713,9 @@ async function costruisciGriglia() {
     //    sopra si stende l'azzurro del mare oltre i 200 m; fuori dall'area di calcolo resta tutto azzurro.
     const { contours } = await import('https://cdn.jsdelivr.net/npm/d3-contour@4/+esm');
     const aLngLat = mp => ({ type: 'MultiPolygon', coordinates: mp.coordinates.map(pol => pol.map(an => an.map(([x, y]) => [px2lng(x0 + x), px2lat(y0 + y)]))) });
-    // Mare libero = fuori da (fascia + canale), con le bocche del canale raccordate da curve morbide
-    // (chiusura morfologica: allarga di RACCORDO e poi restringe della stessa misura).
-    const RACCORDO = 250 / cella;
-    const vicino = distanzaDa(i => terra[i] || canale[i]);
-    const fuoriAllargato = distanzaDa(i => !(vicino[i] < fr + RACCORDO));
-    const vL = new Float32Array(N); for (let i = 0; i < N; i++) vL[i] = -fuoriAllargato[i];
-    const largo = aLngLat(contours().size([w, h]).thresholds([-RACCORDO])(vL)[0]);
+    // Mare libero = oltre la fascia (distanza da qualsiasi terra, Dino compresa)
+    const largoG = contours().size([w, h]).thresholds([fr])(dist)[0];
+    const largo = aLngLat(largoG);
     // canale: campo sfumato per un contorno morbido
     // Linea tratteggiata che chiude il canale, a metà, dall'isola alla costa
     let chiusura = null; { const righe = []; for (let y = 0; y < h; y++) { let c1 = -1, c2 = -1; for (let x = 0; x < w; x++) if (canale[y * w + x]) { if (c1 < 0) c1 = x; c2 = x; } if (c1 >= 0) righe.push([y, c1, c2]); }
@@ -730,7 +726,6 @@ async function costruisciGriglia() {
     map.addSource('mare-largo', { type: 'geojson', data: { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: largo }, { type: 'Feature', properties: {}, geometry: fuori }] } });
     map.getStyle().layers.forEach(l => { if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', COL_FASCIA); });
     map.addLayer({ id: 'mare-largo', type: 'fill', source: 'mare-largo', paint: { 'fill-color': COL_MARE, 'fill-antialias': true } }, primoSimbolo);
-    map.addLayer({ id: 'fascia-bordo', type: 'line', source: 'mare-largo', paint: { 'line-color': '#F08A24', 'line-width': 1.5 } }, primoSimbolo);
     // Rosso: Dino (con l'isola vera della mappa come buco), Arco Magno (a filo costa) e canale
     const vD = new Float32Array(N); for (let i = 0; i < N; i++) vD[i] = -dDino[i];
     const vA = new Float32Array(N); for (let i = 0; i < N; i++) { const x = i % w, y = (i - x) / w; vA[i] = Math.min(dist[i] - 0.15, fr - dist[i], rA - Math.hypot(x - ax, y - ay)); }
@@ -747,7 +742,28 @@ async function costruisciGriglia() {
     rossi.push(aLngLat(contours().size([w, h]).thresholds([0])(vA)[0]));
     map.addSource('rosso', { type: 'geojson', data: { type: 'FeatureCollection', features: rossi.map(g => ({ type: 'Feature', properties: {}, geometry: g })) } });
     map.addLayer({ id: 'rosso-fill', type: 'fill', source: 'rosso', paint: { 'fill-color': COL_ZONA } }, primoSimbolo);
-    map.addLayer({ id: 'rosso-linea', type: 'line', source: 'rosso', paint: { 'line-color': '#E11D48', 'line-width': 1.5 } }, primoSimbolo);
+    // Passaggio graduale: dentro la fascia il rosso sfuma nell'arancio allontanandosi da Dino e dall'Arco
+    const dZona = distanzaDa(i => zona[i]), C = 1000, bande = [];
+    [[60, .55], [120, .4], [180, .27], [240, .15]].forEach(([m, op]) => {
+      const t = m / cella, v = new Float32Array(N);
+      for (let i = 0; i < N; i++) v[i] = -Math.max(dZona[i] - t, (dist[i] - fr) * C, (0.15 - dist[i]) * C);
+      bande.push({ type: 'Feature', properties: { op }, geometry: aLngLat(contours().size([w, h]).thresholds([0])(v)[0]) });
+    });
+    map.addSource('sfuma', { type: 'geojson', data: { type: 'FeatureCollection', features: bande } });
+    map.addLayer({ id: 'sfuma', type: 'fill', source: 'sfuma', paint: { 'fill-color': COL_ZONA, 'fill-opacity': ['get', 'op'] } }, 'rosso-fill');
+    // Bordo esterno unico: arancio lungo la costa, rosso vicino alle zone vietate, passaggio graduale
+    const tBordo = (x, y) => { const i = Math.min(h - 1, Math.max(0, Math.round(y - 0.5))) * w + Math.min(w - 1, Math.max(0, Math.round(x - 0.5))); const m = dZona[i] * cella; return Math.round(Math.min(1, Math.max(0, (300 - m) / 270)) * 10); };
+    const sulBordoArea = ([x, y]) => x <= 0.6 || y <= 0.6 || x >= w - 0.6 || y >= h - 0.6;
+    const tratti = [];
+    largoG.coordinates.forEach(pol => pol.forEach(an => {
+      let corr = null;
+      for (let k = 1; k < an.length; k++) { const a = an[k - 1], b = an[k];
+        if (sulBordoArea(a) && sulBordoArea(b)) { corr = null; continue; }
+        const t = tBordo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+        if (!corr || corr.t !== t) { corr = { t, pts: [a] }; tratti.push(corr); }
+        corr.pts.push(b); } }));
+    map.addSource('bordo', { type: 'geojson', data: { type: 'FeatureCollection', features: tratti.map(c => ({ type: 'Feature', properties: { t: c.t / 10 }, geometry: { type: 'LineString', coordinates: c.pts.map(([x, y]) => [px2lng(x0 + x), px2lat(y0 + y)]) } })) } });
+    map.addLayer({ id: 'bordo', type: 'line', source: 'bordo', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-width': 2, 'line-color': ['interpolate', ['linear'], ['get', 't'], 0, '#F08A24', 1, '#E11D48'] } }, primoSimbolo);
     if (chiusura) { map.addSource('canale-chiuso', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: chiusura } });
       map.addLayer({ id: 'canale-chiuso', type: 'line', source: 'canale-chiuso', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#9F1239', 'line-width': 4, 'line-dasharray': [1.5, 1.5] } }, primoSimbolo); }
     console.info('[rotta] griglia pronta', w + 'x' + h, 'cella ' + cella.toFixed(1) + ' m', 'canale Dino celle', celleCanale);
