@@ -26,6 +26,8 @@
     <style>
         /* Foto ad arco (come l'Arco Magno e le grotte) e carosello senza barra */
         .arco { border-radius: 999px 999px 1.5rem 1.5rem; }
+        .arco img.ft.ft-intera { object-fit: cover; }
+        .arco img.ft-bg { display: none; }
         .scrollbar-nascosta { scrollbar-width: none; }
         .scrollbar-nascosta::-webkit-scrollbar { display: none; }
         .arco-card button[aria-expanded="true"] .fa-plus { transform: rotate(45deg); }
@@ -172,7 +174,7 @@
                     <span data-i18n="btn_full_guide">Scopri foto e guida dei posti</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </a>
             </div>
-            <div class="flex md:grid md:grid-cols-3 gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-4 scrollbar-nascosta items-start">
+            <div class="flex md:grid md:grid-cols-3 gap-5 overflow-x-auto snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 md:mx-0 md:px-0 pb-4 scrollbar-nascosta items-start">
             <article class="arco-card snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto">
                 <button onclick="toggleSlot('slot-dino')" aria-expanded="false" aria-controls="slot-dino" class="group w-full text-left block focus:outline-none">
                     <div class="arco ft-box aspect-[4/5] shadow-xl">
