@@ -727,7 +727,7 @@ function rottaAuto(lat, lng, tLat, tLng) {
     // la meta è dentro una zona protetta o nel canale di Dino: ci si ferma al limite, raggiunto dall'esterno
     const vis = new Uint8Array(w * h), q = [T[1] * w + T[0]]; vis[q[0]] = 1; let trovato = -1;
     for (let a = 0; a < q.length && q.length < 400000; a++) { const i = q[a], x = i % w;
-      if (!zona[i] && !canale[i] && !pericolo[i]) { trovato = i; break; }
+      if (!zona[i] && !canale[i] && !pericolo[i] && dist[i] * cella >= 100) { trovato = i; break; } // acqua aperta, non una sacca sotto riva
       for (const j of [i - w, i + w, x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1]) if (j >= 0 && j < w * h && !vis[j] && !terra[j]) { vis[j] = 1; q.push(j); } }
     if (trovato < 0) return null;
     T = [trovato % w, Math.floor(trovato / w)]; sosta = true;
