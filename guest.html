@@ -1883,7 +1883,7 @@
                         }
 
                         tracciaRottaSullaMappa();
-                        if (typeof aggiornaHud === 'function') aggiornaHud(distTot, etaMinutes, angleDiff, rawSpeed, rottaNav.via);
+                        if (typeof aggiornaHud === 'function') aggiornaHud(distTot, etaMinutes, angleDiff, rawSpeed, rottaNav.auto ? null : rottaNav.via);
                     }
                 }
             }
