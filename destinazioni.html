@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
     <style>
+        .line-clamp-4 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
         :focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
@@ -358,10 +359,11 @@
                 const primaFoto = data.find(d => d.immagine_url)?.immagine_url;
                 const hero = document.getElementById('hero-dest');
                 if (primaFoto && hero) hero.style.backgroundImage = `linear-gradient(to bottom, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.92)), url('${primaFoto.replace(/'/g, '%27')}')`;
-                data.forEach((item, idx) => {
+                // "Leggi tutto" solo dove il testo è davvero tagliato (dopo che la pagina si è disegnata)
+                setTimeout(() => data.forEach((item, idx) => {
                     const p = document.getElementById(`desc-cms-${idx}`);
                     if (p && p.scrollHeight <= p.clientHeight + 2) p.nextElementSibling?.classList.add('hidden');
-                });
+                }), 400);
                 attivaSwipe();
             } catch(e) {
                 console.error("Errore fetch destinazioni CMS:", e);
