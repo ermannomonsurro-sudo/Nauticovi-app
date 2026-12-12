@@ -189,7 +189,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <!-- FORM NOLEGGIO -->
-                    <div id="box-form-noleggio" class="hidden lg:block lg:col-span-1 bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-3 self-start">
+                    <div id="box-form-noleggio" class="hidden lg:block lg:col-span-1 md:max-w-2xl md:mx-auto lg:max-w-none w-full bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-3 self-start">
                         <h2 class="text-md font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
                             <i class="fa-solid fa-user-plus text-cyan-600"></i> <span id="titolo-form-noleggio">Nuovo Noleggio</span>
                         </h2>
@@ -289,7 +289,7 @@
                             </div>
                         </div>
                         <input type="search" id="cerca_noleggi" placeholder="Cerca per cliente, telefono o barca…" oninput="renderNoleggi()" class="w-full p-2.5 border rounded-xl bg-white text-sm outline-none focus:ring-2 focus:ring-cyan-500">
-                        <div id="noleggiLista" class="space-y-3">
+                        <div id="noleggiLista" class="space-y-3 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 md:gap-3 md:items-start">
                             <p class="text-xs text-slate-400 italic">Caricamento noleggi in corso...</p>
                         </div>
 
@@ -1514,7 +1514,7 @@
             try {
                 const { data, error } = await _supabase.from('noleggi').select('*').order('data_noleggio', { ascending: false });
                 if (error) {
-                    E('noleggiLista').innerHTML = `<p class="text-xs text-red-500 py-4 text-center">Errore lettura noleggi: ${esc(error.message)}</p>`;
+                    E('noleggiLista').innerHTML = `<p class="col-span-full text-xs text-red-600 py-4 text-center">Errore lettura noleggi: ${esc(error.message)}</p>`;
                     return;
                 }
                 listaNoleggi = data || [];
@@ -1706,7 +1706,7 @@
             const righe = noleggiFiltrati();
             const cerca = (val('cerca_noleggi') || '').trim();
             if (!righe.length) {
-                box.innerHTML = `<p class="text-xs text-slate-400 italic py-6 text-center">${cerca ? 'Nessun risultato per "' + esc(cerca) + '".' : 'Nessun noleggio per questo filtro.'}</p>`;
+                box.innerHTML = `<p class="col-span-full text-xs text-slate-500 italic py-6 text-center">${cerca ? 'Nessun risultato per "' + esc(cerca) + '".' : 'Nessun noleggio per questo filtro.'}</p>`;
                 return;
             }
             const oggi = dataLocaleISO();
@@ -2327,7 +2327,7 @@
         }
 
         function sezDaFare(op, oggi) {
-            const tiles = `<div class="grid grid-cols-2 lg:grid-cols-4 gap-2">` +
+            const tiles = `<div class="grid grid-cols-2 md:grid-cols-4 gap-2">` +
                 dTile(op.checkin, 'Check-in mancanti', 'uscite da oggi in poi', 'checkin_mancante', 'bg-amber-50 border-amber-200 text-amber-900') +
                 dTile(op.caparre.length, 'Caparre da ricevere', 'uscite da oggi in poi', 'caparra_da_ricevere', 'bg-blue-50 border-blue-200 text-blue-900') +
                 dTile(op.saldi.n, 'Saldi da incassare', `${fmtEuro(op.saldi.importo)} · uscite passate`, 'saldo_da_incassare', 'bg-rose-50 border-rose-200 text-rose-900') +
@@ -2339,7 +2339,7 @@
         function sezIncassi(d) {
             const i = d.incassi;
             return dSezione('Incassi', 'fa-euro-sign',
-                `<div class="grid grid-cols-2 lg:grid-cols-4 gap-2">` +
+                `<div class="grid grid-cols-2 md:grid-cols-4 gap-2">` +
                 dKpi('Fatturato previsto', fmtEuro(i.prevista), 'border-cyan-500', `${d.tot.n} noleggi`) +
                 dKpi('Incassato (noleggio)', fmtEuro(i.incassatoNol), 'border-emerald-500') +
                 dKpi('Da incassare', fmtEuro(i.daIncassare), 'border-red-500') +
@@ -2436,7 +2436,7 @@
             const fsOggi = FLOTTA.filter(b => !b.ritirata && periodoFuoriServizio(b.id, oggi));
             setTxt('oggi-sottotitolo', `${op.oggi.length} uscit${op.oggi.length === 1 ? 'a' : 'e'} oggi` + (fsOggi.length ? ` · fuori servizio: ${fsOggi.map(b => b.titolo).join(', ')}` : ''));
 
-            const tiles = (typeof dTile === 'function') ? `<div class="grid grid-cols-2 lg:grid-cols-4 gap-2">` +
+            const tiles = (typeof dTile === 'function') ? `<div class="grid grid-cols-2 md:grid-cols-4 gap-2">` +
                 dTile(op.checkin, 'Check-in mancanti', 'uscite da oggi in poi', 'checkin_mancante', 'bg-amber-50 border-amber-200 text-amber-900') +
                 dTile(op.caparre.length, 'Caparre da ricevere', 'uscite da oggi in poi', 'caparra_da_ricevere', 'bg-blue-50 border-blue-200 text-blue-900') +
                 dTile(op.saldi.n, 'Saldi da incassare', `€${Math.round(op.saldi.importo)} · uscite passate`, 'saldo_da_incassare', 'bg-rose-50 border-rose-200 text-rose-900') +
@@ -2461,10 +2461,10 @@
                     return `<div class="rounded-xl px-3 py-2 text-[11px] ${extra}" style="background:${c.light};color:${c.text};border-left:4px solid ${c.solid}"><b class="block text-xs">${esc(b.titolo)}</b>${esc(stato)}</div>`;
                 };
                 const attive = FLOTTA.filter(b => !b.ritirata);
-                if (attive.length) flotta = `<section class="space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 px-1">Flotta oggi</h3><div class="grid grid-cols-2 lg:grid-cols-4 gap-2">${attive.map(chip).join('')}</div></section>`;
+                if (attive.length) flotta = `<section class="space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 px-1">Flotta oggi</h3><div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">${attive.map(chip).join('')}</div></section>`;
             }
 
-            box.innerHTML = tiles + blocco('Uscite di oggi', op.oggi) + blocco('Domani', op.domani) + flotta;
+            box.innerHTML = tiles + `<div class="space-y-4 md:space-y-0 md:grid md:grid-cols-2 md:gap-4 md:items-start">${blocco('Uscite di oggi', op.oggi)}${blocco('Domani', op.domani)}</div>` + flotta;
         }
 
         // Meteo e mare di oggi (Open-Meteo, gratuito) per decidere in fretta su uscite e annullamenti
