@@ -1752,6 +1752,7 @@
         async function scaricaMappaOffline() {
             try {
                 if (!map || (navigator.connection && navigator.connection.saveData)) return;
+                if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return; // senza service worker non resterebbe salvata: si riprova alla prossima apertura
                 const fatta = +localStorage.getItem('nauticovi_mappa_offline') || 0;
                 if (Date.now() - fatta < 20 * 864e5) return; // già scaricata negli ultimi 20 giorni
                 const src = map.getSource('openmaptiles'); const modello = src && src.tiles && src.tiles[0]; if (!modello) return;
