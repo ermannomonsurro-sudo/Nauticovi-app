@@ -488,6 +488,7 @@
                     <p id="hud-msg" aria-live="polite" class="text-[15px] font-bold mt-1 text-slate-100">…</p>
                 </div>
             </div>
+            <p id="mappa-offline" class="hidden max-w-xl mx-auto mt-2 bg-white text-slate-700 font-bold text-[13px] rounded-full px-4 py-2 text-center shadow"></p>
             <p id="hud-rientro" class="hidden max-w-xl mx-auto mt-2 bg-slate-900/90 text-onda font-bold text-[14px] rounded-full px-4 py-2 text-center shadow-lg"></p>
         </div>
         <button type="button" id="hud-ricentra" onclick="seguiBarca(true)" class="hidden fixed right-4 z-[70] bg-white text-slate-900 font-bold rounded-full shadow-2xl px-4 min-h-[48px] flex items-center gap-2" style="bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));">
@@ -1732,7 +1733,7 @@
                     map.addLayer({ id: 'rotta-fine', type: 'line', source: 'rotta-fine', paint: { 'line-color': '#0A2430', 'line-width': 3, 'line-dasharray': [1, 2] } });
                     mappaPronta = true;
                     if (destinazioneAttiva) tracciaRottaSullaMappa();
-                    costruisciGriglia();
+                    costruisciGriglia().then(() => setTimeout(scaricaMappaOffline, 3000));
                 });
                 const etichette = () => mapContainer.classList.toggle('mappa-lontana', map.getZoom() < 14);
                 map.on('zoom', etichette); etichette();
@@ -1744,6 +1745,29 @@
             disegnaMarkerMappa();
             disegnaSegnaliPericoloMappa();
             avviaGeolocalizzazione();
+        }
+
+        // Mappa senza campo: alla prima apertura scarica in sottofondo tutte le tessere della zona Nauticovi
+        // (zoom 9-14, oltre la mappa ingrandisce le stesse) e i caratteri delle scritte; il service worker le conserva.
+        async function scaricaMappaOffline() {
+            try {
+                if (!map || (navigator.connection && navigator.connection.saveData)) return;
+                const fatta = +localStorage.getItem('nauticovi_mappa_offline') || 0;
+                if (Date.now() - fatta < 20 * 864e5) return; // già scaricata negli ultimi 20 giorni
+                const src = map.getSource('openmaptiles'); const modello = src && src.tiles && src.tiles[0]; if (!modello) return;
+                const urls = [], tx = (lng, z) => Math.floor((lng + 180) / 360 * 2 ** z), ty = (lat, z) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z); };
+                for (let z = 9; z <= 14; z++) for (let x = tx(AREA.ovest, z); x <= tx(AREA.est, z); x++) for (let y = ty(AREA.nord, z); y <= ty(AREA.sud, z); y++) urls.push(modello.replace('{z}', z).replace('{x}', x).replace('{y}', y));
+                const glifi = map.getStyle().glyphs, font = new Set();
+                map.getStyle().layers.forEach(l => { const f = l.layout && l.layout['text-font']; if (Array.isArray(f) && typeof f[0] === 'string') font.add(f.join(',')); });
+                if (glifi) font.forEach(f => ['0-255', '256-511', '8192-8447'].forEach(r => urls.push(glifi.replace('{fontstack}', encodeURIComponent(f)).replace('{range}', r))));
+                const el = document.getElementById('mappa-offline'); let fatti = 0;
+                const mostra = t => { if (el) { el.textContent = t; el.classList.remove('hidden'); } };
+                mostra('Scarico la mappa per il mare: 0%');
+                const lavora = async () => { while (urls.length) { const u = urls.shift(); try { await fetch(u); } catch (e) {} fatti++; if (fatti % 10 === 0) mostra(`Scarico la mappa per il mare: ${Math.round(fatti / (fatti + urls.length) * 100)}%`); } };
+                await Promise.all([lavora(), lavora(), lavora(), lavora()]);
+                localStorage.setItem('nauticovi_mappa_offline', String(Date.now()));
+                mostra('Mappa pronta anche senza campo ✓'); setTimeout(() => el && el.classList.add('hidden'), 6000);
+            } catch (e) { console.warn('[mappa] offline non completata', e); }
         }
 
         // Inquadra la barca: in navigazione la mappa ruota con la rotta (rotta in alto) e la barca sta in basso

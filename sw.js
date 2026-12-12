@@ -5,7 +5,7 @@ const VERSIONE = 'nauticovi-v2';
 const PAGINE = ['guest.html', 'tema.css', 'tema.js', 'logo.png', 'app-icon.png'];
 const HOST_MAPPA = ['tile.openstreetmap.org', 'tiles.openseamap.org', 'tiles.openfreemap.org'];
 const HOST_LIBRERIE = ['unpkg.com', 'cdnjs.cloudflare.com', 'cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
-const MAX_TESSERE = 1500;
+const MAX_TESSERE = 3000; // spazio per la mappa offline della zona Nauticovi + le zone viste
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
