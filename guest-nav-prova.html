@@ -704,6 +704,7 @@ async function costruisciGriglia() {
     // 6. Disegno vettoriale (bordi lisci, colori pieni): l'acqua della mappa diventa arancio (fascia),
     //    sopra si stende l'azzurro del mare oltre i 200 m; fuori dall'area di calcolo resta tutto azzurro.
     const { contours } = await import('https://cdn.jsdelivr.net/npm/d3-contour@4/+esm');
+    const fr = FASCIA_M / cella;
     const aLngLat = mp => ({ type: 'MultiPolygon', coordinates: mp.coordinates.map(pol => pol.map(an => an.map(([x, y]) => [px2lng(x0 + x), px2lat(y0 + y)]))) });
     const largo = aLngLat(contours().size([w, h]).thresholds([fr])(dist)[0]);
     // canale: campo sfumato per un contorno morbido
