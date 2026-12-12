@@ -2569,7 +2569,7 @@
                 CORRIDOI.map(c => [c.id, d(nodi[k], nodi[c.id])]).sort((a, b) => a[1] - b[1]).slice(0, 3)
                     .forEach(([id]) => { if (libero(nodi[k], nodi[id])) aggiungi(k, id); });
             });
-            if (libero(S, T)) aggiungi('S', 'T');
+            // niente tratto dritto lungo oltre 1,5 km: si passa sempre dai corridoi (la linea dritta può correre rasente la spiaggia)
             // percorso più corto (Dijkstra)
             const dist = { S: 0 }, prec = {}, fatti = new Set();
             while (true) {
@@ -2762,7 +2762,7 @@
                 map.invalidateSize();
                 if (!map._seguiAgganciato) {
                     map.on('dragstart', () => { if (document.body.classList.contains('nav-on')) seguiBarca(false); });
-                    const etichette = () => map.getContainer().classList.toggle('mappa-lontana', map.getZoom() < 13);
+                    const etichette = () => map.getContainer().classList.toggle('mappa-lontana', map.getZoom() < 14);
                     map.on('zoomend', etichette); etichette();
                     map._seguiAgganciato = true;
                 }
