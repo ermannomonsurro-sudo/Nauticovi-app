@@ -3,7 +3,7 @@ body { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; }
 h1, h2, .font-display { font-family: "Big Shoulders Display", "Atkinson Hyperlegible", sans-serif; }
 
 /* Titoli di sezione: niente maiuscolo spaziato, carattere da insegna del porto */
-main h2.uppercase, main h3.uppercase {
+main h2.uppercase:not(.font-display), main h3.uppercase:not(.font-display) {
     font-family: "Big Shoulders Display", "Atkinson Hyperlegible", sans-serif;
     text-transform: none;
     letter-spacing: 0.01em;
@@ -12,8 +12,8 @@ main h2.uppercase, main h3.uppercase {
     font-weight: 800;
 }
 /* Nelle pagine vetrina (home e catalogo) i titoli di sezione sono più grandi */
-main.pagina h2.uppercase, main.pagina h3.uppercase { font-size: 1.6rem; }
-main h2.uppercase i, main h3.uppercase i { font-size: 1.05rem; }
+main.pagina h2.uppercase:not(.font-display), main.pagina h3.uppercase:not(.font-display) { font-size: 1.6rem; }
+main h2.uppercase:not(.font-display) i, main h3.uppercase:not(.font-display) i { font-size: 1.05rem; }
 
 /* Titoli delle schede barca e destinazione */
 main h4 { font-family: "Big Shoulders Display", sans-serif; font-size: 1.5rem; letter-spacing: 0.01em; }

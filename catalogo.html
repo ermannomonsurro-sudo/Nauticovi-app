@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="tema.css">
     <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
     <style>
+        .scrollbar-nascosta { scrollbar-width: none; }
+        .scrollbar-nascosta::-webkit-scrollbar { display: none; }
         /* Tablet e computer: le sezioni di testo restano a misura di lettura, quelle con .largo usano tutta la larghezza */
         @media (min-width: 768px) {
             main.pagina > :not(.largo) { max-width: 48rem; margin-left: auto; margin-right: auto; }
@@ -91,7 +93,7 @@
         </div>
     </header>
 
-    <main class="pagina max-w-md md:max-w-6xl mx-auto p-4 md:px-6 space-y-6">
+    <main class="pagina max-w-md md:max-w-6xl mx-auto p-4 md:px-6 space-y-8 pb-16">
 
         <!-- Titolo pagina -->
         <div class="largo pt-4 pb-2">
@@ -102,19 +104,41 @@
 
         <!-- 1. LE NOSTRE IMBARCAZIONI -->
         <div class="largo space-y-4">
-            <h3 class="font-black text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
-                <i class="fa-solid fa-ship text-cyan-600"></i> <span data-i18n="fleet_title">Le Nostre Imbarcazioni</span>
-            </h3>
-            <a href="#info-caparra" class="-mt-2 flex items-center gap-1.5 text-[13px] text-cyan-800 font-bold min-h-[44px]">
+            <h2 class="font-display font-black uppercase text-[40px] md:text-6xl leading-[0.9] text-slate-900" data-i18n="fleet_title">Le Nostre Imbarcazioni</h2>
+            <a href="#info-caparra" class="-mt-2 inline-flex items-center gap-1.5 text-[14px] text-cyan-800 font-bold min-h-[44px]">
                 <i class="fa-solid fa-circle-info text-amber-600" aria-hidden="true"></i> <span data-i18n="terms_link">Caparra 50% · Garanzia meteo · Carburante escluso</span> <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
             </a>
+
+            <div id="filtro-flotta" class="flex gap-2 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0 pb-1 scrollbar-nascosta" aria-label="Filtra per tipo di barca"></div>
 
             <!-- Contenitore Imbarcazioni Dinamiche aggiunte da CMS (Catalogo Flotta) -->
             <div id="flotta-dinamica-cms" class="space-y-4 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-5 md:items-start"></div>
         </div>
 
+        <!-- SUP e calcolatore affiancati -->
+        <div class="largo grid md:grid-cols-2 gap-5 md:items-stretch">
+        <!-- 3. SEZIONE NOLEGGIO SUP -->
+        <div class="bg-cyan-800 text-white rounded-[2rem] p-6 space-y-3 flex flex-col">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="bg-cedro text-slate-900 text-xs font-bold px-3 py-1 rounded-full" data-i18n="sup_tag">Attività oraria</span>
+                    <h3 class="font-display font-black uppercase text-[34px] leading-[0.95] mt-3" data-i18n="sup_title">Noleggio Stand Up Paddle (SUP)</h3>
+                </div>
+                <div class="text-right">
+                    <span class="font-display text-5xl font-black text-cedro leading-none">€10</span>
+                    <span class="text-sm text-cyan-100 block" data-i18n="per_hour">/ ora</span>
+                </div>
+            </div>
+            <p class="text-[16px] text-cyan-50 leading-relaxed flex-1" data-i18n="sup_desc">
+                Noleggio indipendente ad ore per esplorare la costa in totale relax.
+            </p>
+            <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20sul%20noleggio%20SUP" target="_blank" class="w-full bg-cedro hover:bg-cedro-300 text-slate-900 font-bold rounded-full transition flex justify-center items-center gap-2 text-[15px] min-h-[52px]">
+                <i class="fa-brands fa-whatsapp text-base"></i> <span data-i18n="btn_sup_wa">Prenota SUP su WhatsApp</span>
+            </a>
+        </div>
+
         <!-- 2. WIDGET CALCOLATORE STIMA CARBURANTE -->
-        <div class="bg-white p-4 rounded-2xl shadow-md border border-slate-200 space-y-3">
+        <div class="bg-white p-6 rounded-[2rem] shadow-lg space-y-3">
             <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-calculator text-cyan-600"></i> <span data-i18n="calc_title">Calcolatore Indicativo Carburante (Motore 40CV)</span>
             </h3>
@@ -139,32 +163,16 @@
             </div>
         </div>
 
-        <!-- 3. SEZIONE NOLEGGIO SUP -->
-        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 p-5 space-y-3">
-            <div class="flex justify-between items-start">
-                <div>
-                    <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase" data-i18n="sup_tag">Attività oraria</span>
-                    <h3 class="text-lg font-bold text-slate-800 mt-1" data-i18n="sup_title">Noleggio Stand Up Paddle (SUP)</h3>
-                </div>
-                <div class="text-right">
-                    <span class="text-xl font-black text-emerald-600">€10</span>
-                    <span class="text-xs text-slate-500 block" data-i18n="per_hour">/ ora</span>
-                </div>
-            </div>
-            <p class="text-[15px] text-slate-600 leading-relaxed" data-i18n="sup_desc">
-                Noleggio indipendente ad ore per esplorare la costa in totale relax.
-            </p>
-            <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20sul%20noleggio%20SUP" target="_blank" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow transition flex justify-center items-center gap-2 text-sm min-h-[44px]">
-                <i class="fa-brands fa-whatsapp text-base"></i> <span data-i18n="btn_sup_wa">Prenota SUP su WhatsApp</span>
-            </a>
         </div>
 
+        <!-- Condizioni: caparra e meteo in un unico riquadro -->
+        <section class="largo bg-white rounded-[2rem] p-6 md:p-8 shadow-lg grid md:grid-cols-2 gap-6 md:gap-10 border-l-[10px] border-cedro">
         <!-- 4. CONDOTTE DI PRENOTAZIONE E CAPARRA -->
-        <div id="info-caparra" class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-xs space-y-2 shadow-sm scroll-mt-24">
-            <div class="font-bold text-amber-900 flex items-center gap-1.5 text-sm">
+        <div id="info-caparra" class="space-y-2 scroll-mt-24">
+            <div class="font-display font-black uppercase text-2xl text-slate-900 flex items-center gap-2">
                 <i class="fa-solid fa-circle-info text-amber-600"></i> <span data-i18n="info_deposit_title">Informazioni e caparra</span>
             </div>
-            <p class="text-amber-800 leading-relaxed text-[15px]" data-i18n="info_deposit_body">
+            <p class="text-slate-700 leading-relaxed text-[16px]" data-i18n="info_deposit_body">
                 • <b>Caparra richiesta:</b> 50% del totale entro il giorno prima (Bonifico Istantaneo, PayPal o Contanti in sede).<br>
                 • <b>Frigo con Ghiaccio:</b> Disponibile su richiesta come supplemento a <b>15€</b>.<br>
                 • <b>Carburante:</b> Escluso dal prezzo di listino (si salda al rientro in base al consumo effettivo).
@@ -172,36 +180,32 @@
         </div>
 
         <!-- 5. POLITICA DI TRASPARENZA METEO -->
-        <div class="bg-cyan-50 p-4 rounded-2xl border border-cyan-200 text-xs space-y-1.5 shadow-sm">
-            <div class="font-bold text-cyan-900 flex items-center gap-1.5 text-sm">
+        <div class="space-y-2">
+            <div class="font-display font-black uppercase text-2xl text-slate-900 flex items-center gap-2">
                 <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Trasparenza meteo</span>
             </div>
-            <p class="text-cyan-800 leading-relaxed text-[15px]" data-i18n="weather_body">
+            <p class="text-slate-700 leading-relaxed text-[16px]" data-i18n="weather_body">
                 In caso di mare mosso o condizioni meteo avverse che impediscono la navigazione in sicurezza, la caparra verrà <b>interamente rimborsata</b> oppure recuperata in un'altra data a tua scelta.
             </p>
         </div>
 
-        <!-- SEZIONE CONTATTI E SOCIAL -->
-        <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-3 text-center">
-            <h3 class="font-extrabold text-slate-800 text-sm uppercase tracking-wider border-b pb-2 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-paper-plane text-cyan-600"></i> <span data-i18n="social_section_title">Seguici & Contattaci</span>
-            </h3>
+        </section>
 
-            <div class="grid grid-cols-3 gap-2 pt-1 text-xs font-bold">
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio" target="_blank" class="p-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-center shadow flex flex-col items-center justify-center gap-1 transition">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span class="text-[13px]">WhatsApp</span>
+        <!-- Chiusura: contatti -->
+        <section class="largo rounded-[2rem] bg-slate-900 text-white p-6 md:p-10">
+            <h2 class="font-display font-black uppercase text-[44px] md:text-6xl leading-[0.88]" data-i18n="closing_title">Ci vediamo in banchina</h2>
+            <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-cedro hover:bg-cedro-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full">
+                    <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> WhatsApp
                 </a>
-                <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="p-3 bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 hover:opacity-90 text-white rounded-xl text-center shadow flex flex-col items-center justify-center gap-1 transition">
-                    <i class="fa-brands fa-instagram text-lg"></i>
-                    <span class="text-[13px]">Instagram</span>
+                <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/50 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full">
+                    <i class="fa-brands fa-instagram text-xl" aria-hidden="true"></i> Instagram
                 </a>
-                <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="p-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-center shadow flex flex-col items-center justify-center gap-1 transition">
-                    <i class="fa-brands fa-google text-red-400 text-lg"></i>
-                    <span class="text-[13px]">Recensioni</span>
+                <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/50 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full">
+                    <i class="fa-brands fa-google text-xl" aria-hidden="true"></i> <span data-i18n="btn_reviews">Recensioni</span>
                 </a>
             </div>
-        </div>
+        </section>
 
     </main>
 
@@ -233,6 +237,9 @@
                 lancia_title: "Lancia Tradizionale 30 CV (Senza Patente)",
                 low_season: "Bassa stagione <span class='text-slate-500 font-normal'>giu/set</span>",
                 half_day: "Mezza",
+                filter_all: "Tutte",
+                closing_title: "Ci vediamo in banchina",
+                btn_reviews: "Recensioni",
                 price_from: "da",
                 full_day: "Intera",
                 terms_link: "Caparra 50% · Garanzia meteo · Carburante escluso",
@@ -270,6 +277,9 @@
                 lancia_title: "Traditional Lancia 30 HP (No License)",
                 low_season: "Low season <span class='text-slate-500 font-normal'>Jun/Sep</span>",
                 half_day: "Half day",
+                filter_all: "All",
+                closing_title: "See you at the dock",
+                btn_reviews: "Reviews",
                 price_from: "from",
                 full_day: "Full day",
                 terms_link: "50% deposit · Weather guarantee · Fuel extra",
@@ -307,6 +317,9 @@
                 lancia_title: "Lancha Tradicional 30 CV (Sin Licencia)",
                 low_season: "Temporada baja <span class='text-slate-500 font-normal'>jun/sep</span>",
                 half_day: "Medio día",
+                filter_all: "Todas",
+                closing_title: "Nos vemos en el muelle",
+                btn_reviews: "Reseñas",
                 price_from: "desde",
                 full_day: "Día completo",
                 terms_link: "Señal 50% · Garantía meteo · Combustible aparte",
@@ -333,6 +346,25 @@
         };
 
         let currentLang = 'it';
+
+        // Filtro per tipo di barca (Gommone, Scafo rigido, Lancia...), costruito dalle categorie scritte nel CMS
+        function creaFiltroFlotta() {
+            const box = document.getElementById('filtro-flotta');
+            const schede = [...document.querySelectorAll('.scheda-barca')];
+            const tipi = [...new Set(schede.map(el => el.dataset.cat).filter(Boolean))];
+            if (!box || tipi.length < 2) { if (box) box.innerHTML = ''; return; }
+            const chip = (val, label, on) => `<button type="button" data-filtro="${val}" aria-pressed="${on}" class="px-4 min-h-[44px] rounded-full font-bold text-[15px] whitespace-nowrap border-2 transition ${on ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'}">${label}</button>`;
+            const tutte = (translations[currentLang] || translations.it).filter_all || 'Tutte';
+            box.innerHTML = chip('', tutte, true) + tipi.map(t => chip(t, t.charAt(0).toUpperCase() + t.slice(1), false)).join('');
+            box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+                box.querySelectorAll('button').forEach(x => {
+                    const on = x === b;
+                    x.setAttribute('aria-pressed', on);
+                    x.className = x.className.replace(/bg-slate-900 text-white border-slate-900|bg-white text-slate-700 border-slate-200 hover:border-slate-400/, on ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400');
+                });
+                schede.forEach(el => { el.style.display = (!b.dataset.filtro || el.dataset.cat === b.dataset.filtro) ? '' : 'none'; });
+            }));
+        }
 
         function setLanguage(lang) {
             currentLang = lang;
@@ -436,8 +468,8 @@
                     const pAltaIntera = item.prezzo_alta_intera || 220;
 
                     container.innerHTML += `
-                        <div class="bg-white rounded-3xl overflow-hidden shadow-lg">
-                            <div class="relative aspect-[4/3] ft-box">
+                        <div data-cat="${esc(categoria.toLowerCase())}" class="scheda-barca bg-white rounded-[2rem] p-2.5 shadow-lg">
+                            <div class="relative aspect-[4/3] ft-box rounded-[1.6rem]">
                                 <img id="fl-img-${idx}" src="${esc(foto[0])}" alt="${esc(item.titolo)}" class="ft">
                                 <span class="absolute left-3 top-3 bg-cedro text-slate-900 text-[13px] font-bold px-3 py-1.5 rounded-full shadow-lg"><span data-i18n="price_from">da</span> <b class="font-display text-xl font-black leading-none">€${esc(Math.min(pBassaMezza, pBassaIntera, pAltaMezza, pAltaIntera))}</b></span>
                                 ${multi ? `
@@ -448,15 +480,15 @@
                                 </div>` : ''}
                             </div>
 
-                            <div class="p-4 space-y-2">
+                            <div class="px-2.5 pt-4 pb-2 space-y-3">
                                 <div class="flex flex-wrap gap-1.5">
                                     <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2.5 py-1 rounded-full uppercase">${esc(categoria)}</span>
                                     ${mMax ? `<span class="bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-user-group text-cyan-700" aria-hidden="true"></i> max ${esc(mMax[1])}</span>` : ''}
                                 </div>
-                                <h4 class="font-extrabold text-slate-800 text-base">${esc(item.titolo)}</h4>
+                                <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${esc(item.titolo)}</h4>
                                 <p class="text-[15px] text-slate-600 leading-relaxed whitespace-pre-line">${esc(item.descrizione)}</p>
 
-                                <div class="bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-sm grid grid-cols-[1fr_auto_auto] gap-x-4 items-center">
+                                <div class="bg-slate-100 px-4 py-2.5 rounded-2xl text-sm grid grid-cols-[1fr_auto_auto] gap-x-4 items-center">
                                     <span></span>
                                     <span class="text-xs text-slate-500 font-bold text-right" data-i18n="half_day">Mezza</span>
                                     <span class="text-xs text-slate-500 font-bold text-right" data-i18n="full_day">Intera</span>
@@ -468,14 +500,15 @@
                                     <span class="text-lg font-black text-emerald-700 text-right py-1.5 border-t border-slate-200">€${esc(pAltaIntera)}</span>
                                 </div>
 
-                                <a href="https://wa.me/393484364498?text=${msgWa}" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow transition flex justify-center items-center gap-2 text-sm min-h-[44px]">
-                                    <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i> <span data-i18n="btn_wa">Chiedi informazioni su WhatsApp</span>
+                                <a href="https://wa.me/393484364498?text=${msgWa}" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-full transition flex justify-center items-center gap-2 text-[15px] min-h-[52px]">
+                                    <i class="fa-brands fa-whatsapp text-lg text-cedro"></i> <span data-i18n="btn_wa">Chiedi informazioni su WhatsApp</span>
                                 </a>
                             </div>
                         </div>
                     `;
                 });
 
+                creaFiltroFlotta();
                 // Applica la lingua scelta anche alle schede appena create
                 setLanguage(currentLang);
             } catch (err) {
