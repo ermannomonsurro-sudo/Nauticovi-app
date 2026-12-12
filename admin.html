@@ -436,8 +436,8 @@
             <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-5">
                 <div class="space-y-3 border-b pb-4">
                     <div>
-                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-layer-group text-cyan-600"></i> CMS — Gestione Contenuti & Vetrina</h2>
-                        <p class="text-xs text-slate-500">① Scegli la pagina del sito → ② scegli il tipo di contenuto → ③ compila solo i campi che compaiono.</p>
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-layer-group text-cyan-600"></i> Contenuti del sito</h2>
+                        <p class="text-xs text-slate-500">Scegli la pagina, poi il tipo di contenuto, e compila i campi che compaiono.</p>
                     </div>
                     <div id="macro-tabs" class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs font-extrabold"></div>
                     <p id="macro-hint" class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2"></p>
@@ -452,8 +452,8 @@
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <!-- FORM DINAMICO -->
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                        <h3 class="text-xs font-extrabold uppercase text-slate-700 flex items-center justify-between">
-                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square text-cyan-600"></i> Inserimento / Modifica</span>
+                        <h3 class="text-xs font-extrabold uppercase text-slate-700 flex flex-wrap items-center justify-between gap-2">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-pen-to-square text-cyan-600"></i> Aggiungi o modifica</span>
                             <span id="macro-tab-label-badge" class="bg-cyan-100 text-cyan-800 text-[10px] px-2 py-0.5 rounded-full font-bold"></span>
                         </h3>
                         <form id="cmsForm" onsubmit="salvaContenutoCMS(event)" class="space-y-3 text-xs">
@@ -730,7 +730,7 @@
             { k: 'noleggi',   label: 'Noleggi',   ico: 'fa-ship' },
             { k: 'calendario', label: 'Calendario', ico: 'fa-calendar-days' },
             { k: 'flotta',    label: 'Flotta',    ico: 'fa-anchor' },
-            { k: 'dashboard', label: 'Dashboard', ico: 'fa-chart-line' },
+            { k: 'dashboard', label: 'Dashboard', corto: 'Numeri', ico: 'fa-chart-line' },
             { k: 'cms',       label: 'CMS',       ico: 'fa-layer-group' }
         ];
         let tabCorrente = 'oggi';
@@ -749,7 +749,7 @@
                 : '';
             const mobile = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
-                return `<button type="button" onclick="selezionaTab('${t.k}')" class="relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-xs font-bold ${on ? 'text-onda' : 'text-slate-300'}"><i class="fa-solid ${t.ico} text-lg"></i>${t.label}${bdg(t.k, true)}</button>`;
+                return `<button type="button" onclick="selezionaTab('${t.k}')" class="relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-xs font-bold ${on ? 'text-onda' : 'text-slate-300'}"><i class="fa-solid ${t.ico} text-lg"></i><span class="whitespace-nowrap">${t.corto || t.label}</span>${bdg(t.k, true)}</button>`;
             }).join('');
             const desktop = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
@@ -1649,10 +1649,10 @@
                 checkin: { ok: true, g: () => '',
                     p: () => btnN('bg-white border border-slate-300 text-slate-700 hover:bg-slate-50', `apriCheckinNoleggio('${id}')`, 'fa-id-card', 'Dati check-in') },
                 fic: { ok: !isCollab(),
-                    g: () => btnG(emessa ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white', `generaFatturaInCloud('${id}', this)`, emessa ? 'fa-rotate' : 'fa-file-invoice-dollar', emessa ? 'Rigenera bozza fattura' : 'Crea bozza fattura'),
+                    g: () => btnG(emessa ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-onda hover:bg-onda-300 text-slate-900', `generaFatturaInCloud('${id}', this)`, emessa ? 'fa-rotate' : 'fa-file-invoice-dollar', emessa ? 'Rigenera bozza fattura' : 'Crea bozza fattura'),
                     p: () => emessa
                         ? btnN('bg-amber-500 hover:bg-amber-600 text-white', `generaFatturaInCloud('${id}', this)`, 'fa-rotate', 'Rigenera bozza fattura', "Esiste già una bozza: rigenera solo se l'hai eliminata dal portale")
-                        : btnN('bg-blue-600 hover:bg-blue-700 text-white', `generaFatturaInCloud('${id}', this)`, 'fa-file-invoice-dollar', 'Crea bozza fattura') },
+                        : btnN('bg-onda hover:bg-onda-300 text-slate-900', `generaFatturaInCloud('${id}', this)`, 'fa-file-invoice-dollar', 'Crea bozza fattura') },
                 annulla: { ok: true, g: () => '', p: () => btnN('bg-white border border-amber-300 text-amber-700 hover:bg-amber-50', `apriAnnulla('${id}')`, 'fa-ban', 'Annulla noleggio') },
                 elimina: { ok: !isCollab(), g: () => '', p: () => btnN('bg-white border border-red-200 text-red-500 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina') }
             };
@@ -1701,7 +1701,7 @@
                 <div class="flex justify-between items-start gap-2">
                     <div class="min-w-0">
                         <b class="font-display uppercase font-black text-slate-900 text-[26px] leading-none ${ann ? 'line-through' : ''}">${esc(n.nome_cliente)}</b>
-                        <p class="text-[13px] text-slate-600 mt-1"><i class="fa-solid fa-ship text-cyan-600"></i> <b>${esc(n.barca)}</b> · <i class="fa-regular fa-calendar text-cyan-600"></i> ${esc(formattaDataIT(n.data_noleggio))}${n.tipo_uscita ? ' · ' + esc(etichettaSlot(n.tipo_uscita)) : ''}${rientro ? ' · ↩ ' + esc(rientro) : ''}</p>
+                        <p class="text-[13px] text-slate-600 mt-1"><i class="fa-solid fa-ship text-cyan-600"></i> <b>${esc(n.barca)}</b> · <span class="whitespace-nowrap"><i class="fa-regular fa-calendar text-cyan-600"></i> ${esc(formattaDataIT(n.data_noleggio))}</span>${n.tipo_uscita ? ' · ' + esc(etichettaSlot(n.tipo_uscita)) : ''}${rientro ? ' · ↩ ' + esc(rientro) : ''}</p>
                     </div>
                     <div class="text-right flex-shrink-0">
                         <b class="font-display text-[28px] sm:text-3xl font-black text-slate-900 leading-none block">€${esc(n.importo)}</b>
@@ -2468,7 +2468,7 @@
                 dTile(op.daFatturare, 'Da fatturare', 'saldati senza bozza', 'da_fatturare', 'bg-emerald-50 border-emerald-200 text-emerald-900') + `</div>` : '';
 
             const vuoto = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-5 text-center text-xs text-slate-500 space-y-3"><p>Nessuna uscita.</p>${typeof nuovoNoleggioDa === 'function' ? `<button type="button" onclick="nuovoNoleggioDa('', '${oggi}', null)" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold px-4 py-2.5 rounded-xl shadow"><i class="fa-solid fa-plus"></i> Nuovo noleggio</button>` : ''}</div>`;
-            const blocco = (titolo, lista) => `<section class="space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 px-1">${titolo} <span class="font-normal text-slate-400">(${lista.length})</span></h3>${lista.length ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${lista.map(n => schedaNoleggio(n, oggi)).join('')}</div>` : vuoto}</section>`;
+            const blocco = (titolo, lista) => `<section class="space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 px-1">${titolo} <span class="ml-1 font-normal text-slate-400">(${lista.length})</span></h3>${lista.length ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${lista.map(n => schedaNoleggio(n, oggi)).join('')}</div>` : vuoto}</section>`;
 
             // Stato della flotta oggi (solo se il calendario è disponibile)
             let flotta = '';
@@ -3442,7 +3442,7 @@
         const ORDINATI = ['index_slot', 'guida_destinazione'];
 
         const MACRO = {
-            guest:        { label: 'Guest Portal', ico: 'fa-compass', color: 'text-cyan-500', tipi: ['destinazioni', 'base', 'pericoli', 'itinerari', 'tips', 'divieti'], hint: 'Portale del cliente in barca — dal cliente in barca: punti GPS, base, pericoli, itinerari, tips e divieti. Questi contenuti NON compaiono nel sito pubblico.' },
+            guest:        { label: 'Guest Portal', ico: 'fa-compass', color: 'text-cyan-500', tipi: ['destinazioni', 'base', 'pericoli', 'itinerari', 'tips', 'divieti'], hint: 'Il portale che il cliente usa in barca: punti GPS, base, pericoli, itinerari, consigli e divieti. Non compaiono nel sito pubblico.' },
             catalogo:     { label: 'Catalogo Flotta', ico: 'fa-ship', color: 'text-emerald-500', tipi: ['flotta'], hint: 'Pagina Flotta e prezzi — le barche mostrate sopra a quelle fisse della pagina, con foto, specifiche e tariffe.' },
             home:         { label: 'Home Page', ico: 'fa-house', color: 'text-amber-500', tipi: ['index_slot', 'index_faq'], hint: 'Home del sito — i 3 slot "Le meraviglie da esplorare" (foto, titolo, breve descrizione) e le FAQ (aggiungi, modifica, elimina).' },
             destinazioni: { label: 'Destinazioni', ico: 'fa-map-location-dot', color: 'text-purple-500', tipi: ['guida_destinazione'], hint: 'Pagina Destinazioni — guida pubblica con galleria fino a 3 foto. Aggiungi quante destinazioni vuoi: le schede si dispongono da sole nella pagina.' }

@@ -73,3 +73,12 @@ body { background: #EAF0F1; }
 #sem-riepilogo p:first-child { font-family: "Big Shoulders Display", sans-serif; font-size: 2rem !important; text-transform: uppercase; line-height: 1; }
 #pane-uscite .rounded-2xl, #pane-mese .rounded-2xl, #pane-cerca .rounded-2xl { border-radius: 1.75rem; }
 #sem-griglia button { border-radius: 1rem !important; }
+
+/* Telefono: la data di oggi su una riga, i pulsanti sotto */
+@media (max-width: 639px) {
+    #oggi-testata { flex-wrap: wrap; }
+    #oggi-testata > div:first-child { flex: 1 1 100%; }
+    #oggi-testata > div:last-child { flex: 1 1 100%; }
+    #oggi-testata > div:last-child > button:first-child { flex: 1; }
+    #oggi-testata #oggi-titolo { font-size: 2.2rem !important; line-height: 1; }
+}
