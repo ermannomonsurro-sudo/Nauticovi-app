@@ -18,7 +18,13 @@
         .pin-meta-foto img { width: 100%; height: 100%; object-fit: cover; }
         .pin-base-cerchio { width: 44px; height: 44px; border-radius: 9999px; background: #0A2430; color: #fff; border: 3px solid #3CD6C6; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 6px 16px rgba(5,24,32,.45); }
         .pin-etichetta { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px; white-space: nowrap; background: rgba(10,36,48,.9); color: #fff; font: 700 12px/1.2 "Figtree", sans-serif; padding: 3px 8px; border-radius: 9999px; pointer-events: none; }
-        .leaflet-zoom-anim .pin-etichetta, .mappa-lontana .pin-etichetta { display: none; }
+        .mappa-lontana .pin-etichetta { display: none; }
+        .pin-meta, .pin-base { position: relative; cursor: pointer; }
+        .boat-marker-container { width: 34px; height: 48px; }
+        #hud-vista { display: none; }
+        body.nav-on #hud-vista { display: flex; }
+        #hud-vista button.attivo { background: #3CD6C6; }
+        .maplibregl-ctrl-attrib { font-size: 10px; }
         body.nav-on .mappa-in-rotta .pin-meta { opacity: .45; }
         body.nav-on .mappa-in-rotta .pin-meta.meta-scelta { opacity: 1; }
         body.nav-on .mappa-in-rotta .pin-meta.meta-scelta .pin-meta-foto { border-color: #3CD6C6; width: 60px; height: 60px; }
@@ -101,8 +107,8 @@
     </script>
     
     <!-- CSS & JS Leaflet Mappa -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css">
+    <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     
     <style>
@@ -487,6 +493,10 @@
         <button type="button" id="hud-ricentra" onclick="seguiBarca(true)" class="hidden fixed right-4 z-[70] bg-white text-slate-900 font-bold rounded-full shadow-2xl px-4 min-h-[48px] flex items-center gap-2" style="bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));">
             <i class="fa-solid fa-crosshairs" aria-hidden="true"></i> <span data-t2="ricentra">Segui la barca</span>
         </button>
+        <div id="hud-vista" class="fixed right-4 z-[70] flex-col gap-2" style="top: 50%; transform: translateY(-50%);">
+            <button type="button" id="b-orient" onclick="cambiaOrientamento()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl flex flex-col items-center justify-center" aria-label="Orientamento mappa"><i class="fa-solid fa-location-arrow"></i><small class="block text-[9px] font-extrabold">ROTTA</small></button>
+            <button type="button" id="b-3d" onclick="cambia3D()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl font-display font-extrabold text-lg" aria-label="Vista inclinata">3D</button>
+        </div>
         <button type="button" id="hud-audio" onclick="riproduciAudioguida()" class="hidden fixed left-4 z-[70] bg-onda text-slate-900 font-bold rounded-full shadow-2xl px-4 min-h-[48px] flex items-center gap-2" style="bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));">
             <i class="fa-solid fa-headphones" aria-hidden="true"></i> <span data-t2="ascolta">Audioguida</span>
         </button>
@@ -972,7 +982,7 @@
                 if (!map) {
                     initMapNav();
                 } else {
-                    setTimeout(() => { map.invalidateSize(); }, 200);
+                    setTimeout(() => { map.resize(); }, 200);
                 }
             }
         }
@@ -1138,85 +1148,70 @@
             }
         }
 
+        let segnapostiMappa = [];
+        function aggiungiSegnaposto(el, lat, lng, popupHtml) {
+            const m = new maplibregl.Marker({ element: el }).setLngLat([lng, lat]);
+            if (popupHtml) m.setPopup(new maplibregl.Popup({ offset: 24, maxWidth: '260px' }).setHTML(popupHtml));
+            m.addTo(map); segnapostiMappa.push(m); return m;
+        }
         function disegnaMarkerMappa() {
-            if (!markersGroup) return;
-            markersGroup.clearLayers();
+            if (!map) return;
+            segnapostiMappa.filter(m => !m._pericolo).forEach(m => m.remove());
+            segnapostiMappa = segnapostiMappa.filter(m => m._pericolo);
 
-            // Marker Speciale Base Nauticovi con Logo
-            const baseIcon = L.divIcon({
-                className: 'pin-base',
-                html: `<div class="pin-base-cerchio" title="Banchina Nauticovi"><i class="fa-solid fa-anchor"></i></div><span class="pin-etichetta">Banchina Nauticovi</span>`,
-                iconSize: [44, 44],
-                iconAnchor: [22, 22]
-            });
-
+            // Banchina Nauticovi
             const coordsBase = {
                 lat: parseSmartCoords(BANCHINA_PARTENZA.latitudine, BANCHINA_PARTENZA.longitudine).lat || 39.8820,
                 lng: parseSmartCoords(BANCHINA_PARTENZA.latitudine, BANCHINA_PARTENZA.longitudine).lng || 15.7760
             };
-
-            if (coordsBase.lat && coordsBase.lng) {
-                const markerBase = L.marker([coordsBase.lat, coordsBase.lng], { icon: baseIcon }).addTo(markersGroup);
-                markerBase.bindPopup(`
+            const elBase = document.createElement('div');
+            elBase.className = 'pin-base'; elBase.style.width = elBase.style.height = '44px';
+            elBase.innerHTML = `<div class="pin-base-cerchio" title="Banchina Nauticovi"><i class="fa-solid fa-anchor"></i></div><span class="pin-etichetta">Banchina Nauticovi</span>`;
+            aggiungiSegnaposto(elBase, coordsBase.lat, coordsBase.lng, `
                     <div class="text-xs p-1 text-center">
-                        <b class="text-cyan-700 block text-sm">⚓ ${BANCHINA_PARTENZA.nome}</b>
-                        <p class="text-slate-600 text-[13px] mt-1">${baseCMS?.descrizione || 'Punto di partenza e rientro imbarcazioni Nauticovi.'}</p>
-                    </div>
-                `);
-            }
+                        <b class="text-cyan-700 block text-sm">⚓ ${escH(BANCHINA_PARTENZA.nome)}</b>
+                        <p class="text-slate-600 text-[13px] mt-1">${escH(baseCMS?.descrizione || 'Punto di partenza e rientro imbarcazioni Nauticovi.')}</p>
+                    </div>`);
 
-            // Marker Destinazioni Normali
+            // Mete
             poiList.forEach(poi => {
                 const coords = parseSmartCoords(poi.latitudine, poi.longitudine, poi.sottotitolo);
-                if(coords.lat !== null && coords.lng !== null) {
-                    const foto = poi.immagine_url ? `<img src="${String(poi.immagine_url).replace(/"/g, '%22')}" alt="">` : '<i class="fa-solid fa-location-dot"></i>';
-                    const icona = L.divIcon({
-                        className: 'pin-meta',
-                        html: `<div class="pin-meta-foto" data-poi="${poi.id}">${foto}</div><span class="pin-etichetta">${String(poi.titolo || '').replace(/</g, '&lt;')}</span>`,
-                        iconSize: [52, 52],
-                        iconAnchor: [26, 26]
-                    });
-                    const m = L.marker([coords.lat, coords.lng], { icon: icona }).addTo(markersGroup);
-                    m.on('click', () => {
-                        document.getElementById('poi-title').innerText = poi.titolo;
-                        document.getElementById('poi-cat').innerText = poi.sottotitolo || translations[currentLang].poi_cat_attraction;
-                        document.getElementById('poi-desc').innerText = poi.descrizione;
-                        document.getElementById('btn-avvia-card').onclick = () => chiediConfermaNavigazione(poi.id);
-                        document.getElementById('poi-detail-card').classList.remove('hidden');
-                    });
-                }
+                if (coords.lat === null || coords.lng === null) return;
+                const foto = poi.immagine_url ? `<img src="${String(poi.immagine_url).replace(/"/g, '%22')}" alt="">` : '<i class="fa-solid fa-location-dot"></i>';
+                const el = document.createElement('div');
+                el.className = 'pin-meta'; el.style.width = el.style.height = '52px';
+                el.innerHTML = `<div class="pin-meta-foto" data-poi="${poi.id}">${foto}</div><span class="pin-etichetta">${String(poi.titolo || '').replace(/</g, '&lt;')}</span>`;
+                el.addEventListener('click', e => {
+                    e.stopPropagation();
+                    document.getElementById('poi-title').innerText = poi.titolo;
+                    document.getElementById('poi-cat').innerText = poi.sottotitolo || translations[currentLang].poi_cat_attraction;
+                    document.getElementById('poi-desc').innerText = poi.descrizione;
+                    document.getElementById('btn-avvia-card').onclick = () => chiediConfermaNavigazione(poi.id);
+                    document.getElementById('poi-detail-card').classList.remove('hidden');
+                });
+                aggiungiSegnaposto(el, coords.lat, coords.lng);
             });
+            if (typeof evidenziaMeta === 'function') evidenziaMeta();
         }
 
         function disegnaSegnaliPericoloMappa() {
-            if (!dangersGroup) return;
-            dangersGroup.clearLayers();
-
-            const dangerIcon = L.divIcon({
-                className: 'danger-marker',
-                html: `<div class="danger-marker-icon" style="background-color:#ef4444; color:#ffffff; border:2px solid #ffffff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 6px -1px rgba(0,0,0,0.3); font-size:14px;"><i class="fa-solid fa-triangle-exclamation"></i></div>`,
-                iconSize: [28, 28],
-                iconAnchor: [14, 14]
-            });
-
+            if (!map) return;
+            segnapostiMappa.filter(m => m._pericolo).forEach(m => m.remove());
+            segnapostiMappa = segnapostiMappa.filter(m => !m._pericolo);
             pericoliList.forEach(p => {
                 const coords = parseSmartCoords(p.latitudine, p.longitudine, p.sottotitolo);
-                if (coords.lat !== null && coords.lng !== null) {
-                    L.marker([coords.lat, coords.lng], { icon: dangerIcon })
-                        .addTo(dangersGroup)
-                        .bindPopup(`
+                if (coords.lat === null || coords.lng === null) return;
+                const el = document.createElement('div');
+                el.innerHTML = `<div class="danger-marker-icon" style="background-color:#ef4444; color:#ffffff; border:2px solid #ffffff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 6px -1px rgba(0,0,0,0.3); font-size:14px;"><i class="fa-solid fa-triangle-exclamation"></i></div>`;
+                const m = aggiungiSegnaposto(el, coords.lat, coords.lng, `
                             <div class="text-xs p-1">
-                                <b class="text-red-600 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> ${p.titolo}</b>
-                                <p class="text-slate-600 mt-1">${p.descrizione}</p>
-                            </div>
-                        `);
-                }
+                                <b class="text-red-600 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> ${escH(p.titolo)}</b>
+                                <p class="text-slate-600 mt-1">${escH(p.descrizione)}</p>
+                            </div>`);
+                m._pericolo = true;
             });
         }
 
-        
-       
-       // LAYER GEOJSON ZONE DI DIVIETO ANCORAGGIO (ISOLA DI DINO + ARCO MAGNO)
        let fascia200mGeoJsonLayer;
 
        const geoJsonFascia200m = {
@@ -1713,58 +1708,75 @@
            ]
 };
 
-       function disegnaFascia200mCosta() {
-           if (!map) return;
+       // Le zone disegnate a mano (geoJsonFascia200m) non si mostrano più: fascia e zone rosse sono calcolate
+       // dalla mappa in costruisciGriglia(). Il GeoJSON resta solo come riserva per l'allarme se la mappa non carica.
+       function disegnaFascia200mCosta() {}
 
-           if (fascia200mGeoJsonLayer) map.removeLayer(fascia200mGeoJsonLayer);
-
-           fascia200mGeoJsonLayer = L.geoJSON(geoJsonFascia200m, {
-               style: function(feature) {
-                   return {
-                       color: '#ef4444',
-                       weight: 2,
-                       dashArray: '6, 6',
-                       fillColor: '#ef4444',
-                       fillOpacity: 0.28
-                   };
-               },
-               onEachFeature: function(feature, layer) {
-                   if (feature.properties && feature.properties.nome) {
-                       layer.bindPopup('<div class="text-[15px] p-1 text-center font-sans"><b class="text-red-600 block text-sm">🚫 ' + feature.properties.nome.toUpperCase() + '</b><p class="text-slate-600 mt-1">Zona di rispetto 200m e tutela fondali. Divieto di ancoraggio e navigazione a motore.</p></div>');
-                   }
-               }
-           }).addTo(map);
-       }
-
+       let mappaPronta = false, rottaInAlto = true, inclinata = true, posBarca = null;
+       const vuotoGeo = () => ({ type: 'FeatureCollection', features: [] });
        function initMapNav() {
             const mapContainer = document.getElementById('map');
             if (!mapContainer) return;
 
             if (!map) {
-                map = L.map('map', { zoomControl: false }).setView([39.8700, 15.7750], 13);
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map);
-                L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png', { attribution: '© OpenSeaMap' }).addTo(map);
-
-                markersGroup = L.layerGroup().addTo(map);
-                dangersGroup = L.layerGroup().addTo(map);
+                map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/positron', center: [15.7750, 39.8700], zoom: 12.6, attributionControl: { compact: true } });
+                map.on('load', () => {
+                    map.getStyle().layers.forEach(l => {
+                        if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#F3EFE6');
+                        if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', COL_MARE);
+                    });
+                    map.addSource('seamark', { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256, minzoom: 12, attribution: '© OpenSeaMap' });
+                    map.addLayer({ id: 'seamark', type: 'raster', source: 'seamark', minzoom: 12 });
+                    map.addSource('precisione', { type: 'geojson', data: vuotoGeo() });
+                    map.addLayer({ id: 'precisione', type: 'fill', source: 'precisione', paint: { 'fill-color': '#3CD6C6', 'fill-opacity': .15 } });
+                    map.addSource('rotta', { type: 'geojson', data: vuotoGeo() });
+                    map.addLayer({ id: 'rotta-bordo', type: 'line', source: 'rotta', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0A2430', 'line-width': 9 } });
+                    map.addLayer({ id: 'rotta', type: 'line', source: 'rotta', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'colore'], 'line-width': 5 } });
+                    map.addSource('rotta-fine', { type: 'geojson', data: vuotoGeo() });
+                    map.addLayer({ id: 'rotta-fine', type: 'line', source: 'rotta-fine', paint: { 'line-color': '#0A2430', 'line-width': 3, 'line-dasharray': [1, 2] } });
+                    mappaPronta = true;
+                    if (destinazioneAttiva) tracciaRottaSullaMappa();
+                    costruisciGriglia();
+                });
+                const etichette = () => mapContainer.classList.toggle('mappa-lontana', map.getZoom() < 14);
+                map.on('zoom', etichette); etichette();
+                map.on('dragstart', e => { if (e.originalEvent && document.body.classList.contains('nav-on')) seguiBarca(false); });
             }
 
-            setTimeout(() => { map.invalidateSize(); }, 200);
+            setTimeout(() => { map.resize(); }, 200);
 
             disegnaMarkerMappa();
             disegnaSegnaliPericoloMappa();
-           disegnaFascia200mCosta();
-
             avviaGeolocalizzazione();
+        }
+
+        // Inquadra la barca: in navigazione la mappa ruota con la rotta (rotta in alto) e la barca sta in basso
+        function inquadraBarca() {
+            if (!map || !posBarca) return;
+            const nav = document.body.classList.contains('nav-on'), h = map.getContainer().clientHeight;
+            map.easeTo({ center: [posBarca[1], posBarca[0]], bearing: nav && rottaInAlto ? currentMovementHeading : 0, pitch: nav && inclinata ? 50 : 0,
+                zoom: Math.max(map.getZoom(), 14.5), offset: [0, nav ? h * 0.18 : 0], duration: 800 });
+        }
+        function cambiaOrientamento() {
+            rottaInAlto = !rottaInAlto;
+            const b = document.getElementById('b-orient'); if (b) { b.classList.toggle('attivo', rottaInAlto); b.innerHTML = rottaInAlto ? '<i class="fa-solid fa-location-arrow"></i><small class="block text-[9px] font-extrabold">ROTTA</small>' : '<b class="text-lg">N</b><small class="block text-[9px] font-extrabold">NORD</small>'; }
+            if (seguire) inquadraBarca(); else if (map && !rottaInAlto) map.easeTo({ bearing: 0 });
+        }
+        function cambia3D() {
+            inclinata = !inclinata;
+            document.getElementById('b-3d')?.classList.toggle('attivo', inclinata);
+            if (seguire) inquadraBarca(); else if (map) map.easeTo({ pitch: inclinata ? 50 : 0 });
+        }
+        function cerchioGeo(lat, lng, r) {
+            const pts = []; for (let k = 0; k <= 48; k++) { const a = k / 48 * 2 * Math.PI; pts.push([lng + r * Math.sin(a) / (111320 * Math.cos(lat * Math.PI / 180)), lat + r * Math.cos(a) / 110540]); }
+            return { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [pts] } };
         }
 
         let gpsAvviato = false, cerchioPrecisione = null;
         function avviaGeolocalizzazione() {
             if (gpsAvviato) return;
             gpsAvviato = true;
-            const boatIcon = L.divIcon({
-                className: 'boat-marker-container',
-                html: `<div id="boat-icon-inner" class="boat-marker-icon" style="transform: rotate(0deg);">
+            const boatHtml = `<div id="boat-icon-inner" class="boat-marker-icon" style="transform: rotate(0deg);">
                           <div class="barca-cono"></div>
                           <div class="drop-shadow-2xl" style="position:relative">
                               <svg width="34" height="48" viewBox="0 0 34 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1773,10 +1785,7 @@
                                   <path d="M17 9L20.5 17H13.5Z" fill="#0A2430"/>
                               </svg>
                           </div>
-                       </div>`,
-                iconSize: [34, 48],
-                iconAnchor: [17, 24]
-            });
+                       </div>`;
 
             function gestisciPosizione(pos) {
                 const lat = pos.coords.latitude;
@@ -1789,8 +1798,11 @@
                     }
                 }
 
+                // Course over Ground: direzione dal GPS quando la barca si muove davvero, altrimenti dagli spostamenti
+                if (pos.coords.heading != null && !isNaN(pos.coords.heading) && (pos.coords.speed || 0) > 0.8) currentMovementHeading = pos.coords.heading;
                 lastLat = lat;
                 lastLng = lng;
+                posBarca = [lat, lng];
                 if (typeof dopoPosizione === 'function') dopoPosizione(lat, lng, pos.coords.speed || 0);
 
                 const rawSpeed = pos.coords.speed || 0;
@@ -1802,17 +1814,11 @@
                 if (map) {
                     const acc = Math.min(pos.coords.accuracy || 0, 300);
                     if (!userMarker) {
-                        cerchioPrecisione = L.circle([lat, lng], { radius: acc, color: '#3CD6C6', weight: 1, fillColor: '#3CD6C6', fillOpacity: 0.12, interactive: false }).addTo(map);
-                        userMarker = L.marker([lat, lng], { icon: boatIcon, zIndexOffset: 1000 }).addTo(map);
-                    } else {
-                        userMarker.setLatLng([lat, lng]);
-                        if (cerchioPrecisione) { cerchioPrecisione.setLatLng([lat, lng]); cerchioPrecisione.setRadius(acc); }
-                    }
-                }
-
-                const boatEl = document.getElementById('boat-icon-inner');
-                if(boatEl) {
-                    boatEl.style.transform = `rotate(${currentMovementHeading}deg)`;
+                        const el = document.createElement('div'); el.className = 'boat-marker-container'; el.innerHTML = boatHtml;
+                        userMarker = new maplibregl.Marker({ element: el, rotationAlignment: 'map', pitchAlignment: 'map' }).setLngLat([lng, lat]).addTo(map);
+                    } else userMarker.setLngLat([lng, lat]);
+                    userMarker.setRotation(currentMovementHeading);
+                    if (mappaPronta && map.getSource('precisione')) map.getSource('precisione').setData(cerchioGeo(lat, lng, acc));
                 }
 
                 if (destinazioneAttiva) {
@@ -1908,25 +1914,25 @@
             }
         }
 
+        let notaRotta = null, sostaAttiva = false;
+        function pulisciRotta() {
+            notaRotta = null; sostaAttiva = false; rottaCache = null;
+            if (mappaPronta) { map.getSource('rotta').setData(vuotoGeo()); map.getSource('rotta-fine').setData(vuotoGeo()); }
+        }
         function tracciaRottaSullaMappa() {
-            if(!destinazioneAttiva || !userMarker) return;
+            if (!destinazioneAttiva || !posBarca || !mappaPronta) return;
             const coords = parseSmartCoords(destinazioneAttiva.latitudine, destinazioneAttiva.longitudine, destinazioneAttiva.sottotitolo);
             if (!coords.lat || !coords.lng) return;
-
-            const userLatLng = userMarker.getLatLng();
-            const targetLatLng = [coords.lat, coords.lng];
-            const percorso = (typeof calcolaRotta === 'function') ? calcolaRotta(userLatLng.lat, userLatLng.lng, coords.lat, coords.lng).punti : [[userLatLng.lat, userLatLng.lng], targetLatLng];
-
-            if(routePolyline) map.removeLayer(routePolyline);
-
-            const vietata = (typeof rottaInZonaVietata === 'function') && percorso.some((p, i) => i > 0 && rottaInZonaVietata(percorso[i - 1][0], percorso[i - 1][1], p[0], p[1]));
-            if (typeof segnalaRottaVietata === 'function') segnalaRottaVietata(vietata);
-            routePolyline = L.polyline(percorso, {
-                color: vietata ? '#ef4444' : '#0A2430',
-                weight: 4,
-                dashArray: '8, 8',
-                opacity: 0.9
-            }).addTo(map);
+            const r = calcolaRotta(posBarca[0], posBarca[1], coords.lat, coords.lng);
+            const percorso = r.punti && r.punti.length ? r.punti : [posBarca, [coords.lat, coords.lng]];
+            notaRotta = r.auto ? (r.via ? r.via.replace('Virata tra', t2('virata_tra')).replace(/ · \d+ virat[ae]$/, '') : null) : null;
+            sostaAttiva = !!r.sosta;
+            // la rotta automatica non entra mai nelle zone vietate; quella di riserva (corridoi) può: la segnaliamo in rosso
+            const vietata = !r.auto && percorso.some((p, i) => i > 0 && i < percorso.length - 1 && rottaInZonaVietata(percorso[i - 1][0], percorso[i - 1][1], p[0], p[1]));
+            segnalaRottaVietata(vietata);
+            map.getSource('rotta').setData({ type: 'Feature', properties: { colore: vietata ? '#ef4444' : '#3CD6C6' }, geometry: { type: 'LineString', coordinates: percorso.map(p => [p[1], p[0]]) } });
+            const fine = r.sosta ? percorso[percorso.length - 1] : null;
+            map.getSource('rotta-fine').setData(fine ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[fine[1], fine[0]], [coords.lng, coords.lat]] } } : vuotoGeo());
         }
 
         function gestisciClickAssistente() {
@@ -2082,7 +2088,7 @@
                 audioPlayer = null;
             }
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            if(routePolyline) map.removeLayer(routePolyline);
+            pulisciRotta();
             if (typeof esciModalitaNav === 'function') esciModalitaNav();
         }
 
@@ -2108,7 +2114,7 @@
         }
 
         function ricentraGPS() {
-            if (userMarker && map) map.setView(userMarker.getLatLng(), 15);
+            if (posBarca && map) map.easeTo({ center: [posBarca[1], posBarca[0]], zoom: Math.max(map.getZoom(), 15) });
         }
 
         function chiudiPoiCard() {
@@ -2256,6 +2262,7 @@
            disegnaFascia200mCosta();
                 }
             } catch(e) {}
+            risolviCMS();
         }
 
         let datiNoleggio = { cliente: '', barca: '', date: '', rientro: '' };
@@ -2493,6 +2500,7 @@
                 tab_mete: 'Mete', tab_mappa: 'Mappa', tab_regole: 'Regole',
                 lento: 'Parti piano: sto calcolando la direzione', dritto: 'Dritto così', destra: 'Gira a destra', sinistra: 'Gira a sinistra', arrivato: 'Sei arrivato!', vicino: 'Quasi arrivato: meno di 200 m',
                 attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua', si_termina: 'Sì, termina', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
+                canale: 'Passaggio tra Dino e la costa chiuso: esci e gira all\'esterno dell\'isola.', fascia: 'Sei entro {m} m dalla costa: procedi piano e allontanati.', sosta: 'Limite della zona protetta: non entrare con il motore.', virata_tra: 'virata tra',
                 zona: 'Sei in una zona di rispetto: vietato ancorare e navigare a motore. Allontanati verso il largo.',
                 pericolo: 'Attenzione: {nome} a {m} m. Rallenta e tieniti a distanza.',
                 rotta_vietata: 'La linea dritta passa in una zona vietata (rossa): tieniti al largo e aggirala.',
@@ -2505,6 +2513,7 @@
                 tab_mete: 'Places', tab_mappa: 'Map', tab_regole: 'Rules',
                 lento: 'Move off slowly: working out your heading', dritto: 'Keep straight', destra: 'Turn right', sinistra: 'Turn left', arrivato: 'You have arrived!', vicino: 'Almost there: under 200 m',
                 attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep going', si_termina: 'Yes, stop', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
+                canale: 'The passage between Dino and the coast is closed: go out and round the island on the outside.', fascia: 'You are within {m} m of the coast: go slowly and move away.', sosta: 'Edge of the protected zone: do not enter under motor.', virata_tra: 'turn in',
                 zona: 'You are in a protected zone: no anchoring and no motor. Head out to open sea.',
                 pericolo: 'Caution: {nome} {m} m away. Slow down and keep your distance.',
                 rotta_vietata: 'The straight line crosses a no-go zone (red): stay offshore and go around it.',
@@ -2517,6 +2526,7 @@
                 tab_mete: 'Destinos', tab_mappa: 'Mapa', tab_regole: 'Normas',
                 lento: 'Avanza despacio: calculando la dirección', dritto: 'Sigue recto', destra: 'Gira a la derecha', sinistra: 'Gira a la izquierda', arrivato: '¡Has llegado!', vicino: 'Casi has llegado: menos de 200 m',
                 attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir', si_termina: 'Sí, terminar', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
+                canale: 'El paso entre Dino y la costa está cerrado: sal y rodea la isla por fuera.', fascia: 'Estás a menos de {m} m de la costa: avanza despacio y aléjate.', sosta: 'Límite de la zona protegida: no entres a motor.', virata_tra: 'giro en',
                 zona: 'Estás en una zona protegida: prohibido fondear y navegar a motor. Aléjate mar adentro.',
                 pericolo: 'Atención: {nome} a {m} m. Reduce la velocidad y mantén la distancia.',
                 rotta_vietata: 'La línea recta cruza una zona prohibida (roja): mantente mar adentro y rodéala.',
@@ -2552,7 +2562,7 @@
         const TRATTI = [['A','C'],['A','E'],['C','E'],['C','D'],['D','B'],['B','F'],['D','F'],['F','G'],['G','H']];
         const DIRETTO_MAX = 1500; // sotto 1,5 km, se la linea dritta è libera, si va dritti
 
-        function calcolaRotta(lat, lng, tLat, tLng) {
+        function calcolaRottaCorridoi(lat, lng, tLat, tLng) {
             const d = (a, b) => calculateDistanceMeters(a[0], a[1], b[0], b[1]);
             // Un tratto è libero se non attraversa zone vietate. Se partenza o meta stanno dentro una zona
             // (es. Arco Magno, grotte di Dino) si ammette solo l'ultimo pezzo vicino a loro (entro 500 m).
@@ -2600,6 +2610,227 @@
             return { distanza: dist.T, prossimo: nodi[prossimoId] || T, punti, via };
         }
 
+        // Dati dal CMS per la griglia (Arco Magno, pericoli). La griglia aspetta che il CMS sia caricato.
+        let risolviCMS; const cmsPronto = new Promise(r => { risolviCMS = r; }); setTimeout(() => risolviCMS(), 8000);
+        function arcoCMS() { const p = (poiList || []).find(m => /arco/i.test(m.titolo || '')); if (!p) return null; const c = parseSmartCoords(p.latitudine, p.longitudine, p.sottotitolo); return c.lat ? c : null; }
+        function pericoliCoord() { return (pericoliList || []).map(p => parseSmartCoords(p.latitudine, p.longitudine, p.sottotitolo)).filter(c => c.lat != null && c.lng != null); }
+// ===== Rotta automatica sul mare =====
+// La terra si ricava dalle tessere vettoriali (livello "water") e diventa una griglia di celle da ~29 m.
+// Regole: mai sulla terra; fuori dai 200 m dalla costa (si entra solo per partire/arrivare); mai nel canale
+// tra Dino e la costa (si gira all'esterno); pericoli del CMS evitati di 100 m; zone protette solo all'arrivo.
+const AREA = { nord: 40.03, sud: 39.66, ovest: 15.62, est: 15.86 }, ZG = 12;
+const FASCIA_M = 150, PERICOLO_M = 100, ARRIVO_LIBERO_M = 500, R_ARCO_M = 800;
+const ARCO = { lat: 39.8553, lng: 15.7892 }; // usato solo se la meta Arco Magno non è nel CMS
+const COL_MARE = '#A9E3E8', COL_FASCIA = '#FFD7AE', COL_ZONA = '#FFB4BC';
+const DINO = { lat: 39.8735, lng: 15.7725 };
+let G = null, rottaCache = null;
+const MONDO = 256 * 2 ** ZG;
+const lng2px = lng => (lng + 180) / 360 * MONDO;
+const lat2px = lat => { const s = Math.sin(lat * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * MONDO; };
+const px2lng = x => x / MONDO * 360 - 180;
+const px2lat = y => { const n = Math.PI - 2 * Math.PI * y / MONDO; return 180 / Math.PI * Math.atan(Math.sinh(n)); };
+
+async function costruisciGriglia() {
+  try {
+    await cmsPronto;
+    const [{ VectorTile }, { default: Pbf }] = await Promise.all([
+      import('https://cdn.jsdelivr.net/npm/@mapbox/vector-tile@2/+esm'), import('https://cdn.jsdelivr.net/npm/pbf@4/+esm')]);
+    let modello = (map.getSource('openmaptiles') || {}).tiles;
+    if (!modello) { const tj = await (await fetch(map.getStyle().sources.openmaptiles.url)).json(); modello = tj.tiles; }
+    modello = modello[0];
+    const x0 = Math.floor(lng2px(AREA.ovest)), y0 = Math.floor(lat2px(AREA.nord));
+    const w = Math.ceil(lng2px(AREA.est)) - x0, h = Math.ceil(lat2px(AREA.sud)) - y0, N = w * h;
+    const cella = 2 * Math.PI * 6378137 * Math.cos((AREA.nord + AREA.sud) / 2 * Math.PI / 180) / MONDO;
+    // 1. Mare e terra
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const cx = cv.getContext('2d'); cx.fillStyle = '#000'; cx.fillRect(0, 0, w, h); cx.fillStyle = '#fff';
+    const lavori = [], anelli = [];
+    for (let tx = Math.floor(x0 / 256); tx <= Math.floor((x0 + w - 1) / 256); tx++)
+      for (let ty = Math.floor(y0 / 256); ty <= Math.floor((y0 + h - 1) / 256); ty++)
+        lavori.push(fetch(modello.replace('{z}', ZG).replace('{x}', tx).replace('{y}', ty)).then(r => { if (!r.ok) throw new Error('tessera ' + tx + '/' + ty); return r.arrayBuffer(); }).then(buf => {
+          const lay = new VectorTile(new Pbf(buf)).layers.water; if (!lay) return;
+          const ox = tx * 256 - x0, oy = ty * 256 - y0, k = 256 / lay.extent;
+          cx.save(); cx.beginPath(); cx.rect(ox, oy, 256, 256); cx.clip();
+          for (let i = 0; i < lay.length; i++) {
+            const f = lay.feature(i); if (f.type !== 3) continue;
+            cx.beginPath();
+            const geom = f.loadGeometry();
+            geom.forEach(an => anelli.push(an.map(p => [ox + p.x * k, oy + p.y * k])));
+            geom.forEach(an => an.forEach((p, j) => j ? cx.lineTo(ox + p.x * k, oy + p.y * k) : cx.moveTo(ox + p.x * k, oy + p.y * k)));
+            cx.fill('evenodd');
+          }
+          cx.restore();
+        }));
+    await Promise.all(lavori);
+    const pix = cx.getImageData(0, 0, w, h).data;
+    const terra = new Uint8Array(N); for (let i = 0; i < N; i++) terra[i] = pix[i * 4] < 128 ? 1 : 0;
+    // 3. Distanza dalla terra (in celle, due passate)
+    const R2 = Math.SQRT2;
+    const distanzaDa = sorgente => { const dist = new Float32Array(N).fill(1e9); for (let i = 0; i < N; i++) if (sorgente(i)) dist[i] = 0;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; let d = dist[i];
+        if (x > 0) d = Math.min(d, dist[i - 1] + 1); if (y > 0) { d = Math.min(d, dist[i - w] + 1); if (x > 0) d = Math.min(d, dist[i - w - 1] + R2); if (x < w - 1) d = Math.min(d, dist[i - w + 1] + R2); } dist[i] = d; }
+      for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) { const i = y * w + x; let d = dist[i];
+        if (x < w - 1) d = Math.min(d, dist[i + 1] + 1); if (y < h - 1) { d = Math.min(d, dist[i + w] + 1); if (x < w - 1) d = Math.min(d, dist[i + w + 1] + R2); if (x > 0) d = Math.min(d, dist[i + w - 1] + R2); } dist[i] = d; }
+      return dist; };
+    const dist = distanzaDa(i => terra[i]);
+    // 4. Isole (gruppi di terra) e canale Dino-costa
+    const comp = new Int32Array(N).fill(-1), dimensioni = []; const coda = new Int32Array(N);
+    for (let s = 0; s < N; s++) { if (!terra[s] || comp[s] >= 0) continue; const id = dimensioni.length; let a = 0, b = 0; coda[b++] = s; comp[s] = id;
+      while (a < b) { const i = coda[a++], x = i % w; for (const j of [i - w, i + w, x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1]) if (j >= 0 && j < N && terra[j] && comp[j] < 0) { comp[j] = id; coda[b++] = j; } }
+      dimensioni.push(b); }
+    const continente = dimensioni.indexOf(Math.max(...dimensioni));
+    const canale = new Uint8Array(N);
+    let dino = -1, best = 1e9; const dcx = Math.floor(lng2px(DINO.lng) - x0), dcy = Math.floor(lat2px(DINO.lat) - y0), rr = Math.round(1500 / cella);
+    for (let y = Math.max(0, dcy - rr); y < Math.min(h, dcy + rr); y++) for (let x = Math.max(0, dcx - rr); x < Math.min(w, dcx + rr); x++) { const i = y * w + x;
+      if (terra[i] && comp[i] !== continente) { const d = (x - dcx) ** 2 + (y - dcy) ** 2; if (d < best) { best = d; dino = comp[i]; } } }
+    let celleCanale = 0;
+    if (dino >= 0) for (let y = 0; y < h; y++) { let e = -1; for (let x = 0; x < w; x++) if (comp[y * w + x] === dino) e = x; if (e < 0) continue;
+      let x = e + 1; while (x < w && !terra[y * w + x] && (x - e) * cella < 2000) x++;
+      if (x < w && comp[y * w + x] === continente) for (let c = e + 1; c < x; c++) { canale[y * w + c] = 1; celleCanale++; } }
+    // 4b. Zone rosse (vietate): fascia attorno a Dino e fascia vicino all'Arco Magno
+    const fr = FASCIA_M / cella;
+    const dDino = dino >= 0 ? distanzaDa(i => comp[i] === dino) : new Float32Array(N).fill(1e9);
+    const mArco = arcoCMS() || ARCO;
+    const ax = lng2px(mArco.lng) - x0, ay = lat2px(mArco.lat) - y0, rA = R_ARCO_M / cella;
+    const zona = new Uint8Array(N);
+    for (let i = 0; i < N; i++) { if (terra[i]) continue; const x = i % w, y = (i - x) / w;
+      if (dDino[i] < fr || (dist[i] < fr && (x - ax) ** 2 + (y - ay) ** 2 < rA * rA)) zona[i] = 1; }
+    // 5. Pericoli del CMS
+    const pericolo = new Uint8Array(N), rp = Math.ceil(PERICOLO_M / cella);
+    pericoliCoord().forEach(p => { const px = Math.floor(lng2px(p.lng) - x0), py = Math.floor(lat2px(p.lat) - y0);
+      for (let y = py - rp; y <= py + rp; y++) for (let x = px - rp; x <= px + rp; x++) if (x >= 0 && y >= 0 && x < w && y < h && (x - px) ** 2 + (y - py) ** 2 <= rp * rp) pericolo[y * w + x] = 1; });
+    G = { w, h, x0, y0, cella, terra, zona, dist, canale, pericolo };
+    // 6. Disegno vettoriale (bordi lisci, colori pieni): l'acqua della mappa diventa arancio (fascia),
+    //    sopra si stende l'azzurro del mare oltre i 200 m; fuori dall'area di calcolo resta tutto azzurro.
+    const { contours } = await import('https://cdn.jsdelivr.net/npm/d3-contour@4/+esm');
+    const aLngLat = mp => ({ type: 'MultiPolygon', coordinates: mp.coordinates.map(pol => pol.map(an => an.map(([x, y]) => [px2lng(x0 + x), px2lat(y0 + y)]))) });
+    // Mare libero = oltre la fascia (distanza da qualsiasi terra, Dino compresa)
+    const largoG = contours().size([w, h]).thresholds([fr])(dist)[0];
+    const largo = aLngLat(largoG);
+    // canale: campo sfumato per un contorno morbido
+    // Linea tratteggiata che chiude il canale, a metà, dall'isola alla costa
+    let chiusura = null; { const righe = []; for (let y = 0; y < h; y++) { let c1 = -1, c2 = -1; for (let x = 0; x < w; x++) if (canale[y * w + x]) { if (c1 < 0) c1 = x; c2 = x; } if (c1 >= 0) righe.push([y, c1, c2]); }
+      if (righe.length) { const [y, c1, c2] = righe[Math.floor(righe.length / 2)]; chiusura = { type: 'LineString', coordinates: [[px2lng(x0 + c1 - 1), px2lat(y0 + y + 0.5)], [px2lng(x0 + c2 + 2), px2lat(y0 + y + 0.5)]] }; } }
+    const fuori = { type: 'Polygon', coordinates: [[[5, 30], [25, 30], [25, 48], [5, 48], [5, 30]], [[AREA.ovest, AREA.sud], [AREA.ovest, AREA.nord], [AREA.est, AREA.nord], [AREA.est, AREA.sud], [AREA.ovest, AREA.sud]].map(([lo, la]) => [lo, la])] };
+    fuori.coordinates[1] = [[px2lng(x0), px2lat(y0 + h)], [px2lng(x0 + w), px2lat(y0 + h)], [px2lng(x0 + w), px2lat(y0)], [px2lng(x0), px2lat(y0)], [px2lng(x0), px2lat(y0 + h)]];
+    const primoSimbolo = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
+    map.addSource('mare-largo', { type: 'geojson', data: { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: largo }, { type: 'Feature', properties: {}, geometry: fuori }] } });
+    map.getStyle().layers.forEach(l => { if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', COL_FASCIA); });
+    map.addLayer({ id: 'mare-largo', type: 'fill', source: 'mare-largo', paint: { 'fill-color': COL_MARE, 'fill-antialias': true } }, primoSimbolo);
+    // Rosso: Dino (con l'isola vera della mappa come buco), Arco Magno (a filo costa) e canale
+    const vD = new Float32Array(N); for (let i = 0; i < N; i++) vD[i] = -dDino[i];
+    const vA = new Float32Array(N); for (let i = 0; i < N; i++) { const x = i % w, y = (i - x) / w; vA[i] = Math.min(dist[i] - 0.15, fr - dist[i], rA - Math.hypot(x - ax, y - ay)); }
+    const rossi = [];
+    if (dino >= 0) {
+      const mp = contours().size([w, h]).thresholds([-fr])(vD)[0];
+      let sx = 0, sy = 0, n = 0; for (let i = 0; i < N; i++) if (comp[i] === dino) { sx += i % w; sy += Math.floor(i / w); n++; }
+      const cxD = sx / n, cyD = sy / n, area = a => { let t = 0; for (let k = 0, l = a.length - 1; k < a.length; l = k++) t += (a[l][0] - a[k][0]) * (a[l][1] + a[k][1]); return Math.abs(t / 2); };
+      const dentroBox = a => { let x1 = 1e9, x2 = -1e9, y1 = 1e9, y2 = -1e9; a.forEach(([x, y]) => { x1 = Math.min(x1, x); x2 = Math.max(x2, x); y1 = Math.min(y1, y); y2 = Math.max(y2, y); }); return cxD > x1 && cxD < x2 && cyD > y1 && cyD < y2; };
+      const isola = anelli.filter(a => a.length > 3 && dentroBox(a) && area(a) < 4e6 / cella / cella).sort((a, b) => area(a) - area(b))[0];
+      if (isola) { const pol = mp.coordinates.find(pl => { let x1 = 1e9, x2 = -1e9; pl[0].forEach(([x]) => { x1 = Math.min(x1, x); x2 = Math.max(x2, x); }); return cxD > x1 && cxD < x2; }); if (pol) pol.push(isola); }
+      rossi.push(aLngLat(mp));
+    }
+    rossi.push(aLngLat(contours().size([w, h]).thresholds([0])(vA)[0]));
+    map.addSource('rosso', { type: 'geojson', data: { type: 'FeatureCollection', features: rossi.map(g => ({ type: 'Feature', properties: {}, geometry: g })) } });
+    map.addLayer({ id: 'rosso-fill', type: 'fill', source: 'rosso', paint: { 'fill-color': COL_ZONA } }, primoSimbolo);
+    // Passaggio graduale: dentro la fascia il rosso sfuma nell'arancio allontanandosi da Dino e dall'Arco
+    const dZona = distanzaDa(i => zona[i]), C = 1000, bande = [];
+    [[60, .55], [120, .4], [180, .27], [240, .15]].forEach(([m, op]) => {
+      const t = m / cella, v = new Float32Array(N);
+      for (let i = 0; i < N; i++) v[i] = -Math.max(dZona[i] - t, (dist[i] - fr) * C, (0.15 - dist[i]) * C);
+      bande.push({ type: 'Feature', properties: { op }, geometry: aLngLat(contours().size([w, h]).thresholds([0])(v)[0]) });
+    });
+    map.addSource('sfuma', { type: 'geojson', data: { type: 'FeatureCollection', features: bande } });
+    map.addLayer({ id: 'sfuma', type: 'fill', source: 'sfuma', paint: { 'fill-color': COL_ZONA, 'fill-opacity': ['get', 'op'] } }, 'rosso-fill');
+    // Bordo esterno unico: arancio lungo la costa, rosso vicino alle zone vietate, passaggio graduale
+    const tBordo = (x, y) => { const i = Math.min(h - 1, Math.max(0, Math.round(y - 0.5))) * w + Math.min(w - 1, Math.max(0, Math.round(x - 0.5))); const m = dZona[i] * cella; return Math.round(Math.min(1, Math.max(0, (300 - m) / 270)) * 10); };
+    const sulBordoArea = ([x, y]) => x <= 0.6 || y <= 0.6 || x >= w - 0.6 || y >= h - 0.6;
+    const tratti = [];
+    largoG.coordinates.forEach(pol => pol.forEach(an => {
+      let corr = null;
+      for (let k = 1; k < an.length; k++) { const a = an[k - 1], b = an[k];
+        if (sulBordoArea(a) && sulBordoArea(b)) { corr = null; continue; }
+        const t = tBordo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+        if (!corr || corr.t !== t) { corr = { t, pts: [a] }; tratti.push(corr); }
+        corr.pts.push(b); } }));
+    map.addSource('bordo', { type: 'geojson', data: { type: 'FeatureCollection', features: tratti.map(c => ({ type: 'Feature', properties: { t: c.t / 10 }, geometry: { type: 'LineString', coordinates: c.pts.map(([x, y]) => [px2lng(x0 + x), px2lat(y0 + y)]) } })) } });
+    map.addLayer({ id: 'bordo', type: 'line', source: 'bordo', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-width': 2, 'line-color': ['interpolate', ['linear'], ['get', 't'], 0, '#F08A24', 1, '#E11D48'] } }, primoSimbolo);
+    if (chiusura) { map.addSource('canale-chiuso', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: chiusura } });
+      map.addLayer({ id: 'canale-chiuso', type: 'line', source: 'canale-chiuso', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#9F1239', 'line-width': 4, 'line-dasharray': [1.5, 1.5] } }, primoSimbolo); }
+    console.info('[rotta] griglia pronta', w + 'x' + h, 'cella ' + cella.toFixed(1) + ' m', 'canale Dino celle', celleCanale);
+    rottaCache = null; if (destinazioneAttiva) tracciaRottaSullaMappa();
+  } catch (e) { console.warn('[rotta] griglia non disponibile, uso i corridoi', e); }
+}
+
+function rottaAuto(lat, lng, tLat, tLng) {
+  const { w, h, x0, y0, cella, terra, zona, dist, canale, pericolo } = G;
+  const cellaDi = (la, lo) => [Math.floor(lng2px(lo) - x0), Math.floor(lat2px(la) - y0)];
+  const dentro = (x, y) => x >= 0 && y >= 0 && x < w && y < h;
+  const aggancia = ([x, y]) => { if (!dentro(x, y)) return null; if (!terra[y * w + x]) return [x, y];
+    for (let r = 1; r < 25; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (dentro(x + dx, y + dy) && !terra[(y + dy) * w + x + dx]) return [x + dx, y + dy]; return null; };
+  const S = aggancia(cellaDi(lat, lng)); let T = aggancia(cellaDi(tLat, tLng)); if (!S || !T) return null;
+  const libero = ARRIVO_LIBERO_M / cella, fr = FASCIA_M / cella;
+  const sCanale = canale[S[1] * w + S[0]], sZona = zona[S[1] * w + S[0]];
+  let sosta = false;
+  if (zona[T[1] * w + T[0]] || canale[T[1] * w + T[0]]) {
+    // la meta è dentro una zona protetta o nel canale di Dino: ci si ferma al limite, raggiunto dall'esterno
+    const vis = new Uint8Array(w * h), q = [T[1] * w + T[0]]; vis[q[0]] = 1; let trovato = -1;
+    for (let a = 0; a < q.length && q.length < 400000; a++) { const i = q[a], x = i % w;
+      if (!zona[i] && !canale[i] && !pericolo[i] && dist[i] * cella >= 100) { trovato = i; break; } // acqua aperta, non una sacca sotto riva
+      for (const j of [i - w, i + w, x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1]) if (j >= 0 && j < w * h && !vis[j] && !terra[j]) { vis[j] = 1; q.push(j); } }
+    if (trovato < 0) return null;
+    T = [trovato % w, Math.floor(trovato / w)]; sosta = true;
+  }
+  const costo = (x, y) => { const i = y * w + x; if (terra[i]) return Infinity;
+    const vT = (x - T[0]) ** 2 + (y - T[1]) ** 2 < libero * libero, vS = (x - S[0]) ** 2 + (y - S[1]) ** 2 < (libero / 2) ** 2;
+    if (canale[i]) { if (!sCanale) return Infinity; return 60; }        // il canale Dino-costa non si attraversa mai
+    if (zona[i]) { if (!sZona) return Infinity; return 40; }            // nelle zone protette si entra solo per uscirne
+    if (pericolo[i] && !vT) return Infinity;
+    if (dist[i] < fr) return vT ? 1 : vS ? 3 : 8;                         // entro 200 m solo per partire o arrivare
+    return 1; };
+  // finestra di ricerca: partenza e arrivo + 4 km
+  const M = Math.round(4000 / cella);
+  const mx = Math.max(0, Math.min(S[0], T[0]) - M), Mx = Math.min(w - 1, Math.max(S[0], T[0]) + M), my = Math.max(0, Math.min(S[1], T[1]) - M), My = Math.min(h - 1, Math.max(S[1], T[1]) + M);
+  const ww = Mx - mx + 1, NN = ww * (My - my + 1), id = (x, y) => (y - my) * ww + (x - mx);
+  const g = new Float32Array(NN).fill(Infinity), da = new Int32Array(NN).fill(-1), chiuso = new Uint8Array(NN);
+  const heap = [], push = (f, n) => { heap.push([f, n]); let i = heap.length - 1; while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+  const pop = () => { const t = heap[0], l = heap.pop(); if (heap.length) { heap[0] = l; let i = 0; for (;;) { const a = 2 * i + 1, b = a + 1; let m = i; if (a < heap.length && heap[a][0] < heap[m][0]) m = a; if (b < heap.length && heap[b][0] < heap[m][0]) m = b; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return t; };
+  const hz = (x, y) => { const dx = Math.abs(x - T[0]), dy = Math.abs(y - T[1]); return Math.max(dx, dy) + (Math.SQRT2 - 1) * Math.min(dx, dy); };
+  const s = id(S[0], S[1]), t = id(T[0], T[1]); g[s] = 0; push(hz(S[0], S[1]), s);
+  const VIC = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
+  while (heap.length) { const [, n] = pop(); if (chiuso[n]) continue; chiuso[n] = 1; if (n === t) break;
+    const x = n % ww + mx, y = Math.floor(n / ww) + my;
+    for (const [dx, dy, l] of VIC) { const nx = x + dx, ny = y + dy; if (nx < mx || ny < my || nx > Mx || ny > My) continue;
+      const c = costo(nx, ny); if (c === Infinity) continue; const m = id(nx, ny), ng = g[n] + l * c;
+      if (ng < g[m]) { g[m] = ng; da[m] = n; push(ng + hz(nx, ny), m); } } }
+  if (!chiuso[t]) return null;
+  const celle = []; for (let n = t; n >= 0; n = da[n]) celle.unshift([n % ww + mx, Math.floor(n / ww) + my]);
+  // Semplifica: tratti dritti finché la linea non passa da celle peggiori degli estremi
+  const visibile = (a, b) => { const lim = Math.max(costo(a[0], a[1]), costo(b[0], b[1])); const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) * 2);
+    for (let k = 1; k < n; k++) { const x = Math.round(a[0] + (b[0] - a[0]) * k / n), y = Math.round(a[1] + (b[1] - a[1]) * k / n); if (costo(x, y) > lim) return false; } return true; };
+  const scelti = [celle[0]]; let i = 0;
+  while (i < celle.length - 1) { let j = celle.length - 1; while (j > i + 1 && !visibile(celle[i], celle[j])) j--; scelti.push(celle[j]); i = j; }
+  const punti = scelti.map(([x, y]) => [px2lat(y0 + y + 0.5), px2lng(x0 + x + 0.5)]);
+  punti[0] = [lat, lng]; if (!sosta) punti[punti.length - 1] = [tLat, tLng];
+  let tot = 0; for (let k = 1; k < punti.length; k++) tot += calculateDistanceMeters(punti[k - 1][0], punti[k - 1][1], punti[k][0], punti[k][1]);
+  const d1 = calculateDistanceMeters(lat, lng, punti[1][0], punti[1][1]);
+  const via = punti.length > 2 ? 'Virata tra ' + (d1 >= 1000 ? (d1 / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(d1 / 10) * 10 + ' m') + ` · ${punti.length - 2} ${punti.length > 3 ? 'virate' : 'virata'}` : null;
+  return { distanza: tot, prossimo: punti[1], punti, via: via || (sosta ? 'Fermati al limite della zona protetta' : null), auto: true, sosta: sosta ? [tLat, tLng] : null };
+}
+function inCanale(lat, lng) { if (!G) return false; const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); return x >= 0 && y >= 0 && x < G.w && y < G.h && !!G.canale[y * G.w + x]; }
+function entro200m(lat, lng) { if (!G) return false; const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); if (x < 0 || y < 0 || x >= G.w || y >= G.h) return false; const i = y * G.w + x; return !G.terra[i] && G.dist[i] * G.cella < FASCIA_M; }
+function calcolaRotta(lat, lng, tLat, tLng) {
+  if (G) {
+    const c = rottaCache;
+    const chiave = tLat + ',' + tLng;
+    if (c && c.chiave === chiave && calculateDistanceMeters(c.lat, c.lng, lat, lng) < 25) return c.r;
+    const t0 = performance.now(); const r = rottaAuto(lat, lng, tLat, tLng);
+    if (r) { r.ms = Math.round(performance.now() - t0); rottaCache = { chiave, lat, lng, r }; return r; }
+  }
+  return calcolaRottaCorridoi(lat, lng, tLat, tLng);
+}
+
+
         // ---- Primo tocco: sblocca suono e avvia il GPS (la richiesta di posizione arriva con un gesto del cliente)
         let audioCtx = null;
         let gpsChiesto = false;
@@ -2643,6 +2874,7 @@
             return dentro;
         }
         function inZonaVietata(lat, lng) {
+            if (typeof G !== 'undefined' && G) { const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); if (x < 0 || y < 0 || x >= G.w || y >= G.h) return false; return !!G.zona[y * G.w + x]; }
             return (geoJsonFascia200m.features || []).some(f => {
                 const g = f.geometry || {};
                 const poligoni = g.type === 'MultiPolygon' ? g.coordinates : (g.type === 'Polygon' ? [g.coordinates] : []);
@@ -2661,12 +2893,18 @@
             if (si && !rottaVietataSegnalata && document.body.classList.contains('nav-on')) mostraAllarme(t2('rotta_vietata'), 'ambra');
             rottaVietataSegnalata = si;
         }
-        let eraInZona = false;
+        let eraInZona = false, eraInCanale = false, eraInFascia = null;
         const pericoliAvvisati = new Set();
         function controllaSicurezza(lat, lng) {
             const ora = inZonaVietata(lat, lng);
             if (ora && !eraInZona) mostraAllarme(t2('zona'), 'rosso');
             eraInZona = ora;
+            const nelCanale = inCanale(lat, lng);
+            if (nelCanale && !eraInCanale) mostraAllarme(t2('canale'), 'rosso');
+            eraInCanale = nelCanale;
+            const inFascia = !ora && !nelCanale && entro200m(lat, lng);
+            if (inFascia && eraInFascia === false) mostraAllarme(t2('fascia', { m: FASCIA_M }), 'ambra'); // non alla partenza dalla banchina
+            eraInFascia = inFascia;
             (pericoliList || []).forEach(p => {
                 const c = parseSmartCoords(p.latitudine, p.longitudine, p.sottotitolo);
                 if (c.lat == null || c.lng == null) return;
@@ -2712,7 +2950,7 @@
         function dopoPosizione(lat, lng, v) {
             posRientro = { lat, lng, v };
             controllaSicurezza(lat, lng);
-            if (document.body.classList.contains('nav-on') && seguire && map) map.panTo([lat, lng], { animate: true });
+            if (document.body.classList.contains('nav-on') && seguire && map) inquadraBarca();
             if (!destinazioneAttiva && document.body.classList.contains('nav-on')) {
                 const m = document.getElementById('hud-msg');
                 if (m) m.textContent = (v || 0) >= 0.8 ? `${formattaDecimale((v * 1.94384).toFixed(1))} ${t2('nodi')} · ${t2('esplora_hint')}` : t2('esplora_hint');
@@ -2728,7 +2966,7 @@
         function seguiBarca(si) {
             seguire = si;
             document.getElementById('hud-ricentra')?.classList.toggle('hidden', si);
-            if (si && userMarker && map) map.setView(userMarker.getLatLng(), Math.max(map.getZoom(), 15));
+            if (si) inquadraBarca();
         }
         function apriMappa() {
             primoTocco();
@@ -2772,13 +3010,7 @@
             seguiBarca(true);
             setTimeout(() => {
                 if (!map) return;
-                map.invalidateSize();
-                if (!map._seguiAgganciato) {
-                    map.on('dragstart', () => { if (document.body.classList.contains('nav-on')) seguiBarca(false); });
-                    const etichette = () => map.getContainer().classList.toggle('mappa-lontana', map.getZoom() < 14);
-                    map.on('zoomend', etichette); etichette();
-                    map._seguiAgganciato = true;
-                }
+                map.resize(); inquadraBarca();
             }, 250);
             tieniSchermoAcceso();
             aggiornaRientroUI();
@@ -2793,18 +3025,18 @@
             document.body.classList.remove('scheda-aperta');
             evidenziaMeta();
             switchTab('destinazioni');
-            setTimeout(() => map && map.invalidateSize(), 250);
+            setTimeout(() => { if (map) { map.resize(); map.easeTo({ bearing: 0, pitch: 0 }); } }, 250);
         }
         function aggiornaHud(dist, eta, angolo, v, via) {
             const meta = document.getElementById('hud-meta');
-            if (meta && destinazioneAttiva) meta.textContent = (destinazioneAttiva.titolo || destinazioneAttiva.nome || '') + (via ? ` · ${t2('via')} ${via}` : '');
+            if (meta && destinazioneAttiva) meta.textContent = (destinazioneAttiva.titolo || destinazioneAttiva.nome || '') + (via ? ` · ${t2('via')} ${via}` : '') + (notaRotta ? ` · ${notaRotta}` : '');
             const d = document.getElementById('hud-dist'), u = document.getElementById('hud-dist-u');
             if (d) d.textContent = dist > 1000 ? formattaDecimale((dist / 1000).toFixed(1)) : String(Math.round(dist));
             if (u) u.textContent = dist > 1000 ? 'km' : 'm';
             const e = document.getElementById('hud-eta'); if (e) e.textContent = String(eta);
             const f = document.getElementById('hud-freccia'), m = document.getElementById('hud-msg');
             let msg;
-            if (dist < 40) { msg = t2('arrivato'); if (f) { f.className = 'fa-solid fa-flag-checkered text-slate-900 text-[40px]'; f.style.transform = ''; } }
+            if (dist < 40) { msg = sostaAttiva ? t2('sosta') : t2('arrivato'); if (f) { f.className = 'fa-solid fa-flag-checkered text-slate-900 text-[40px]'; f.style.transform = ''; } }
             else {
                 if (f) { f.className = 'fa-solid fa-arrow-up text-slate-900 text-[40px] transition-transform duration-500'; f.style.transform = `rotate(${(v || 0) < 0.8 ? 0 : angolo}deg)`; }
                 msg = dist <= 200 ? t2('vicino') : ((v || 0) < 0.8 ? t2('lento') : (Math.abs(angolo) <= 25 ? t2('dritto') : (angolo > 0 ? t2('destra') : t2('sinistra'))));
