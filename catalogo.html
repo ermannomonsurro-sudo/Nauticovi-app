@@ -218,6 +218,11 @@
             _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         } catch(e) {}
 
+        // Testo del CMS nella lingua scelta; se manca la traduzione resta l'italiano
+        function trCMS(o, k) {
+            const v = o && o.traduzioni && o.traduzioni[currentLang] && o.traduzioni[currentLang][k];
+            return (v != null && String(v).trim() !== '') ? v : (o ? o[k] : '');
+        }
         function esc(v) {
             return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
@@ -226,6 +231,7 @@
             it: {
                 nav_sub: "NOLEGGIO BARCHE & SUP",
                 banner_tag: "100% Guida Senza Patente",
+                no_licence_badge: "Senza patente",
                 banner_title: "Noleggio barche a Praia a Mare",
                 banner_desc: "Scopri l'Isola di Dino, l'Arco Magno e la costa di Maratea in totale autonomia.",
                 fleet_title: "Le Nostre Imbarcazioni",
@@ -266,6 +272,7 @@
             en: {
                 nav_sub: "BOAT & SUP RENTAL",
                 banner_tag: "100% No License Required",
+                no_licence_badge: "No licence needed",
                 banner_title: "Boat Rental in Praia a Mare",
                 banner_desc: "Explore Dino Island, Arco Magno and the Maratea coast completely independently.",
                 fleet_title: "Our Fleet",
@@ -306,6 +313,7 @@
             es: {
                 nav_sub: "ALQUILER DE BARCOS & SUP",
                 banner_tag: "100% Sin Titulación",
+                no_licence_badge: "Sin titulación",
                 banner_title: "Alquiler de Barcos en Praia a Mare",
                 banner_desc: "Descubre la Isla de Dino, el Arco Magno y la costa de Maratea a tu ritmo.",
                 fleet_title: "Nuestra Flota",
@@ -387,6 +395,8 @@
             document.getElementById('opt-completo').innerText = translations[lang].opt_completo;
 
             calcolaCarburante();
+            // Ridisegna le schede barca con i testi del CMS nella nuova lingua
+            if (flottaCache && !ridisegnoFlotta) caricaFlottaDinamica(true);
         }
 
         function calcolaCarburante() {
@@ -427,11 +437,16 @@
         }
 
         // CARICAMENTO DINAMICO FLOTTA DAL CMS SUPABASE CON PREZZI PERSONALIZZATI O DEFAULT
-        async function caricaFlottaDinamica() {
+        let flottaCache = null, ridisegnoFlotta = false;
+        async function caricaFlottaDinamica(soloDisegno) {
             if (typeof _supabase === 'undefined') return;
 
             try {
-                const { data: flottaRaw, error } = await _supabase.from('cms_contenuti').select('*').eq('categoria', 'flotta').eq('ritirata', false);
+                let flottaRaw = flottaCache, error = null;
+                if (!soloDisegno || !flottaCache) {
+                    ({ data: flottaRaw, error } = await _supabase.from('cms_contenuti').select('*').eq('categoria', 'flotta').eq('ritirata', false));
+                    if (!error) flottaCache = flottaRaw;
+                }
                 // Ordine: gommoni, scafi, lance; poi per nome (Marlin 1, Marlin 2, ...)
                 const ordTipo = { gommone: 0, scafo: 1, lancia: 2 };
                 const flottaData = (flottaRaw || []).sort((a, b) => (ordTipo[a.tipo_barca] ?? 9) - (ordTipo[b.tipo_barca] ?? 9) || String(a.titolo).localeCompare(String(b.titolo), 'it', { numeric: true }));
@@ -456,8 +471,8 @@
                     flottaPos[idx] = 0;
                     const multi = foto.length > 1;
 
-                    const sottotitolo = item.sottotitolo || 'Senza Patente';
-                    const mMax = /max\s*(\d+)/i.exec(sottotitolo);
+                    const sottotitolo = trCMS(item, 'sottotitolo') || (translations[currentLang] || translations.it).no_licence_badge || 'Senza Patente';
+                    const mMax = /m[aá]x\.?\s*(\d+)/i.exec(sottotitolo);
                     const categoria = mMax ? sottotitolo.split(/\s+[-●•·]\s+/)[0].trim() : sottotitolo;
                     const msgWa = encodeURIComponent(`Ciao! Vorrei informazioni per il noleggio della barca ${item.titolo}.\nData: \nPersone: \nMezza o intera giornata: `);
 
@@ -485,8 +500,8 @@
                                     <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2.5 py-1 rounded-full uppercase">${esc(categoria)}</span>
                                     ${mMax ? `<span class="bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-user-group text-cyan-700" aria-hidden="true"></i> max ${esc(mMax[1])}</span>` : ''}
                                 </div>
-                                <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${esc(item.titolo)}</h4>
-                                <p class="text-[15px] text-slate-600 leading-relaxed whitespace-pre-line">${esc(item.descrizione)}</p>
+                                <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${esc(trCMS(item, 'titolo'))}</h4>
+                                <p class="text-[15px] text-slate-600 leading-relaxed whitespace-pre-line">${esc(trCMS(item, 'descrizione'))}</p>
 
                                 <div class="bg-slate-100 px-4 py-2.5 rounded-2xl text-sm grid grid-cols-[1fr_auto_auto] gap-x-4 items-center">
                                     <span></span>
@@ -510,7 +525,9 @@
 
                 creaFiltroFlotta();
                 // Applica la lingua scelta anche alle schede appena create
+                ridisegnoFlotta = true;
                 setLanguage(currentLang);
+                ridisegnoFlotta = false;
             } catch (err) {
                 console.error("Errore caricamento flotta dinamica:", err);
             }

@@ -482,6 +482,12 @@
                                 <label id="label-cms-descrizione" class="f-lbl">Descrizione</label>
                                 <textarea id="cms_descrizione" required rows="3" class="f-in"></textarea>
                             </div>
+                            <!-- TRADUZIONI: quello che legge il cliente in inglese e spagnolo (vuoto = si vede l'italiano) -->
+                            <details id="box-traduzioni-cms" class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                                <summary class="font-bold text-slate-800 text-xs uppercase cursor-pointer min-h-[32px] flex items-center gap-2"><i class="fa-solid fa-language text-cyan-600"></i> Traduzioni (inglese, spagnolo)</summary>
+                                <p class="text-xs text-slate-500 mt-1">Se cambi il testo italiano, aggiorna anche le traduzioni. Un campo vuoto mostra l'italiano.</p>
+                                <div id="cms-traduzioni-campi" class="space-y-3 mt-2"></div>
+                            </details>
                             <div id="box-ordine" class="hidden">
                                 <label class="f-lbl">Posizione nella pagina (1 = primo)</label>
                                 <input type="number" id="cms_ordine" min="0" placeholder="1" class="f-in">
@@ -3480,6 +3486,7 @@
             setTxt('label-cms-titolo', T.tit);
             setTxt('label-cms-descrizione', T.desc);
             show('box-sottotitolo-cms', !!T.sub);
+            disegnaCampiTraduzioni();
             if (T.sub) setTxt('label-cms-sottotitolo', T.sub);
             show('box-foto-cms', !!T.foto);
             show('box-galleria-extra', !!T.galleria);
@@ -3715,6 +3722,8 @@
                 if (T.tipoBarca) { ex.push('Categoria: ' + (it.tipo_barca || '⚠ non impostata')); if (it.ritirata) ex.push('🔒 RITIRATA'); }
                 if (it.audio_url) ex.push('🔊 MP3'); else if (it.testo_audioguida) ex.push('🔊 voce di sistema');
                 if (it.foto_2 || it.foto_3) ex.push('🖼 galleria');
+                { const tr = it.traduzioni || {}, ok = LINGUE_CMS.filter(l => tr[l.cod] && tr[l.cod].descrizione);
+                  ex.push(ok.length === LINGUE_CMS.length ? '🌐 tradotto' : (ok.length ? '🌐 solo ' + ok.map(l => l.cod.toUpperCase()).join(', ') : '⚠ da tradurre')); }
                 const testo = String(it.descrizione || '').replace(/<[^>]*>/g, '');
                 const th = it.immagine_url ? `<img src="${esc(it.immagine_url)}" alt="" class="w-12 h-12 object-cover rounded-lg border flex-shrink-0">` : '';
                 return `<div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex justify-between items-center text-xs gap-3">
@@ -3744,6 +3753,7 @@
             setV('cms_foto_2', it.foto_2); setV('cms_foto_3', it.foto_3);
             setV('cms_lat', it.latitudine); setV('cms_lng', it.longitudine);
             setV('cms_audioguida', it.testo_audioguida); setV('cms_audio_url', it.audio_url);
+            scriviTraduzioniForm(it.traduzioni);
             setV('cms_bassa_mezza', it.prezzo_bassa_mezza); setV('cms_bassa_intera', it.prezzo_bassa_intera);
             setV('cms_alta_mezza', it.prezzo_alta_mezza); setV('cms_alta_intera', it.prezzo_alta_intera);
             setV('cms_slot', it.ordine || 1); setV('cms_ordine', it.ordine);
@@ -3784,6 +3794,44 @@
                 : 'Errore nel salvataggio CMS: ' + err.message);
         }
 
+        // Lingue tradotte dei contenuti CMS: per aggiungerne una basta una riga qui (nessuna modifica al DB)
+        const LINGUE_CMS = [{ cod: 'en', nome: 'Inglese' }, { cod: 'es', nome: 'Spagnolo' }];
+        const CAMPI_TR_CMS = [
+            { k: 'titolo', label: 'Titolo' },
+            { k: 'sottotitolo', label: 'Sottotitolo', se: 'sub' },
+            { k: 'descrizione', label: 'Descrizione', area: 3 },
+            { k: 'testo_audioguida', label: 'Testo audioguida', area: 2, se: 'audio' }
+        ];
+        function disegnaCampiTraduzioni() {
+            const box = E('cms-traduzioni-campi');
+            if (!box) return;
+            const T = TIPI[val('cms_categoria')] || {};
+            const vecchi = leggiTraduzioniForm();
+            box.innerHTML = LINGUE_CMS.map(l => `<div class="space-y-1.5"><b class="block text-xs text-slate-700">${l.nome}</b>` +
+                CAMPI_TR_CMS.filter(c => !c.se || T[c.se]).map(c => {
+                    const id = `cms_tr_${l.cod}_${c.k}`;
+                    return `<label for="${id}" class="f-lbl text-xs">${c.label} (${l.cod.toUpperCase()})</label>` + (c.area
+                        ? `<textarea id="${id}" rows="${c.area}" class="f-in text-xs"></textarea>`
+                        : `<input type="text" id="${id}" class="f-in text-xs">`);
+                }).join('') + `</div>`).join('');
+            scriviTraduzioniForm(vecchi);
+        }
+        function leggiTraduzioniForm() {
+            const out = {};
+            LINGUE_CMS.forEach(l => CAMPI_TR_CMS.forEach(c => {
+                const el = E(`cms_tr_${l.cod}_${c.k}`);
+                const v = el ? el.value.trim() : '';
+                if (v) (out[l.cod] = out[l.cod] || {})[c.k] = v;
+            }));
+            return out;
+        }
+        function scriviTraduzioniForm(tr) {
+            LINGUE_CMS.forEach(l => CAMPI_TR_CMS.forEach(c => {
+                const el = E(`cms_tr_${l.cod}_${c.k}`);
+                if (el) el.value = (tr && tr[l.cod] && tr[l.cod][c.k]) || '';
+            }));
+        }
+
         async function salvaContenutoCMS(e) {
             e.preventDefault();
             const btn = E('btn-salva-cms'); btn.disabled = true;
@@ -3801,8 +3849,13 @@
                 immagine_url: T.foto ? (val('cms_immagine_url').trim() || null) : null,
                 latitudine: T.gps ? num('cms_lat') : null,
                 longitudine: T.gps ? num('cms_lng') : null,
-                testo_audioguida: T.audio ? (val('cms_audioguida').trim() || null) : null
+                testo_audioguida: T.audio ? (val('cms_audioguida').trim() || null) : null,
+                traduzioni: leggiTraduzioniForm()
             };
+            // Testo italiano cambiato ma traduzioni lasciate uguali: lo segnalo, il salvataggio prosegue
+            const trUguali = orig && JSON.stringify(orig.traduzioni || {}) === JSON.stringify(d.traduzioni);
+            const itCambiato = orig && (orig.titolo !== d.titolo || (orig.descrizione || '') !== d.descrizione);
+            if (trUguali && itCambiato && Object.keys(d.traduzioni).length) toast('Hai cambiato il testo italiano: ricordati di aggiornare anche le traduzioni inglese e spagnola.', 'warn', { durata: 9000 });
             if (T.prezzi) {
                 d.prezzo_bassa_mezza = num('cms_bassa_mezza') || 120; d.prezzo_bassa_intera = num('cms_bassa_intera') || 200;
                 d.prezzo_alta_mezza = num('cms_alta_mezza') || 150; d.prezzo_alta_intera = num('cms_alta_intera') || 220;

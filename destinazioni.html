@@ -249,6 +249,22 @@
         try { _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch(e){}
 
         // Escape HTML per i testi brevi (titolo, comune) provenienti dal CMS
+        // Testo del CMS nella lingua scelta; se manca la traduzione resta l'italiano
+        let currentLang = localStorage.getItem('nauticovi_lang') || 'it';
+        function trCMS(o, k) {
+            const v = o && o.traduzioni && o.traduzioni[currentLang] && o.traduzioni[currentLang][k];
+            return (v != null && String(v).trim() !== '') ? v : (o ? o[k] : '');
+        }
+        // Schede guida già disegnate: al cambio lingua si aggiornano solo i testi
+        let guidaCache = [];
+        function aggiornaTestiGuida() {
+            guidaCache.forEach((item, idx) => {
+                const id = `cms-${idx}`;
+                const t = document.getElementById(`tit-${id}`); if (t) t.textContent = trCMS(item, 'titolo') || '';
+                const c = document.getElementById(`com-${id}`); if (c) c.textContent = (trCMS(item, 'sottotitolo') || '').trim();
+                const d = document.getElementById(`desc-${id}`); if (d) d.innerHTML = trCMS(item, 'descrizione') || '';
+            });
+        }
         function esc(v) {
             return String(v == null ? '' : v)
                 .replace(/&/g, '&amp;')
@@ -321,6 +337,7 @@
                 if (!container) return;
                 if (statiche) statiche.classList.add('hidden');
                 container.innerHTML = '';
+                guidaCache = data;
 
                 data.forEach((item, idx) => {
                     const keyId = `cms-${idx}`;
@@ -330,7 +347,7 @@
                     currentSlide[keyId] = 0;
                     const multi = foto.length > 1;
                     const comune = (item.sottotitolo || '').trim();
-                    const badge = comune ? `<span class="inline-flex items-center gap-1 text-sm bg-onda text-slate-900 font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(comune)}</span>` : '';
+                    const badge = comune ? `<span class="inline-flex items-center gap-1 text-sm bg-onda text-slate-900 font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="com-${keyId}">${esc(comune)}</span></span>` : '';
 
                     container.innerHTML += `
                         <article class="space-y-4">
@@ -348,7 +365,7 @@
                             </div>
                             <div class="px-1 space-y-3 text-[16px] leading-relaxed text-slate-700">
                                 ${badge}
-                                <h2 class="font-display font-black uppercase text-[34px] leading-[0.92] text-slate-900">${esc(item.titolo)}</h2>
+                                <h2 id="tit-${keyId}" class="font-display font-black uppercase text-[34px] leading-[0.92] text-slate-900">${esc(item.titolo)}</h2>
                                 <p id="desc-${keyId}" class="whitespace-pre-line line-clamp-4">${item.descrizione || ''}</p>
                                 <button type="button" onclick="espandiDesc('${keyId}', this)" aria-expanded="false" class="text-cyan-800 font-bold min-h-[44px] -mt-1" data-i18n="read_more">Leggi tutto</button>
                                 <div class="flex gap-2">
@@ -426,6 +443,7 @@
         };
 
         function setLanguage(lang) {
+            currentLang = lang;
             localStorage.setItem('nauticovi_lang', lang);
             document.documentElement.lang = lang;
             document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
@@ -438,6 +456,7 @@
                     el.innerHTML = translations[lang][key];
                 }
             });
+            aggiornaTestiGuida();
         }
 
         window.addEventListener('DOMContentLoaded', () => {

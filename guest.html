@@ -845,6 +845,12 @@
         };
 
         let currentLang = 'it';
+        // Testo del CMS nella lingua scelta (colonna `traduzioni`); se manca la traduzione resta l'italiano.
+        // Solo per ciò che si mostra: coordinate, confronti e ricerche usano sempre i campi originali.
+        function trCMS(o, k) {
+            const v = o && o.traduzioni && o.traduzioni[currentLang] && o.traduzioni[currentLang][k];
+            return (v != null && String(v).trim() !== '') ? v : (o ? (o[k] != null ? o[k] : '') : '');
+        }
         let poiList = [];
         let pericoliList = [];
         let itinerariList = [];
@@ -1004,34 +1010,14 @@
             container.innerHTML = '';
             const btnNavText = translations[currentLang]?.btn_start_gps || translations.it.btn_start_gps;
 
-            // Dizionario traduzioni descrizioni famose di Praia a Mare (Isola di Dino, Grotta del Leone, Arco Magno, ecc.)
-            const descTranslations = {
-                en: {
-                    "Prende il nome dalla roccia emersa a forma di leone sdraiato. Fondale sabbioso ideale per dare l'ancora.": "Takes its name from the emerged rock shaped like a lying lion. Sandy seabed ideal for anchoring.",
-                    "Iconica isola rocciosa famosa per i riflessi azzurri al suo interno.": "Iconic rocky island famous for the blue reflections inside its caves.",
-                    "Caratterizzata da una roccia sommersa a forma di leone sdraiato. Fondale ideale per snorkeling.": "Characterized by a submerged rock in the shape of a lying lion. Ideal seabed for snorkeling.",
-                    "Spettacolare arco naturale di roccia che racchiude una baia incantata.": "Spectacular natural rock arch enclosing an enchanted bay."
-                },
-                es: {
-                    "Prende il nome dalla roccia emersa a forma di leone sdraiato. Fondale sabbioso ideale per dare l'ancora.": "Toma su nombre de la roca emergida con forma de león acostado. Fondo de arena ideal para fondear.",
-                    "Iconica isola rocciosa famosa per i riflessi azzurri al suo interno.": "Icónica isla rocosa famosa por los reflejos azules en su interior.",
-                    "Caratterizzata da una roccia sommersa a forma di leone sdraiato. Fondale ideale per snorkeling.": "Caracterizada por una roca sumergida con forma de león acostado. Fondo ideal para el snorkel.",
-                    "Spettacolare arco naturale di roccia che racchiude una baia incantata.": "Espectacular arco natural de roca que encierra una bahía encantada."
-                }
-            };
-
             poiList.forEach(poi => {
-                let descTradotta = poi.descrizione || '';
-                if (currentLang !== 'it' && descTranslations[currentLang] && descTranslations[currentLang][poi.descrizione]) {
-                    descTradotta = descTranslations[currentLang][poi.descrizione];
-                }
+                const descTradotta = trCMS(poi, 'descrizione');
 
                 container.innerHTML += `
                     <div class="space-y-3">
-                        <img src="${poi.immagine_url || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80'}" alt="${poi.titolo}" class="w-full h-auto min-h-[190px] max-h-[440px] object-cover arco-basso shadow-lg bg-slate-200" loading="lazy">
+                        <img src="${poi.immagine_url || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80'}" alt="${trCMS(poi, 'titolo')}" class="w-full h-auto min-h-[190px] max-h-[440px] object-cover arco-basso shadow-lg bg-slate-200" loading="lazy">
                         <div class="px-1 space-y-2">
-                            <!-- NOME DEL LUOGO INVARIATO IN TUTTE LE LINGUE -->
-                            <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${poi.titolo}</h4>
+                            <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${trCMS(poi, 'titolo')}</h4>
                             <p class="text-[15px] text-slate-600 leading-relaxed">${descTradotta}</p>
                             <button onclick="chiediConfermaNavigazione('${poi.id}')" class="w-full bg-transparent border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 px-3 rounded-full text-base flex items-center justify-center gap-1.5 min-h-[48px] transition">
                                 <i class="fa-solid fa-location-arrow"></i> ${btnNavText}
@@ -1058,13 +1044,13 @@
                 const img = itin.immagine_url || 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80';
                 container.innerHTML += `
                     <div class="space-y-3">
-                        <img src="${img}" alt="${itin.titolo}" class="w-full h-auto min-h-[190px] max-h-[440px] object-cover arco-basso shadow-lg bg-slate-200" loading="lazy">
+                        <img src="${img}" alt="${trCMS(itin, 'titolo')}" class="w-full h-auto min-h-[190px] max-h-[440px] object-cover arco-basso shadow-lg bg-slate-200" loading="lazy">
                         <div class="px-1 space-y-2">
                             <div class="flex justify-between items-start">
-                                <span class="bg-onda text-slate-900 text-xs font-bold px-3 py-1 rounded-full">${itin.sottotitolo || 'Tour'}</span>
+                                <span class="bg-onda text-slate-900 text-xs font-bold px-3 py-1 rounded-full">${trCMS(itin, 'sottotitolo') || 'Tour'}</span>
                             </div>
-                            <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${itin.titolo}</h4>
-                            <p class="text-[15px] text-slate-600 leading-relaxed">${itin.descrizione}</p>
+                            <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${trCMS(itin, 'titolo')}</h4>
+                            <p class="text-[15px] text-slate-600 leading-relaxed">${trCMS(itin, 'descrizione')}</p>
                             <button onclick="avviaItinerarioCMS('${itin.id}')" class="w-full mt-3 bg-transparent border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 rounded-full transition flex justify-center items-center gap-2 text-base min-h-[48px]">
                                 <i class="fa-solid fa-route"></i> ${btnTourText}
                             </button>
@@ -1108,8 +1094,8 @@
                             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-start gap-3">
                                 <div class="bg-cyan-600 text-white p-1.5 rounded-lg font-bold text-xs">${idx + 1}</div>
                                 <div>
-                                    <h4 class="font-bold text-slate-800 text-sm">${tip.titolo}</h4>
-                                    <p class="text-slate-600 mt-0.5">${tip.descrizione}</p>
+                                    <h4 class="font-bold text-slate-800 text-sm">${trCMS(tip, 'titolo')}</h4>
+                                    <p class="text-slate-600 mt-0.5">${trCMS(tip, 'descrizione')}</p>
                                 </div>
                             </div>
                         `;
@@ -1143,8 +1129,8 @@
                             <div class="p-3 bg-red-50 rounded-xl border border-red-100 flex items-start gap-2.5">
                                 <i class="fa-solid fa-ban text-red-500 text-sm mt-0.5"></i>
                                 <div>
-                                    <b class="text-slate-900 block font-bold">${divieto.titolo}</b>
-                                    <p class="text-slate-700 text-[15px] mt-0.5">${divieto.descrizione}</p>
+                                    <b class="text-slate-900 block font-bold">${trCMS(divieto, 'titolo')}</b>
+                                    <p class="text-slate-700 text-[15px] mt-0.5">${trCMS(divieto, 'descrizione')}</p>
                                 </div>
                             </div>
                         `;
@@ -1174,8 +1160,8 @@
             elBase.innerHTML = `<div class="pin-base-cerchio" title="Banchina Nauticovi"><img src="logo.png" alt="Nauticovi"></div><span class="pin-etichetta">Banchina Nauticovi</span>`;
             aggiungiSegnaposto(elBase, coordsBase.lat, coordsBase.lng, `
                     <div class="text-xs p-1 text-center">
-                        <b class="text-cyan-700 block text-sm">⚓ ${escH(BANCHINA_PARTENZA.nome)}</b>
-                        <p class="text-slate-600 text-[13px] mt-1">${escH(baseCMS?.descrizione || 'Punto di partenza e rientro imbarcazioni Nauticovi.')}</p>
+                        <b class="text-cyan-700 block text-sm">⚓ ${escH((baseCMS && trCMS(baseCMS, 'titolo')) || BANCHINA_PARTENZA.nome)}</b>
+                        <p class="text-slate-600 text-[13px] mt-1">${escH((baseCMS && trCMS(baseCMS, 'descrizione')) || 'Punto di partenza e rientro imbarcazioni Nauticovi.')}</p>
                     </div>`);
 
             // Mete
@@ -1185,12 +1171,12 @@
                 const foto = poi.immagine_url ? `<img src="${String(poi.immagine_url).replace(/"/g, '%22')}" alt="">` : '<i class="fa-solid fa-location-dot"></i>';
                 const el = document.createElement('div');
                 el.className = 'pin-meta'; el.style.width = el.style.height = '52px';
-                el.innerHTML = `<div class="pin-meta-foto" data-poi="${poi.id}">${foto}</div><span class="pin-etichetta">${String(poi.titolo || '').replace(/</g, '&lt;')}</span>`;
+                el.innerHTML = `<div class="pin-meta-foto" data-poi="${poi.id}">${foto}</div><span class="pin-etichetta">${String(trCMS(poi, 'titolo') || '').replace(/</g, '&lt;')}</span>`;
                 el.addEventListener('click', e => {
                     e.stopPropagation();
-                    document.getElementById('poi-title').innerText = poi.titolo;
-                    document.getElementById('poi-cat').innerText = poi.sottotitolo || translations[currentLang].poi_cat_attraction;
-                    document.getElementById('poi-desc').innerText = poi.descrizione;
+                    document.getElementById('poi-title').innerText = trCMS(poi, 'titolo');
+                    document.getElementById('poi-cat').innerText = trCMS(poi, 'sottotitolo') || translations[currentLang].poi_cat_attraction;
+                    document.getElementById('poi-desc').innerText = trCMS(poi, 'descrizione');
                     document.getElementById('btn-avvia-card').onclick = () => chiediConfermaNavigazione(poi.id);
                     document.getElementById('poi-detail-card').classList.remove('hidden');
                 });
@@ -1210,8 +1196,8 @@
                 el.innerHTML = `<div class="danger-marker-icon" style="background-color:#ef4444; color:#ffffff; border:2px solid #ffffff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 6px -1px rgba(0,0,0,0.3); font-size:14px;"><i class="fa-solid fa-triangle-exclamation"></i></div>`;
                 const m = aggiungiSegnaposto(el, coords.lat, coords.lng, `
                             <div class="text-xs p-1">
-                                <b class="text-red-600 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> ${escH(p.titolo)}</b>
-                                <p class="text-slate-600 mt-1">${escH(p.descrizione)}</p>
+                                <b class="text-red-600 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> ${escH(trCMS(p, 'titolo'))}</b>
+                                <p class="text-slate-600 mt-1">${escH(trCMS(p, 'descrizione'))}</p>
                             </div>`);
                 m._pericolo = true;
             });
@@ -2015,7 +2001,7 @@
 
         function mostraBannerProssimita(poi) {
             const titleEl = document.getElementById('banner-poi-title');
-            if (titleEl) titleEl.innerText = poi.titolo;
+            if (titleEl) titleEl.innerText = trCMS(poi, 'titolo');
             const bannerEl = document.getElementById('proximity-audio-banner');
             if (bannerEl) bannerEl.classList.remove('hidden');
         }
@@ -2025,7 +2011,9 @@
 
             const btnAudio = document.getElementById('btn-audio-guide');
 
-            if (destinazioneAttiva.audio_url) {
+            // L'MP3 è in italiano: in altre lingue, se c'è il testo tradotto, si usa la voce sintetica
+            const testoTradotto = currentLang !== 'it' && destinazioneAttiva.traduzioni && destinazioneAttiva.traduzioni[currentLang] && destinazioneAttiva.traduzioni[currentLang].testo_audioguida;
+            if (destinazioneAttiva.audio_url && !testoTradotto) {
                 if (audioPlayer) {
                     if (!audioPlayer.paused) {
                         audioPlayer.pause();
@@ -2043,9 +2031,10 @@
                 return;
             }
 
-            if (destinazioneAttiva.testo_audioguida && 'speechSynthesis' in window) {
+            const testoVoce = trCMS(destinazioneAttiva, 'testo_audioguida');
+            if (testoVoce && 'speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
-                const msg = new SpeechSynthesisUtterance(destinazioneAttiva.testo_audioguida);
+                const msg = new SpeechSynthesisUtterance(testoVoce);
                 msg.lang = currentLang === 'en' ? 'en-US' : (currentLang === 'es' ? 'es-ES' : 'it-IT');
                 window.speechSynthesis.speak(msg);
             }
@@ -2054,7 +2043,7 @@
         function chiediConfermaNavigazione(idPoi) {
             destinazioneSelezionata = poiList.find(p => String(p.id) === String(idPoi));
             if(destinazioneSelezionata) {
-                document.getElementById('modal-target-name').innerText = destinazioneSelezionata.titolo;
+                document.getElementById('modal-target-name').innerText = trCMS(destinazioneSelezionata, 'titolo');
                 apriFinestra('confirm-modal');
             }
         }
@@ -2093,7 +2082,7 @@
             nascondiBannerProssimita();
             switchTab('navigatore');
 
-            document.getElementById('target-poi-name').innerText = destinazioneAttiva.titolo || destinazioneAttiva.nome;
+            document.getElementById('target-poi-name').innerText = trCMS(destinazioneAttiva, 'titolo') || destinazioneAttiva.nome;
             const btnStop = document.getElementById('btn-stop-nav-top');
             if (btnStop) btnStop.classList.remove('hidden');
 
@@ -2996,7 +2985,7 @@ function calcolaRotta(lat, lng, tLat, tLng) {
                 const c = parseSmartCoords(p.latitudine, p.longitudine, p.sottotitolo);
                 if (c.lat == null || c.lng == null) return;
                 const d = calculateDistanceMeters(lat, lng, c.lat, c.lng);
-                if (d <= 150 && !pericoliAvvisati.has(p.id)) { pericoliAvvisati.add(p.id); mostraAllarme(t2('pericolo', { nome: p.titolo || '', m: Math.round(d) }), 'rosso'); }
+                if (d <= 150 && !pericoliAvvisati.has(p.id)) { pericoliAvvisati.add(p.id); mostraAllarme(t2('pericolo', { nome: trCMS(p, 'titolo') || '', m: Math.round(d) }), 'rosso'); }
                 if (d > 300) pericoliAvvisati.delete(p.id);
             });
         }
@@ -3089,7 +3078,7 @@ function calcolaRotta(lat, lng, tLat, tLng) {
             document.getElementById('nav-hud').classList.remove('hidden');
             if (destinazioneAttiva) {
                 document.getElementById('poi-detail-card')?.classList.add('hidden');
-                document.getElementById('hud-meta').textContent = destinazioneAttiva.titolo || destinazioneAttiva.nome || '';
+                document.getElementById('hud-meta').textContent = trCMS(destinazioneAttiva, 'titolo') || destinazioneAttiva.nome || '';
                 document.getElementById('hud-msg').textContent = lastLat == null ? t2('attesa_gps') : t2('lento');
             }
             document.getElementById('hud-audio').classList.toggle('hidden', !(destinazioneAttiva && (destinazioneAttiva.audio_url || destinazioneAttiva.testo_audioguida)));
@@ -3117,7 +3106,7 @@ function calcolaRotta(lat, lng, tLat, tLng) {
         }
         function aggiornaHud(dist, eta, angolo, v, via) {
             const meta = document.getElementById('hud-meta');
-            if (meta && destinazioneAttiva) meta.textContent = (destinazioneAttiva.titolo || destinazioneAttiva.nome || '') + (via ? ` · ${t2('via')} ${via}` : '') + (notaRotta ? ` · ${notaRotta}` : '');
+            if (meta && destinazioneAttiva) meta.textContent = (trCMS(destinazioneAttiva, 'titolo') || destinazioneAttiva.nome || '') + (via ? ` · ${t2('via')} ${via}` : '') + (notaRotta ? ` · ${notaRotta}` : '');
             const d = document.getElementById('hud-dist'), u = document.getElementById('hud-dist-u');
             if (d) d.textContent = dist > 1000 ? formattaDecimale((dist / 1000).toFixed(1)) : String(Math.round(dist));
             if (u) u.textContent = dist > 1000 ? 'km' : 'm';
