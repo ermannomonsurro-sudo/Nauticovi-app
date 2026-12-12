@@ -2554,10 +2554,23 @@
 
         function calcolaRotta(lat, lng, tLat, tLng) {
             const d = (a, b) => calculateDistanceMeters(a[0], a[1], b[0], b[1]);
-            const libero = (a, b) => !(typeof rottaInZonaVietata === 'function' && rottaInZonaVietata(a[0], a[1], b[0], b[1]));
+            // Un tratto è libero se non attraversa zone vietate. Se partenza o meta stanno dentro una zona
+            // (es. Arco Magno, grotte di Dino) si ammette solo l'ultimo pezzo vicino a loro (entro 500 m).
+            const libero = (a, b, aDentro, bDentro) => {
+                if (typeof inZonaVietata !== 'function') return true;
+                const L = d(a, b);
+                for (let k = 1; k < 40; k++) {
+                    const t = k / 40, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+                    if ((aDentro && t * L < 500) || (bDentro && (1 - t) * L < 500)) continue;
+                    if (inZonaVietata(p[0], p[1])) return false;
+                }
+                return true;
+            };
             const S = [lat, lng], T = [tLat, tLng];
             const diretto = d(S, T);
-            if (diretto <= DIRETTO_MAX && libero(S, T)) return { distanza: diretto, prossimo: T, punti: [S, T], via: null };
+            const sDentro = (typeof inZonaVietata === 'function') && inZonaVietata(S[0], S[1]);
+            const tDentro = (typeof inZonaVietata === 'function') && inZonaVietata(T[0], T[1]);
+            if (diretto <= DIRETTO_MAX && libero(S, T, sDentro, tDentro)) return { distanza: diretto, prossimo: T, punti: [S, T], via: null };
             // grafo: partenza, arrivo, punti dei corridoi
             const nodi = { S: S, T: T };
             CORRIDOI.forEach(c => { nodi[c.id] = [c.lat, c.lng]; });
@@ -2567,7 +2580,7 @@
             // partenza e arrivo si collegano ai 3 punti più vicini raggiungibili senza zone vietate
             ['S', 'T'].forEach(k => {
                 CORRIDOI.map(c => [c.id, d(nodi[k], nodi[c.id])]).sort((a, b) => a[1] - b[1]).slice(0, 3)
-                    .forEach(([id]) => { if (libero(nodi[k], nodi[id])) aggiungi(k, id); });
+                    .forEach(([id]) => { if (k === 'S' ? libero(nodi.S, nodi[id], sDentro, false) : libero(nodi[id], nodi.T, false, tDentro)) aggiungi(k, id); });
             });
             // niente tratto dritto lungo oltre 1,5 km: si passa sempre dai corridoi (la linea dritta può correre rasente la spiaggia)
             // percorso più corto (Dijkstra)
