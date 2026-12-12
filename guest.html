@@ -12,6 +12,18 @@
     <link rel="stylesheet" href="tema.css">
     <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
     <style>
+        /* Segnaposti delle mete con foto, banchina con ancora, barca con cono di direzione */
+        .pin-meta, .pin-base { background: none; border: 0; }
+        .pin-meta-foto { width: 52px; height: 52px; border-radius: 9999px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(5,24,32,.45); background: #0B5262; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; }
+        .pin-meta-foto img { width: 100%; height: 100%; object-fit: cover; }
+        .pin-base-cerchio { width: 44px; height: 44px; border-radius: 9999px; background: #0A2430; color: #fff; border: 3px solid #3CD6C6; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 6px 16px rgba(5,24,32,.45); }
+        .pin-etichetta { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px; white-space: nowrap; background: rgba(10,36,48,.9); color: #fff; font: 700 12px/1.2 "Figtree", sans-serif; padding: 3px 8px; border-radius: 9999px; pointer-events: none; }
+        .leaflet-zoom-anim .pin-etichetta, .mappa-lontana .pin-etichetta { display: none; }
+        body.nav-on .mappa-in-rotta .pin-meta { opacity: .45; }
+        body.nav-on .mappa-in-rotta .pin-meta.meta-scelta { opacity: 1; }
+        body.nav-on .mappa-in-rotta .pin-meta.meta-scelta .pin-meta-foto { border-color: #3CD6C6; width: 60px; height: 60px; }
+        .barca-cono { position: absolute; left: 50%; top: -26px; width: 0; height: 0; transform: translateX(-50%); border-left: 16px solid transparent; border-right: 16px solid transparent; border-bottom: 34px solid rgba(60,214,198,.35); }
+        .pin-corridoio { width: 10px; height: 10px; border-radius: 9999px; background: #fff; border: 2px solid #0A2430; }
         body.nav-on #proximity-audio-banner, body.nav-on #poi-detail-card { position: fixed; left: .75rem; right: .75rem; max-width: 36rem; margin: 0 auto; bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px)); z-index: 75; border-radius: 1.75rem; box-shadow: 0 20px 40px -12px rgba(5,24,32,.6); }
         body.nav-on #confirm-modal { z-index: 96 !important; }
         body.nav-on #hud-audio, body.nav-on #hud-ricentra { transition: bottom .2s; }
@@ -1132,10 +1144,10 @@
 
             // Marker Speciale Base Nauticovi con Logo
             const baseIcon = L.divIcon({
-                className: 'base-marker-container',
-                html: `<div class="base-marker-icon" title="Base Nauticovi"><img src="logo.png" alt="Nauticovi"></div>`,
-                iconSize: [36, 36],
-                iconAnchor: [18, 18]
+                className: 'pin-base',
+                html: `<div class="pin-base-cerchio" title="Banchina Nauticovi"><i class="fa-solid fa-anchor"></i></div><span class="pin-etichetta">Banchina Nauticovi</span>`,
+                iconSize: [44, 44],
+                iconAnchor: [22, 22]
             });
 
             const coordsBase = {
@@ -1157,7 +1169,14 @@
             poiList.forEach(poi => {
                 const coords = parseSmartCoords(poi.latitudine, poi.longitudine, poi.sottotitolo);
                 if(coords.lat !== null && coords.lng !== null) {
-                    const m = L.marker([coords.lat, coords.lng]).addTo(markersGroup);
+                    const foto = poi.immagine_url ? `<img src="${String(poi.immagine_url).replace(/"/g, '%22')}" alt="">` : '<i class="fa-solid fa-location-dot"></i>';
+                    const icona = L.divIcon({
+                        className: 'pin-meta',
+                        html: `<div class="pin-meta-foto" data-poi="${poi.id}">${foto}</div><span class="pin-etichetta">${String(poi.titolo || '').replace(/</g, '&lt;')}</span>`,
+                        iconSize: [52, 52],
+                        iconAnchor: [26, 26]
+                    });
+                    const m = L.marker([coords.lat, coords.lng], { icon: icona }).addTo(markersGroup);
                     m.on('click', () => {
                         document.getElementById('poi-title').innerText = poi.titolo;
                         document.getElementById('poi-cat').innerText = poi.sottotitolo || translations[currentLang].poi_cat_attraction;
@@ -1739,19 +1758,19 @@
             avviaGeolocalizzazione();
         }
 
-        let gpsAvviato = false;
+        let gpsAvviato = false, cerchioPrecisione = null;
         function avviaGeolocalizzazione() {
             if (gpsAvviato) return;
             gpsAvviato = true;
             const boatIcon = L.divIcon({
                 className: 'boat-marker-container',
                 html: `<div id="boat-icon-inner" class="boat-marker-icon" style="transform: rotate(0deg);">
-                          <div class="drop-shadow-2xl">
+                          <div class="barca-cono"></div>
+                          <div class="drop-shadow-2xl" style="position:relative">
                               <svg width="34" height="48" viewBox="0 0 34 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M17 2C10 12 4 22 4 36C4 42 8 45 17 45C26 45 30 42 30 36C30 22 24 12 17 2Z" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
-                                  <path d="M17 8C13 15 9 22 9 32C25 38 25 32C25 22 21 15 17 8Z" fill="#06b6d4" opacity="0.8"/>
-                                  <path d="M12 24H22V27H12V24Z" fill="#ffffff"/>
-                                  <path d="M17 11L20 18H14L17 11Z" fill="#ffffff"/>
+                                  <path d="M17 2C11 10 6 20 6 32C6 40 9 45 17 45C25 45 28 40 28 32C28 20 23 10 17 2Z" fill="#3CD6C6" stroke="#ffffff" stroke-width="3"/>
+                                  <path d="M11 30C11 26 13 23 17 23C21 23 23 26 23 30V35H11Z" fill="#0A2430"/>
+                                  <path d="M17 9L20.5 17H13.5Z" fill="#0A2430"/>
                               </svg>
                           </div>
                        </div>`,
@@ -1781,10 +1800,13 @@
                 if (speedEl) speedEl.innerText = formattaDecimale(speedKts);
 
                 if (map) {
+                    const acc = Math.min(pos.coords.accuracy || 0, 300);
                     if (!userMarker) {
-                        userMarker = L.marker([lat, lng], { icon: boatIcon }).addTo(map);
+                        cerchioPrecisione = L.circle([lat, lng], { radius: acc, color: '#3CD6C6', weight: 1, fillColor: '#3CD6C6', fillOpacity: 0.12, interactive: false }).addTo(map);
+                        userMarker = L.marker([lat, lng], { icon: boatIcon, zIndexOffset: 1000 }).addTo(map);
                     } else {
                         userMarker.setLatLng([lat, lng]);
+                        if (cerchioPrecisione) { cerchioPrecisione.setLatLng([lat, lng]); cerchioPrecisione.setRadius(acc); }
                     }
                 }
 
@@ -1797,16 +1819,18 @@
                     const targetCoords = parseSmartCoords(destinazioneAttiva.latitudine, destinazioneAttiva.longitudine, destinazioneAttiva.sottotitolo);
                     if (targetCoords.lat && targetCoords.lng) {
                         const distToTarget = calculateDistanceMeters(lat, lng, targetCoords.lat, targetCoords.lng);
+                        const rottaNav = (typeof calcolaRotta === 'function') ? calcolaRotta(lat, lng, targetCoords.lat, targetCoords.lng) : { distanza: distToTarget, prossimo: [targetCoords.lat, targetCoords.lng], punti: [] };
+                        const distTot = rottaNav.distanza;
                         
                         const distEl = document.getElementById('live-dist');
                         if (distEl) {
-                            distEl.innerText = distToTarget > 1000 ? formattaDecimale(distToTarget / 1000) : String(Math.round(distToTarget));
+                            distEl.innerText = distTot > 1000 ? formattaDecimale((distTot / 1000).toFixed(1)) : String(Math.round(distTot));
                             const distUnitEl = document.getElementById('live-dist-unit');
-                            if (distUnitEl) distUnitEl.innerText = distToTarget > 1000 ? 'km' : 'm';
+                            if (distUnitEl) distUnitEl.innerText = distTot > 1000 ? 'km' : 'm';
                         }
 
                         const currentSpeedMs = rawSpeed > 0.5 ? rawSpeed : 3.5;
-                        const etaSeconds = distToTarget / currentSpeedMs;
+                        const etaSeconds = distTot / currentSpeedMs;
                         const etaMinutes = Math.ceil(etaSeconds / 60);
                         const etaEl = document.getElementById('live-eta');
                         if (etaEl) etaEl.innerText = `~${etaMinutes}`;
@@ -1816,7 +1840,7 @@
                             mostraBannerProssimita(destinazioneAttiva);
                         }
 
-                        const targetBearing = calculateBearing(lat, lng, targetCoords.lat, targetCoords.lng);
+                        const targetBearing = calculateBearing(lat, lng, rottaNav.prossimo[0], rottaNav.prossimo[1]);
                         let angleDiff = (targetBearing - currentMovementHeading + 360) % 360;
                         if (angleDiff > 180) angleDiff -= 360;
 
@@ -1853,7 +1877,7 @@
                         }
 
                         tracciaRottaSullaMappa();
-                        if (typeof aggiornaHud === 'function') aggiornaHud(distToTarget, etaMinutes, angleDiff, rawSpeed);
+                        if (typeof aggiornaHud === 'function') aggiornaHud(distTot, etaMinutes, angleDiff, rawSpeed, rottaNav.via);
                     }
                 }
             }
@@ -1891,12 +1915,13 @@
 
             const userLatLng = userMarker.getLatLng();
             const targetLatLng = [coords.lat, coords.lng];
+            const percorso = (typeof calcolaRotta === 'function') ? calcolaRotta(userLatLng.lat, userLatLng.lng, coords.lat, coords.lng).punti : [[userLatLng.lat, userLatLng.lng], targetLatLng];
 
             if(routePolyline) map.removeLayer(routePolyline);
 
-            const vietata = (typeof rottaInZonaVietata === 'function') && rottaInZonaVietata(userLatLng.lat, userLatLng.lng, coords.lat, coords.lng);
+            const vietata = (typeof rottaInZonaVietata === 'function') && percorso.some((p, i) => i > 0 && rottaInZonaVietata(percorso[i - 1][0], percorso[i - 1][1], p[0], p[1]));
             if (typeof segnalaRottaVietata === 'function') segnalaRottaVietata(vietata);
-            routePolyline = L.polyline([userLatLng, targetLatLng], {
+            routePolyline = L.polyline(percorso, {
                 color: vietata ? '#ef4444' : '#0A2430',
                 weight: 4,
                 dashArray: '8, 8',
@@ -2467,7 +2492,7 @@
             it: {
                 tab_mete: 'Mete', tab_mappa: 'Mappa', tab_regole: 'Regole',
                 lento: 'Parti piano: sto calcolando la direzione', dritto: 'Dritto così', destra: 'Gira a destra', sinistra: 'Gira a sinistra', arrivato: 'Sei arrivato!', vicino: 'Quasi arrivato: meno di 200 m',
-                attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua', si_termina: 'Sì, termina', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', ricentra: 'Segui la barca', ascolta: 'Audioguida',
+                attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua', si_termina: 'Sì, termina', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
                 zona: 'Sei in una zona di rispetto: vietato ancorare e navigare a motore. Allontanati verso il largo.',
                 pericolo: 'Attenzione: {nome} a {m} m. Rallenta e tieniti a distanza.',
                 rotta_vietata: 'La linea dritta passa in una zona vietata (rossa): tieniti al largo e aggirala.',
@@ -2479,7 +2504,7 @@
             en: {
                 tab_mete: 'Places', tab_mappa: 'Map', tab_regole: 'Rules',
                 lento: 'Move off slowly: working out your heading', dritto: 'Keep straight', destra: 'Turn right', sinistra: 'Turn left', arrivato: 'You have arrived!', vicino: 'Almost there: under 200 m',
-                attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep going', si_termina: 'Yes, stop', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', ricentra: 'Follow the boat', ascolta: 'Audio guide',
+                attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep going', si_termina: 'Yes, stop', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
                 zona: 'You are in a protected zone: no anchoring and no motor. Head out to open sea.',
                 pericolo: 'Caution: {nome} {m} m away. Slow down and keep your distance.',
                 rotta_vietata: 'The straight line crosses a no-go zone (red): stay offshore and go around it.',
@@ -2491,7 +2516,7 @@
             es: {
                 tab_mete: 'Destinos', tab_mappa: 'Mapa', tab_regole: 'Normas',
                 lento: 'Avanza despacio: calculando la dirección', dritto: 'Sigue recto', destra: 'Gira a la derecha', sinistra: 'Gira a la izquierda', arrivato: '¡Has llegado!', vicino: 'Casi has llegado: menos de 200 m',
-                attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir', si_termina: 'Sí, terminar', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
+                attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir', si_termina: 'Sí, terminar', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
                 zona: 'Estás en una zona protegida: prohibido fondear y navegar a motor. Aléjate mar adentro.',
                 pericolo: 'Atención: {nome} a {m} m. Reduce la velocidad y mantén la distancia.',
                 rotta_vietata: 'La línea recta cruza una zona prohibida (roja): mantente mar adentro y rodéala.',
@@ -2509,6 +2534,58 @@
         function applicaT2() { document.querySelectorAll('[data-t2]').forEach(el => { el.textContent = t2(el.dataset.t2); }); }
         const _setLanguageOrig = setLanguage;
         setLanguage = function (lang) { _setLanguageOrig(lang); applicaT2(); aggiornaRientroUI(); };
+
+
+        // ===== Corridoi di navigazione (BOZZA da verificare con il gestore, 12/12/2026) =====
+        // Punti in mare al largo delle fasce dei 200 m. La rotta passa da qui invece di tagliare su isola e costa.
+        const CORRIDOI = [
+            { id: 'A', nome: 'Uscita banchina',        lat: 39.8660, lng: 15.7840 },
+            { id: 'B', nome: 'Nord di Dino',           lat: 39.8800, lng: 15.7800 },
+            { id: 'C', nome: 'Largo sud di Dino',      lat: 39.8620, lng: 15.7650 },
+            { id: 'D', nome: 'Largo ovest di Dino',    lat: 39.8800, lng: 15.7600 },
+            { id: 'E', nome: "Largo dell'Arco Magno",  lat: 39.8560, lng: 15.7850 },
+            { id: 'F', nome: 'Largo di Praia',         lat: 39.9000, lng: 15.7650 },
+            { id: 'G', nome: 'Largo di Tortora',       lat: 39.9200, lng: 15.7500 },
+            { id: 'H', nome: 'Largo di Castrocucco',   lat: 39.9360, lng: 15.7330 }
+        ];
+        // Tratti percorribili tra i punti (tutti in acqua libera)
+        const TRATTI = [['A','C'],['A','E'],['C','E'],['C','D'],['D','B'],['B','F'],['D','F'],['F','G'],['G','H']];
+        const DIRETTO_MAX = 1500; // sotto 1,5 km, se la linea dritta è libera, si va dritti
+
+        function calcolaRotta(lat, lng, tLat, tLng) {
+            const d = (a, b) => calculateDistanceMeters(a[0], a[1], b[0], b[1]);
+            const libero = (a, b) => !(typeof rottaInZonaVietata === 'function' && rottaInZonaVietata(a[0], a[1], b[0], b[1]));
+            const S = [lat, lng], T = [tLat, tLng];
+            const diretto = d(S, T);
+            if (diretto <= DIRETTO_MAX && libero(S, T)) return { distanza: diretto, prossimo: T, punti: [S, T], via: null };
+            // grafo: partenza, arrivo, punti dei corridoi
+            const nodi = { S: S, T: T };
+            CORRIDOI.forEach(c => { nodi[c.id] = [c.lat, c.lng]; });
+            const archi = {};
+            const aggiungi = (x, y) => { const w = d(nodi[x], nodi[y]); (archi[x] = archi[x] || []).push([y, w]); (archi[y] = archi[y] || []).push([x, w]); };
+            TRATTI.forEach(([x, y]) => aggiungi(x, y));
+            // partenza e arrivo si collegano ai 3 punti più vicini raggiungibili senza zone vietate
+            ['S', 'T'].forEach(k => {
+                CORRIDOI.map(c => [c.id, d(nodi[k], nodi[c.id])]).sort((a, b) => a[1] - b[1]).slice(0, 3)
+                    .forEach(([id]) => { if (libero(nodi[k], nodi[id])) aggiungi(k, id); });
+            });
+            if (libero(S, T)) aggiungi('S', 'T');
+            // percorso più corto (Dijkstra)
+            const dist = { S: 0 }, prec = {}, fatti = new Set();
+            while (true) {
+                let u = null;
+                Object.keys(dist).forEach(k => { if (!fatti.has(k) && (u === null || dist[k] < dist[u])) u = k; });
+                if (u === null || u === 'T') break;
+                fatti.add(u);
+                (archi[u] || []).forEach(([v, w]) => { if (dist[u] + w < (dist[v] ?? Infinity)) { dist[v] = dist[u] + w; prec[v] = u; } });
+            }
+            if (dist.T == null) return { distanza: diretto, prossimo: T, punti: [S, T], via: null };
+            const seq = []; for (let k = 'T'; k; k = prec[k]) seq.unshift(k);
+            const punti = seq.map(k => nodi[k]);
+            const prossimoId = seq[1];
+            const via = prossimoId && prossimoId !== 'T' ? (CORRIDOI.find(c => c.id === prossimoId) || {}).nome : null;
+            return { distanza: dist.T, prossimo: nodi[prossimoId] || T, punti, via };
+        }
 
         // ---- Primo tocco: sblocca suono e avvia il GPS (la richiesta di posizione arriva con un gesto del cliente)
         let audioCtx = null;
@@ -2658,8 +2735,18 @@
                 document.getElementById('hud-msg').textContent = t2('esplora_hint');
             }
         }
+        function evidenziaMeta() {
+            const mc = document.getElementById('map');
+            if (!mc) return;
+            mc.classList.toggle('mappa-in-rotta', !!destinazioneAttiva);
+            document.querySelectorAll('.pin-meta').forEach(el => {
+                const f = el.querySelector('[data-poi]');
+                el.classList.toggle('meta-scelta', !!(destinazioneAttiva && f && String(f.dataset.poi) === String(destinazioneAttiva.id)));
+            });
+        }
         function entraModalitaNav() {
             document.body.classList.add('nav-on');
+            setTimeout(evidenziaMeta, 300);
             modoEsplora(!destinazioneAttiva);
             document.getElementById('nav-hud').classList.remove('hidden');
             if (destinazioneAttiva) {
@@ -2673,7 +2760,12 @@
             setTimeout(() => {
                 if (!map) return;
                 map.invalidateSize();
-                if (!map._seguiAgganciato) { map.on('dragstart', () => { if (document.body.classList.contains('nav-on')) seguiBarca(false); }); map._seguiAgganciato = true; }
+                if (!map._seguiAgganciato) {
+                    map.on('dragstart', () => { if (document.body.classList.contains('nav-on')) seguiBarca(false); });
+                    const etichette = () => map.getContainer().classList.toggle('mappa-lontana', map.getZoom() < 13);
+                    map.on('zoomend', etichette); etichette();
+                    map._seguiAgganciato = true;
+                }
             }, 250);
             tieniSchermoAcceso();
             aggiornaRientroUI();
@@ -2686,10 +2778,13 @@
             wakeLock = null;
             document.getElementById('poi-detail-card')?.classList.add('hidden');
             document.body.classList.remove('scheda-aperta');
+            evidenziaMeta();
             switchTab('destinazioni');
             setTimeout(() => map && map.invalidateSize(), 250);
         }
-        function aggiornaHud(dist, eta, angolo, v) {
+        function aggiornaHud(dist, eta, angolo, v, via) {
+            const meta = document.getElementById('hud-meta');
+            if (meta && destinazioneAttiva) meta.textContent = (destinazioneAttiva.titolo || destinazioneAttiva.nome || '') + (via ? ` · ${t2('via')} ${via}` : '');
             const d = document.getElementById('hud-dist'), u = document.getElementById('hud-dist-u');
             if (d) d.textContent = dist > 1000 ? formattaDecimale((dist / 1000).toFixed(1)) : String(Math.round(dist));
             if (u) u.textContent = dist > 1000 ? 'km' : 'm';
