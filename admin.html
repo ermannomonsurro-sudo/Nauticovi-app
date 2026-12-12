@@ -1704,8 +1704,8 @@
                         <p class="text-[13px] text-slate-600 mt-1"><i class="fa-solid fa-ship text-cyan-600"></i> <b>${esc(n.barca)}</b> · <i class="fa-regular fa-calendar text-cyan-600"></i> ${esc(formattaDataIT(n.data_noleggio))}${n.tipo_uscita ? ' · ' + esc(etichettaSlot(n.tipo_uscita)) : ''}${rientro ? ' · ↩ ' + esc(rientro) : ''}</p>
                     </div>
                     <div class="text-right flex-shrink-0">
-                        <b class="font-display text-3xl font-black text-slate-900 leading-none">€${esc(n.importo)}</b>
-                        <p class="text-xs text-slate-400">caparra €${esc(n.caparra)}</p>
+                        <b class="font-display text-[28px] sm:text-3xl font-black text-slate-900 leading-none block">€${esc(n.importo)}</b>
+                        <p class="text-xs text-slate-500 whitespace-nowrap mt-1">caparra €${esc(n.caparra)}</p>
                     </div>
                 </div>
                 ${badges.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${badges.join('')}</div>` : ''}
