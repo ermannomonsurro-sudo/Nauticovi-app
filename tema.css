@@ -1,0 +1,20 @@
+/* Tema "Riviera dei Cedri" (anteprima design-libero) */
+body { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; }
+h1, h2, .font-display { font-family: "Big Shoulders Display", "Atkinson Hyperlegible", sans-serif; }
+
+/* Titoli di sezione: niente maiuscolo spaziato, carattere da insegna del porto */
+main h2.uppercase, main h3.uppercase {
+    font-family: "Big Shoulders Display", "Atkinson Hyperlegible", sans-serif;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 1.6rem;
+    line-height: 1.05;
+    font-weight: 800;
+}
+main h2.uppercase i, main h3.uppercase i { font-size: 1.05rem; }
+
+/* Titoli delle schede barca e destinazione */
+main h4 { font-family: "Big Shoulders Display", sans-serif; font-size: 1.5rem; letter-spacing: 0.01em; }
+
+:focus-visible { outline-color: #E4EA6E; }
+::selection { background: #E4EA6E; color: #0A2430; }

@@ -6,6 +6,11 @@
     <title>NAUTICOVI - Flotta & Prezzi Noleggio</title>
     <meta name="description" content="Flotta e prezzi Nauticovi: gommoni, scafi e lance senza patente a Praia a Mare, noleggio SUP, caparra e garanzia meteo.">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tema.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tema.css">
     <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
     <style>
         /* Tablet e computer: le sezioni di testo restano a misura di lettura, quelle con .largo usano tutta la larghezza */
@@ -13,7 +18,7 @@
             main.pagina > :not(.largo) { max-width: 48rem; margin-left: auto; margin-right: auto; }
         }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
-        :focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
+        :focus-visible { outline: 3px solid #E4EA6E; outline-offset: 2px; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .ft-box{position:relative;overflow:hidden;background:#0f172a}
@@ -88,11 +93,11 @@
 
     <main class="pagina max-w-md md:max-w-6xl mx-auto p-4 md:px-6 space-y-6">
 
-        <!-- Banner Benvenuto -->
-        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-cyan-900 rounded-2xl px-4 py-3.5 text-white shadow-lg border border-cyan-500/30 text-center">
-            <span class="bg-emerald-500/20 text-emerald-300 text-xs px-3 py-1 rounded-full font-bold border border-emerald-400/30 uppercase" data-i18n="banner_tag">100% Guida Senza Patente</span>
-            <h1 class="text-xl font-black mt-1.5" data-i18n="banner_title">Noleggio barche a Praia a Mare</h1>
-            <p class="text-sm text-slate-300 mt-0.5" data-i18n="banner_desc">Scopri l'Isola di Dino, l'Arco Magno e la costa di Maratea in totale autonomia.</p>
+        <!-- Titolo pagina -->
+        <div class="largo pt-4 pb-2">
+            <span class="inline-block bg-cedro text-slate-900 text-xs px-3 py-1 rounded-full font-bold" data-i18n="banner_tag">100% Guida Senza Patente</span>
+            <h1 class="font-display font-black uppercase text-5xl md:text-7xl leading-[0.9] text-slate-900 mt-3" data-i18n="banner_title">Noleggio barche a Praia a Mare</h1>
+            <p class="text-base md:text-lg text-slate-600 mt-2 max-w-xl" data-i18n="banner_desc">Scopri l'Isola di Dino, l'Arco Magno e la costa di Maratea in totale autonomia.</p>
         </div>
 
         <!-- 1. LE NOSTRE IMBARCAZIONI -->
@@ -431,10 +436,10 @@
                     const pAltaIntera = item.prezzo_alta_intera || 220;
 
                     container.innerHTML += `
-                        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200">
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-lg">
                             <div class="relative aspect-[4/3] ft-box">
                                 <img id="fl-img-${idx}" src="${esc(foto[0])}" alt="${esc(item.titolo)}" class="ft">
-                                <span class="absolute left-3 top-3 bg-slate-900/85 text-white text-[13px] font-bold px-3 py-1.5 rounded-full shadow border border-white/15"><span data-i18n="price_from">da</span> <b class="text-base font-black">€${esc(Math.min(pBassaMezza, pBassaIntera, pAltaMezza, pAltaIntera))}</b></span>
+                                <span class="absolute left-3 top-3 bg-cedro text-slate-900 text-[13px] font-bold px-3 py-1.5 rounded-full shadow-lg"><span data-i18n="price_from">da</span> <b class="font-display text-xl font-black leading-none">€${esc(Math.min(pBassaMezza, pBassaIntera, pAltaMezza, pAltaIntera))}</b></span>
                                 ${multi ? `
                                 <button type="button" onclick="flottaSlide(${idx}, -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-left"></i></button>
                                 <button type="button" onclick="flottaSlide(${idx}, 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-[13px] shadow border border-white/20"><i class="fa-solid fa-chevron-right"></i></button>
