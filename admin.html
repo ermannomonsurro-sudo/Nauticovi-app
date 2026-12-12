@@ -2902,7 +2902,8 @@
             E('sem-riepilogo').innerHTML = `<p class="text-[19px] font-black text-white">Oggi · ${esc(semDataLunga(oggi))}</p>
                 <p>${!lista.length ? 'Nessuna uscita oggi.' : (lista.length === 1 ? '1 uscita' : lista.length + ' uscite') + (mancano ? ` · <span class="text-amber-300">${mancano === 1 ? '1 check-in da fare' : mancano + ' check-in da fare'}</span>` : '')}</p>
 `;
-            E('sem-uscite').innerHTML = lista.map((n, k) => semCard(n, k, lista.length)).join('');
+            E('sem-uscite').innerHTML = lista.length ? lista.map((n, k) => semCard(n, k, lista.length)).join('')
+                : `<div class="bg-white rounded-2xl shadow border border-slate-200 p-6 text-center space-y-4"><i class="fa-solid fa-anchor text-3xl text-cyan-600" aria-hidden="true"></i><p class="text-lg font-bold text-slate-700">Oggi nessuna barca esce.</p><button type="button" onclick="selezionaTab('mese')" class="w-full min-h-[56px] rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-lg font-black shadow"><i class="fa-solid fa-calendar-days"></i> Vedi i prossimi giorni</button></div>`;
         }
 
         function renderMese() {

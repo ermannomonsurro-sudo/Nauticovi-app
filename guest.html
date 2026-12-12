@@ -205,7 +205,7 @@
         <div class="flex items-center justify-between max-w-md md:max-w-2xl mx-auto w-full">
             <div class="text-center">
                 <div class="flex items-center justify-center gap-2">
-                    <img src="logo.png" alt="Nauticovi" class="h-9 w-auto object-contain">
+                    <img src="logo.png" alt="Nauticovi" class="h-12 w-auto object-contain">
                 </div>
                 <p class="font-display text-lg font-black uppercase text-onda leading-none hidden min-[400px]:block" data-i18n="header_sub">Il tuo portale di bordo</p>
             </div>
@@ -225,7 +225,7 @@
         <!-- Banner Benvenuto Personalizzato, Tasto Rientro Banchina & Promemoria -->
         <div id="guest-hero" class="rounded-[2rem] p-5 pt-24 text-white shadow-xl space-y-3 overflow-hidden">
             <div>
-                    <span class="bg-cyan-500/20 text-cyan-300 text-xs px-2.5 py-1 rounded-full font-semibold border border-cyan-400/30" data-i18n="active_rental">Noleggio attivo</span>
+                    <span class="bg-onda text-slate-900 text-xs px-3 py-1 rounded-full font-bold" data-i18n="active_rental">Noleggio attivo</span>
                     <h2 class="font-display font-black uppercase text-[40px] leading-[0.9] mt-3" id="welcome-nome" data-i18n="welcome_title">Benvenuto a bordo!</h2>
                     <p class="riga-barca text-[15px] text-slate-300 mt-0.5"><span data-i18n="boat_label">Barca:</span> <span class="font-bold text-cyan-300" id="welcome-barca"></span></p>
             </div>
@@ -262,7 +262,7 @@
         <div id="meteo-card" class="bg-slate-900 text-white rounded-[2rem] p-5 shadow-xl space-y-3 text-xs">
             <div class="flex justify-between items-center border-b pb-2">
                 <h3 class="font-extrabold text-slate-800 flex items-center gap-1.5 uppercase text-sm">
-                    <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Meteo e condizioni del mare</span>
+                    <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Meteo e mare</span>
                 </h3>
                 <span id="weather-status-badge" class="text-xs bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full uppercase">…</span>
             </div>
@@ -460,16 +460,16 @@
         </div>
 
         <!-- BOX SCATTA & CONDIVIDI -->
-        <div class="bg-white p-4 rounded-2xl shadow-md border border-slate-200 text-center space-y-2 text-xs">
-            <b class="text-slate-800 font-extrabold flex items-center justify-center gap-1.5 uppercase text-sm">
-                <i class="fa-solid fa-camera-retro text-rose-500"></i> <span data-i18n="share_title">Scatta e condividi i tuoi momenti</span>
-            </b>
-            <p class="text-[13px] text-slate-500" data-i18n="share_desc">Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!</p>
+        <div class="bg-white p-5 rounded-[2rem] shadow-xl text-center space-y-2 text-xs">
+            <h3 class="text-slate-800 font-extrabold flex items-center justify-center gap-2 uppercase text-sm">
+                <i class="fa-solid fa-camera-retro text-cyan-600"></i> <span data-i18n="share_title">Scatta e condividi i tuoi momenti</span>
+            </h3>
+            <p class="text-[14px] text-slate-500" data-i18n="share_desc">Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!</p>
             <div class="grid grid-cols-2 gap-2 pt-1">
-                <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="bg-gradient-to-r from-purple-600 via-rose-500 to-amber-500 text-white font-bold py-3 px-3 min-h-[44px] rounded-xl shadow flex items-center justify-center gap-1.5 text-[13px]">
+                <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="bg-gradient-to-r from-purple-600 via-rose-500 to-amber-500 text-white font-bold py-3 px-3 min-h-[48px] rounded-full shadow flex items-center justify-center gap-1.5 text-[14px]">
                     <i class="fa-brands fa-instagram text-sm"></i> @nauticovi
                 </a>
-                <a id="btn-recensione" href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="bg-slate-900 text-white font-bold py-3 px-3 min-h-[44px] rounded-xl shadow flex items-center justify-center gap-1.5 text-[13px]">
+                <a id="btn-recensione" href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="bg-slate-900 text-white font-bold py-3 px-3 min-h-[48px] rounded-full shadow flex items-center justify-center gap-1.5 text-[14px]">
                     <i class="fa-brands fa-google text-red-400 text-sm"></i> <span data-i18n="btn_review">Recensione</span>
                 </a>
             </div>
@@ -593,7 +593,7 @@
                 btn_call: "Chiama",
                 btn_return_base: "Torna in banchina",
                 return_notice: "Rientro obbligatorio in banchina alle:",
-                weather_title: "Meteo e condizioni del mare",
+                weather_title: "Meteo e mare",
                 weather_status: "Favorevole",
                 weather_sea: "Stato Mare",
                 weather_wind: "Vento",
@@ -677,7 +677,7 @@
                 btn_call: "Call",
                 btn_return_base: "Return to Base",
                 return_notice: "Mandatory return to base by:",
-                weather_title: "Live Weather & Sea Conditions",
+                weather_title: "Weather & sea",
                 weather_status: "Favorable",
                 weather_sea: "Sea State",
                 weather_wind: "Wind",
@@ -761,7 +761,7 @@
                 btn_call: "Llamar",
                 btn_return_base: "Volver a la Base",
                 return_notice: "Regreso obligatorio a la base a las:",
-                weather_title: "Tiempo y Estado del Mar en Vivo",
+                weather_title: "Tiempo y mar",
                 weather_status: "Favorable",
                 weather_sea: "Estado Mar",
                 weather_wind: "Viento",
@@ -1022,12 +1022,12 @@
 
                 container.innerHTML += `
                     <div class="space-y-3">
-                        <div class="aspect-[4/3] ft-box arco-basso shadow-lg"><img src="${poi.immagine_url || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80'}" alt="${poi.titolo}" class="ft"></div>
+                        <img src="${poi.immagine_url || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80'}" alt="${poi.titolo}" class="w-full h-auto min-h-[190px] max-h-[440px] object-cover arco-basso shadow-lg bg-slate-200" loading="lazy">
                         <div class="px-1 space-y-2">
                             <!-- NOME DEL LUOGO INVARIATO IN TUTTE LE LINGUE -->
                             <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${poi.titolo}</h4>
                             <p class="text-[15px] text-slate-600 leading-relaxed">${descTradotta}</p>
-                            <button onclick="chiediConfermaNavigazione('${poi.id}')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-3 rounded-full text-base flex items-center justify-center gap-1.5 shadow min-h-[44px]">
+                            <button onclick="chiediConfermaNavigazione('${poi.id}')" class="w-full bg-transparent border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 px-3 rounded-full text-base flex items-center justify-center gap-1.5 min-h-[48px] transition">
                                 <i class="fa-solid fa-location-arrow"></i> ${btnNavText}
                             </button>
                         </div>
@@ -1052,14 +1052,14 @@
                 const img = itin.immagine_url || 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80';
                 container.innerHTML += `
                     <div class="space-y-3">
-                        <div class="aspect-[4/3] ft-box arco-basso shadow-lg"><img src="${img}" alt="${itin.titolo}" class="ft"></div>
+                        <img src="${img}" alt="${itin.titolo}" class="w-full h-auto min-h-[190px] max-h-[440px] object-cover arco-basso shadow-lg bg-slate-200" loading="lazy">
                         <div class="px-1 space-y-2">
                             <div class="flex justify-between items-start">
                                 <span class="bg-onda text-slate-900 text-xs font-bold px-3 py-1 rounded-full">${itin.sottotitolo || 'Tour'}</span>
                             </div>
                             <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${itin.titolo}</h4>
                             <p class="text-[15px] text-slate-600 leading-relaxed">${itin.descrizione}</p>
-                            <button onclick="avviaItinerarioCMS('${itin.id}')" class="w-full mt-3 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-full transition flex justify-center items-center gap-2 text-base min-h-[52px]">
+                            <button onclick="avviaItinerarioCMS('${itin.id}')" class="w-full mt-3 bg-transparent border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 rounded-full transition flex justify-center items-center gap-2 text-base min-h-[48px]">
                                 <i class="fa-solid fa-route"></i> ${btnTourText}
                             </button>
                         </div>
