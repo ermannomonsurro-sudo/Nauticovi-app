@@ -2566,7 +2566,7 @@
                 partiEntro = rientro - (d / vel) / 60 - 5;     // 5 minuti di margine per l'attracco
                 testo += ' · ' + t2('parti_entro', { ora: hhmm(partiEntro) });
             }
-            if (box) { box.textContent = testo; box.classList.remove('hidden'); }
+            if (box) { box.textContent = testo; box.classList.remove('hidden'); document.getElementById('return-box')?.classList.add('hidden'); }
             if (hud) { hud.textContent = testo; hud.classList.remove('hidden'); }
             const riferimento = partiEntro != null ? partiEntro : rientro - 20;
             const mancano = riferimento - oraMin;
