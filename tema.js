@@ -4,8 +4,8 @@ tailwind.config = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
-                display: ['"Big Shoulders Display"', '"Atkinson Hyperlegible"', 'sans-serif']
+                sans: ['"Figtree"', 'system-ui', 'sans-serif'],
+                display: ['"Big Shoulders Display"', '"Figtree"', 'sans-serif']
             },
             colors: {
                 // Cedro: il giallo-verde degli agrumi della Riviera, unico accento caldo

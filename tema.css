@@ -1,10 +1,10 @@
 /* Tema "Riviera dei Cedri" (anteprima design-libero) */
-body { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; }
-h1, h2, .font-display { font-family: "Big Shoulders Display", "Atkinson Hyperlegible", sans-serif; }
+body { font-family: "Figtree", system-ui, sans-serif; }
+h1, h2, .font-display { font-family: "Big Shoulders Display", "Figtree", sans-serif; }
 
 /* Titoli di sezione: niente maiuscolo spaziato, carattere da insegna del porto */
 main h2.uppercase:not(.font-display), main h3.uppercase:not(.font-display) {
-    font-family: "Big Shoulders Display", "Atkinson Hyperlegible", sans-serif;
+    font-family: "Big Shoulders Display", "Figtree", sans-serif;
     text-transform: none;
     letter-spacing: 0.01em;
     font-size: 1.3rem;
