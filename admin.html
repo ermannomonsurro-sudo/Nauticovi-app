@@ -286,7 +286,7 @@
                                 <i class="fa-solid fa-users text-cyan-600"></i> Noleggi & Web Check-in
                             </h2>
                             <div class="flex gap-2 w-full sm:w-auto">
-                                <select id="filtroNoleggi" onchange="renderNoleggi()" class="flex-1 sm:flex-none p-2 border rounded-lg bg-white font-bold text-xs text-slate-700 outline-none">
+                                <select id="filtroNoleggi" aria-label="Filtra i noleggi" onchange="renderNoleggi()" class="flex-1 sm:flex-none p-2 border rounded-lg bg-white font-bold text-xs text-slate-700 outline-none">
                                     <option value="tutti">Tutti</option>
                                     <option value="prossimi">Da oggi in poi</option>
                                     <option value="oggi">Oggi</option>
@@ -303,7 +303,7 @@
                                 </button>
                             </div>
                         </div>
-                        <input type="search" id="cerca_noleggi" placeholder="Cerca per cliente, telefono o barca…" oninput="renderNoleggi()" class="w-full p-2.5 border rounded-xl bg-white text-sm outline-none focus:ring-2 focus:ring-cyan-500">
+                        <input type="search" id="cerca_noleggi" aria-label="Cerca noleggio" placeholder="Cerca per cliente, telefono o barca…" oninput="renderNoleggi()" class="w-full p-2.5 border rounded-xl bg-white text-sm outline-none focus:ring-2 focus:ring-cyan-500">
                         <div id="noleggiLista" class="space-y-3 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 md:gap-3 md:items-start">
                             <p class="text-xs text-slate-400 italic">Caricamento noleggi in corso...</p>
                         </div>
@@ -407,18 +407,18 @@
             <div id="pane-dashboard" class="tab-pane hidden space-y-4">
                 <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-3 space-y-2">
                     <div class="flex flex-wrap items-center gap-2 text-xs">
-                        <select id="dash_periodo" onchange="dashCambiaPeriodo()" class="p-2 border rounded-lg bg-slate-50 font-bold text-slate-700 outline-none">
+                        <select id="dash_periodo" aria-label="Periodo" onchange="dashCambiaPeriodo()" class="p-2 border rounded-lg bg-slate-50 font-bold text-slate-700 outline-none">
                             <option value="stagione">Stagione</option>
                             <option value="anno">Anno intero</option>
                             <option value="mese">Un mese</option>
                             <option value="tutto">Tutto lo storico</option>
                             <option value="custom">Periodo a scelta</option>
                         </select>
-                        <select id="dash_anno" onchange="dashCambiaPeriodo()" class="p-2 border rounded-lg bg-slate-50 font-bold text-slate-700 outline-none"></select>
+                        <select id="dash_anno" aria-label="Anno" onchange="dashCambiaPeriodo()" class="p-2 border rounded-lg bg-slate-50 font-bold text-slate-700 outline-none"></select>
                         <select id="dash_mese" onchange="dashCambiaPeriodo()" class="hidden p-2 border rounded-lg bg-slate-50 font-bold text-slate-700 outline-none"></select>
                         <span id="dash-stagione-box" class="flex items-center gap-1.5 font-bold text-slate-600">
-                            da <select id="dash_m1" onchange="dashCambiaPeriodo()" class="p-2 border rounded-lg bg-slate-50 outline-none"></select>
-                            a <select id="dash_m2" onchange="dashCambiaPeriodo()" class="p-2 border rounded-lg bg-slate-50 outline-none"></select>
+                            da <select id="dash_m1" aria-label="Dal mese" onchange="dashCambiaPeriodo()" class="p-2 border rounded-lg bg-slate-50 outline-none"></select>
+                            a <select id="dash_m2" aria-label="Al mese" onchange="dashCambiaPeriodo()" class="p-2 border rounded-lg bg-slate-50 outline-none"></select>
                         </span>
                         <span id="dash-custom-box" class="hidden flex items-center gap-1.5 font-bold text-slate-600">
                             dal <input type="date" id="dash_da" onchange="dashCambiaPeriodo()" class="p-1.5 border rounded-lg bg-slate-50 outline-none">
@@ -497,8 +497,8 @@
                             <div id="box-foto-cms" class="space-y-2 p-3 bg-slate-100 rounded-xl border border-slate-200">
                                 <b class="block text-slate-800 font-bold uppercase text-xs"><i class="fa-solid fa-image text-cyan-600"></i> Foto principale</b>
                                 <p class="text-xs text-slate-500">Carica la foto così com'è, orizzontale o verticale: niente ritaglio. Il sito la adatta da solo ai riquadri.</p>
-                                <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_immagine_url')" class="f-file">
-                                <input type="url" id="cms_immagine_url" oninput="aggiornaAnteprimeFoto()" placeholder="oppure incolla un URL https://..." class="f-in text-xs">
+                                <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_immagine_url')" aria-label="Carica foto principale" class="f-file">
+                                <input type="url" id="cms_immagine_url" aria-label="URL foto principale" oninput="aggiornaAnteprimeFoto()" placeholder="oppure incolla un URL https://..." class="f-in text-xs">
                                 <div id="box-galleria-extra" class="pt-2 border-t border-slate-300/60 space-y-2 hidden">
                                     <b class="block text-purple-900 font-bold uppercase text-xs">📸 Galleria (foto 2 e 3, facoltative)</b>
                                     <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_foto_2')" class="f-file">
@@ -514,8 +514,8 @@
                             <div id="box-gps-cms" class="p-3 bg-cyan-50/60 border border-cyan-200 rounded-xl space-y-2 hidden">
                                 <b class="block text-cyan-900 font-bold uppercase text-xs">📍 Coordinate GPS</b>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <input type="number" step="any" id="cms_lat" placeholder="Latitudine es. 39.8731" class="f-in font-mono">
-                                    <input type="number" step="any" id="cms_lng" placeholder="Longitudine es. 15.7735" class="f-in font-mono">
+                                    <input type="number" step="any" id="cms_lat" aria-label="Latitudine" placeholder="Latitudine es. 39.8731" class="f-in font-mono">
+                                    <input type="number" step="any" id="cms_lng" aria-label="Longitudine" placeholder="Longitudine es. 15.7735" class="f-in font-mono">
                                 </div>
                                 <div id="subbox-audio-cms" class="space-y-2 pt-2 border-t border-cyan-200/60 hidden">
                                     <label class="f-lbl text-xs">Testo audioguida (voce di sistema)</label>
@@ -2396,7 +2396,7 @@
                     ${r.nCarb ? `<p class="text-xs text-slate-600">⛽ ${Math.round(r.litri * 10) / 10} L in ${r.nCarb} uscite · media ${Math.round(r.litriMedi * 10) / 10} L/uscita</p>` : ''}
                 </div>`;
             }).join('') : '<p class="text-xs text-slate-400 italic">Nessuna barca in flotta.</p>';
-            const sel = `<select onchange="dashImpostaOrdine(this.value)" class="p-1.5 border rounded-lg bg-white text-xs font-bold text-slate-700 outline-none"><option value="noleggi" ${dashOrdine === 'noleggi' ? 'selected' : ''}>Per noleggi</option><option value="ricavo" ${dashOrdine === 'ricavo' ? 'selected' : ''}>Per ricavo</option><option value="occupazione" ${dashOrdine === 'occupazione' ? 'selected' : ''}>Per occupazione</option></select>`;
+            const sel = `<select aria-label="Ordina barche" onchange="dashImpostaOrdine(this.value)" class="p-1.5 border rounded-lg bg-white text-xs font-bold text-slate-700 outline-none"><option value="noleggi" ${dashOrdine === 'noleggi' ? 'selected' : ''}>Per noleggi</option><option value="ricavo" ${dashOrdine === 'ricavo' ? 'selected' : ''}>Per ricavo</option><option value="occupazione" ${dashOrdine === 'occupazione' ? 'selected' : ''}>Per occupazione</option></select>`;
             const fsTot = d.barche.reduce((s, r) => s + r.fsGiorni, 0);
             return dSezione('Barche: le più noleggiate', 'fa-ranking-star', `<div class="flex justify-between items-center gap-2"><span class="text-xs text-slate-500">Giorni fuori servizio totali nel periodo: <b>${fsTot}</b></span>${sel}</div><div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${corpo}</div>`,
                 `Occupazione = slot prenotati / slot disponibili (${d.periodo.giorniStagione} giorni considerati; i giorni fuori servizio non contano come disponibili).`);
