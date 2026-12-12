@@ -44,6 +44,7 @@
         img.ft.ft-intera{object-fit:contain}
         img.ft-bg{position:absolute;left:-8%;top:-8%;width:116%;height:116%;object-fit:cover;filter:blur(16px) brightness(.8);pointer-events:none}
         img.ft-bg.ft-off, img.ft-bg:has(+ .hidden){display:none}
+            html[lang="es"] h1[data-i18n="hero_title"] { font-size: min(64px, 12.6vw); }
     </style>
     <script>
         function adattaFoto(img) {
@@ -123,7 +124,7 @@
         <div class="relative z-10 max-w-5xl mx-auto px-5 pt-24 pb-20 md:pt-40 md:pb-28 min-h-[82svh] md:min-h-[78vh] flex flex-col justify-end">
             <p class="text-onda font-bold text-sm md:text-base" data-i18n="tagline">Noleggio barche e SUP a Praia a Mare</p>
             <h1 class="font-display font-black uppercase text-[64px] leading-[0.86] md:text-[120px] mt-3 max-w-[11ch]" data-i18n="hero_title">Il tuo mare, la tua barca, zero pensieri.</h1>
-            <p class="text-[17px] md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed mt-5" data-i18n="hero_desc">
+            <p class="text-lg md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed mt-5" data-i18n="hero_desc">
                 Noleggia gommoni e scafi nuovi <b>100% senza patente</b>. Vivi l'Isola di Dino, la Grotta Azzurra e l'Arco Magno in totale autonomia.
             </p>
             <div class="mt-7 flex flex-col sm:flex-row gap-3 max-w-md sm:max-w-none">
@@ -145,17 +146,17 @@
         <div class="grid grid-cols-3 divide-x divide-slate-200 bg-white rounded-2xl shadow-lg text-center text-xs">
             <div class="p-3 md:p-5">
                 <i class="fa-solid fa-id-card text-cyan-700 text-[22px] mb-1 block"></i>
-                <b class="text-slate-900 text-[15px] md:text-base leading-tight block" data-i18n="stat_no_license_title">Senza patente</b>
+                <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_no_license_title">Senza patente</b>
                 <span class="text-[13px] leading-snug text-slate-500 block mt-1" data-i18n="stat_no_license_sub">Guida facile 30/40 CV</span>
             </div>
             <div class="p-3 md:p-5">
                 <i class="fa-solid fa-shield-heart text-emerald-600 text-[22px] mb-1 block"></i>
-                <b class="text-slate-900 text-[15px] md:text-base leading-tight block" data-i18n="stat_weather_title">Garanzia meteo</b>
+                <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_weather_title">Garanzia meteo</b>
                 <span class="text-[13px] leading-snug text-slate-500 block mt-1" data-i18n="stat_weather_sub">Rimborso o cambio data</span>
             </div>
             <div class="p-3 md:p-5">
                 <i class="fa-solid fa-snowflake text-amber-600 text-[22px] mb-1 block"></i>
-                <b class="text-slate-900 text-[15px] md:text-base leading-tight block" data-i18n="stat_fridge_title">Frigo + ghiaccio</b>
+                <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_fridge_title">Frigo + ghiaccio</b>
                 <span class="text-[13px] leading-snug text-slate-500 block mt-1" data-i18n="stat_fridge_sub">Su richiesta · 15 €</span>
             </div>
         </div>
@@ -164,8 +165,8 @@
         <section class="largo pt-6 md:pt-10">
             <div class="flex items-end justify-between gap-4 mb-5">
                 <div>
-                    <h2 class="font-display font-black uppercase text-[44px] md:text-6xl leading-[0.9] text-slate-900" data-i18n="destinations_title">Le Meraviglie da Esplorare</h2>
-                    <p class="text-[15px] text-slate-600 mt-2 md:hidden" data-i18n="destinations_swipe">Scorri e tocca un posto per leggere di più</p>
+                    <h2 class="font-display font-black text-[44px] md:text-6xl leading-[0.9] text-slate-900" data-i18n="destinations_title">Le Meraviglie da Esplorare</h2>
+                    <p class="text-base text-slate-600 mt-2 md:hidden" data-i18n="destinations_swipe">Scorri e tocca un posto per leggere di più</p>
                 </div>
                 <a href="destinazioni.html" class="hidden md:inline-flex items-center gap-2 text-cyan-800 font-bold hover:underline whitespace-nowrap">
                     <span data-i18n="btn_full_guide">Scopri foto e guida dei posti</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -173,43 +174,43 @@
             </div>
             <div class="flex md:grid md:grid-cols-3 gap-5 overflow-x-auto snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 md:mx-0 md:px-0 pb-4 scrollbar-nascosta items-start">
             <article class="arco-card snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto">
-                <button onclick="toggleSlot('slot-dino')" aria-expanded="false" aria-controls="slot-dino" class="group w-full text-left block focus:outline-none">
+                <button onclick="toggleSlot('slot-dino')" aria-expanded="false" aria-controls="slot-dino" class="group w-full text-left block focus-visible:outline-[3px]">
                     <div class="arco ft-box aspect-[4/5] shadow-xl">
                         <img id="index-img-dino" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80" alt="Isola di Dino" class="ft transition duration-500 group-hover:scale-105">
                         <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent"></div>
-                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-dino" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_dino_title">Isola di Dino, Grotta Azzurra & Leone</b><span id="index-sub-dino" class="text-[15px] leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_dino_sub">A soli 5 minuti di navigazione dalla costa</span></div>
+                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-dino" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_dino_title">Isola di Dino, Grotta Azzurra & Leone</b><span id="index-sub-dino" class="text-base leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_dino_sub">A soli 5 minuti di navigazione dalla costa</span></div>
                         <i id="icon-slot-dino" class="fa-solid fa-plus absolute right-4 top-4 w-11 h-11 rounded-full bg-onda text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
                     </div>
                 </button>
-                <div id="slot-dino" class="hidden mt-3 text-[15px] leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
+                <div id="slot-dino" class="hidden mt-3 text-base leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
                     <p id="index-desc-dino" data-i18n="dest_dino_desc">L'Isola di Dino è il simbolo di Praia a Mare. Circumnavigandola potrai entrare nella maestosa <b>Grotta Azzurra</b> per fare il bagno in acque cristalline ed esplorare la spettacolare <b>Grotta del Leone</b>, famosa per la roccia naturale a forma di leone ruggente.</p>
                     <p class="text-[14px] font-bold text-cyan-800" data-i18n="dest_dino_time">Distanza: 5 minuti • Ideale per snorkeling e tuffi</p>
                 </div>
             </article>
             <article class="arco-card snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto">
-                <button onclick="toggleSlot('slot-arcomagno')" aria-expanded="false" aria-controls="slot-arcomagno" class="group w-full text-left block focus:outline-none">
+                <button onclick="toggleSlot('slot-arcomagno')" aria-expanded="false" aria-controls="slot-arcomagno" class="group w-full text-left block focus-visible:outline-[3px]">
                     <div class="arco ft-box aspect-[4/5] shadow-xl">
                         <img id="index-img-arcomagno" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" alt="Arco Magno" class="ft transition duration-500 group-hover:scale-105">
                         <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent"></div>
-                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-arcomagno" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_arcomagno_title">Arco Magno & Grotta del Saraceno</b><span id="index-sub-arcomagno" class="text-[15px] leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_arcomagno_sub">San Nicola Arcella • Laguna naturale incastonata nella roccia</span></div>
+                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-arcomagno" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_arcomagno_title">Arco Magno & Grotta del Saraceno</b><span id="index-sub-arcomagno" class="text-base leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_arcomagno_sub">San Nicola Arcella • Laguna naturale incastonata nella roccia</span></div>
                         <i id="icon-slot-arcomagno" class="fa-solid fa-plus absolute right-4 top-4 w-11 h-11 rounded-full bg-onda text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
                     </div>
                 </button>
-                <div id="slot-arcomagno" class="hidden mt-3 text-[15px] leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
+                <div id="slot-arcomagno" class="hidden mt-3 text-base leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
                     <p id="index-desc-arcomagno" data-i18n="dest_arcomagno_desc">L'<b>Arco Magno</b> è un maestoso arco di roccia naturale che racchiude un'incantevole caletta segreta accessibile via mare. Proseguendo scorgerai la suggestiva <b>Grotta del Saraceno</b> e la bellissima insenatura di San Nicola Arcella.</p>
                     <p class="text-[14px] font-bold text-cyan-800" data-i18n="dest_arcomagno_time">Distanza: 12 minuti • Scorcio fotografico unico</p>
                 </div>
             </article>
             <article class="arco-card snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto">
-                <button onclick="toggleSlot('slot-maratea')" aria-expanded="false" aria-controls="slot-maratea" class="group w-full text-left block focus:outline-none">
+                <button onclick="toggleSlot('slot-maratea')" aria-expanded="false" aria-controls="slot-maratea" class="group w-full text-left block focus-visible:outline-[3px]">
                     <div class="arco ft-box aspect-[4/5] shadow-xl">
                         <img id="index-img-maratea" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Costa di Maratea" class="ft transition duration-500 group-hover:scale-105">
                         <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent"></div>
-                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-maratea" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_maratea_title">Costa di Maratea & Secca della Sciabella</b><span id="index-sub-maratea" class="text-[15px] leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_maratea_sub">Calette incontaminate, insenature selvagge e Cristo Redentore</span></div>
+                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-maratea" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_maratea_title">Costa di Maratea & Secca della Sciabella</b><span id="index-sub-maratea" class="text-base leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_maratea_sub">Calette incontaminate, insenature selvagge e Cristo Redentore</span></div>
                         <i id="icon-slot-maratea" class="fa-solid fa-plus absolute right-4 top-4 w-11 h-11 rounded-full bg-onda text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
                     </div>
                 </button>
-                <div id="slot-maratea" class="hidden mt-3 text-[15px] leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
+                <div id="slot-maratea" class="hidden mt-3 text-base leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
                     <p id="index-desc-maratea" data-i18n="dest_maratea_desc">Navigando verso nord raggiungi la splendida <b>Costa Tirrenica Lucana di Maratea</b>. Scoprirai la Secca della Sciabella, le spiagge nere di Castrocucco e la vista mozzafiato sul gigantesco <b>Cristo Redentore</b> che domina il mare dall'alto.</p>
                     <p class="text-[14px] font-bold text-cyan-800" data-i18n="dest_maratea_time">Distanza: 20 minuti • Relax e acque incontaminate</p>
                 </div>
@@ -222,19 +223,19 @@
 
         <!-- COME SI PRENOTA: tre passi in ordine -->
         <section class="largo bg-slate-900 text-white rounded-[2rem] p-6 md:p-10 relative overflow-hidden">
-            <h2 class="font-display font-black uppercase text-[40px] md:text-6xl leading-[0.9]" data-i18n="how_title">Come si prenota</h2>
+            <h2 class="font-display font-black text-[40px] md:text-6xl leading-[0.9]" data-i18n="how_title">Come si prenota</h2>
             <ol class="mt-6 grid md:grid-cols-3 gap-6 md:gap-8">
                 <li class="flex md:block gap-4">
                     <span class="font-display font-black text-6xl leading-none text-onda shrink-0">1</span>
-                    <div><b class="block text-lg mt-1" data-i18n="how_1_t">Scrivici su WhatsApp</b><p class="text-slate-300 text-[15px] leading-relaxed mt-1" data-i18n="how_1_d">Dicci la data, quante persone siete e se preferisci mezza giornata o intera.</p></div>
+                    <div><b class="block text-lg mt-1" data-i18n="how_1_t">Scrivici su WhatsApp</b><p class="text-slate-300 text-base leading-relaxed mt-1" data-i18n="how_1_d">Dicci la data, quante persone siete e se preferisci mezza giornata o intera.</p></div>
                 </li>
                 <li class="flex md:block gap-4">
                     <span class="font-display font-black text-6xl leading-none text-onda shrink-0">2</span>
-                    <div><b class="block text-lg mt-1" data-i18n="how_2_t">Blocca con la caparra</b><p class="text-slate-300 text-[15px] leading-relaxed mt-1" data-i18n="how_2_d">Il 50% entro il giorno prima: bonifico istantaneo, PayPal o contanti in sede.</p></div>
+                    <div><b class="block text-lg mt-1" data-i18n="how_2_t">Blocca con la caparra</b><p class="text-slate-300 text-base leading-relaxed mt-1" data-i18n="how_2_d">Il 50% entro il giorno prima: bonifico istantaneo, PayPal o contanti in sede.</p></div>
                 </li>
                 <li class="flex md:block gap-4">
                     <span class="font-display font-black text-6xl leading-none text-onda shrink-0">3</span>
-                    <div><b class="block text-lg mt-1" data-i18n="how_3_t">Briefing e si parte</b><p class="text-slate-300 text-[15px] leading-relaxed mt-1" data-i18n="how_3_d">5 minuti per comandi, ancora e sicurezza. Poi il mare è tuo.</p></div>
+                    <div><b class="block text-lg mt-1" data-i18n="how_3_t">Briefing e si parte</b><p class="text-slate-300 text-base leading-relaxed mt-1" data-i18n="how_3_d">5 minuti per comandi, ancora e sicurezza. Poi il mare è tuo.</p></div>
                 </li>
             </ol>
             <a href="catalogo.html" class="mt-8 inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full w-full md:w-auto">
@@ -245,7 +246,7 @@
         <!-- RECENSIONI GOOGLE (widget Elfsight) -->
         <section class="largo pt-4">
             <div class="flex items-end justify-between gap-4 mb-4">
-                <h2 class="font-display font-black uppercase text-[40px] md:text-6xl leading-[0.9] text-slate-900" data-i18n="reviews_section_title">Cosa Dicono i Nostri Clienti</h2>
+                <h2 class="font-display font-black text-[40px] md:text-6xl leading-[0.9] text-slate-900" data-i18n="reviews_section_title">Cosa Dicono i Nostri Clienti</h2>
                 <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-2 text-cyan-800 font-bold hover:underline whitespace-nowrap">
                     <i class="fa-brands fa-google" aria-hidden="true"></i> <span data-i18n="btn_read_reviews">Leggi tutte le recensioni su Google</span>
                 </a>
@@ -268,7 +269,7 @@
 
         <!-- DOMANDE FREQUENTI (CMS `index_faq`) -->
         <section class="largo md:grid md:grid-cols-[1fr_2fr] md:gap-10 pt-4">
-            <h2 class="font-display font-black uppercase text-[40px] md:text-6xl leading-[0.9] text-slate-900 mb-4" data-i18n="faq_title">Hai domande prima di noleggiare?</h2>
+            <h2 class="font-display font-black text-[40px] md:text-6xl leading-[0.9] text-slate-900 mb-4" data-i18n="faq_title">Hai domande prima di noleggiare?</h2>
             <div id="index-faq-container" class="text-[16px] text-slate-700 divide-y divide-slate-300 border-y border-slate-300">
                 <details class="faq-item">
                     <summary class="flex items-center justify-between gap-3 min-h-[48px] py-2"><b class="text-slate-800" data-i18n="faq_q1">E se non ho mai guidato una barca?</b><i class="fa-solid fa-chevron-down faq-chevron text-cyan-600 text-sm" aria-hidden="true"></i></summary>
@@ -283,8 +284,8 @@
 
         <!-- CHIUSURA: contatti -->
         <section class="largo relative overflow-hidden rounded-[2rem] bg-cyan-800 text-white p-6 md:p-12">
-            <h2 class="font-display font-black uppercase text-[48px] md:text-7xl leading-[0.88] max-w-[12ch]" data-i18n="closing_title">Ci vediamo in banchina</h2>
-            <p class="text-cyan-50 text-[17px] leading-relaxed mt-3 max-w-md" data-i18n="closing_desc">Scrivici la data e quante persone siete: ti rispondiamo con le barche libere.</p>
+            <h2 class="font-display font-black text-[48px] md:text-7xl leading-[0.88] max-w-[12ch]" data-i18n="closing_title">Ci vediamo in banchina</h2>
+            <p class="text-cyan-50 text-lg leading-relaxed mt-3 max-w-md" data-i18n="closing_desc">Scrivici la data e quante persone siete: ti rispondiamo con le barche libere.</p>
             <div class="mt-6 flex flex-col sm:flex-row gap-3">
                 <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full">
                     <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> <span data-i18n="btn_whatsapp">Scrivici su WhatsApp</span>
@@ -299,7 +300,7 @@
 
     <footer class="mt-10 text-center pb-24 pt-8">
         <p class="text-[13px] font-bold text-slate-700">NAUTICOVI • Praia a Mare (CS)</p>
-        <p class="text-[13px] text-slate-600 mt-0.5" data-i18n="footer_sub">Noleggio Barche & SUP senza patente</p>
+        <p class="text-[13px] text-slate-600 mt-0.5" data-i18n="footer_sub">Noleggio barche e SUP senza patente</p>
         <div class="mt-4">
             <a href="admin.html" class="inline-flex items-center gap-1.5 text-[13px] text-slate-600 hover:text-cyan-700 font-medium transition bg-slate-100 px-4 py-3 rounded-lg border border-slate-200">
                 <i class="fa-solid fa-lock text-cyan-600"></i> <span data-i18n="admin_access">Area riservata gestore</span>
@@ -422,7 +423,7 @@
                 stat_weather_sub: "Rimborso o cambio data",
                 stat_fridge_title: "Frigo + ghiaccio",
                 stat_fridge_sub: "Su richiesta · 15 €",
-                destinations_title: "Le Meraviglie da Esplorare",
+                destinations_title: "Le meraviglie da esplorare",
                 destinations_subtitle: "Tocca per aprire",
                 dest_dino_title: "Isola di Dino, Grotta Azzurra & Leone",
                 dest_dino_sub: "A soli 5 minuti di navigazione dalla costa",
@@ -437,7 +438,7 @@
                 dest_maratea_desc: "Navigando verso nord raggiungi la splendida <b>Costa Tirrenica Lucana di Maratea</b>. Scoprirai la Secca della Sciabella, le spiagge nere di Castrocucco e la vista mozzafiato sul gigantesco <b>Cristo Redentore</b> che domina il mare dall'alto.",
                 dest_maratea_time: "Distanza: 20 minuti • Relax e acque incontaminate",
                 btn_full_guide: "Scopri foto e guida dei posti",
-                reviews_section_title: "Cosa Dicono i Nostri Clienti",
+                reviews_section_title: "Cosa dicono i nostri clienti",
                 reviews_loading: "Caricamento recensioni Google…",
                 btn_read_reviews: "Leggi tutte le recensioni su Google",
                 faq_title: "Hai domande prima di noleggiare?",
@@ -455,37 +456,37 @@
                 faq_a1: "Nessun problema! Prima di salpare faremo un briefing di 5 minuti dove ti spiegheremo comandi, ancora e sicurezza.",
                 faq_q2: "Come funziona in caso di brutto tempo?",
                 faq_a2: "In caso di mare mosso o allerta meteo, la caparra del 50% viene rimborsata al 100% o la data spostata gratuitamente.",
-                social_section_title: "Seguici & Contattaci",
-                footer_sub: "Noleggio Barche & SUP senza patente",
+                social_section_title: "Seguici e contattaci",
+                footer_sub: "Noleggio barche e SUP senza patente",
                 admin_access: "Area riservata gestore"
             },
             en: {
                 tagline: "Boat and SUP rental in Praia a Mare",
                 hero_title: "Your Sea, Your Boat, Zero Worries.",
                 hero_desc: "Rent new RIBs and motorboats <b>100% no license required</b>. Explore Dino Island, the Blue Grotto and Arco Magno on your own.",
-                btn_catalog: "Explore Fleet & Prices",
+                btn_catalog: "See boats and prices",
                 btn_whatsapp: "Message us on WhatsApp",
-                stat_no_license_title: "No License",
+                stat_no_license_title: "No licence",
                 stat_no_license_sub: "Easy driving 30/40 HP",
-                stat_weather_title: "Weather Guarantee",
+                stat_weather_title: "Weather guarantee",
                 stat_weather_sub: "Refund or new date",
-                stat_fridge_title: "Ice Cooler Box",
+                stat_fridge_title: "Cool box with ice",
                 stat_fridge_sub: "On request · €15",
-                destinations_title: "Wonders to Explore",
+                destinations_title: "Wonders to explore",
                 destinations_subtitle: "Tap to open",
                 dest_dino_title: "Dino Island, Blue Grotto & Lion Cave",
                 dest_dino_sub: "Just 5 minutes by boat from the shore",
                 dest_dino_desc: "Dino Island is the landmark of Praia a Mare. Sailing around it, you can enter the majestic <b>Blue Grotto</b> for a swim in crystal waters and explore the breathtaking <b>Lion's Cave</b>, famous for its lion-shaped rock formation.",
-                dest_dino_time: "Distance: 5 Minutes • Ideal for Snorkeling & Jumping",
+                dest_dino_time: "Distance: 5 minutes • Great for snorkelling and jumping in",
                 dest_arcomagno_title: "Arco Magno & Saracen Cave",
                 dest_arcomagno_sub: "San Nicola Arcella • Natural lagoon surrounded by cliffs",
                 dest_arcomagno_desc: "<b>Arco Magno</b> is a giant natural stone arch protecting a hidden beach accessible only by sea. Continuing along the coast, you'll see the <b>Saracen Cave</b> and the gorgeous bay of San Nicola Arcella.",
-                dest_arcomagno_time: "Distance: 12 Minutes • Unique Photo Spot",
+                dest_arcomagno_time: "Distance: 12 minutes • A unique photo spot",
                 dest_maratea_title: "Maratea Coast & Sciabella Shoal",
-                dest_maratea_sub: "Pristine coves, wild bays and the Christ the Redeemer Statue",
+                dest_maratea_sub: "Untouched coves, wild bays and the Christ the Redeemer statue",
                 dest_maratea_desc: "Sailing north you'll reach the stunning <b>Lucanian Coast of Maratea</b>. Discover the Sciabella Shoal, Castrocucco black sand beaches, and the breathtaking view of the giant <b>Christ the Redeemer Statue</b> towering over the sea.",
-                dest_maratea_time: "Distance: 20 Minutes • Pure Relaxation & Pristine Sea",
-                btn_full_guide: "Discover Photos & Full Spots Guide",
+                dest_maratea_time: "Distance: 20 minutes • Calm and crystal-clear sea",
+                btn_full_guide: "See photos and the full guide",
                 reviews_section_title: "What Our Customers Say",
                 reviews_loading: "Loading Google reviews…",
                 btn_read_reviews: "Read all reviews on Google",
@@ -504,9 +505,9 @@
                 faq_a1: "No problem! Before sailing we will do a 5-minute briefing explaining controls, anchor and safety rules.",
                 faq_q2: "What happens in case of bad weather?",
                 faq_a2: "In case of rough sea or weather warning, your 50% deposit is 100% refunded or rescheduled for free.",
-                social_section_title: "Follow & Contact Us",
+                social_section_title: "Follow and contact us",
                 footer_sub: "Boat & SUP rental without license",
-                admin_access: "Manager Private Area"
+                admin_access: "Staff area"
             },
             es: {
                 tagline: "Alquiler de barcos y SUP en Praia a Mare",
@@ -516,11 +517,11 @@
                 btn_whatsapp: "Escríbenos por WhatsApp",
                 stat_no_license_title: "Sin licencia",
                 stat_no_license_sub: "Fácil manejo 30/40 CV",
-                stat_weather_title: "Garantía clima",
+                stat_weather_title: "Garantía meteorológica",
                 stat_weather_sub: "Reembolso o cambio de fecha",
                 stat_fridge_title: "Nevera con hielo",
                 stat_fridge_sub: "Bajo petición · 15 €",
-                destinations_title: "Maravillas por Explorar",
+                destinations_title: "Maravillas por explorar",
                 destinations_subtitle: "Toca para ver",
                 dest_dino_title: "Isla de Dino, Cueva Azul y Cueva del León",
                 dest_dino_sub: "A solo 5 minutos de navegación",
@@ -535,7 +536,7 @@
                 dest_maratea_desc: "Navegando hacia el norte llegarás a la preciosa <b>Costa de Maratea</b>. Descubrirás el Bajo de la Sciabella, las playas de arena negra y las vistas del colosal <b>Cristo Redentor</b> sobre la montaña.",
                 dest_maratea_time: "Distancia: 20 minutos • Relax y aguas inmaculadas",
                 btn_full_guide: "Descubrir fotos y guía completa",
-                reviews_section_title: "Lo Que Dicen Nuestros Clientes",
+                reviews_section_title: "Lo que dicen nuestros clientes",
                 reviews_loading: "Cargando reseñas de Google…",
                 btn_read_reviews: "Leer todas las reseñas en Google",
                 faq_title: "¿Preguntas antes de alquilar?",
@@ -553,9 +554,9 @@
                 faq_a1: "¡Sin problema! Antes de salir te daremos una instrucción de 5 minutos sobre mandos, ancla y seguridad.",
                 faq_q2: "¿Qué pasa si hay mal tiempo?",
                 faq_a2: "En caso de mar picado o aviso meteorológico, se reembolsa el 100% de la señal o se cambia de fecha gratis.",
-                social_section_title: "Síguenos y Contáctanos",
+                social_section_title: "Síguenos y contáctanos",
                 footer_sub: "Alquiler de barcos y SUP sin titulación",
-                admin_access: "Área Privada Gestión"
+                admin_access: "Área de gestión"
             }
         };
 

@@ -18,7 +18,7 @@ main h2.uppercase:not(.font-display) i, main h3.uppercase:not(.font-display) i {
 /* Titoli delle schede barca e destinazione */
 main h4 { font-family: "Big Shoulders Display", sans-serif; font-size: 1.5rem; letter-spacing: 0.01em; }
 
-:focus-visible { outline-color: #3CD6C6; }
+:focus-visible { outline: 3px solid #0A2430; outline-offset: 2px; box-shadow: 0 0 0 6px #3CD6C6; }
 ::selection { background: #3CD6C6; color: #0A2430; }
 
 /* Intestazione delle pagine interne (catalogo, destinazioni, check-in): stesso stile della home */

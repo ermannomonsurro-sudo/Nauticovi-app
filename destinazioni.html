@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAUTICOVI - Guida alle Destinazioni & Mappa del Mare</title>
+    <title>Nauticovi · Guida ai posti da vedere in barca</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tema.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,7 +107,7 @@
             <h1 class="font-display font-black uppercase text-[56px] md:text-[104px] leading-[0.86] max-w-[12ch]" data-i18n="main_title">
                 Scopri le meraviglie della costa
             </h1>
-            <p class="text-[17px] md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed" data-i18n="main_desc">
+            <p class="text-lg md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed" data-i18n="main_desc">
                 Cosa vedere, dove fare snorkeling e la storia dei posti più belli della Riviera dei Cedri e della Costa Lucana.
             </p>
         </div>
@@ -147,7 +147,7 @@
                 </div>
             </div>
 
-            <div class="p-4 space-y-3 text-[15px] leading-relaxed text-slate-600">
+            <div class="p-4 space-y-3 text-base leading-relaxed text-slate-600">
                 <div class="flex items-center gap-3 text-[13px] font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                     <div><i class="fa-solid fa-clock text-cyan-600"></i> 5 min da Praia</div>
                     <div>•</div>
@@ -202,7 +202,7 @@
                 </div>
             </div>
 
-            <div class="p-4 space-y-3 text-[15px] leading-relaxed text-slate-600">
+            <div class="p-4 space-y-3 text-base leading-relaxed text-slate-600">
                 <div class="flex items-center gap-3 text-[13px] font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                     <div><i class="fa-solid fa-clock text-cyan-600"></i> 12 min da Praia</div>
                     <div>•</div>
@@ -226,8 +226,8 @@
 
         <!-- CHIUSURA: dalla guida alla prenotazione -->
         <div class="bg-cyan-800 rounded-[2rem] p-6 md:p-10 text-white space-y-3">
-            <h2 class="font-display font-black uppercase text-[44px] md:text-6xl leading-[0.88]" data-i18n="closing_title">Hai scelto dove andare?</h2>
-            <p class="text-[15px] text-slate-300" data-i18n="closing_desc">Le barche sono senza patente e partono da Praia a Mare.</p>
+            <h2 class="font-display font-black text-[44px] md:text-6xl leading-[0.88]" data-i18n="closing_title">Hai scelto dove andare?</h2>
+            <p class="text-base text-slate-300" data-i18n="closing_desc">Le barche sono senza patente e partono da Praia a Mare.</p>
             <div class="flex flex-col sm:flex-row gap-3 pt-2">
                 <a href="catalogo.html" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full"><i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_fleet">Scopri flotta e prezzi</span></a>
                 <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full"><i class="fa-brands fa-whatsapp text-emerald-400 text-lg" aria-hidden="true"></i> WhatsApp</a>
@@ -237,7 +237,7 @@
     </main>
 
     <footer class="mt-8 text-center pb-8 border-t border-slate-200 pt-6 bg-white">
-        <p class="text-[15px] font-bold text-slate-700">NAUTICOVI • Praia a Mare (CS)</p>
+        <p class="text-base font-bold text-slate-700">NAUTICOVI • Praia a Mare (CS)</p>
         <p class="text-[13px] text-slate-500 mt-0.5" data-i18n="footer_sub">Noleggio Barche & SUP senza patente</p>
     </footer>
 
@@ -367,8 +367,7 @@
                             <div class="px-1 space-y-3 text-[16px] leading-relaxed text-slate-700">
                                 ${badge}
                                 <h2 id="tit-${keyId}" class="font-display font-black uppercase text-[34px] leading-[0.92] text-slate-900">${esc(trCMS(item, 'titolo'))}</h2>
-                                <p id="desc-${keyId}" class="whitespace-pre-line line-clamp-4">${item.descrizione || ''}</p>
-                                <button type="button" onclick="espandiDesc('${keyId}', this)" aria-expanded="false" class="text-cyan-800 font-bold min-h-[44px] -mt-1" data-i18n="read_more">Leggi tutto</button>
+                                <p id="desc-${keyId}" class="whitespace-pre-line">${item.descrizione || ''}</p>
                                 <div class="flex gap-2">
                                     <a href="catalogo.html" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[52px] rounded-full transition text-center flex items-center justify-center gap-2">
                                         <i class="fa-solid fa-ship text-onda" aria-hidden="true"></i> <span data-i18n="btn_book_generic">Vedi barche e prezzi</span>
@@ -384,11 +383,6 @@
                 const primaFoto = data.find(d => d.immagine_url)?.immagine_url;
                 const hero = document.getElementById('hero-dest');
                 if (primaFoto && hero) hero.style.backgroundImage = `linear-gradient(to top, rgba(5, 24, 32, 0.95) 0%, rgba(5, 24, 32, 0.55) 55%, rgba(5, 24, 32, 0.35) 100%), url('${primaFoto.replace(/'/g, '%27')}')`;
-                // "Leggi tutto" solo dove il testo è davvero tagliato (dopo che la pagina si è disegnata)
-                setTimeout(() => data.forEach((item, idx) => {
-                    const p = document.getElementById(`desc-cms-${idx}`);
-                    if (p && p.scrollHeight <= p.clientHeight + 2) p.nextElementSibling?.classList.add('hidden');
-                }), 400);
                 attivaSwipe();
             } catch(e) {
                 console.error("Errore fetch destinazioni CMS:", e);
@@ -415,7 +409,7 @@
             en: {
                 footer_sub: "Boat & SUP rental, no licence needed", a_prev: "Previous photo", a_next: "Next photo", a_wa_meta: "Ask on WhatsApp about this place",
                 tagline: "Sea guide to Praia a Mare and around",
-                main_title: "Discover the Wonders of the Coast",
+                main_title: "Discover the wonders of the coast",
                 main_desc: "What to see, where to snorkel and the history of the most beautiful spots along the coast.",
                 dino_card_title: "Dino Island & Its Caves",
                 btn_book_spot: "Rent Boat for Dino Island",
