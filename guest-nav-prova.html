@@ -629,6 +629,7 @@ function calcolaRotta(lat, lng, tLat, tLng) {
 // tra Dino e la costa (si gira all'esterno); pericoli del CMS evitati di 100 m; zone protette solo all'arrivo.
 const AREA = { nord: 40.03, sud: 39.66, ovest: 15.62, est: 15.86 }, ZG = 12;
 const FASCIA_M = 200, PERICOLO_M = 100, ARRIVO_LIBERO_M = 500;
+const COL_MARE = '#A9E3E8', COL_FASCIA = '#FFD7AE', COL_ZONA = '#FFB4BC';
 const DINO = { lat: 39.8735, lng: 15.7725 };
 let G = null, rottaCache = null;
 const MONDO = 256 * 2 ** ZG;
@@ -700,14 +701,25 @@ async function costruisciGriglia() {
     pericoli.forEach(p => { const px = Math.floor(lng2px(p.lng) - x0), py = Math.floor(lat2px(p.lat) - y0);
       for (let y = py - rp; y <= py + rp; y++) for (let x = px - rp; x <= px + rp; x++) if (x >= 0 && y >= 0 && x < w && y < h && (x - px) ** 2 + (y - py) ** 2 <= rp * rp) pericolo[y * w + x] = 1; });
     G = { w, h, x0, y0, cella, terra, zona, dist, canale, pericolo };
-    // 6. Fascia calcolata sulla mappa (arancio) e canale chiuso (rosso)
-    const img = cx.createImageData(w, h), fr = FASCIA_M / cella;
-    for (let i = 0; i < N; i++) { const o = i * 4;
-      if (canale[i]) { img.data[o] = 217; img.data[o + 1] = 31; img.data[o + 2] = 58; img.data[o + 3] = 120; }
-      else if (!terra[i] && dist[i] < fr) { img.data[o] = 255; img.data[o + 1] = 120; img.data[o + 2] = 0; img.data[o + 3] = 105; } }
-    cx.putImageData(img, 0, 0);
-    map.addSource('fascia-auto', { type: 'image', url: cv.toDataURL(), coordinates: [[px2lng(x0), px2lat(y0)], [px2lng(x0 + w), px2lat(y0)], [px2lng(x0 + w), px2lat(y0 + h)], [px2lng(x0), px2lat(y0 + h)]] });
-    map.addLayer({ id: 'fascia-auto', type: 'raster', source: 'fascia-auto', paint: { 'raster-resampling': 'linear', 'raster-fade-duration': 0 } }, 'zone-fill');
+    // 6. Disegno vettoriale (bordi lisci, colori pieni): l'acqua della mappa diventa arancio (fascia),
+    //    sopra si stende l'azzurro del mare oltre i 200 m; fuori dall'area di calcolo resta tutto azzurro.
+    const { contours } = await import('https://cdn.jsdelivr.net/npm/d3-contour@4/+esm');
+    const aLngLat = mp => ({ type: 'MultiPolygon', coordinates: mp.coordinates.map(pol => pol.map(an => an.map(([x, y]) => [px2lng(x0 + x), px2lat(y0 + y)]))) });
+    const largo = aLngLat(contours().size([w, h]).thresholds([fr])(dist)[0]);
+    // canale: campo sfumato per un contorno morbido
+    let sf = Float32Array.from(canale);
+    for (let pass = 0; pass < 3; pass++) { const o = new Float32Array(N); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; o[i] = (sf[i] * 4 + sf[i - 1] + sf[i + 1] + sf[i - w] + sf[i + w]) / 8; } sf = o; }
+    const canaleGeo = aLngLat(contours().size([w, h]).thresholds([0.35])(sf)[0]);
+    const fuori = { type: 'Polygon', coordinates: [[[5, 30], [25, 30], [25, 48], [5, 48], [5, 30]], [[AREA.ovest, AREA.sud], [AREA.ovest, AREA.nord], [AREA.est, AREA.nord], [AREA.est, AREA.sud], [AREA.ovest, AREA.sud]].map(([lo, la]) => [lo, la])] };
+    fuori.coordinates[1] = [[px2lng(x0), px2lat(y0 + h)], [px2lng(x0 + w), px2lat(y0 + h)], [px2lng(x0 + w), px2lat(y0)], [px2lng(x0), px2lat(y0)], [px2lng(x0), px2lat(y0 + h)]];
+    const primoSimbolo = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
+    map.addSource('mare-largo', { type: 'geojson', data: { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: largo }, { type: 'Feature', properties: {}, geometry: fuori }] } });
+    map.addSource('canale', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: canaleGeo } });
+    map.getStyle().layers.forEach(l => { if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', COL_FASCIA); });
+    map.addLayer({ id: 'mare-largo', type: 'fill', source: 'mare-largo', paint: { 'fill-color': COL_MARE, 'fill-antialias': true } }, primoSimbolo);
+    map.addLayer({ id: 'fascia-bordo', type: 'line', source: 'mare-largo', paint: { 'line-color': '#F08A24', 'line-width': 1.5 } }, primoSimbolo);
+    map.addLayer({ id: 'canale-fill', type: 'fill', source: 'canale', paint: { 'fill-color': COL_ZONA } }, 'zone-fill');
+    map.addLayer({ id: 'canale-linea', type: 'line', source: 'canale', paint: { 'line-color': '#E11D48', 'line-width': 2 } }, 'zone-fill');
     console.info('[rotta] griglia pronta', w + 'x' + h, 'cella ' + cella.toFixed(1) + ' m', 'canale Dino celle', celleCanale);
     rottaCache = null; aggiorna();
   } catch (e) { console.warn('[rotta] griglia non disponibile, uso i corridoi', e); }
@@ -793,15 +805,15 @@ map.on('load', () => {
   // Colori del tema: mare turchese chiaro, terra sabbia
   map.getStyle().layers.forEach(l => {
     if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#F3EFE6');
-    if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#A9E3E8');
+    if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', COL_MARE);
   });
   // Boe e segnali OpenSeaMap
   map.addSource('seamark', { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256, minzoom: 12, attribution: '© OpenSeaMap' });
   map.addLayer({ id: 'seamark', type: 'raster', source: 'seamark', minzoom: 12 });
   // Fascia 200 m (sotto i segnaposti, che sono elementi HTML sopra la mappa)
   map.addSource('zone', { type: 'geojson', data: geoJsonFascia200m });
-  map.addLayer({ id: 'zone-fill', type: 'fill', source: 'zone', paint: { 'fill-color': '#FF5A6E', 'fill-opacity': .45 } });
-  map.addLayer({ id: 'zone-linea', type: 'line', source: 'zone', paint: { 'line-color': '#D91F3A', 'line-width': 3, 'line-dasharray': [2, 2] } });
+  map.addLayer({ id: 'zone-fill', type: 'fill', source: 'zone', paint: { 'fill-color': COL_ZONA, 'fill-opacity': .75 } });
+  map.addLayer({ id: 'zone-linea', type: 'line', source: 'zone', paint: { 'line-color': '#E11D48', 'line-width': 2 } });
   // Rotta
   map.addSource('rotta', { type: 'geojson', data: vuoto() });
   map.addLayer({ id: 'rotta-bordo', type: 'line', source: 'rotta', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0A2430', 'line-width': 9 } });
