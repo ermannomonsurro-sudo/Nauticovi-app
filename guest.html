@@ -3077,6 +3077,7 @@ function calcolaRotta(lat, lng, tLat, tLng) {
             document.body.classList.remove('nav-on');
             document.getElementById('nav-hud').classList.add('hidden');
             rottaVietataSegnalata = false;
+            chiudiAllarme(); eraFuoriZona = false; // l'avviso aperto in navigazione non resta sulla pagina
             try { wakeLock && wakeLock.release(); } catch (e) {}
             wakeLock = null;
             document.getElementById('poi-detail-card')?.classList.add('hidden');
