@@ -2772,7 +2772,7 @@
             const senzaCarb = val('rientro_litri') === '' && val('rientro_quota') === '';
             E('rientro-riepilogo').innerHTML =
                 riga('Importo noleggio', esc(euro(n.importo))) +
-                riga('Caparra', n.caparra_ricevuta_il ? `${esc(euro(n.caparra))} <span class="font-normal text-emerald-700">(ricevuta il ${esc(formattaDataIT(n.caparra_ricevuta_il))})</span>` : `${esc(euro(n.caparra))} <span class="font-normal text-amber-600">non registrata</span>`) +
+                riga('Caparra', n.caparra_ricevuta_il ? `${esc(euro(n.caparra))} <span class="font-normal text-emerald-700">(ricevuta il ${esc(formattaDataIT(n.caparra_ricevuta_il))})</span>` : `${esc(euro(n.caparra))} <span class="font-normal text-amber-800">non registrata</span>`) +
                 riga('Residuo noleggio', esc(euro(Math.max(0, (Number(n.importo) || 0) - (n.caparra_ricevuta_il ? (Number(n.caparra) || 0) : 0))))) +
                 riga('Carburante', senzaCarb && !saldato ? '<span class="text-amber-800">da inserire</span>' : esc(euro(quota))) +
                 riga('Saldo da incassare', esc(euro(dovuto)), true) +
@@ -3119,7 +3119,7 @@
                     <section class="bg-white border border-slate-200 rounded-2xl px-3.5 py-1">
                         ${riga(esc(semDataLunga(n.data_noleggio)), esc(semFascia(n)))}
                         ${riga('Orario', `<span class="text-xl font-black">${esc(u || '—')} → ${esc(r || '—')}</span>`)}
-                        ${riga('Cellulare', tel ? `<a href="tel:${esc(tel)}" class="text-xl font-black text-cyan-700 underline underline-offset-2"><i class="fa-solid fa-phone text-base"></i> ${esc(tel)}</a>` : '—')}
+                        ${riga('Cellulare', tel ? `<a href="tel:${esc(tel)}" class="inline-flex items-center gap-1.5 min-h-[44px] text-xl font-black text-cyan-700 underline underline-offset-2"><i class="fa-solid fa-phone text-base"></i> ${esc(tel)}</a>` : '—')}
                         ${riga('Check-in', s.ck[0], s.ck[1] === 'ok' ? 'text-emerald-800' : 'text-amber-800')}
                         ${riga('Prezzo', euro(n.importo))}
                         ${riga('Caparra', euro(n.caparra) + (cap ? ' ricevuta ✓' : ' da ricevere'), cap ? 'text-emerald-800' : 'text-amber-800')}
@@ -3618,7 +3618,7 @@
             const btnA = (cls, fn, t) => `<button type="button" onclick="${fn}" class="flex-shrink-0 min-h-[44px] px-3 rounded-xl font-extrabold text-sm ${cls}">${t}</button>`;
             const tel = n => String(n.telefono || '').replace(/[^\d+]/g, '');
             const riga = (n, info, azione, tono) => `<div class="riga-dafare flex items-center gap-2 bg-white rounded-xl p-2 pl-3 shadow-sm" style="border-left:5px solid ${tono}">
-                <button type="button" onclick="apriDettaglioNoleggio('${idE(n)}')" class="min-w-0 flex-1 text-left min-h-[44px] flex flex-col justify-center"><b class="text-[15px] text-slate-900 truncate">${esc(n.nome_cliente)}</b><span class="text-[13px] text-slate-600 truncate">${info}</span></button>${azione}</div>`;
+                <button type="button" onclick="apriDettaglioNoleggio('${idE(n)}')" class="min-w-0 flex-1 text-left min-h-[44px] flex flex-col justify-center"><b class="text-[15px] text-slate-900 truncate">${esc(n.nome_cliente)}</b><span class="text-[13px] text-slate-600 leading-snug">${info}</span></button>${azione}</div>`;
             const gruppi = [];
             const gruppo = (titolo, lista, render, filtro, colore) => {
                 if (!lista.length) return;
@@ -3626,7 +3626,7 @@
                 gruppi.push(`<div class="space-y-1.5"><p class="text-[13px] font-extrabold text-slate-700 px-1 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${colore}"></span>${titolo} <span class="font-normal">(${lista.length})</span></p>${lista.slice(0, 3).map(render).join('')}${altri}</div>`);
             };
             const ritardi = ok.filter(n => minutiRitardo(n) > 0).sort(perOra);
-            gruppo('Rientri in ritardo', ritardi, n => riga(n, `${esc(nomeBarcaDi(n))} · rientro ${esc(String(n.ora_rientro).slice(0, 5))} · <b class="text-red-800">${esc(testoRitardo(minutiRitardo(n)))} di ritardo</b>`,
+            gruppo('Rientri in ritardo', ritardi, n => riga(n, `<b class="text-red-800">${esc(testoRitardo(minutiRitardo(n)))} di ritardo</b> · rientro ${esc(String(n.ora_rientro).slice(0, 5))} · ${esc(nomeBarcaDi(n))}`,
                 (tel(n) ? `<a href="tel:${esc(tel(n))}" aria-label="Chiama ${esc(n.nome_cliente)}" class="flex-shrink-0 w-11 min-h-[44px] rounded-xl border border-red-300 text-red-800 flex items-center justify-center"><i class="fa-solid fa-phone"></i></a>` : '') +
                 btnA('bg-red-700 hover:bg-red-800 text-white', `apriRientro('${idE(n)}')`, 'Rientro'), '#B91C1C'), 'oggi', '#B91C1C');
             const ck = ok.filter(n => n.data_noleggio === oggi && n.stato_checkin !== 'completato');
@@ -3796,7 +3796,7 @@
             }
             const h = E('hint-cliente');
             if (!h) return;
-            if (c) { h.textContent = `Cliente già venuto ${c.volte === 1 ? '1 volta' : c.volte + ' volte'} (ultima: ${formattaDataIT(c.ultima)}).`; show('hint-cliente', true); }
+            if (c) { h.textContent = `Cliente già venuto ${c.volte === 1 ? '1 volta' : c.volte + ' volte'} (noleggio più recente: ${formattaDataIT(c.ultima)}).`; show('hint-cliente', true); }
             else show('hint-cliente', false);
         }
         function nuovoPerCliente(id) {
