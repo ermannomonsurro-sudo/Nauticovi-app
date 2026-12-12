@@ -7,6 +7,8 @@ body { background: #EAF0F1; }
 /* Titoli di sezione: carattere da insegna, maiuscolo, più grandi */
 #admin-panel h2 { font-family: "Big Shoulders Display", "Figtree", sans-serif; text-transform: uppercase; font-weight: 900; font-size: 1.6rem !important; line-height: 1; letter-spacing: .01em; color: #0A2430; }
 #admin-panel h2 i { font-size: 1.1rem; }
+/* Titoli su fondo scuro o colorato: restano bianchi (es. "Cerca cliente", testata del giorno nel calendario dei collaboratori) */
+#admin-panel h2.text-white, #admin-panel h3.text-white, #admin-panel .text-white > h2, #admin-panel .text-white > h3 { color: #fff; }
 #admin-panel section > h3, #admin-panel h3.uppercase { font-family: "Big Shoulders Display", "Figtree", sans-serif; font-size: 1.35rem !important; font-weight: 800; letter-spacing: .01em !important; text-transform: uppercase; color: #0A2430; }
 #oggi-titolo { font-size: 2.6rem !important; }
 
