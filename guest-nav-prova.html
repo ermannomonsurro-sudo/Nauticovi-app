@@ -704,7 +704,7 @@ async function costruisciGriglia() {
     const img = cx.createImageData(w, h), fr = FASCIA_M / cella;
     for (let i = 0; i < N; i++) { const o = i * 4;
       if (canale[i]) { img.data[o] = 217; img.data[o + 1] = 31; img.data[o + 2] = 58; img.data[o + 3] = 120; }
-      else if (!terra[i] && dist[i] < fr) { img.data[o] = 255; img.data[o + 1] = 150; img.data[o + 2] = 40; img.data[o + 3] = 80; } }
+      else if (!terra[i] && dist[i] < fr) { img.data[o] = 255; img.data[o + 1] = 120; img.data[o + 2] = 0; img.data[o + 3] = 105; } }
     cx.putImageData(img, 0, 0);
     map.addSource('fascia-auto', { type: 'image', url: cv.toDataURL(), coordinates: [[px2lng(x0), px2lat(y0)], [px2lng(x0 + w), px2lat(y0)], [px2lng(x0 + w), px2lat(y0 + h)], [px2lng(x0), px2lat(y0 + h)]] });
     map.addLayer({ id: 'fascia-auto', type: 'raster', source: 'fascia-auto', paint: { 'raster-resampling': 'linear', 'raster-fade-duration': 0 } }, 'zone-fill');
@@ -719,15 +719,26 @@ function rottaAuto(lat, lng, tLat, tLng) {
   const dentro = (x, y) => x >= 0 && y >= 0 && x < w && y < h;
   const aggancia = ([x, y]) => { if (!dentro(x, y)) return null; if (!terra[y * w + x]) return [x, y];
     for (let r = 1; r < 25; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (dentro(x + dx, y + dy) && !terra[(y + dy) * w + x + dx]) return [x + dx, y + dy]; return null; };
-  const S = aggancia(cellaDi(lat, lng)), T = aggancia(cellaDi(tLat, tLng)); if (!S || !T) return null;
+  const S = aggancia(cellaDi(lat, lng)); let T = aggancia(cellaDi(tLat, tLng)); if (!S || !T) return null;
   const libero = ARRIVO_LIBERO_M / cella, fr = FASCIA_M / cella;
-  const canaleAperto = canale[S[1] * w + S[0]] || canale[T[1] * w + T[0]];
+  const sCanale = canale[S[1] * w + S[0]], sZona = zona[S[1] * w + S[0]];
+  let sosta = false;
+  if (zona[T[1] * w + T[0]] || canale[T[1] * w + T[0]]) {
+    // la meta è dentro una zona protetta o nel canale di Dino: ci si ferma al limite, raggiunto dall'esterno
+    const vis = new Uint8Array(w * h), q = [T[1] * w + T[0]]; vis[q[0]] = 1; let trovato = -1;
+    for (let a = 0; a < q.length && q.length < 400000; a++) { const i = q[a], x = i % w;
+      if (!zona[i] && !canale[i] && !pericolo[i]) { trovato = i; break; }
+      for (const j of [i - w, i + w, x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1]) if (j >= 0 && j < w * h && !vis[j] && !terra[j]) { vis[j] = 1; q.push(j); } }
+    if (trovato < 0) return null;
+    T = [trovato % w, Math.floor(trovato / w)]; sosta = true;
+  }
   const costo = (x, y) => { const i = y * w + x; if (terra[i]) return Infinity;
     const vT = (x - T[0]) ** 2 + (y - T[1]) ** 2 < libero * libero, vS = (x - S[0]) ** 2 + (y - S[1]) ** 2 < (libero / 2) ** 2;
-    if (canale[i] && !canaleAperto) return Infinity;
+    if (canale[i]) { if (!sCanale) return Infinity; return 60; }        // il canale Dino-costa non si attraversa mai
+    if (zona[i]) { if (!sZona) return Infinity; return 40; }            // nelle zone protette si entra solo per uscirne
     if (pericolo[i] && !vT) return Infinity;
-    if (vT) return 1;
-    let c = 1; if (canale[i]) c = 60; if (zona[i]) c = Math.max(c, 40); if (dist[i] < fr) c = Math.max(c, vS ? 3 : 8); return c; };
+    if (dist[i] < fr) return vT ? 1 : vS ? 3 : 8;                         // entro 200 m solo per partire o arrivare
+    return 1; };
   // finestra di ricerca: partenza e arrivo + 4 km
   const M = Math.round(4000 / cella);
   const mx = Math.max(0, Math.min(S[0], T[0]) - M), Mx = Math.min(w - 1, Math.max(S[0], T[0]) + M), my = Math.max(0, Math.min(S[1], T[1]) - M), My = Math.min(h - 1, Math.max(S[1], T[1]) + M);
@@ -751,11 +762,11 @@ function rottaAuto(lat, lng, tLat, tLng) {
   const scelti = [celle[0]]; let i = 0;
   while (i < celle.length - 1) { let j = celle.length - 1; while (j > i + 1 && !visibile(celle[i], celle[j])) j--; scelti.push(celle[j]); i = j; }
   const punti = scelti.map(([x, y]) => [px2lat(y0 + y + 0.5), px2lng(x0 + x + 0.5)]);
-  punti[0] = [lat, lng]; punti[punti.length - 1] = [tLat, tLng];
+  punti[0] = [lat, lng]; if (!sosta) punti[punti.length - 1] = [tLat, tLng];
   let tot = 0; for (let k = 1; k < punti.length; k++) tot += distanza(punti[k - 1][0], punti[k - 1][1], punti[k][0], punti[k][1]);
   const d1 = distanza(lat, lng, punti[1][0], punti[1][1]);
   const via = punti.length > 2 ? 'Virata tra ' + (d1 >= 1000 ? (d1 / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(d1 / 10) * 10 + ' m') + ` · ${punti.length - 2} ${punti.length > 3 ? 'virate' : 'virata'}` : null;
-  return { distanza: tot, prossimo: punti[1], punti, via, auto: true };
+  return { distanza: tot, prossimo: punti[1], punti, via: via || (sosta ? 'Fermati al limite della zona protetta' : null), auto: true, sosta: sosta ? [tLat, tLng] : null };
 }
 function entro200m(lat, lng) { if (!G) return false; const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); if (x < 0 || y < 0 || x >= G.w || y >= G.h) return false; const i = y * G.w + x; return !G.terra[i] && G.dist[i] * G.cella < FASCIA_M; }
 function rottaMigliore(lat, lng, tLat, tLng) {
@@ -795,6 +806,8 @@ map.on('load', () => {
   map.addSource('rotta', { type: 'geojson', data: vuoto() });
   map.addLayer({ id: 'rotta-bordo', type: 'line', source: 'rotta', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0A2430', 'line-width': 9 } });
   map.addLayer({ id: 'rotta', type: 'line', source: 'rotta', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'colore'], 'line-width': 5 } });
+  map.addSource('rotta-fine', { type: 'geojson', data: vuoto() });
+  map.addLayer({ id: 'rotta-fine', type: 'line', source: 'rotta-fine', paint: { 'line-color': '#0A2430', 'line-width': 3, 'line-dasharray': [1, 2] } });
   disegnaBanchina();
   caricaCMS().then(costruisciGriglia);
 });
@@ -867,9 +880,11 @@ function aggiorna() {
   if (barca && inZonaVietata(barca[0], barca[1])) { msg.className = 'rosso'; msg.textContent = '⚠ Sei dentro la fascia dei 200 m: rallenta e allontanati dalla costa'; if (navigator.vibrate) navigator.vibrate([300, 150, 300]); }
   else if (barca && entro200m(barca[0], barca[1])) { msg.className = 'info'; msg.textContent = 'Entro 200 m dalla costa: procedi piano e allontanati'; }
   else msg.className = '';
-  if (!barca || !meta) { map.getSource('rotta') && map.getSource('rotta').setData(vuoto()); return; }
+  if (!barca || !meta) { map.getSource('rotta') && map.getSource('rotta').setData(vuoto()); map.getSource('rotta-fine') && map.getSource('rotta-fine').setData(vuoto()); return; }
   const r = rottaMigliore(barca[0], barca[1], meta.lat, meta.lng);
   let vietata = false; for (let i = 1; i < r.punti.length && !vietata; i++) { const a = r.punti[i - 1], b = r.punti[i]; for (let k = 1; k < 20; k++) if (inZonaVietata(a[0] + (b[0] - a[0]) * k / 20, a[1] + (b[1] - a[1]) * k / 20) && i < r.punti.length - 1) { vietata = true; break; } }
+  const fine = r.sosta ? r.punti[r.punti.length - 1] : null;
+  map.getSource('rotta-fine').setData(fine ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[fine[1], fine[0]], [r.sosta[1], r.sosta[0]]] } } : vuoto());
   map.getSource('rotta').setData({ type: 'Feature', properties: { colore: vietata ? '#ef4444' : '#3CD6C6' }, geometry: { type: 'LineString', coordinates: r.punti.map(p => [p[1], p[0]]) } });
   const km = r.distanza >= 1000 ? (r.distanza / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(r.distanza) + ' m';
   document.getElementById('hud-dist').textContent = km;
@@ -877,7 +892,7 @@ function aggiorna() {
   document.getElementById('hud-via').textContent = r.auto ? (r.via || 'Rotta diretta') : (r.via ? 'Passa da: ' + r.via : 'Rotta diretta') + (G ? '' : ' · mappa del mare in caricamento');
   const angolo = rilevamento(barca[0], barca[1], r.prossimo[0], r.prossimo[1]) - (rottaInAlto ? cog : 0);
   document.getElementById('freccia').style.transform = `rotate(${angolo}deg)`;
-  if (r.distanza < 60) { msg.className = 'info'; msg.textContent = 'Sei arrivato: ' + (meta.titolo || ''); }
+  if (r.distanza < 60) { msg.className = 'info'; msg.textContent = r.sosta ? 'Sei al limite della zona protetta: non entrare con il motore' : 'Sei arrivato: ' + (meta.titolo || ''); }
 }
 
 function cambiaOrientamento() {
