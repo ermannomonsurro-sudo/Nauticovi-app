@@ -78,8 +78,8 @@
     <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
         <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full space-y-4 text-center">
             <div class="flex flex-col items-center justify-center gap-2">
-                <img src="logo.png" alt="Nauticovi Logo" class="h-16 w-auto object-contain">
-                <h1 class="text-lg font-black text-slate-900 tracking-wider">NAUTICOVI ADMIN</h1>
+                <img src="logo-login.png" alt="Nauticovi" class="h-24 w-auto object-contain">
+                <h1 class="text-lg font-black text-slate-900 tracking-wider">Area gestione</h1>
             </div>
             <p class="text-xs text-slate-500">Accedi con le credenziali riservate per aprire il gestionale cloud</p>
             <a href="index.html" class="inline-block text-xs text-cyan-600 font-bold hover:underline my-1">
@@ -114,12 +114,12 @@
                     <img src="logo.png" alt="Nauticovi" class="h-8 w-auto object-contain">
                     <span class="text-lg font-black tracking-widest text-cyan-400">NAUTICOVI</span>
                 </div>
-                <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded font-bold uppercase flex items-center gap-1">
+                <span class="hidden sm:flex text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded font-bold uppercase items-center gap-1">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span id="nav-oggi">ONLINE</span>
                 </span>
             </div>
             <div class="flex gap-3 items-center">
-                <a href="index.html" class="text-xs text-cyan-400 hover:text-white font-bold"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="index.html" aria-label="Sito pubblico" title="Sito pubblico" class="text-xs text-cyan-400 hover:text-white font-bold min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1"><i class="fa-solid fa-house"></i> <span class="hidden sm:inline">Home</span></a>
                 <button type="button" onclick="toggleContrasto()" title="Alto contrasto (pieno sole)" aria-label="Alto contrasto (pieno sole)" class="text-sm text-slate-300 hover:text-white min-h-[44px] min-w-[44px]"><i class="fa-solid fa-circle-half-stroke"></i></button>
                 <button type="button" onclick="logout()" class="text-xs text-slate-300 hover:text-white font-bold min-h-[44px] px-2">Esci</button>
             </div>
@@ -257,7 +257,7 @@
 
                             <div class="flex gap-2">
                                 <button type="submit" id="btn-salva-noleggio" class="flex-1 bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2.5 rounded-lg shadow transition flex justify-center items-center gap-2">
-                                    <i class="fa-solid fa-cloud-arrow-up"></i> <span id="btn-salva-noleggio-text">Salva Noleggio in Cloud</span>
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> <span id="btn-salva-noleggio-text">Salva noleggio</span>
                                 </button>
                                 <button type="button" id="btn-annulla-edit-noleggio" onclick="chiudiModificaNoleggio()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-2.5 rounded-lg transition">Chiudi</button>
                             </div>
@@ -332,7 +332,7 @@
             <!-- ============ SCHEDA: FLOTTA ============ -->
             <div id="pane-flotta" class="tab-pane hidden space-y-5">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="lg:col-span-1 bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-3 self-start">
+                    <div id="box-fuori-servizio" class="order-2 lg:order-none lg:col-span-1 bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-3 self-start">
                         <h2 class="text-md font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
                             <i class="fa-solid fa-screwdriver-wrench text-red-500"></i> Metti fuori servizio
                         </h2>
@@ -371,7 +371,7 @@
                         </form>
                     </div>
 
-                    <div class="lg:col-span-2 space-y-4">
+                    <div class="order-1 lg:order-none lg:col-span-2 space-y-4">
                         <div class="flex flex-wrap justify-between items-center gap-2">
                             <h2 class="text-md font-bold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-anchor text-cyan-600"></i> Stato della flotta</h2>
                             <div class="flex items-center gap-2 text-xs">
@@ -729,7 +729,7 @@
 
         function renderTabs() {
             const bdg = (k, mobile) => (BADGE[k] > 0)
-                ? (mobile ? `<span class="absolute top-1 right-[18%] min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[9px] font-black flex items-center justify-center">${BADGE[k]}</span>`
+                ? (mobile ? `<span title="Cose da sistemare" class="absolute top-1 right-[18%] min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[9px] font-black flex items-center justify-center">${BADGE[k]}</span>`
                           : `<span class="ml-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-black inline-flex items-center justify-center">${BADGE[k]}</span>`)
                 : '';
             const mobile = tabsVisibili().map(t => {
@@ -1273,7 +1273,7 @@
             show('hint-disponibilita', false);
             setMsgNoleggio(null);
             setTxt('titolo-form-noleggio', 'Nuovo Noleggio');
-            setTxt('btn-salva-noleggio-text', 'Salva Noleggio in Cloud');
+            setTxt('btn-salva-noleggio-text', 'Salva noleggio');
             show('btn-annulla-edit-noleggio', false);
             aggiornaMenuBarche();
         }
@@ -1634,10 +1634,10 @@
                 checkin: { ok: true, g: () => '',
                     p: () => btnN('bg-white border border-slate-300 text-slate-700 hover:bg-slate-50', `apriCheckinNoleggio('${id}')`, 'fa-id-card', 'Dati check-in') },
                 fic: { ok: !isCollab(),
-                    g: () => btnG(emessa ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white', `generaFatturaInCloud('${id}', this)`, emessa ? 'fa-rotate' : 'fa-file-invoice-dollar', emessa ? 'Rigenera FIC' : 'Genera FIC'),
+                    g: () => btnG(emessa ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white', `generaFatturaInCloud('${id}', this)`, emessa ? 'fa-rotate' : 'fa-file-invoice-dollar', emessa ? 'Rigenera bozza fattura' : 'Crea bozza fattura'),
                     p: () => emessa
-                        ? btnN('bg-amber-500 hover:bg-amber-600 text-white', `generaFatturaInCloud('${id}', this)`, 'fa-rotate', 'Rigenera FIC', "Esiste già una bozza: rigenera solo se l'hai eliminata dal portale")
-                        : btnN('bg-blue-600 hover:bg-blue-700 text-white', `generaFatturaInCloud('${id}', this)`, 'fa-file-invoice-dollar', 'Genera FIC') },
+                        ? btnN('bg-amber-500 hover:bg-amber-600 text-white', `generaFatturaInCloud('${id}', this)`, 'fa-rotate', 'Rigenera bozza fattura', "Esiste già una bozza: rigenera solo se l'hai eliminata dal portale")
+                        : btnN('bg-blue-600 hover:bg-blue-700 text-white', `generaFatturaInCloud('${id}', this)`, 'fa-file-invoice-dollar', 'Crea bozza fattura') },
                 annulla: { ok: true, g: () => '', p: () => btnN('bg-white border border-amber-300 text-amber-700 hover:bg-amber-50', `apriAnnulla('${id}')`, 'fa-ban', 'Annulla noleggio') },
                 elimina: { ok: !isCollab(), g: () => '', p: () => btnN('bg-white border border-red-200 text-red-500 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina') }
             };
@@ -2316,7 +2316,7 @@
             const d = statDashboard(ctx), op = statOperativo(listaNoleggi, oggi);
             setTxt('dash-nota', `${per.etichetta}. ` + ((per.tipo === 'mese' || per.tipo === 'custom') ? "L'occupazione conta tutti i giorni scelti." : `L'occupazione conta solo i giorni di stagione (${MESI_DASH[s.m1 - 1]} – ${MESI_DASH[s.m2 - 1]}), modificabili qui sopra.`));
 
-            box.innerHTML = [sezDaFare(op, oggi), sezIncassi(d), sezBarche(d), sezTipo(d), sezStagione(d), sezGiorni(d), sezAnnullamenti(d)].join('');
+            box.innerHTML = [sezIncassi(d), sezBarche(d), sezTipo(d), sezStagione(d), sezGiorni(d), sezAnnullamenti(d)].join('');
         }
 
         function rigaUscita(n) {
@@ -3171,8 +3171,8 @@
             const idx = indicizzaNoleggi();
             const largo = eLargo();
 
-            E('cal-vista-switch').innerHTML = [['mese', 'Mese'], ['programma', 'Programma'], ['settimana', 'Settimana'], ['barche', 'Barche']].map(([k, l]) =>
-                `<button type="button" onclick="calImpostaVista('${k}')" class="px-3 py-2.5 whitespace-nowrap ${calVista === k ? 'bg-slate-900 text-cyan-300' : 'bg-white text-slate-600 hover:bg-slate-50'}">${l}</button>`).join('');
+            E('cal-vista-switch').innerHTML = [['mese', 'Mese'], ['programma', 'Elenco'], ['settimana', 'Settimana'], ['barche', 'Barche']].map(([k, l]) =>
+                `<button type="button" onclick="calImpostaVista('${k}')" class="px-2.5 sm:px-3 py-2.5 whitespace-nowrap ${calVista === k ? 'bg-slate-900 text-cyan-300' : 'bg-white text-slate-600 hover:bg-slate-50'}">${l}</button>`).join('');
             setV('cal_vai', calData);
 
             // filtro barche (chip colorati, come i calendari di Google)
@@ -3268,7 +3268,7 @@
             }
 
             const griglia = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-2 lg:col-span-2"><div class="grid grid-cols-7 gap-1">${intest}</div><div class="grid grid-cols-7 gap-1">${celle}</div>
-                <p class="text-[10px] text-slate-500 mt-2 px-1">Un pallino per ogni noleggio, nel colore della barca; pallino vuoto = barca fuori servizio; giorno rosato = tutti gli slot occupati. Tocca un giorno per vederlo qui sotto.</p></div>`;
+                <p class="text-xs text-slate-500 mt-2 px-1 pr-16 lg:pr-1">Un pallino per ogni noleggio, nel colore della barca; pallino vuoto = barca fuori servizio; giorno rosato = tutti gli slot occupati. Tocca un giorno per vederlo qui sotto.</p></div>`;
             return `<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">${griglia}<div id="cal-pannello-giorno" class="lg:col-span-1 space-y-3">${pannelloGiorno(barche, idx, calSel)}</div></div>`;
         }
 
@@ -3416,10 +3416,10 @@
         const ORDINATI = ['index_slot', 'guida_destinazione'];
 
         const MACRO = {
-            guest:        { label: 'Guest Portal', ico: 'fa-compass', color: 'text-cyan-500', tipi: ['destinazioni', 'base', 'pericoli', 'itinerari', 'tips', 'divieti'], hint: 'guest.html — portale usato dal cliente in barca: punti GPS, base, pericoli, itinerari, tips e divieti. Questi contenuti NON compaiono nel sito pubblico.' },
-            catalogo:     { label: 'Catalogo Flotta', ico: 'fa-ship', color: 'text-emerald-500', tipi: ['flotta'], hint: 'catalogo.html — le barche mostrate sopra a quelle fisse della pagina, con foto, specifiche e tariffe.' },
-            home:         { label: 'Home Page', ico: 'fa-house', color: 'text-amber-500', tipi: ['index_slot', 'index_faq'], hint: 'index.html — i 3 slot "Le meraviglie da esplorare" (foto, titolo, breve descrizione) e le FAQ (aggiungi, modifica, elimina).' },
-            destinazioni: { label: 'Destinazioni', ico: 'fa-map-location-dot', color: 'text-purple-500', tipi: ['guida_destinazione'], hint: 'destinazioni.html — guida pubblica con galleria fino a 3 foto. Aggiungi quante destinazioni vuoi: le schede si dispongono da sole nella pagina.' }
+            guest:        { label: 'Guest Portal', ico: 'fa-compass', color: 'text-cyan-500', tipi: ['destinazioni', 'base', 'pericoli', 'itinerari', 'tips', 'divieti'], hint: 'Portale del cliente in barca — dal cliente in barca: punti GPS, base, pericoli, itinerari, tips e divieti. Questi contenuti NON compaiono nel sito pubblico.' },
+            catalogo:     { label: 'Catalogo Flotta', ico: 'fa-ship', color: 'text-emerald-500', tipi: ['flotta'], hint: 'Pagina Flotta e prezzi — le barche mostrate sopra a quelle fisse della pagina, con foto, specifiche e tariffe.' },
+            home:         { label: 'Home Page', ico: 'fa-house', color: 'text-amber-500', tipi: ['index_slot', 'index_faq'], hint: 'Home del sito — i 3 slot "Le meraviglie da esplorare" (foto, titolo, breve descrizione) e le FAQ (aggiungi, modifica, elimina).' },
+            destinazioni: { label: 'Destinazioni', ico: 'fa-map-location-dot', color: 'text-purple-500', tipi: ['guida_destinazione'], hint: 'Pagina Destinazioni — guida pubblica con galleria fino a 3 foto. Aggiungi quante destinazioni vuoi: le schede si dispongono da sole nella pagina.' }
         };
 
         let currentMacroTab = 'guest', filtroTipo = '', listaCMSCache = [], cmsCaricato = false;
