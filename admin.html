@@ -6,18 +6,32 @@
     <title>NAUTICOVI - Gestione Admin & Dashboard Cloud</title>
     <!-- PWA dell'area privata: installata da qui si apre direttamente su admin.html -->
     <link rel="manifest" href="manifest-admin.json">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#0A2430">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Nauticovi Admin">
     <link rel="apple-touch-icon" href="app-icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tema.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tema.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <!-- Supabase Client JS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Conversione foto HEIC/HEIF in JPEG (solo per il caricamento da CMS) -->
     <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
     <style>
+        /* Stile nuovo nell'admin: titoli da insegna, pulsanti e schede più morbidi, accento cedro */
+        #admin-panel h2, #pane-uscite h2, #login-screen h1 { font-family: "Big Shoulders Display", "Figtree", sans-serif; letter-spacing: .01em; }
+        #oggi-titolo { font-size: 2rem; line-height: 1; text-transform: uppercase; font-weight: 900; }
+        #admin-panel .rounded-2xl { border-radius: 1.5rem; }
+        #admin-panel button.rounded-xl, #admin-panel a.rounded-xl { border-radius: 9999px; }
+        #admin-panel .bg-cyan-600 { background-color: #0A2430; }
+        #admin-panel .bg-cyan-600:hover, #admin-panel .hover\:bg-cyan-700:hover { background-color: #1F3038; }
+        #login-screen button[type="submit"], #login-screen .bg-slate-900 { background: #E4EA6E; color: #0A2430; border-radius: 9999px; }
+        :focus-visible { outline: 3px solid #E4EA6E; outline-offset: 2px; }
         .f-lbl{display:block;font-weight:700;color:#475569;text-transform:uppercase}
         .f-in{width:100%;margin-top:.25rem;padding:.5rem;border:1px solid #cbd5e1;border-radius:.5rem;background:#fff;outline:none}
         .f-in:focus{box-shadow:0 0 0 2px #06b6d4}
@@ -112,7 +126,7 @@
             <div class="flex items-center space-x-3">
                 <div class="flex items-center gap-2">
                     <img src="logo.png" alt="Nauticovi" class="h-8 w-auto object-contain">
-                    <span class="text-lg font-black tracking-widest text-cyan-400">NAUTICOVI</span>
+                    <span class="font-display text-2xl font-black uppercase tracking-wide text-cedro leading-none">Nauticovi</span>
                 </div>
                 <span class="hidden sm:flex text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded font-bold uppercase items-center gap-1">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span id="nav-oggi">ONLINE</span>
@@ -734,11 +748,11 @@
                 : '';
             const mobile = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
-                return `<button type="button" onclick="selezionaTab('${t.k}')" class="relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-xs font-bold ${on ? 'text-cyan-400' : 'text-slate-400'}"><i class="fa-solid ${t.ico} text-lg"></i>${t.label}${bdg(t.k, true)}</button>`;
+                return `<button type="button" onclick="selezionaTab('${t.k}')" class="relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-xs font-bold ${on ? 'text-cedro' : 'text-slate-300'}"><i class="fa-solid ${t.ico} text-lg"></i>${t.label}${bdg(t.k, true)}</button>`;
             }).join('');
             const desktop = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
-                return `<button type="button" onclick="selezionaTab('${t.k}')" class="px-4 py-2 rounded-xl text-xs font-extrabold border ${on ? 'bg-slate-900 text-cyan-300 border-cyan-400 shadow' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}"><i class="fa-solid ${t.ico}"></i> ${t.label}${bdg(t.k, false)}</button>`;
+                return `<button type="button" onclick="selezionaTab('${t.k}')" class="px-4 py-2 rounded-xl text-xs font-extrabold border ${on ? 'bg-slate-900 text-cedro border-slate-900 shadow' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}"><i class="fa-solid ${t.ico}"></i> ${t.label}${bdg(t.k, false)}</button>`;
             }).join('');
             if (E('tabs-mobile')) E('tabs-mobile').innerHTML = mobile;
             if (E('tabs-desktop')) E('tabs-desktop').innerHTML = desktop;
