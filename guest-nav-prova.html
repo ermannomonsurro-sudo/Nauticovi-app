@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A2430">
+<title>Navigatore di prova · Nauticovi</title>
+<!-- PROTOTIPO (ramo design-libero): MapLibre + tessere vettoriali OpenFreeMap, da confrontare con guest.html sul telefono. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root { --notte:#0A2430; --onda:#3CD6C6; --rosso:#ef4444; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; font-family:Figtree,system-ui,sans-serif; background:var(--notte); color:#fff; }
+  #map { position:fixed; inset:0; }
+  .num { font-family:'Big Shoulders Display',sans-serif; font-weight:800; letter-spacing:.01em; }
+  /* HUD */
+  #hud { position:fixed; left:12px; right:12px; top:calc(env(safe-area-inset-top) + 12px); background:rgba(10,36,48,.94); border-radius:24px; padding:12px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 10px 30px rgba(0,0,0,.35); z-index:5; }
+  #hud .freccia { width:58px; height:58px; border-radius:50%; background:var(--onda); color:var(--notte); display:flex; align-items:center; justify-content:center; font-size:28px; flex:none; transition:transform .4s; }
+  #hud .dati { flex:1; min-width:0; }
+  #hud .grande { font-size:38px; line-height:1; }
+  #hud .piccolo { font-size:14px; opacity:.8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #hud .meta { font-weight:800; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #msg { position:fixed; left:12px; right:12px; top:calc(env(safe-area-inset-top) + 104px); z-index:5; border-radius:18px; padding:10px 14px; font-weight:700; font-size:15px; display:none; }
+  #msg.rosso { display:block; background:var(--rosso); }
+  #msg.info { display:block; background:rgba(255,255,255,.95); color:var(--notte); }
+  /* Pulsanti laterali */
+  #lato { position:fixed; right:12px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:10px; z-index:5; }
+  .tondo { width:52px; height:52px; border-radius:50%; border:0; background:#fff; color:var(--notte); font-size:20px; box-shadow:0 4px 14px rgba(0,0,0,.25); display:flex; align-items:center; justify-content:center; flex-direction:column; font-family:inherit; }
+  .tondo small { font-size:9px; font-weight:800; margin-top:1px; }
+  .tondo.attivo { background:var(--onda); }
+  /* Barra in basso */
+  #barra { position:fixed; left:0; right:0; bottom:0; z-index:5; background:rgba(10,36,48,.96); border-radius:24px 24px 0 0; padding:12px 12px calc(env(safe-area-inset-bottom) + 12px); }
+  #mete { display:flex; gap:8px; overflow-x:auto; padding-bottom:10px; scrollbar-width:none; }
+  #mete::-webkit-scrollbar { display:none; }
+  .chip { flex:none; border:0; border-radius:999px; padding:10px 16px; font:700 15px Figtree,sans-serif; background:rgba(255,255,255,.1); color:#fff; }
+  .chip.on { background:var(--onda); color:var(--notte); }
+  #azioni { display:flex; gap:8px; }
+  #azioni button { flex:1; height:52px; border:0; border-radius:16px; font:800 16px Figtree,sans-serif; }
+  .b-chiaro { background:#fff; color:var(--notte); }
+  .b-rosso { background:var(--rosso); color:#fff; }
+  /* Segnaposti */
+  .pin { display:flex; flex-direction:column; align-items:center; cursor:pointer; }
+  .pin .foto { width:48px; height:48px; border-radius:50%; border:3px solid #fff; background:var(--notte) center/cover; box-shadow:0 3px 10px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; color:#fff; }
+  .pin.sel .foto { border-color:var(--onda); transform:scale(1.15); }
+  .pin .nome { margin-top:3px; font:800 12px Figtree,sans-serif; color:var(--notte); background:rgba(255,255,255,.92); padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .lontano .pin .nome { display:none; }
+  .banchina { width:42px; height:42px; border-radius:50%; background:var(--notte); color:#fff; border:3px solid #fff; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,.35); }
+  .pericolo { width:28px; height:28px; border-radius:50%; background:var(--rosso); color:#fff; border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .barca svg { width:46px; height:46px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+  #prova { position:fixed; left:12px; bottom:calc(env(safe-area-inset-bottom) + 150px); z-index:5; background:#fbbf24; color:var(--notte); font-weight:800; font-size:12px; border-radius:999px; padding:6px 12px; }
+  .maplibregl-ctrl-attrib { font-size:10px; }
+  .maplibregl-ctrl-bottom-right { bottom:140px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="hud">
+  <div class="freccia" id="freccia"><i class="fa-solid fa-arrow-up"></i></div>
+  <div class="dati">
+    <div class="meta" id="hud-meta">Scegli una meta</div>
+    <div><span class="grande num" id="hud-dist">—</span> <span class="num" style="font-size:20px" id="hud-eta"></span></div>
+    <div class="piccolo" id="hud-via">In attesa del GPS…</div>
+  </div>
+</div>
+<div id="msg"></div>
+
+<div id="lato">
+  <button class="tondo attivo" id="b-orient" onclick="cambiaOrientamento()"><i class="fa-solid fa-location-arrow"></i><small>ROTTA</small></button>
+  <button class="tondo attivo" id="b-segui" onclick="seguiBarca(true)"><i class="fa-solid fa-crosshairs"></i></button>
+  <button class="tondo" id="b-3d" onclick="cambia3D()"><span class="num" style="font-size:18px">3D</span></button>
+</div>
+
+<div id="prova" style="display:none">PROVA: tocca la mappa per spostare la barca</div>
+
+<div id="barra">
+  <div id="mete"></div>
+  <div id="azioni">
+    <button class="b-chiaro" onclick="vaiBanchina()"><i class="fa-solid fa-anchor"></i> Rientro</button>
+    <button class="b-chiaro" onclick="location.href='guest.html'+location.search">Vecchio</button>
+    <button class="b-rosso" onclick="apriSOS()"><i class="fa-solid fa-life-ring"></i> SOS</button>
+  </div>
+</div>
+
+<script>
+// ===== Dati condivisi con guest.html (copiati per il prototipo, NON modificare qui) =====
+const SUPABASE_URL = "https://cbvpixcfhmedbapnvfmw.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo";
+const BANCHINA = { nome: 'Banchina Nauticovi', lat: 39.8820, lng: 15.7760 };
+       const geoJsonFascia200m = {
+           "type": "FeatureCollection",
+           "features": [
+                      {
+                                 "type": "Feature",
+                                 "properties": {
+                                            "nome": "Fascia 200m Isola di Dino - Divieto Ancoraggio"
+                                 },
+                                 "geometry": {
+                                            "type": "Polygon",
+                                            "coordinates": [
+                                                       [
+                                                                  [
+                                                                             15.7675915,
+                                                                             39.8704505
+                                                                  ],
+                                                                  [
+                                                                             15.7694241,
+                                                                             39.8695247
+                                                                  ],
+                                                                  [
+                                                                             15.7724165,
+                                                                             39.8701834
+                                                                  ],
+                                                                  [
+                                                                             15.773878,
+                                                                             39.8699698
+                                                                  ],
+                                                                  [
+                                                                             15.7776591,
+                                                                             39.8706997
+                                                                  ],
+                                                                  [
+                                                                             15.7792366,
+                                                                             39.8696671
+                                                                  ],
+                                                                  [
+                                                                             15.7853839,
+                                                                             39.8713763
+                                                                  ],
+                                                                  [
+                                                                             15.7849663,
+                                                                             39.8716967
+                                                                  ],
+                                                                  [
+                                                                             15.7851519,
+                                                                             39.8718748
+                                                                  ],
+                                                                  [
+                                                                             15.7847111,
+                                                                             39.8726225
+                                                                  ],
+                                                                  [
+                                                                             15.7832033,
+                                                                             39.8734415
+                                                                  ],
+                                                                  [
+                                                                             15.7826002,
+                                                                             39.8735127
+                                                                  ],
+                                                                  [
+                                                                             15.7823218,
+                                                                             39.8732456
+                                                                  ],
+                                                                  [
+                                                                             15.7824146,
+                                                                             39.8730854
+                                                                  ],
+                                                                  [
+                                                                             15.7824146,
+                                                                             39.872943
+                                                                  ],
+                                                                  [
+                                                                             15.7816027,
+                                                                             39.8730676
+                                                                  ],
+                                                                  [
+                                                                             15.7816027,
+                                                                             39.8732812
+                                                                  ],
+                                                                  [
+                                                                             15.7821594,
+                                                                             39.8733702
+                                                                  ],
+                                                                  [
+                                                                             15.781997,
+                                                                             39.8736373
+                                                                  ],
+                                                                  [
+                                                                             15.7833193,
+                                                                             39.875649
+                                                                  ],
+                                                                  [
+                                                                             15.7809068,
+                                                                             39.8767884
+                                                                  ],
+                                                                  [
+                                                                             15.7774504,
+                                                                             39.8768596
+                                                                  ],
+                                                                  [
+                                                                             15.7747131,
+                                                                             39.8772156
+                                                                  ],
+                                                                  [
+                                                                             15.7707463,
+                                                                             39.8768774
+                                                                  ],
+                                                                  [
+                                                                             15.7685194,
+                                                                             39.8752217
+                                                                  ],
+                                                                  [
+                                                                             15.7679858,
+                                                                             39.8737085
+                                                                  ],
+                                                                  [
+                                                                             15.7669651,
+                                                                             39.8721952
+                                                                  ],
+                                                                  [
+                                                                             15.7675683,
+                                                                             39.8704683
+                                                                  ],
+                                                                  [
+                                                                             15.7675915,
+                                                                             39.8704505
+                                                                  ]
+                                                       ],
+                                                       [
+                                                                  [
+                                                                             15.7687276,
+                                                                             39.8719275
+                                                                  ],
+                                                                  [
+                                                                             15.7699567,
+                                                                             39.8712158
+                                                                  ],
+                                                                  [
+                                                                             15.7703701,
+                                                                             39.8714044
+                                                                  ],
+                                                                  [
+                                                                             15.7706718,
+                                                                             39.8712758
+                                                                  ],
+                                                                  [
+                                                                             15.7714652,
+                                                                             39.871636
+                                                                  ],
+                                                                  [
+                                                                             15.771778,
+                                                                             39.8716102
+                                                                  ],
+                                                                  [
+                                                                             15.7722585,
+                                                                             39.871756
+                                                                  ],
+                                                                  [
+                                                                             15.7735994,
+                                                                             39.8715073
+                                                                  ],
+                                                                  [
+                                                                             15.7742586,
+                                                                             39.8720133
+                                                                  ],
+                                                                  [
+                                                                             15.7747726,
+                                                                             39.8717132
+                                                                  ],
+                                                                  [
+                                                                             15.7766163,
+                                                                             39.8719618
+                                                                  ],
+                                                                  [
+                                                                             15.7781695,
+                                                                             39.8723821
+                                                                  ],
+                                                                  [
+                                                                             15.7793103,
+                                                                             39.8721032
+                                                                  ],
+                                                                  [
+                                                                             15.7796067,
+                                                                             39.8714358
+                                                                  ],
+                                                                  [
+                                                                             15.7800415,
+                                                                             39.8716937
+                                                                  ],
+                                                                  [
+                                                                             15.7799822,
+                                                                             39.8723156
+                                                                  ],
+                                                                  [
+                                                                             15.7804171,
+                                                                             39.87271
+                                                                  ],
+                                                                  [
+                                                                             15.7805752,
+                                                                             39.8733015
+                                                                  ],
+                                                                  [
+                                                                             15.780753,
+                                                                             39.8736504
+                                                                  ],
+                                                                  [
+                                                                             15.7797846,
+                                                                             39.8746515
+                                                                  ],
+                                                                  [
+                                                                             15.7785289,
+                                                                             39.8752381
+                                                                  ],
+                                                                  [
+                                                                             15.7769455,
+                                                                             39.8753219
+                                                                  ],
+                                                                  [
+                                                                             15.7766999,
+                                                                             39.8751543
+                                                                  ],
+                                                                  [
+                                                                             15.7747889,
+                                                                             39.8756781
+                                                                  ],
+                                                                  [
+                                                                             15.774516,
+                                                                             39.875699
+                                                                  ],
+                                                                  [
+                                                                             15.7743249,
+                                                                             39.8759085
+                                                                  ],
+                                                                  [
+                                                                             15.7740792,
+                                                                             39.8755733
+                                                                  ],
+                                                                  [
+                                                                             15.7736697,
+                                                                             39.8755524
+                                                                  ],
+                                                                  [
+                                                                             15.7729599,
+                                                                             39.8756571
+                                                                  ],
+                                                                  [
+                                                                             15.7726324,
+                                                                             39.8754057
+                                                                  ],
+                                                                  [
+                                                                             15.7714312,
+                                                                             39.87528
+                                                                  ],
+                                                                  [
+                                                                             15.770585,
+                                                                             39.8748191
+                                                                  ],
+                                                                  [
+                                                                             15.7697114,
+                                                                             39.8733945
+                                                                  ],
+                                                                  [
+                                                                             15.7699571,
+                                                                             39.8732269
+                                                                  ],
+                                                                  [
+                                                                             15.7689197,
+                                                                             39.8725774
+                                                                  ],
+                                                                  [
+                                                                             15.7686741,
+                                                                             39.8719489
+                                                                  ],
+                                                                  [
+                                                                             15.7687276,
+                                                                             39.8719275
+                                                                  ]
+                                                       ]
+                                            ]
+                                 }
+                      },
+                      {
+                                 "type": "Feature",
+                                 "properties": {
+                                            "nome": "Zona di Rispetto Arco Magno - Divieto Ancoraggio"
+                                 },
+                                 "geometry": {
+                                            "type": "Polygon",
+                                            "coordinates": [
+                                                       [
+                                                                  [
+                                                                             15.7908665,
+                                                                             39.8557378
+                                                                  ],
+                                                                  [
+                                                                             15.7909822,
+                                                                             39.855687
+                                                                  ],
+                                                                  [
+                                                                             15.7914616,
+                                                                             39.8557251
+                                                                  ],
+                                                                  [
+                                                                             15.7916764,
+                                                                             39.8556743
+                                                                  ],
+                                                                  [
+                                                                             15.7919574,
+                                                                             39.8556743
+                                                                  ],
+                                                                  [
+                                                                             15.7919574,
+                                                                             39.8553825
+                                                                  ],
+                                                                  [
+                                                                             15.7915773,
+                                                                             39.8553317
+                                                                  ],
+                                                                  [
+                                                                             15.7914285,
+                                                                             39.8551414
+                                                                  ],
+                                                                  [
+                                                                             15.7916103,
+                                                                             39.8549257
+                                                                  ],
+                                                                  [
+                                                                             15.7915442,
+                                                                             39.8548369
+                                                                  ],
+                                                                  [
+                                                                             15.790569,
+                                                                             39.854913
+                                                                  ],
+                                                                  [
+                                                                             15.7904037,
+                                                                             39.854913
+                                                                  ],
+                                                                  [
+                                                                             15.7901227,
+                                                                             39.854748
+                                                                  ],
+                                                                  [
+                                                                             15.7896599,
+                                                                             39.8545831
+                                                                  ],
+                                                                  [
+                                                                             15.7895442,
+                                                                             39.8544562
+                                                                  ],
+                                                                  [
+                                                                             15.7896765,
+                                                                             39.8543293
+                                                                  ],
+                                                                  [
+                                                                             15.7895773,
+                                                                             39.8541771
+                                                                  ],
+                                                                  [
+                                                                             15.7897261,
+                                                                             39.8540121
+                                                                  ],
+                                                                  [
+                                                                             15.7900566,
+                                                                             39.8540629
+                                                                  ],
+                                                                  [
+                                                                             15.7901558,
+                                                                             39.8539233
+                                                                  ],
+                                                                  [
+                                                                             15.7903376,
+                                                                             39.8534665
+                                                                  ],
+                                                                  [
+                                                                             15.7902128,
+                                                                             39.8525803
+                                                                  ],
+                                                                  [
+                                                                             15.7901948,
+                                                                             39.8522295
+                                                                  ],
+                                                                  [
+                                                                             15.7895578,
+                                                                             39.8523242
+                                                                  ],
+                                                                  [
+                                                                             15.7894017,
+                                                                             39.8526521
+                                                                  ],
+                                                                  [
+                                                                             15.7894641,
+                                                                             39.8530354
+                                                                  ],
+                                                                  [
+                                                                             15.7894329,
+                                                                             39.8533946
+                                                                  ],
+                                                                  [
+                                                                             15.7890585,
+                                                                             39.8536313
+                                                                  ],
+                                                                  [
+                                                                             15.7888245,
+                                                                             39.8539187
+                                                                  ],
+                                                                  [
+                                                                             15.7886217,
+                                                                             39.8541822
+                                                                  ],
+                                                                  [
+                                                                             15.7885593,
+                                                                             39.8545083
+                                                                  ],
+                                                                  [
+                                                                             15.788961,
+                                                                             39.854986
+                                                                  ],
+                                                                  [
+                                                                             15.7894276,
+                                                                             39.8551651
+                                                                  ],
+                                                                  [
+                                                                             15.7895352,
+                                                                             39.8555509
+                                                                  ],
+                                                                  [
+                                                                             15.7891943,
+                                                                             39.8557988
+                                                                  ],
+                                                                  [
+                                                                             15.7887456,
+                                                                             39.8557162
+                                                                  ],
+                                                                  [
+                                                                             15.7883508,
+                                                                             39.8557162
+                                                                  ],
+                                                                  [
+                                                                             15.7877766,
+                                                                             39.856033
+                                                                  ],
+                                                                  [
+                                                                             15.7875234,
+                                                                             39.8565203
+                                                                  ],
+                                                                  [
+                                                                             15.7874673,
+                                                                             39.8570351
+                                                                  ],
+                                                                  [
+                                                                             15.7877949,
+                                                                             39.8572506
+                                                                  ],
+                                                                  [
+                                                                             15.7887153,
+                                                                             39.8574183
+                                                                  ],
+                                                                  [
+                                                                             15.7896356,
+                                                                             39.8574781
+                                                                  ],
+                                                                  [
+                                                                             15.790322,
+                                                                             39.8573344
+                                                                  ],
+                                                                  [
+                                                                             15.790634,
+                                                                             39.8572027
+                                                                  ],
+                                                                  [
+                                                                             15.7906496,
+                                                                             39.8567117
+                                                                  ],
+                                                                  [
+                                                                             15.7912112,
+                                                                             39.8560292
+                                                                  ],
+                                                                  [
+                                                                             15.7908992,
+                                                                             39.8557897
+                                                                  ],
+                                                                  [
+                                                                             15.7908665,
+                                                                             39.8557378
+                                                                  ]
+                                                       ]
+                                            ]
+                                 }
+                      }
+           ]
+};
+const CORRIDOI = [
+  { id: 'A', nome: 'Uscita banchina', lat: 39.8660, lng: 15.7840 },
+  { id: 'B', nome: 'Nord di Dino', lat: 39.8800, lng: 15.7800 },
+  { id: 'C', nome: 'Largo sud di Dino', lat: 39.8620, lng: 15.7650 },
+  { id: 'D', nome: 'Largo ovest di Dino', lat: 39.8800, lng: 15.7600 },
+  { id: 'E', nome: "Largo dell'Arco Magno", lat: 39.8560, lng: 15.7850 },
+  { id: 'F', nome: 'Largo di Praia', lat: 39.9000, lng: 15.7650 },
+  { id: 'G', nome: 'Largo di Tortora', lat: 39.9200, lng: 15.7500 },
+  { id: 'H', nome: 'Largo di Castrocucco', lat: 39.9360, lng: 15.7330 }
+];
+const TRATTI = [['A','C'],['A','E'],['C','E'],['C','D'],['D','B'],['B','F'],['D','F'],['F','G'],['G','H']];
+
+// ===== Geometria =====
+function distanza(a1, o1, a2, o2) { const R = 6371000, r = Math.PI / 180, dA = (a2 - a1) * r, dO = (o2 - o1) * r; const x = Math.sin(dA / 2) ** 2 + Math.cos(a1 * r) * Math.cos(a2 * r) * Math.sin(dO / 2) ** 2; return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); }
+function rilevamento(a1, o1, a2, o2) { const r = Math.PI / 180, dO = (o2 - o1) * r; const y = Math.sin(dO) * Math.cos(a2 * r), x = Math.cos(a1 * r) * Math.sin(a2 * r) - Math.sin(a1 * r) * Math.cos(a2 * r) * Math.cos(dO); return (Math.atan2(y, x) / r + 360) % 360; }
+function coord(lat, lng, extra) { const n = (`${lat || ''} ${lng || ''} ${extra || ''}`.replace(/,/g, '.').match(/[-+]?\d*\.\d+|\d+/g) || []).map(parseFloat); let a = null, o = null; n.forEach(v => { if (v >= 38 && v <= 41.5) a = v; else if (v >= 14 && v <= 17.5) o = v; }); return { lat: a, lng: o }; }
+function inPoligono(lat, lng, an) { let d = false; for (let i = 0, j = an.length - 1; i < an.length; j = i++) { const xi = an[i][0], yi = an[i][1], xj = an[j][0], yj = an[j][1]; if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi)) d = !d; } return d; }
+function inZonaVietata(lat, lng) { return geoJsonFascia200m.features.some(f => { const g = f.geometry || {}; const P = g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : []; return P.some(p => p[0] && inPoligono(lat, lng, p[0])); }); }
+
+// Rotta sui corridoi (stessa logica di calcolaRotta in guest.html)
+function calcolaRotta(lat, lng, tLat, tLng) {
+  const d = (a, b) => distanza(a[0], a[1], b[0], b[1]);
+  const libero = (a, b, aD, bD) => { const L = d(a, b); for (let k = 1; k < 40; k++) { const t = k / 40, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; if ((aD && t * L < 500) || (bD && (1 - t) * L < 500)) continue; if (inZonaVietata(p[0], p[1])) return false; } return true; };
+  const S = [lat, lng], T = [tLat, tLng], dir = d(S, T), sD = inZonaVietata(S[0], S[1]), tD = inZonaVietata(T[0], T[1]);
+  if (dir <= 1500 && libero(S, T, sD, tD)) return { distanza: dir, prossimo: T, punti: [S, T], via: null };
+  const nodi = { S, T }; CORRIDOI.forEach(c => nodi[c.id] = [c.lat, c.lng]);
+  const archi = {}; const agg = (x, y) => { const w = d(nodi[x], nodi[y]); (archi[x] = archi[x] || []).push([y, w]); (archi[y] = archi[y] || []).push([x, w]); };
+  TRATTI.forEach(([x, y]) => agg(x, y));
+  ['S', 'T'].forEach(k => CORRIDOI.map(c => [c.id, d(nodi[k], nodi[c.id])]).sort((a, b) => a[1] - b[1]).slice(0, 3).forEach(([id]) => { if (k === 'S' ? libero(S, nodi[id], sD, false) : libero(nodi[id], T, false, tD)) agg(k, id); }));
+  const dist = { S: 0 }, prec = {}, fatti = new Set();
+  while (true) { let u = null; Object.keys(dist).forEach(k => { if (!fatti.has(k) && (u === null || dist[k] < dist[u])) u = k; }); if (u === null || u === 'T') break; fatti.add(u); (archi[u] || []).forEach(([v, w]) => { if (dist[u] + w < (dist[v] ?? Infinity)) { dist[v] = dist[u] + w; prec[v] = u; } }); }
+  if (dist.T == null) return { distanza: dir, prossimo: T, punti: [S, T], via: null };
+  const seq = []; for (let k = 'T'; k; k = prec[k]) seq.unshift(k);
+  const via = seq[1] && seq[1] !== 'T' ? CORRIDOI.find(c => c.id === seq[1]).nome : null;
+  return { distanza: dist.T, prossimo: nodi[seq[1]] || T, punti: seq.map(k => nodi[k]), via };
+}
+
+// ===== Mappa =====
+const PROVA = new URLSearchParams(location.search).has('sim');
+let barca = null, cog = 0, ultimaPos = null, meta = null, mete = [], pericoli = [];
+let rottaInAlto = true, segui = true, inclinata = true;
+
+const map = new maplibregl.Map({
+  container: 'map',
+  style: 'https://tiles.openfreemap.org/styles/positron',
+  center: [15.7750, 39.8750], zoom: 12.6, pitch: 0, attributionControl: { compact: true }
+});
+map.on('load', () => {
+  // Colori del tema: mare turchese chiaro, terra sabbia
+  map.getStyle().layers.forEach(l => {
+    if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#F3EFE6');
+    if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#A9E3E8');
+  });
+  // Boe e segnali OpenSeaMap
+  map.addSource('seamark', { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256, minzoom: 12, attribution: '© OpenSeaMap' });
+  map.addLayer({ id: 'seamark', type: 'raster', source: 'seamark', minzoom: 12 });
+  // Fascia 200 m (sotto i segnaposti, che sono elementi HTML sopra la mappa)
+  map.addSource('zone', { type: 'geojson', data: geoJsonFascia200m });
+  map.addLayer({ id: 'zone-fill', type: 'fill', source: 'zone', paint: { 'fill-color': '#ef4444', 'fill-opacity': .25 } });
+  map.addLayer({ id: 'zone-linea', type: 'line', source: 'zone', paint: { 'line-color': '#ef4444', 'line-width': 2, 'line-dasharray': [3, 3] } });
+  // Rotta
+  map.addSource('rotta', { type: 'geojson', data: vuoto() });
+  map.addLayer({ id: 'rotta-bordo', type: 'line', source: 'rotta', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0A2430', 'line-width': 9 } });
+  map.addLayer({ id: 'rotta', type: 'line', source: 'rotta', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'colore'], 'line-width': 5 } });
+  disegnaBanchina();
+  caricaCMS();
+});
+map.on('zoom', () => document.body.classList.toggle('lontano', map.getZoom() < 14));
+map.on('dragstart', () => { if (segui) seguiBarca(false); });
+function vuoto() { return { type: 'FeatureCollection', features: [] }; }
+
+function disegnaBanchina() {
+  const el = document.createElement('div'); el.className = 'banchina'; el.innerHTML = '<i class="fa-solid fa-anchor"></i>';
+  new maplibregl.Marker({ element: el }).setLngLat([BANCHINA.lng, BANCHINA.lat]).addTo(map);
+}
+
+async function caricaCMS() {
+  let data = null;
+  try { const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); const r = await sb.from('cms_contenuti').select('*'); if (!r.error) data = r.data; } catch (e) {}
+  if (!data) { try { data = JSON.parse(localStorage.getItem('nauticovi_guest_cms') || 'null'); } catch (e) {} }
+  if (!data) return;
+  const cat = i => String(i.categoria || '').toLowerCase();
+  const base = data.find(i => ['base', 'banchina'].includes(cat(i)));
+  if (base) { const c = coord(base.latitudine, base.longitudine, base.sottotitolo); if (c.lat) { BANCHINA.lat = c.lat; BANCHINA.lng = c.lng; } }
+  mete = data.filter(i => cat(i) === 'destinazioni' && i !== base).map(i => ({ ...i, ...coord(i.latitudine, i.longitudine, i.sottotitolo) })).filter(i => i.lat);
+  pericoli = data.filter(i => cat(i) === 'pericoli').map(i => ({ ...i, ...coord(i.latitudine, i.longitudine, i.sottotitolo) })).filter(i => i.lat);
+  const box = document.getElementById('mete');
+  mete.forEach(m => {
+    const el = document.createElement('div'); el.className = 'pin'; el.dataset.id = m.id;
+    const f = m.immagine_url ? `style="background-image:url('${String(m.immagine_url).replace(/'/g, '%27')}')"` : '';
+    el.innerHTML = `<div class="foto" ${f}>${m.immagine_url ? '' : '<i class="fa-solid fa-location-dot"></i>'}</div><div class="nome"></div>`;
+    el.querySelector('.nome').textContent = m.titolo || '';
+    el.onclick = e => { e.stopPropagation(); scegliMeta(m); };
+    new maplibregl.Marker({ element: el, anchor: 'top', offset: [0, -24] }).setLngLat([m.lng, m.lat]).addTo(map);
+    const b = document.createElement('button'); b.className = 'chip'; b.dataset.id = m.id; b.textContent = m.titolo || 'Meta'; b.onclick = () => scegliMeta(m); box.appendChild(b);
+  });
+  pericoli.forEach(p => { const el = document.createElement('div'); el.className = 'pericolo'; el.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>'; new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat]).setPopup(new maplibregl.Popup({ offset: 16 }).setText(p.titolo || 'Pericolo')).addTo(map); });
+  document.body.classList.toggle('lontano', map.getZoom() < 14);
+}
+
+function scegliMeta(m) {
+  meta = m;
+  document.querySelectorAll('.chip,.pin').forEach(e => e.classList.toggle(e.classList.contains('chip') ? 'on' : 'sel', e.dataset.id == m.id));
+  document.getElementById('hud-meta').textContent = m.titolo || m.nome || 'Meta';
+  aggiorna();
+  if (!barca) map.flyTo({ center: [m.lng, m.lat], zoom: 14 });
+}
+function vaiBanchina() { scegliMeta({ id: 'banchina', titolo: 'Rientro in banchina', lat: BANCHINA.lat, lng: BANCHINA.lng }); }
+
+// ===== Barca e GPS =====
+const barcaEl = document.createElement('div'); barcaEl.className = 'barca';
+barcaEl.innerHTML = '<svg viewBox="0 0 48 48"><path d="M24 3 L35 18 L35 40 Q35 45 30 45 L18 45 Q13 45 13 40 L13 18 Z" fill="#3CD6C6" stroke="#0A2430" stroke-width="3"/><rect x="19" y="22" width="10" height="10" rx="2" fill="#0A2430"/></svg>';
+const barcaMarker = new maplibregl.Marker({ element: barcaEl, rotationAlignment: 'map', pitchAlignment: 'map' });
+
+function nuovaPosizione(lat, lng, headingGps, velocita) {
+  if (ultimaPos && distanza(ultimaPos[0], ultimaPos[1], lat, lng) > 8) cog = rilevamento(ultimaPos[0], ultimaPos[1], lat, lng);
+  if (headingGps != null && !isNaN(headingGps) && (velocita || 0) > 0.8) cog = headingGps; // Course over Ground dal GPS quando si naviga
+  if (!ultimaPos || distanza(ultimaPos[0], ultimaPos[1], lat, lng) > 8) ultimaPos = [lat, lng];
+  barca = [lat, lng];
+  barcaMarker.setLngLat([lng, lat]).setRotation(cog);
+  if (!barcaMarker._map) barcaMarker.addTo(map);
+  aggiorna();
+  if (segui) inquadra();
+}
+
+function inquadra() {
+  if (!barca) return;
+  const h = map.getContainer().clientHeight;
+  map.easeTo({ center: [barca[1], barca[0]], bearing: rottaInAlto ? cog : 0, pitch: inclinata ? 50 : 0, zoom: Math.max(map.getZoom(), 14.5), offset: [0, h * 0.18], duration: 800 });
+}
+
+function aggiorna() {
+  const msg = document.getElementById('msg');
+  if (barca && inZonaVietata(barca[0], barca[1])) { msg.className = 'rosso'; msg.textContent = '⚠ Sei dentro la fascia dei 200 m: rallenta e allontanati dalla costa'; if (navigator.vibrate) navigator.vibrate([300, 150, 300]); }
+  else msg.className = '';
+  if (!barca || !meta) { map.getSource('rotta') && map.getSource('rotta').setData(vuoto()); return; }
+  const r = calcolaRotta(barca[0], barca[1], meta.lat, meta.lng);
+  let vietata = false; for (let i = 1; i < r.punti.length && !vietata; i++) { const a = r.punti[i - 1], b = r.punti[i]; for (let k = 1; k < 20; k++) if (inZonaVietata(a[0] + (b[0] - a[0]) * k / 20, a[1] + (b[1] - a[1]) * k / 20) && i < r.punti.length - 1) { vietata = true; break; } }
+  map.getSource('rotta').setData({ type: 'Feature', properties: { colore: vietata ? '#ef4444' : '#3CD6C6' }, geometry: { type: 'LineString', coordinates: r.punti.map(p => [p[1], p[0]]) } });
+  const km = r.distanza >= 1000 ? (r.distanza / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(r.distanza) + ' m';
+  document.getElementById('hud-dist').textContent = km;
+  document.getElementById('hud-eta').textContent = '· ' + Math.max(1, Math.round(r.distanza / 1000 / 18 * 60)) + ' min'; // ~10 nodi
+  document.getElementById('hud-via').textContent = r.via ? 'Passa da: ' + r.via : 'Rotta diretta';
+  const angolo = rilevamento(barca[0], barca[1], r.prossimo[0], r.prossimo[1]) - (rottaInAlto ? cog : 0);
+  document.getElementById('freccia').style.transform = `rotate(${angolo}deg)`;
+  if (r.distanza < 60) { msg.className = 'info'; msg.textContent = 'Sei arrivato: ' + (meta.titolo || ''); }
+}
+
+function cambiaOrientamento() {
+  rottaInAlto = !rottaInAlto;
+  const b = document.getElementById('b-orient'); b.classList.toggle('attivo', rottaInAlto);
+  b.innerHTML = rottaInAlto ? '<i class="fa-solid fa-location-arrow"></i><small>ROTTA</small>' : '<span class="num" style="font-size:20px">N</span><small>NORD</small>';
+  aggiorna(); inquadra(); if (!rottaInAlto && !barca) map.easeTo({ bearing: 0 });
+}
+function seguiBarca(si) { segui = si; document.getElementById('b-segui').classList.toggle('attivo', si); if (si) inquadra(); }
+function cambia3D() { inclinata = !inclinata; document.getElementById('b-3d').classList.toggle('attivo', inclinata); if (barca && segui) inquadra(); else map.easeTo({ pitch: inclinata ? 50 : 0 }); }
+document.getElementById('b-3d').classList.toggle('attivo', inclinata);
+
+function testoCoord(lat, lng) { const f = (v, p, n) => { const a = Math.abs(v), g = Math.floor(a); return `${g}°${((a - g) * 60).toFixed(3).replace('.', ',')}' ${v >= 0 ? p : n}`; }; return `${f(lat, 'N', 'S')} ${f(lng, 'E', 'O')}`; }
+function apriSOS() {
+  const p = barca ? `${testoCoord(barca[0], barca[1])}\n(${barca[0].toFixed(5)}, ${barca[1].toFixed(5)})` : 'Posizione GPS non disponibile';
+  if (confirm(`SOS — la tua posizione:\n${p}\n\nOK = chiama la Guardia Costiera (1530)`)) location.href = 'tel:1530';
+}
+
+if (PROVA) {
+  document.getElementById('prova').style.display = 'block';
+  map.on('click', e => nuovaPosizione(e.lngLat.lat, e.lngLat.lng, null, 0));
+} else if ('geolocation' in navigator) {
+  navigator.geolocation.watchPosition(p => nuovaPosizione(p.coords.latitude, p.coords.longitude, p.coords.heading, p.coords.speed),
+    () => { document.getElementById('hud-via').textContent = 'GPS non disponibile: attiva la posizione'; }, { enableHighAccuracy: true, maximumAge: 2000 });
+}
+if ('wakeLock' in navigator) { const t = () => navigator.wakeLock.request('screen').catch(() => {}); t(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') t(); }); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
