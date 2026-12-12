@@ -129,3 +129,33 @@ body { background: #EAF0F1; }
 @media (max-width: 767px) { #admin-contenuto { padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px)); } }
 /* 9. Avviso di rete assente */
 #avviso-offline { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: #9A3412; color: #fff; font-weight: 700; font-size: 15px; text-align: center; padding: .6rem 1rem calc(.6rem); padding-top: calc(.6rem + env(safe-area-inset-top, 0px)); }
+
+/* ===== Migliorie per velocizzare l'admin (12/12 notte) ===== */
+/* 17. Ultimo salvataggio sempre visibile, con l'orario */
+#ultimo-salvataggio.salvato, #coda-offline.in-coda { display: flex; align-items: center; gap: .5rem; border-radius: 1rem; padding: .6rem .9rem; font-size: 14px; font-weight: 700; line-height: 1.3; }
+#ultimo-salvataggio.salvato { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+#coda-offline.in-coda { background: #FFF7ED; color: #7C2D12; border: 1px solid #FDBA74; }
+#ultimo-salvataggio span, #coda-offline span { min-width: 0; overflow-wrap: anywhere; }
+/* 5. La lente in alto serve ai gestori: i collaboratori hanno già "Cerca" in basso */
+body.ruolo-collab .solo-gestore { display: none !important; }
+/* 10. Promemoria dei tasti nel menu laterale del computer */
+.tasti-aiuto { display: none; }
+@media (min-width: 1024px) {
+  .tasti-aiuto { display: block; margin-top: auto; color: #B5C4C8; font-size: 13px; line-height: 1.6; padding: 0 .5rem; }
+  .tasti-aiuto kbd { display: inline-block; min-width: 1.4em; padding: 0 .35em; margin: 0 .1em; border-radius: .35rem; background: rgba(255,255,255,.12); color: #fff; font: 700 12px/1.6 "Figtree", sans-serif; text-align: center; }
+}
+/* 9. Trascinamento nel calendario */
+[data-drag-id] { cursor: grab; }
+.in-trascinamento { opacity: .45; }
+body.trascina-attivo [data-drop-iso] { outline: 2px dashed #0E7490; outline-offset: -2px; }
+.bersaglio-drop { background: #CCFBF1 !important; outline: 3px solid #0A2430 !important; }
+/* 13. Barra di avanzamento sulla scheda */
+.avanzamento { list-style: none; padding: 0; }
+/* 2. Litri rapidi: quello scelto resta evidenziato */
+.litri-rapidi[aria-pressed="true"] { background: #0A2430 !important; color: #3CD6C6 !important; }
+/* 11. Oggi come lista: righe compatte e riquadri dei filtri chiusi in fondo */
+#oggi-dafare .riga-dafare { border-radius: 1rem; }
+.oggi-riquadri > summary { min-height: 44px; display: flex; align-items: center; }
+#oggi-resoconto > summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; }
+/* Programma del giorno: bottone nella testata scura di Oggi */
+#oggi-testata .btn-programma { background: rgba(255,255,255,.1) !important; color: #fff !important; border: 0 !important; border-radius: 9999px; width: 48px; height: 48px; }

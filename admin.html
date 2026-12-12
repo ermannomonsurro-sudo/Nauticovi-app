@@ -134,6 +134,7 @@
                 </span>
             </div>
             <div class="flex gap-3 items-center">
+                <button type="button" onclick="apriCercaGlobale()" aria-label="Cerca cliente (tasto /)" title="Cerca cliente (tasto /)" class="solo-gestore text-sm text-slate-200 hover:text-white min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 font-bold"><i class="fa-solid fa-magnifying-glass"></i> <span class="hidden sm:inline text-xs">Cerca</span></button>
                 <a href="index.html" aria-label="Sito pubblico" title="Sito pubblico" class="text-xs text-cyan-400 hover:text-white font-bold min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1"><i class="fa-solid fa-house"></i> <span class="hidden sm:inline">Home</span></a>
                 <button type="button" onclick="toggleContrasto()" title="Alto contrasto (pieno sole)" aria-label="Alto contrasto (pieno sole)" class="text-sm text-slate-300 hover:text-white min-h-[44px] min-w-[44px]"><i class="fa-solid fa-circle-half-stroke"></i></button>
                 <button type="button" onclick="logout()" class="text-xs text-slate-300 hover:text-white font-bold min-h-[44px] min-w-[44px] px-3">Esci</button>
@@ -143,6 +144,8 @@
         <div id="admin-contenuto" class="max-w-7xl mx-auto p-4 lg:p-6 pb-28 md:pb-12 space-y-5">
 
             <div id="tabs-desktop" class="hidden md:flex gap-2"></div>
+            <p id="ultimo-salvataggio" role="status" aria-live="polite" class="hidden"></p>
+            <p id="coda-offline" role="status" aria-live="polite" class="hidden"></p>
 
             <!-- ============ VISTA SEMPLICE (solo collaboratori): Uscite, Calendario, Cerca ============ -->
             <div id="pane-uscite" class="tab-pane hidden">
@@ -189,6 +192,7 @@
                     </div>
                     <div class="flex gap-2">
                         <button type="button" onclick="nuovoNoleggioDa('', dataLocaleISO(), null)" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl shadow"><i class="fa-solid fa-plus"></i> Nuovo</button>
+                        <button type="button" onclick="apriProgramma(dataLocaleISO())" aria-label="Programma del giorno da mandare o stampare" title="Programma del giorno" class="btn-programma bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 w-11 h-11 rounded-xl shadow"><i class="fa-solid fa-clipboard-list"></i></button>
                         <button type="button" onclick="aggiornaDati(true)" aria-label="Aggiorna" class="bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 w-11 h-11 rounded-xl shadow"><i class="fa-solid fa-arrows-rotate"></i></button>
                     </div>
                 </div>
@@ -259,14 +263,22 @@
 
                             <p id="hint-prezzo" class="hidden text-xs text-cyan-800 bg-cyan-50 border border-cyan-200 rounded-lg p-2 font-medium"></p>
 
+                            <label id="box-caparra-subito" class="flex items-center gap-2.5 min-h-[44px] px-3 rounded-xl bg-emerald-50 border border-emerald-200 cursor-pointer">
+                                <input type="checkbox" id="caparra_subito" class="w-5 h-5 flex-shrink-0">
+                                <span class="text-sm font-bold text-emerald-900">Caparra già ricevuta oggi</span>
+                            </label>
+
                             <div>
                                 <label class="block font-bold text-slate-600 uppercase">Nome e Cognome Cliente</label>
-                                <input type="text" id="nome" required placeholder="Mario Rossi" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
+                                <input type="text" id="nome" required placeholder="Mario Rossi" list="lista-clienti-nomi" autocomplete="off" oninput="suggerisciCliente('nome')" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
                             </div>
                             <div>
                                 <label class="block font-bold text-slate-600 uppercase">Telefono (WhatsApp)</label>
-                                <input type="tel" id="telefono" required placeholder="+39 333..." class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
+                                <input type="tel" id="telefono" required placeholder="+39 333..." list="lista-clienti-tel" autocomplete="off" oninput="suggerisciCliente('telefono')" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
                             </div>
+                            <p id="hint-cliente" class="hidden text-xs text-cyan-900 bg-cyan-50 border border-cyan-200 rounded-lg p-2 font-semibold"></p>
+                            <datalist id="lista-clienti-nomi"></datalist>
+                            <datalist id="lista-clienti-tel"></datalist>
 
                             <p id="noleggio-msg" class="hidden"></p>
 
@@ -619,6 +631,12 @@
                     <input type="number" id="rientro_quota" step="0.01" min="0" inputmode="decimal" placeholder="—" oninput="rientroQuotaCambiata()" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-cyan-500 outline-none">
                 </div>
             </div>
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Litri rapidi">
+                <button type="button" onclick="litriRapidi(10)" class="litri-rapidi flex-1 min-h-[44px] px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm">10 L</button>
+                <button type="button" onclick="litriRapidi(15)" class="litri-rapidi flex-1 min-h-[44px] px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm">15 L</button>
+                <button type="button" onclick="litriRapidi(20)" class="litri-rapidi flex-1 min-h-[44px] px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm">20 L</button>
+                <button type="button" onclick="litriRapidi(25)" class="litri-rapidi flex-1 min-h-[44px] px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm">25 L</button>
+            </div>
             <p class="text-xs text-slate-500">La quota si calcola da sola (litri × <span id="rientro-prezzo-litro"></span> €/L) e resta modificabile. Il carburante è solo tracciato: non entra nella bozza di fattura.</p>
 
             <div id="rientro-riepilogo" class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1"></div>
@@ -630,6 +648,57 @@
 
             <p id="rientro-msg" class="hidden"></p>
             <div id="rientro-azioni" class="grid grid-cols-1 gap-2 font-bold"></div>
+        </div>
+    </div>
+
+    <!-- MODALE CERCA CLIENTE (da ogni schermata, tasto /) -->
+    <div id="cerca-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[96] items-start justify-center p-3 pt-16" onclick="if (event.target === this) chiudiCercaGlobale()">
+        <div class="bg-white rounded-2xl p-4 w-full max-w-lg space-y-3 shadow-2xl max-h-[85vh] flex flex-col">
+            <div class="flex items-center gap-2">
+                <label for="cerca-globale-q" class="sr-only">Cerca cliente</label>
+                <input id="cerca-globale-q" type="search" oninput="renderCercaGlobale()" onkeydown="tastiCercaGlobale(event)" placeholder="Nome, telefono o barca" autocomplete="off" class="flex-1 p-3 border rounded-xl text-base font-semibold outline-none">
+                <button type="button" onclick="chiudiCercaGlobale()" aria-label="Chiudi" class="text-slate-600 hover:text-slate-900 min-w-[44px] min-h-[44px] flex items-center justify-center"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="cerca-globale-ris" class="space-y-2 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- MODALE CAMBIA ORARI -->
+    <div id="orari-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[96] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiOrari()">
+        <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-sm shadow-2xl">
+            <div class="flex justify-between items-center gap-2">
+                <h3 class="font-extrabold text-base text-slate-800"><i class="fa-solid fa-clock text-cyan-600"></i> Cambia orari</h3>
+                <button type="button" onclick="chiudiOrari()" aria-label="Chiudi" class="text-slate-500 hover:text-slate-700 min-w-[44px] min-h-[44px] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p id="orari-info" class="text-slate-600 font-semibold"></p>
+            <input type="hidden" id="orari_id" value="">
+            <div class="grid grid-cols-2 gap-2">
+                <label class="block"><span class="block text-xs font-bold text-slate-600 uppercase">Ora uscita</span><input type="time" id="orari_uscita" class="w-full mt-1 p-2 border rounded-lg outline-none"></label>
+                <label class="block"><span class="block text-xs font-bold text-slate-600 uppercase">Ora rientro</span><input type="time" id="orari_rientro" class="w-full mt-1 p-2 border rounded-lg outline-none"></label>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="orari-rapidi"></div>
+            <p class="text-xs text-slate-600">Cambiano solo gli orari: barca, data e fascia restano uguali. Il cliente vede il nuovo rientro nel portale di bordo.</p>
+            <div class="grid grid-cols-2 gap-2 font-bold">
+                <button type="button" onclick="chiudiOrari()" class="p-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Annulla</button>
+                <button type="button" id="btn-salva-orari" onclick="salvaOrari()" class="p-3 bg-cyan-700 hover:bg-cyan-800 text-white rounded-xl">Salva orari</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE PROGRAMMA DEL GIORNO (da mandare ai collaboratori o stampare) -->
+    <div id="programma-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[96] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiProgramma()">
+        <div class="bg-white rounded-2xl p-5 w-full max-w-md space-y-3 text-sm shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center gap-2">
+                <h3 class="font-extrabold text-base text-slate-800"><i class="fa-solid fa-clipboard-list text-cyan-600"></i> Programma del giorno</h3>
+                <button type="button" onclick="chiudiProgramma()" aria-label="Chiudi" class="text-slate-500 hover:text-slate-700 min-w-[44px] min-h-[44px] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="programma-giorni" class="grid grid-cols-2 gap-2 font-bold"></div>
+            <pre id="programma-testo" class="whitespace-pre-wrap font-sans text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-xl p-3 max-h-[45vh] overflow-y-auto"></pre>
+            <div class="grid grid-cols-3 gap-2 font-bold">
+                <button type="button" onclick="programmaWhatsApp()" class="p-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl"><i class="fa-brands fa-whatsapp"></i> Invia</button>
+                <button type="button" onclick="programmaCopia(this)" class="p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl"><i class="fa-regular fa-copy"></i> Copia</button>
+                <button type="button" onclick="programmaStampa()" class="p-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl"><i class="fa-solid fa-print"></i> Stampa</button>
+            </div>
         </div>
     </div>
 
@@ -718,6 +787,8 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
 
+        function dAddIso(iso, n) { const [y, m, d] = String(iso).split('-').map(Number); return dataLocaleISO(new Date(y, m - 1, d + n)); }
+
         function formattaDataIT(iso) {
             const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
             return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || '');
@@ -762,7 +833,7 @@
                 return `<button type="button" onclick="selezionaTab('${t.k}')" class="voce-menu ${on ? 'attiva' : ''} px-4 py-2 rounded-xl text-xs font-extrabold border ${on ? 'bg-slate-900 text-onda border-slate-900 shadow' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}"><i class="fa-solid ${t.ico} w-5 text-center"></i> ${t.label}${bdg(t.k, false)}</button>`;
             }).join('');
             if (E('tabs-mobile')) E('tabs-mobile').innerHTML = mobile;
-            if (E('tabs-desktop')) E('tabs-desktop').innerHTML = desktop;
+            if (E('tabs-desktop')) E('tabs-desktop').innerHTML = desktop + (isCollab() ? '' : '<p class="tasti-aiuto">Tasti: <kbd>N</kbd> nuovo · <kbd>/</kbd> cerca · <kbd>←</kbd><kbd>→</kbd> giorni · <kbd>Esc</kbd> chiude</p>');
         }
 
         function selezionaTab(k) {
@@ -860,14 +931,19 @@
             testo.textContent = msg;
             el.appendChild(testo);
             const chiudi = () => { if (el.parentNode) el.parentNode.removeChild(el); };
-            if (opz.azione) {
+            const azioni = opz.azioni || (opz.azione ? [opz.azione] : []);
+            if (azioni.length > 1) { el.classList.add('flex-wrap'); testo.classList.add('basis-full'); }
+            azioni.forEach((a, i) => {
                 const b = document.createElement('button');
                 b.type = 'button';
-                b.className = 'font-extrabold text-cyan-300 hover:text-white uppercase text-xs whitespace-nowrap px-3 min-h-[44px]';
-                b.textContent = opz.azione.label;
-                b.onclick = () => { chiudi(); try { opz.azione.fn(); } catch (e) { console.error(e); } };
+                b.className = i === 0 && azioni.length > 1
+                    ? 'font-extrabold bg-onda text-slate-900 rounded-full text-sm whitespace-nowrap px-4 min-h-[44px]'
+                    : 'font-extrabold text-cyan-300 hover:text-white uppercase text-xs whitespace-nowrap px-3 min-h-[44px]';
+                b.textContent = a.label;
+                b.onclick = () => { chiudi(); try { a.fn(); } catch (e) { console.error(e); } };
                 el.appendChild(b);
-            }
+            });
+            if (azioni.length) opz.azione = azioni[0];
             const x = document.createElement('button');
             x.type = 'button'; x.setAttribute('aria-label', 'Chiudi'); x.className = 'text-slate-300 hover:text-white min-w-[44px] min-h-[44px]'; x.innerHTML = '<i class="fa-solid fa-xmark"></i>'; x.onclick = chiudi;
             el.appendChild(x);
@@ -1313,6 +1389,8 @@
             setTxt('titolo-form-noleggio', 'Nuovo Noleggio');
             setTxt('btn-salva-noleggio-text', 'Salva noleggio');
             show('btn-annulla-edit-noleggio', false);
+            show('box-caparra-subito', true);
+            show('hint-cliente', false);
             aggiornaMenuBarche();
         }
 
@@ -1334,9 +1412,12 @@
                 importo: parseFloat(val('importo')),
                 caparra: parseFloat(val('caparra'))
             };
+            if (!editId && E('caparra_subito') && E('caparra_subito').checked) d.caparra_ricevuta_il = dataLocaleISO();
             const btn = E('btn-salva-noleggio');
             btn.disabled = true;
             setMsgNoleggio(null);
+            // Qualcun altro l'ha cambiato da un altro telefono mentre il modulo era aperto?
+            if (editId && typeof controllaConcorrenza === 'function' && !(await controllaConcorrenza(editId, Object.keys(d)))) { btn.disabled = false; return; }
 
             const r = editId
                 ? await _supabase.from('noleggi').update(d).eq('id', editId)
@@ -1352,9 +1433,10 @@
             resetFormNoleggio();
             if (window.matchMedia('(max-width: 1023px)').matches) E('box-form-noleggio').classList.add('hidden');
             await caricaNoleggi();
-            if (editId) { toast('Noleggio aggiornato', 'ok'); tornaDaModifica(editId); }
+            if (editId) { toast('Noleggio aggiornato', 'ok'); segnaSalvato(`Noleggio di ${d.nome_cliente} aggiornato`); tornaDaModifica(editId); }
             else if (r.data) {
                 const nuovo = r.data;
+                segnaSalvato(`Nuovo noleggio: ${nuovo.nome_cliente}` + (nuovo.caparra_ricevuta_il ? ' (caparra ricevuta)' : ''));
                 toast(`Noleggio salvato: ${nuovo.nome_cliente}`, 'ok', { durata: 14000, azione: { label: 'Invia WhatsApp', fn: () => window.open('https://wa.me/' + String(nuovo.telefono || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(messaggioPrenotazione(nuovo)), '_blank') } });
             }
         }
@@ -1380,6 +1462,8 @@
             if (tabCorrente !== 'noleggi') { origineModifica = { tab: tabCorrente, id: n.id }; selezionaTab('noleggi'); }
             setV('noleggio_edit_id', n.id);
             E('box-form-noleggio').classList.add('in-modifica');
+            show('box-caparra-subito', false);
+            if (typeof fotografaNoleggio === 'function') fotografaNoleggio(n);
             apriFormNoleggio();
             aggiornaMenuBarche();
 
@@ -1445,6 +1529,7 @@
             if (val('noleggio_edit_id') === String(id)) resetFormNoleggio();
             chiudiAnnulla();
             await caricaNoleggi();
+            segnaSalvato('Noleggio disdetto');
             toast('Noleggio disdetto', 'warn', { azione: { label: 'Ripristina', fn: () => riattivaNoleggio(id) } });
         }
 
@@ -1556,6 +1641,8 @@
                     return;
                 }
                 listaNoleggi = data || [];
+                if (typeof applicaCodaLocale === 'function') applicaCodaLocale();
+                if (typeof aggiornaClientiNoti === 'function') aggiornaClientiNoti();
                 ultimoAggiornamento = Date.now();
                 renderNoleggi();
                 if (typeof renderCalendario === 'function') renderCalendario();
@@ -1677,6 +1764,8 @@
                     p: () => emessa
                         ? btnN('bg-white border border-slate-300 text-slate-800 hover:bg-slate-50', `generaFatturaInCloud('${id}', this)`, 'fa-rotate', 'Rigenera bozza (ne esiste già una)', "Esiste già una bozza: rigenera solo se l'hai eliminata da Fatture in Cloud")
                         : btnN('bg-onda hover:bg-onda-300 text-slate-900', `generaFatturaInCloud('${id}', this)`, 'fa-file-invoice-dollar', 'Crea bozza fattura') },
+                orari: { ok: true, g: () => '', p: () => btnN('bg-white border border-slate-300 text-slate-700 hover:bg-slate-50', `apriOrari('${id}')`, 'fa-clock', 'Cambia orari', 'Cambia ora di uscita o di rientro senza aprire il modulo') },
+                ripeti: { ok: !isCollab(), g: () => '', p: () => btnN('bg-white border border-slate-300 text-slate-700 hover:bg-slate-50', `nuovoPerCliente('${id}')`, 'fa-user-plus', 'Nuovo noleggio per questo cliente') },
                 annulla: { ok: true, g: () => '', p: () => btnN('bg-white border border-amber-300 text-amber-700 hover:bg-amber-50', `apriAnnulla('${id}')`, 'fa-ban', 'Disdici noleggio') },
                 elimina: { ok: !isCollab(), g: () => '', p: () => btnN('bg-white border border-red-300 text-red-700 hover:bg-red-50', `eliminaNoleggio('${id}')`, 'fa-trash', 'Elimina') }
             };
@@ -1685,7 +1774,7 @@
             if (n.data_noleggio > oggi) primarie = A.caparra.ok ? ['invia', 'caparra'] : ['invia'];
             else if (n.data_noleggio === oggi) primarie = !saldato ? (senzaCheckin ? ['checkin', 'oggi', 'rientro'] : ['oggi', 'rientro']) : (!emessa ? ['fic'] : []);
             else primarie = !saldato ? ['rientro'] : (!emessa ? ['fic'] : []);
-            const ordineMenu = ['invia', 'oggi', 'copia', 'checkin', 'caparra', 'rientro', 'fic', 'annulla', 'elimina'];
+            const ordineMenu = ['invia', 'oggi', 'copia', 'checkin', 'caparra', 'rientro', 'fic', 'orari', 'ripeti', 'annulla', 'elimina'];
             return {
                 primarie: primarie.filter(k => A[k].ok).map(k => A[k].g()).join(''),
                 menu: ordineMenu.filter(k => A[k].ok && !primarie.includes(k)).map(k => A[k].p()).join('')
@@ -1702,10 +1791,12 @@
             const badges = [];
             if (ann) badges.push(badge('bg-red-100 text-red-800', 'Disdetto'));
             if (!n.tipo_uscita && !ann) badges.push(badge('bg-slate-200 text-slate-600', 'Senza slot (test)'));
-            if (!ann) badges.push(n.stato_checkin === 'completato' ? badge('bg-emerald-100 text-emerald-800', '✓ Check-in') : badge('bg-amber-100 text-amber-800', '⌛ Check-in'));
-            if (!ann && typeof statoPagamento === 'function') { const sp = statoPagamento(n); badges.push(badge(sp.cls, sp.label)); }
-            if (!ann && n.stato_fattura === 'emessa') badges.push(badge('bg-blue-100 text-blue-800', '✓ Bozza fattura'));
+            const ritardo = !ann && typeof minutiRitardo === 'function' ? minutiRitardo(n) : 0;
+            if (ritardo > 0) badges.push(badge('bg-red-700 text-white', `⏰ Rientro in ritardo · ${testoRitardo(ritardo)}`));
             if (fuoriServ) badges.push(badge('bg-red-100 text-red-800', '⚠ Barca fuori servizio'));
+            const tel = String(n.telefono || '').replace(/[^\d+]/g, '');
+            const chiama = !ann && tel && n.data_noleggio >= oggi && n.data_noleggio <= dAddIso(oggi, 1)
+                ? `<a href="tel:${esc(tel)}" aria-label="Chiama ${esc(n.nome_cliente)}" title="Chiama" class="w-12 min-h-[48px] rounded-xl bg-white border border-cyan-200 text-cyan-700 hover:bg-cyan-50 flex-shrink-0 flex items-center justify-center"><i class="fa-solid fa-phone"></i></a>` : '';
 
             let azioni;
             if (ann) {
@@ -1714,7 +1805,7 @@
             } else {
                 const a = azioniNoleggio(n, oggi);
                 const completo = `<div class="flex-1 min-h-[48px] rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-circle-check"></i> Tutto completo</div>`;
-                azioni = `<div class="flex flex-wrap gap-2 mt-3">${a.primarie || completo}<button type="button" onclick="modificaNoleggio('${id}')" aria-label="Modifica" title="Modifica" class="w-12 min-h-[48px] rounded-xl bg-white border border-cyan-200 text-cyan-700 hover:bg-cyan-50 flex-shrink-0"><i class="fa-solid fa-pen"></i></button></div>
+                azioni = `<div class="flex flex-wrap gap-2 mt-3">${a.primarie || completo}${chiama}<button type="button" onclick="modificaNoleggio('${id}')" aria-label="Modifica" title="Modifica" class="w-12 min-h-[48px] rounded-xl bg-white border border-cyan-200 text-cyan-700 hover:bg-cyan-50 flex-shrink-0"><i class="fa-solid fa-pen"></i></button></div>
                           <details class="mt-2"><summary class="text-xs font-bold text-slate-500 cursor-pointer py-1.5">Altre azioni ▾</summary><div class="flex flex-wrap gap-1.5 pt-2">${a.menu}</div></details>`;
             }
 
@@ -1722,7 +1813,7 @@
                 ? `<p class="text-xs text-red-700 bg-red-50 border border-red-100 rounded-lg p-2 mt-2">Motivo: <b>${esc(MOTIVI_ANNULLO[n.motivo_annullamento] || n.motivo_annullamento || '—')}</b> · Caparra ${n.caparra_rimborsata ? '<b>rimborsata</b>' : '<b>non rimborsata</b>'}${n.nota_annullamento ? ' · ' + esc(n.nota_annullamento) : ''}</p>`
                 : '';
 
-            return `<div class="bg-white rounded-[1.5rem] shadow-md p-4 ${ann ? 'opacity-75' : ''}" style="border-left:8px solid ${coloriBarca(barcaPerId(n.barca_id)).solid}">
+            return `<div data-noleggio="${id}" class="scheda-noleggio bg-white rounded-[1.5rem] shadow-md p-4 ${ann ? 'opacity-75' : ''} ${ritardo > 0 ? 'ring-2 ring-red-600' : ''}" style="border-left:8px solid ${coloriBarca(barcaPerId(n.barca_id)).solid}">
                 <div class="flex justify-between items-start gap-2">
                     <div class="min-w-0">
                         <b class="font-display uppercase font-black text-slate-900 text-[26px] leading-none ${ann ? 'line-through' : ''}">${esc(n.nome_cliente)}</b>
@@ -1734,6 +1825,7 @@
                     </div>
                 </div>
                 ${badges.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${badges.join('')}</div>` : ''}
+                ${ann || typeof barraAvanzamento !== 'function' ? '' : barraAvanzamento(n)}
                 ${ann ? '' : ((typeof infoPagamento === 'function') ? infoPagamento(n) : '')}
                 ${infoAnnullo}
                 ${azioni}
@@ -2514,7 +2606,10 @@
                 if (attive.length) flotta = `<section class="space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 px-1">Flotta oggi</h3><div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">${attive.map(chip).join('')}</div></section>`;
             }
 
-            box.innerHTML = tiles + `<div class="space-y-4 md:space-y-0 md:grid md:grid-cols-2 md:gap-4 md:items-start">${blocco('Uscite di oggi', op.oggi)}${blocco('Domani', op.domani)}</div>` + flotta;
+            // Oggi come lista delle cose da fare (ognuna con la sua azione); i riquadri restano come scorciatoia ai filtri
+            const daFare = typeof sezioneDaFare === 'function' ? sezioneDaFare(oggi) : '';
+            const resoconto = typeof sezioneResoconto === 'function' ? sezioneResoconto(oggi) : '';
+            box.innerHTML = daFare + `<div class="space-y-4 md:space-y-0 md:grid md:grid-cols-2 md:gap-4 md:items-start">${blocco('Uscite di oggi', op.oggi)}${blocco('Domani', op.domani)}</div>` + resoconto + flotta + `<details class="oggi-riquadri"><summary class="text-sm font-bold text-slate-700 cursor-pointer px-1">Riepilogo per filtro ▾</summary><div class="pt-2">${tiles}</div></details>`;
         }
 
         // Meteo e mare di oggi (Open-Meteo, gratuito) per decidere in fretta su uscite e annullamenti
@@ -2601,10 +2696,11 @@
         }
 
         // ---------- Caparra ----------
-        async function impostaCaparra(id, data) {
-            const { error } = await _supabase.from('noleggi').update({ caparra_ricevuta_il: data }).eq('id', id);
-            if (error) { toast('Errore: ' + error.message, 'err'); return false; }
-            await caricaNoleggi();
+        async function impostaCaparra(id, data, etichetta) {
+            const n = trovaNoleggio(id);
+            const r = await aggiornaNoleggio(id, { caparra_ricevuta_il: data }, etichetta || `Caparra · ${n ? n.nome_cliente : ''}`);
+            if (r.error) { toast('Errore: ' + r.error.message, 'err'); return false; }
+            if (!r.inCoda) await caricaNoleggi();
             return true;
         }
 
@@ -2612,7 +2708,10 @@
             const n = trovaNoleggio(id);
             if (!n) return;
             const prec = n.caparra_ricevuta_il || null;
-            if (await impostaCaparra(id, dataLocaleISO())) toast(`Caparra di ${euro(n.caparra)} registrata`, 'ok', { azione: { label: 'Annulla', fn: () => impostaCaparra(id, prec) } });
+            if (await impostaCaparra(id, dataLocaleISO(), `Caparra di ${euro(n.caparra)} ricevuta · ${n.nome_cliente}`)) {
+                if (navigator.onLine) segnaSalvato(`Caparra di ${euro(n.caparra)} ricevuta · ${n.nome_cliente}`);
+                toast(navigator.onLine ? `Caparra di ${euro(n.caparra)} registrata` : `Caparra di ${euro(n.caparra)} in attesa di rete: la salvo appena torna il segnale`, navigator.onLine ? 'ok' : 'warn', { azione: { label: 'Annulla', fn: () => impostaCaparra(id, prec) } });
+            }
         }
 
         async function annullaCaparra(id) {
@@ -2644,6 +2743,7 @@
             incassatoManuale = !!n.saldo_incassato_il;
             setV('rientro_incassato', n.saldo_incassato_il ? n.saldo_incassato : saldoDovuto(n, n.quota_carburante));
             setMsgRientro(null);
+            fotografaNoleggio(n);
             rientroAggiorna();
             E('rientro-modal').style.display = 'flex';
         }
@@ -2709,11 +2809,19 @@
                 d.saldo_incassato_il = n.saldo_incassato_il || dataLocaleISO();
             }
             const prev = { litri_carburante: n.litri_carburante ?? null, quota_carburante: n.quota_carburante ?? null, saldo_incassato: n.saldo_incassato ?? null, saldo_incassato_il: n.saldo_incassato_il || null };
-            const { error } = await _supabase.from('noleggi').update(d).eq('id', id);
-            if (error) { setMsgRientro('err', error.message); return; }
+            if (navigator.onLine && !(await controllaConcorrenza(id, Object.keys(d)))) return;
+            const etichetta = conIncasso ? `Saldo di ${euro(d.saldo_incassato)} · ${n.nome_cliente}` : `Carburante · ${n.nome_cliente}`;
+            const r = await aggiornaNoleggio(id, d, etichetta);
+            if (r.error) { setMsgRientro('err', r.error.message); return; }
             chiudiRientro();
+            if (r.inCoda) { toast(`${etichetta}: in attesa di rete, lo salvo appena torna il segnale`, 'warn'); return; }
             await caricaNoleggi();
-            toast(conIncasso ? `Saldo di ${euro(d.saldo_incassato)} incassato` : 'Carburante registrato (incasso da fare)', 'ok', { azione: { label: 'Annulla', fn: () => ripristinaRientro(id, prev) } });
+            segnaSalvato(conIncasso ? `Saldo di ${euro(d.saldo_incassato)} incassato · ${n.nome_cliente}` : `Carburante registrato · ${n.nome_cliente}`);
+            const azioni = [{ label: 'Annulla', fn: () => ripristinaRientro(id, prev) }];
+            // Dopo il saldo la fattura è il passo successivo: si crea da qui senza cercare la scheda (solo gestori)
+            const agg = trovaNoleggio(id);
+            if (conIncasso && !isCollab() && agg && agg.stato_fattura !== 'emessa') azioni.unshift({ label: 'Crea bozza fattura', fn: () => generaFatturaInCloud(id, null) });
+            toast(conIncasso ? `Saldo di ${euro(d.saldo_incassato)} incassato` : 'Carburante registrato (incasso da fare)', 'ok', { azioni, durata: conIncasso ? 15000 : 8000 });
         }
 
         async function ripristinaRientro(id, prev) {
@@ -2909,13 +3017,21 @@
                         <span class="text-[22px] leading-tight font-black text-slate-800 break-words">${esc(n.nome_cliente)}</span><span class="flex-shrink-0 text-[17px] font-extrabold text-cyan-700">Apri ›</span></button>
                     <div class="flex justify-between items-center gap-2">
                         <span class="text-xl font-black text-slate-800">${esc(u || '—')} → ${esc(r || '—')}</span>
-                        ${tel ? `<a href="tel:${esc(tel)}" class="text-lg font-black text-cyan-700 underline underline-offset-2"><i class="fa-solid fa-phone text-base"></i> ${esc(tel)}</a>` : ''}
+                        ${(() => { const m = typeof minutiRitardo === 'function' ? minutiRitardo(n) : 0; return m > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-red-700 text-white text-[15px] font-extrabold">In ritardo ${esc(testoRitardo(m))}</span>` : ''; })()}
                     </div>
                     <div class="flex flex-wrap gap-1.5">${chip(ck, s.ck[1])}${chip(pg, n.saldo_incassato_il ? 'ok' : 'warn')}</div>
                     <div class="flex gap-2">
                         ${s.azione ? `<button type="button" onclick="${s.azione[1]}" class="flex-1 min-h-[56px] rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-lg font-black shadow">${s.azione[0]}</button>`
                             : `<div class="flex-1 min-h-[56px] rounded-xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 text-lg font-black flex items-center justify-center">✓ Tutto fatto</div>`}
                     </div>
+                    ${(() => {
+                        // Chiama e Rientro e saldo sempre sulla card: niente scheda da aprire in banchina
+                        const rientroQui = !n.saldo_incassato_il && !(s.azione && s.azione[0] === 'Rientro e saldo');
+                        const b = [];
+                        if (tel) b.push(`<a href="tel:${esc(tel)}" aria-label="Chiama ${esc(n.nome_cliente)} al ${esc(tel)}" class="flex-1 min-h-[56px] rounded-xl bg-white border-2 border-cyan-700 text-cyan-800 text-lg font-black flex items-center justify-center gap-2"><i class="fa-solid fa-phone text-base"></i> Chiama</a>`);
+                        if (rientroQui) b.push(`<button type="button" onclick="apriRientro('${id}')" class="flex-1 min-h-[56px] rounded-xl bg-white border-2 border-slate-700 text-slate-800 text-lg font-black">Rientro e saldo</button>`);
+                        return b.length ? `<div class="flex gap-2">${b.join('')}</div>` : '';
+                    })()}
                 </div></article>`;
         }
 
@@ -3092,7 +3208,7 @@
             if (!n) return;
             const { data, error } = await _supabase.from('checkin').select('*').eq('noleggio_id', n.id).maybeSingle();
             if (error) { toast('Check-in non caricato: ' + (error.message || error), 'err'); return; }
-            checkinAperto = { noleggio: n, dati: data };
+            checkinAperto = { noleggio: n, dati: data, precedente: data ? null : await checkinPrecedente(n) };
             if (data) mostraCheckinLettura(); else mostraCheckinForm();
             E('checkin-modal').style.display = 'flex';
         }
@@ -3119,11 +3235,13 @@
         }
 
         function mostraCheckinForm() {
-            const c = checkinAperto.dati || {}, n = checkinAperto.noleggio;
-            const base = { nome_cognome: n.nome_cliente, telefono: n.telefono };
+            const c = checkinAperto.dati || {}, n = checkinAperto.noleggio, prec = checkinAperto.dati ? null : checkinAperto.precedente;
+            // Precompilato: nome e telefono dal noleggio; se il cliente è già venuto, anche documento e indirizzo dell'ultimo check-in
+            const base = Object.assign({}, prec || {}, { nome_cognome: (prec && prec.nome_cognome) || n.nome_cliente, telefono: n.telefono });
             const v = k => c[k] != null ? c[k] : (base[k] || '');
-            const straniero = !!checkinAperto.dati && !String(checkinAperto.dati.cf_piva || '').trim();
+            const straniero = (!!checkinAperto.dati && !String(checkinAperto.dati.cf_piva || '').trim()) || (!!prec && !String(prec.cf_piva || '').trim());
             E('checkin-body').innerHTML = `${intestazioneCheckin(checkinAperto.dati ? 'Correggi check-in' : 'Inserisci check-in a mano')}
+                ${prec ? `<p class="text-sm text-cyan-900 bg-cyan-50 border border-cyan-200 rounded-xl p-2.5 font-semibold">Cliente già venuto il ${esc(formattaDataIT(prec._data || ''))}: ho ripreso i dati di allora. Controllali con il documento.</p>` : ''}
                 <form id="checkin-form" class="grid grid-cols-2 gap-x-2 gap-y-1.5" novalidate>
                     <label class="col-span-2 flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
                         <input type="checkbox" name="straniero" ${straniero ? 'checked' : ''} onchange="E('ck-wrap-cf_piva').classList.toggle('hidden', this.checked)" class="w-5 h-5 flex-shrink-0">
@@ -3173,6 +3291,7 @@
             if (error) return errore('Non salvato: ' + (error.message || error));
             const id = checkinAperto.noleggio.id;
             toast('Check-in salvato', 'ok');
+            segnaSalvato(`Check-in di ${checkinAperto.noleggio.nome_cliente} salvato`);
             await caricaNoleggi();
             apriCheckinNoleggio(id);
         }
@@ -3208,6 +3327,8 @@
                     <button type="button" onclick="chiudiDettaglio(); apriAnnulla('${esc(n.id)}')" class="p-2.5 bg-white border border-amber-300 text-amber-700 hover:bg-amber-50 rounded-xl"><i class="fa-solid fa-ban"></i> Disdici noleggio</button>
                     ${(typeof bottoniDettaglioPagamento === 'function') ? bottoniDettaglioPagamento(n) : ''}
                     <button type="button" onclick="chiudiDettaglio(); apriCheckinNoleggio('${esc(n.id)}')" class="col-span-2 p-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl"><i class="fa-solid fa-id-card"></i> Dati check-in</button>
+                    <button type="button" onclick="chiudiDettaglio(); apriOrari('${esc(n.id)}')" class="p-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl"><i class="fa-solid fa-clock"></i> Cambia orari</button>
+                    ${isCollab() ? '' : `<button type="button" onclick="nuovoPerCliente('${esc(n.id)}')" class="p-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-xl"><i class="fa-solid fa-user-plus"></i> Nuovo per cliente</button>`}
                 </div>`;
             E('dett-modal').style.display = 'flex';
         }
@@ -3295,7 +3416,8 @@
         function chipEvento(n, extra) {
             const c = coloriBarca(barcaPerId(n.barca_id));
             const suff = n.tipo_uscita === 'mezza_mattina' ? ' · mat.' : (n.tipo_uscita === 'mezza_pomeriggio' ? ' · pom.' : '');
-            return `<button type="button" onclick="event.stopPropagation(); apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full text-left truncate rounded px-1.5 py-0.5 text-xs font-bold leading-tight ${extra || ''}" style="background:${c.light};color:${c.text};border-left:3px solid ${c.solid}" title="${esc(nomeBarcaDi(n))} · ${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(nomeBarcaDi(n))} · ${esc(primoNomeCal(n))}${suff}</button>`;
+            const drag = (typeof puoTrascinare === 'function' && puoTrascinare() && n.data_noleggio >= dataLocaleISO()) ? `draggable="true" data-drag-id="${esc(n.id)}"` : '';
+            return `<button type="button" ${drag} onclick="event.stopPropagation(); apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full text-left truncate rounded px-1.5 py-0.5 text-xs font-bold leading-tight ${extra || ''}" style="background:${c.light};color:${c.text};border-left:3px solid ${c.solid}" title="${esc(nomeBarcaDi(n))} · ${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(nomeBarcaDi(n))} · ${esc(primoNomeCal(n))}${suff}</button>`;
         }
 
         // ---------- MESE + pannello del giorno ----------
@@ -3323,7 +3445,7 @@
                         g.fsBarche.slice(0, 2).map(() => '<i class="inline-block w-2 h-2 rounded-full border border-slate-400 bg-white"></i>').join('');
                     corpo = `<div class="flex flex-wrap justify-center gap-0.5 mt-1">${dots}</div>`;
                 }
-                celle += `<div onclick="calSelezionaGiorno('${iso}')" class="cursor-pointer ${largo ? 'min-h-[92px] p-1' : 'min-h-[54px] p-0.5'} rounded-lg border ${selezionato ? 'border-cyan-500 ring-2 ring-cyan-300' : 'border-slate-200'} ${g.pieno ? 'bg-rose-50' : (fuori ? 'bg-slate-50' : 'bg-white')} ${fuori ? 'opacity-60' : ''} flex flex-col ${largo ? 'items-start' : 'items-center'}">${num}${corpo}</div>`;
+                celle += `<div onclick="calSelezionaGiorno('${iso}')" ${largo && iso >= oggi ? `data-drop-iso="${iso}"` : ''} class="cursor-pointer ${largo ? 'min-h-[92px] p-1' : 'min-h-[54px] p-0.5'} rounded-lg border ${selezionato ? 'border-cyan-500 ring-2 ring-cyan-300' : 'border-slate-200'} ${g.pieno ? 'bg-rose-50' : (fuori ? 'bg-slate-50' : 'bg-white')} ${fuori ? 'opacity-60' : ''} flex flex-col ${largo ? 'items-start' : 'items-center'}">${num}${corpo}</div>`;
             }
 
             const griglia = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-2 lg:col-span-2"><div class="grid grid-cols-7 gap-1">${intest}</div><div class="grid grid-cols-7 gap-1">${celle}</div>
@@ -3416,8 +3538,9 @@
         function cellaBarca(b, iso, st, c) {
             const passato = iso < dataLocaleISO();
             if (st.fs) return `<div class="h-[50px] rounded flex items-center justify-center text-xs" style="${FS_STILE}" title="Fuori servizio${st.fs.motivo ? ': ' + esc(st.fs.motivo) : ''}">⛔</div>`;
-            const occ = (n, extra) => `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full ${extra} rounded px-1 text-left truncate font-bold text-xs text-white" style="background:${c.solid}" title="${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(primoNomeCal(n))}</button>`;
-            const libero = slot => `<button type="button" onclick="nuovoNoleggioDa('${esc(b.id)}','${iso}','${slot}')" class="block w-full h-6 rounded border border-dashed border-slate-300 hover:border-cyan-400 hover:bg-cyan-50 text-slate-400 text-xs ${passato ? 'opacity-50' : ''}">+</button>`;
+            const drag = n => (typeof puoTrascinare === 'function' && puoTrascinare() && !passato) ? `draggable="true" data-drag-id="${esc(n.id)}"` : '';
+            const occ = (n, extra) => `<button type="button" ${drag(n)} onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="block w-full ${extra} rounded px-1 text-left truncate font-bold text-xs text-white" style="background:${c.solid}" title="${esc(n.nome_cliente)} · ${esc(etichettaSlot(n.tipo_uscita))}">${esc(primoNomeCal(n))}</button>`;
+            const libero = slot => `<button type="button" ${passato ? '' : `data-drop-iso="${iso}" data-drop-barca="${esc(b.id)}" data-drop-slot="${slot}"`} onclick="nuovoNoleggioDa('${esc(b.id)}','${iso}','${slot}')" class="block w-full h-6 rounded border border-dashed border-slate-300 hover:border-cyan-400 hover:bg-cyan-50 text-slate-400 text-xs ${passato ? 'opacity-50' : ''}">+</button>`;
             if (st.M && st.P && st.M.id === st.P.id) return occ(st.M, 'h-[50px] pt-1');
             return `<div class="flex flex-col gap-0.5">${st.M ? occ(st.M, 'h-6 leading-6') : libero('M')}${st.P ? occ(st.P, 'h-6 leading-6') : libero('P')}</div>`;
         }
@@ -3452,6 +3575,479 @@
                 const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
                 if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) calSposta(dx < 0 ? 1 : -1);
             }, { passive: true });
+        });
+    </script>
+
+    <script>
+        // =============================================================================
+        // MODULO — MIGLIORIE PER VELOCIZZARE L'ADMIN (analisi funzionale 12/12)
+        // Solo interfaccia: usa le stesse tabelle, regole, RPC e trigger di prima
+        // =============================================================================
+
+        // ---------- Rientri in ritardo (orario di rientro passato e saldo non fatto) ----------
+        function minutiRitardo(n, adesso = new Date()) {
+            if (!n || n.stato_noleggio === 'annullato' || n.saldo_incassato_il || !n.ora_rientro) return 0;
+            if (n.data_noleggio !== dataLocaleISO(adesso)) return 0;
+            const [h, m] = String(n.ora_rientro).split(':').map(Number);
+            const diff = adesso.getHours() * 60 + adesso.getMinutes() - (h * 60 + (m || 0));
+            return diff > 0 ? diff : 0;
+        }
+        const testoRitardo = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`;
+
+        // ---------- Barra di avanzamento: check-in → caparra → saldo → fattura ----------
+        function barraAvanzamento(n) {
+            const passi = [
+                ['Check-in', n.stato_checkin === 'completato'],
+                ['Caparra', !!(n.caparra_ricevuta_il || n.saldo_incassato_il)],
+                ['Saldo', !!n.saldo_incassato_il]
+            ];
+            if (!isCollab()) passi.push(['Fattura', n.stato_fattura === 'emessa']);
+            const fatti = passi.filter(p => p[1]).length, prossimo = passi.findIndex(p => !p[1]);
+            return `<ol class="avanzamento grid gap-1 mt-2" style="grid-template-columns:repeat(${passi.length},minmax(0,1fr))" aria-label="Avanzamento: ${fatti} di ${passi.length} fatti">${passi.map(([t, ok], i) => {
+                const stato = ok ? 'fatto' : (i === prossimo ? 'prossimo' : 'da-fare');
+                return `<li class="passo-${stato}"><span class="block h-1.5 rounded-full ${ok ? 'bg-emerald-600' : (i === prossimo ? 'bg-amber-500' : 'bg-slate-200')}"></span><span class="block text-center text-[13px] leading-tight font-bold mt-1 ${ok ? 'text-emerald-800' : (i === prossimo ? 'text-amber-900' : 'text-slate-600')}">${ok ? '✓ ' : ''}${t}<span class="sr-only">${ok ? ' fatto' : ' da fare'}</span></span></li>`;
+            }).join('')}</ol>`;
+        }
+
+        // ---------- Oggi come lista delle cose da fare ----------
+        function sezioneDaFare(oggi) {
+            const ok = listaNoleggi.filter(n => n.stato_noleggio !== 'annullato');
+            const fra7 = dAddIso(oggi, 7);
+            const perOra = (a, b) => String(a.ora_rientro || '').localeCompare(String(b.ora_rientro || ''));
+            const idE = n => esc(n.id);
+            const btnA = (cls, fn, t) => `<button type="button" onclick="${fn}" class="flex-shrink-0 min-h-[44px] px-3 rounded-xl font-extrabold text-sm ${cls}">${t}</button>`;
+            const tel = n => String(n.telefono || '').replace(/[^\d+]/g, '');
+            const riga = (n, info, azione, tono) => `<div class="riga-dafare flex items-center gap-2 bg-white rounded-xl p-2 pl-3 shadow-sm" style="border-left:5px solid ${tono}">
+                <button type="button" onclick="apriDettaglioNoleggio('${idE(n)}')" class="min-w-0 flex-1 text-left min-h-[44px] flex flex-col justify-center"><b class="text-[15px] text-slate-900 truncate">${esc(n.nome_cliente)}</b><span class="text-[13px] text-slate-600 truncate">${info}</span></button>${azione}</div>`;
+            const gruppi = [];
+            const gruppo = (titolo, lista, render, filtro, colore) => {
+                if (!lista.length) return;
+                const altri = lista.length > 3 ? `<button type="button" onclick="dashVaiANoleggi('${filtro}')" class="w-full min-h-[44px] text-sm font-bold text-cyan-800 hover:underline">Vedi tutti (${lista.length}) ›</button>` : '';
+                gruppi.push(`<div class="space-y-1.5"><p class="text-[13px] font-extrabold text-slate-700 px-1 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${colore}"></span>${titolo} <span class="font-normal">(${lista.length})</span></p>${lista.slice(0, 3).map(render).join('')}${altri}</div>`);
+            };
+            const ritardi = ok.filter(n => minutiRitardo(n) > 0).sort(perOra);
+            gruppo('Rientri in ritardo', ritardi, n => riga(n, `${esc(nomeBarcaDi(n))} · rientro ${esc(String(n.ora_rientro).slice(0, 5))} · <b class="text-red-800">${esc(testoRitardo(minutiRitardo(n)))} di ritardo</b>`,
+                (tel(n) ? `<a href="tel:${esc(tel(n))}" aria-label="Chiama ${esc(n.nome_cliente)}" class="flex-shrink-0 w-11 min-h-[44px] rounded-xl border border-red-300 text-red-800 flex items-center justify-center"><i class="fa-solid fa-phone"></i></a>` : '') +
+                btnA('bg-red-700 hover:bg-red-800 text-white', `apriRientro('${idE(n)}')`, 'Rientro'), '#B91C1C'), 'oggi', '#B91C1C');
+            const ck = ok.filter(n => n.data_noleggio === oggi && n.stato_checkin !== 'completato');
+            gruppo('Check-in da fare oggi', ck, n => riga(n, `${esc(nomeBarcaDi(n))} · ${esc(oraUscitaDi(n) || etichettaSlot(n.tipo_uscita))}`,
+                btnA('bg-white border-2 border-amber-500 text-amber-900', `apriCheckinNoleggio('${idE(n)}')`, 'Check-in'), '#F59E0B'), 'checkin_mancante', '#F59E0B');
+            const saldi = ok.filter(n => n.data_noleggio < oggi && !n.saldo_incassato_il).sort((a, b) => String(a.data_noleggio).localeCompare(String(b.data_noleggio)));
+            gruppo('Saldi arretrati', saldi, n => riga(n, `${esc(formattaDataIT(n.data_noleggio))} · ${esc(nomeBarcaDi(n))} · ${esc(euro(saldoDovuto(n, n.quota_carburante)))}`,
+                btnA('bg-slate-800 hover:bg-slate-900 text-white', `apriRientro('${idE(n)}')`, 'Saldo'), '#E11D48'), 'saldo_da_incassare', '#E11D48');
+            const cap = ok.filter(n => n.data_noleggio >= oggi && n.data_noleggio <= fra7 && !n.caparra_ricevuta_il && !n.saldo_incassato_il)
+                .sort((a, b) => String(a.data_noleggio).localeCompare(String(b.data_noleggio)));
+            gruppo('Caparre da ricevere (7 giorni)', cap, n => riga(n, `${esc(n.data_noleggio === oggi ? 'oggi' : formattaDataIT(n.data_noleggio))} · ${esc(nomeBarcaDi(n))} · ${esc(euro(n.caparra))}`,
+                btnA('bg-emerald-700 hover:bg-emerald-800 text-white', `confermaCaparra('${idE(n)}')`, 'Ricevuta'), '#0EA5E9'), 'caparra_da_ricevere', '#0EA5E9');
+            if (!isCollab()) {
+                const fat = ok.filter(n => n.saldo_incassato_il && n.stato_fattura !== 'emessa').sort((a, b) => String(b.saldo_incassato_il).localeCompare(String(a.saldo_incassato_il)));
+                gruppo('Bozze di fattura da creare', fat, n => riga(n, `saldato il ${esc(formattaDataIT(n.saldo_incassato_il))} · ${esc(euro(n.saldo_incassato))}`,
+                    btnA('bg-onda hover:bg-onda-300 text-slate-900', `generaFatturaInCloud('${idE(n)}', this)`, 'Fattura'), '#10B981'), 'da_fatturare', '#10B981');
+            }
+            const corpo = gruppi.length ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${gruppi.join('')}</div>`
+                : `<p class="bg-emerald-50 text-emerald-900 rounded-xl p-3 text-sm font-bold">✓ Niente in sospeso: check-in, caparre, saldi e fatture sono in pari.</p>`;
+            return `<section id="oggi-dafare" class="space-y-2"><h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 px-1">Da fare adesso</h3>${corpo}</section>`;
+        }
+
+        // ---------- Resoconto di fine giornata ----------
+        function datiResoconto(oggi) {
+            const num = v => Number(v) || 0;
+            const ok = listaNoleggi.filter(n => n.stato_noleggio !== 'annullato');
+            const uscite = ok.filter(n => n.data_noleggio === oggi);
+            const saldi = ok.filter(n => n.saldo_incassato_il === oggi);
+            const caparre = ok.filter(n => n.caparra_ricevuta_il === oggi);
+            const aperti = uscite.filter(n => !n.saldo_incassato_il);
+            return {
+                uscite: uscite.length,
+                saldi: { n: saldi.length, tot: saldi.reduce((s, n) => s + num(n.saldo_incassato), 0) },
+                caparre: { n: caparre.length, tot: caparre.reduce((s, n) => s + num(n.caparra), 0) },
+                carb: { litri: uscite.reduce((s, n) => s + num(n.litri_carburante), 0), quota: uscite.reduce((s, n) => s + num(n.quota_carburante), 0) },
+                aperti: { n: aperti.length, tot: aperti.reduce((s, n) => s + saldoDovuto(n, n.quota_carburante), 0), nomi: aperti.map(n => n.nome_cliente) }
+            };
+        }
+        function testoResoconto(oggi) {
+            const r = datiResoconto(oggi), d = isoToDate(oggi);
+            return `Resoconto di ${NOMI_GIORNI[d.getDay()].toLowerCase()} ${d.getDate()} ${NOMI_MESI[d.getMonth()].toLowerCase()}\n` +
+                `Uscite: ${r.uscite}\nSaldi incassati: ${r.saldi.n} · ${euro(r.saldi.tot)}\nCaparre ricevute oggi: ${r.caparre.n} · ${euro(r.caparre.tot)}\n` +
+                `Totale incassato oggi: ${euro(r.saldi.tot + r.caparre.tot)}\nCarburante: ${Math.round(r.carb.litri * 10) / 10} L · ${euro(r.carb.quota)} (già nei saldi)\n` +
+                (r.aperti.n ? `Saldi ancora da fare: ${r.aperti.n} · ${euro(r.aperti.tot)} (${r.aperti.nomi.join(', ')})` : 'Saldi di oggi: tutti fatti ✓');
+        }
+        function sezioneResoconto(oggi) {
+            const r = datiResoconto(oggi);
+            const cella = (k, v, sub) => `<div class="bg-slate-50 rounded-xl p-3"><span class="block text-[13px] font-bold text-slate-600">${k}</span><b class="block font-display text-3xl font-black text-slate-900 leading-none mt-1">${v}</b>${sub ? `<span class="block text-[13px] text-slate-600 mt-1">${sub}</span>` : ''}</div>`;
+            const aperto = new Date().getHours() >= 17 ? 'open' : '';
+            return `<details id="oggi-resoconto" ${aperto} class="bg-white rounded-2xl shadow p-4"><summary class="cursor-pointer font-extrabold text-slate-800 text-[15px]"><i class="fa-solid fa-cash-register text-cyan-700"></i> Resoconto di oggi · ${esc(euro(r.saldi.tot + r.caparre.tot))} incassati</summary>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-3">
+                    ${cella('Saldi incassati', esc(euro(r.saldi.tot)), `${r.saldi.n} noleggi`)}
+                    ${cella('Caparre ricevute', esc(euro(r.caparre.tot)), `${r.caparre.n} oggi`)}
+                    ${cella('Carburante', `${Math.round(r.carb.litri * 10) / 10} L`, `${esc(euro(r.carb.quota))}, già nei saldi`)}
+                    ${cella('Saldi ancora da fare', String(r.aperti.n), r.aperti.n ? esc(euro(r.aperti.tot)) : 'tutti fatti ✓')}
+                </div>
+                <div class="grid grid-cols-2 gap-2 mt-3 font-bold text-sm">
+                    <button type="button" onclick="condividiTesto(testoResoconto('${oggi}'))" class="min-h-[44px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white"><i class="fa-brands fa-whatsapp"></i> Invia</button>
+                    <button type="button" onclick="copiaTesto(testoResoconto('${oggi}'), this)" class="min-h-[44px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800"><i class="fa-regular fa-copy"></i> Copia</button>
+                </div></details>`;
+        }
+
+        async function copiaTesto(t, btn) {
+            try { await navigator.clipboard.writeText(t); if (btn) { const h = btn.innerHTML; btn.innerHTML = '<i class="fa-solid fa-check"></i> Copiato'; setTimeout(() => { btn.innerHTML = h; }, 1500); } }
+            catch (e) { window.prompt('Copia il testo:', t); }
+        }
+        function condividiTesto(t) { window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank'); }
+
+        // ---------- Programma del giorno (da mandare o stampare) ----------
+        let programmaIso = null;
+        function testoProgramma(iso) {
+            const d = isoToDate(iso), lista = listaNoleggi.filter(n => n.data_noleggio === iso && n.stato_noleggio !== 'annullato')
+                .sort((a, b) => String(oraUscitaDi(a)).localeCompare(String(oraUscitaDi(b))) || String(nomeBarcaDi(a)).localeCompare(String(nomeBarcaDi(b))));
+            let t = `Programma di ${NOMI_GIORNI[d.getDay()].toLowerCase()} ${d.getDate()} ${NOMI_MESI[d.getMonth()].toLowerCase()} · ${lista.length === 1 ? '1 uscita' : lista.length + ' uscite'}\n`;
+            lista.forEach(n => {
+                const r = n.ora_rientro ? String(n.ora_rientro).slice(0, 5) : '';
+                const pag = n.saldo_incassato_il ? 'saldato' : (n.caparra_ricevuta_il ? `caparra ricevuta, da incassare ${euro(saldoDovuto(n, 0))} + carburante` : `caparra da ricevere (${euro(n.caparra)})`);
+                t += `\n• ${oraUscitaDi(n) || '—'}–${r || '—'} · ${nomeBarcaDi(n)} · ${n.nome_cliente}${n.telefono ? ' · ' + n.telefono : ''}\n   ${n.stato_checkin === 'completato' ? 'check-in fatto' : 'check-in da fare'} · ${pag}`;
+            });
+            const fs = FLOTTA.filter(b => !b.ritirata && periodoFuoriServizio(b.id, iso));
+            if (fs.length) t += `\n\nFuori servizio: ${fs.map(b => b.titolo).join(', ')}`;
+            if (!lista.length) t += '\nNessuna uscita.';
+            return t;
+        }
+        function apriProgramma(iso) {
+            programmaIso = iso;
+            const oggi = dataLocaleISO(), domani = dAddIso(oggi, 1);
+            E('programma-giorni').innerHTML = [[oggi, 'Oggi'], [domani, 'Domani']].map(([g, l]) =>
+                `<button type="button" onclick="apriProgramma('${g}')" aria-pressed="${g === iso}" class="min-h-[44px] rounded-xl ${g === iso ? 'bg-slate-900 text-onda' : 'bg-slate-100 text-slate-800'}">${l}</button>`).join('');
+            E('programma-testo').textContent = testoProgramma(iso);
+            E('programma-modal').style.display = 'flex';
+        }
+        function chiudiProgramma() { E('programma-modal').style.display = 'none'; }
+        function programmaWhatsApp() { condividiTesto(testoProgramma(programmaIso)); }
+        function programmaCopia(btn) { copiaTesto(testoProgramma(programmaIso), btn); }
+        function programmaStampa() {
+            const w = window.open('', '_blank');
+            if (!w) { toast('Il browser ha bloccato la finestra di stampa: usa "Copia".', 'warn'); return; }
+            const t = esc(testoProgramma(programmaIso));
+            w.document.write(`<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Programma Nauticovi</title><style>body{font:16px/1.5 system-ui,sans-serif;margin:2rem;color:#0A2430}pre{white-space:pre-wrap;font:inherit}h1{font-size:20px}</style></head><body><h1>Nauticovi</h1><pre>${t}</pre><script>window.onload=()=>{window.print();}<\/script></body></html>`);
+            w.document.close();
+        }
+
+        // ---------- Cambia orari direttamente dalla scheda ----------
+        function apriOrari(id) {
+            const n = trovaNoleggio(id);
+            if (!n) return;
+            fotografaNoleggio(n);
+            setV('orari_id', n.id);
+            setTxt('orari-info', `${n.nome_cliente} · ${nomeBarcaDi(n)} · ${formattaDataIT(n.data_noleggio)} · ${etichettaSlot(n.tipo_uscita)}`);
+            setV('orari_uscita', oraUscitaDi(n));
+            setV('orari_rientro', n.ora_rientro ? String(n.ora_rientro).slice(0, 5) : (PRESET_RIENTRO[n.tipo_uscita] || ''));
+            const piu = m => `<button type="button" onclick="spostaRientro(${m})" class="flex-1 min-h-[44px] px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm">Rientro ${m > 0 ? '+' : '−'}${Math.abs(m) >= 60 ? Math.abs(m) / 60 + ' h' : Math.abs(m) + ' min'}</button>`;
+            E('orari-rapidi').innerHTML = piu(-30) + piu(30) + piu(60);
+            E('orari-modal').style.display = 'flex';
+        }
+        function chiudiOrari() { E('orari-modal').style.display = 'none'; }
+        function spostaRientro(min) {
+            const v = val('orari_rientro') || '18:00', [h, m] = v.split(':').map(Number);
+            const t = Math.max(0, Math.min(23 * 60 + 59, h * 60 + m + min));
+            setV('orari_rientro', `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`);
+        }
+        async function salvaOrari() {
+            const id = val('orari_id'), n = trovaNoleggio(id);
+            if (!n) return;
+            const u = val('orari_uscita') || null, r = val('orari_rientro') || null;
+            if (u && r && r <= u) { toast("L'ora di rientro deve essere dopo l'ora di uscita.", 'err'); return; }
+            const patch = { ora_uscita: u, ora_rientro: r };
+            const prev = { ora_uscita: n.ora_uscita ?? null, ora_rientro: n.ora_rientro ?? null };
+            if (navigator.onLine && !(await controllaConcorrenza(id, Object.keys(patch)))) return;
+            const btn = E('btn-salva-orari'); btn.disabled = true;
+            const res = await aggiornaNoleggio(id, patch, `Orari · ${n.nome_cliente}`);
+            btn.disabled = false;
+            if (res.error) { toast('Orari non salvati: ' + res.error.message, 'err'); return; }
+            chiudiOrari();
+            if (res.inCoda) { toast('Orari in attesa di rete: li salvo appena torna il segnale', 'warn'); return; }
+            await caricaNoleggi();
+            segnaSalvato(`Orari di ${n.nome_cliente}: ${u || '—'}–${r || '—'}`);
+            toast(`Orari aggiornati: ${u || '—'}–${r || '—'}`, 'ok', { azione: { label: 'Annulla', fn: async () => { await aggiornaNoleggio(id, prev, 'Orari'); await caricaNoleggi(); } } });
+        }
+
+        // ---------- Clienti che tornano: nuovo noleggio e suggerimenti mentre si scrive ----------
+        let CLIENTI_NOTI = [];
+        function aggiornaClientiNoti() {
+            const m = new Map();
+            listaNoleggi.slice().sort((a, b) => String(b.data_noleggio).localeCompare(String(a.data_noleggio))).forEach(n => {
+                const k = String(n.telefono || '').replace(/\D/g, '').slice(-9) || ('nome:' + String(n.nome_cliente || '').toLowerCase());
+                if (!m.has(k)) m.set(k, { nome: String(n.nome_cliente || '').trim(), tel: String(n.telefono || '').trim(), volte: 0, ultima: n.data_noleggio });
+                m.get(k).volte++;
+            });
+            CLIENTI_NOTI = [...m.values()].filter(c => c.nome);
+            const opt = (v, l) => `<option value="${esc(v)}" label="${esc(l)}"></option>`;
+            if (E('lista-clienti-nomi')) E('lista-clienti-nomi').innerHTML = CLIENTI_NOTI.map(c => opt(c.nome, c.tel)).join('');
+            if (E('lista-clienti-tel')) E('lista-clienti-tel').innerHTML = CLIENTI_NOTI.filter(c => c.tel).map(c => opt(c.tel, c.nome)).join('');
+        }
+        function suggerisciCliente(campo) {
+            if (val('noleggio_edit_id')) return;
+            let c = null;
+            if (campo === 'nome') {
+                const q = val('nome').trim().toLowerCase();
+                c = q.length >= 3 ? CLIENTI_NOTI.find(x => x.nome.toLowerCase() === q) : null;
+                if (c && c.tel && !val('telefono').trim()) setV('telefono', c.tel);
+            } else {
+                const q = val('telefono').replace(/\D/g, '');
+                c = q.length >= 6 ? CLIENTI_NOTI.find(x => x.tel.replace(/\D/g, '').slice(-9) === q.slice(-9)) : null;
+                if (c && !val('nome').trim()) setV('nome', c.nome);
+            }
+            const h = E('hint-cliente');
+            if (!h) return;
+            if (c) { h.textContent = `Cliente già venuto ${c.volte === 1 ? '1 volta' : c.volte + ' volte'} (ultima: ${formattaDataIT(c.ultima)}).`; show('hint-cliente', true); }
+            else show('hint-cliente', false);
+        }
+        function nuovoPerCliente(id) {
+            const n = trovaNoleggio(id);
+            if (!n) return;
+            ['dett-modal', 'semplice-modal'].forEach(m => { if (E(m)) E(m).style.display = 'none'; });
+            nuovoNoleggioDa(n.barca_id || '', dataLocaleISO(), n.tipo_uscita === 'mezza_mattina' ? 'M' : (n.tipo_uscita === 'mezza_pomeriggio' ? 'P' : null));
+            setV('nome', n.nome_cliente); setV('telefono', n.telefono);
+            suggerisciCliente('telefono');
+            if (E('data_noleggio')) E('data_noleggio').focus({ preventScroll: true });
+            toast(`Nuovo noleggio per ${n.nome_cliente}: scegli data e barca`, 'info', { durata: 3500 });
+        }
+
+        // ---------- Check-in a mano: dati dell'ultimo check-in dello stesso cliente ----------
+        async function checkinPrecedente(n) {
+            const cifre = String(n.telefono || '').replace(/\D/g, '').slice(-9);
+            if (cifre.length < 6) return null;
+            const altri = listaNoleggi.filter(x => String(x.id) !== String(n.id) && x.stato_checkin === 'completato' && String(x.telefono || '').replace(/\D/g, '').slice(-9) === cifre)
+                .sort((a, b) => String(b.data_noleggio).localeCompare(String(a.data_noleggio)));
+            if (!altri.length) return null;
+            try {
+                const { data } = await _supabase.from('checkin').select('*').in('noleggio_id', altri.slice(0, 10).map(x => x.id)).order('created_at', { ascending: false }).limit(1);
+                if (!data || !data.length) return null;
+                const c = data[0], nol = altri.find(x => String(x.id) === String(c.noleggio_id));
+                return Object.assign({}, c, { _data: nol ? nol.data_noleggio : '' });
+            } catch (e) { return null; }
+        }
+
+        // ---------- Litri rapidi nel rientro ----------
+        function litriRapidi(l) { setV('rientro_litri', l); rientroLitriCambiati(); document.querySelectorAll('.litri-rapidi').forEach(b => b.setAttribute('aria-pressed', String(b.textContent.trim() === l + ' L'))); }
+
+        // ---------- "Salvato" sempre visibile, con l'orario ----------
+        function segnaSalvato(testo) {
+            const el = E('ultimo-salvataggio');
+            if (!el) return;
+            const d = new Date();
+            el.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>Salvato alle ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} · ${esc(testo)}</span>`;
+            el.className = 'salvato';
+        }
+
+        // ---------- Due telefoni sullo stesso noleggio: avviso prima di sovrascrivere ----------
+        const FOTO_NOLEGGI = new Map();
+        function fotografaNoleggio(n) { if (n) FOTO_NOLEGGI.set(String(n.id), JSON.parse(JSON.stringify(n))); }
+        function stessoValore(a, b) {
+            const norm = v => { if (v == null || v === '') return ''; const s = String(v); return /^\d{2}:\d{2}(:\d{2})?$/.test(s) ? s.slice(0, 5) : (!isNaN(Number(s)) ? String(Number(s)) : s); };
+            return norm(a) === norm(b);
+        }
+        const NOMI_CAMPI = { nome_cliente: 'nome', telefono: 'telefono', barca: 'barca', barca_id: 'barca', tipo_uscita: 'fascia', data_noleggio: 'data', ora_rientro: 'ora di rientro', ora_uscita: 'ora di uscita', importo: 'importo', caparra: 'caparra', caparra_ricevuta_il: 'caparra ricevuta', saldo_incassato: 'saldo', saldo_incassato_il: 'saldo', litri_carburante: 'litri', quota_carburante: 'carburante' };
+        async function controllaConcorrenza(id, campi) {
+            const foto = FOTO_NOLEGGI.get(String(id));
+            if (!foto || !navigator.onLine) return true;
+            let fresco;
+            try {
+                const { data, error } = await _supabase.from('noleggi').select('*').eq('id', id).maybeSingle();
+                if (error || !data) return true;
+                fresco = data;
+            } catch (e) { return true; }
+            const cambiati = [...new Set(campi.filter(k => k in fresco && !stessoValore(foto[k], fresco[k])).map(k => NOMI_CAMPI[k] || k))];
+            if (!cambiati.length) { FOTO_NOLEGGI.set(String(id), fresco); return true; }
+            const ok = await chiedi({ titolo: 'Cambiato da un altro telefono', testo: `Mentre avevi aperto questo noleggio qualcuno ha cambiato: ${cambiati.join(', ')}.\n\nSe salvi, i tuoi dati sostituiscono i suoi.`, ok: 'Salva i miei dati', annulla: 'Ricarico e controllo', pericolo: true });
+            if (!ok) {
+                await caricaNoleggi();
+                ['rientro-modal', 'orari-modal'].forEach(m => { if (E(m)) E(m).style.display = 'none'; });
+                if (val('noleggio_edit_id') === String(id)) modificaNoleggio(id);
+                toast('Dati ricaricati: controlla e rifai la modifica se serve', 'info');
+                return false;
+            }
+            FOTO_NOLEGGI.set(String(id), fresco);
+            return true;
+        }
+
+        // ---------- Senza rete: caparra, rientro e orari restano in coda e partono quando torna il segnale ----------
+        const CHIAVE_CODA = 'nauticovi_coda_modifiche';
+        const leggiCoda = () => { try { return JSON.parse(localStorage.getItem(CHIAVE_CODA) || '[]'); } catch (e) { return []; } };
+        const scriviCoda = c => { try { localStorage.setItem(CHIAVE_CODA, JSON.stringify(c)); } catch (e) {} };
+        const erroreDiRete = e => /failed to fetch|network|load failed|fetch/i.test(String((e && (e.message || e)) || ''));
+
+        function rinfrescaViste() {
+            ['renderNoleggi', 'renderOggi', 'renderSemplice', 'renderCalendario', 'aggiornaBadge'].forEach(f => { if (typeof window[f] === 'function') try { window[f](); } catch (e) {} });
+        }
+        function applicaCodaLocale() {
+            leggiCoda().forEach(v => { const n = trovaNoleggio(v.id); if (n) Object.assign(n, v.patch); });
+        }
+        function aggiornaCodaUI() {
+            const el = E('coda-offline'), c = leggiCoda();
+            if (!el) return;
+            if (!c.length) { el.className = 'hidden'; el.textContent = ''; return; }
+            el.className = 'in-coda';
+            el.innerHTML = `<i class="fa-solid fa-clock-rotate-left"></i> <span>${c.length === 1 ? '1 modifica in attesa di rete' : c.length + ' modifiche in attesa di rete'}: ${esc(c.map(v => v.etichetta).join(' · '))}</span>`;
+        }
+        function metteInCoda(id, patch, etichetta) {
+            const n = trovaNoleggio(id), prima = {};
+            Object.keys(patch).forEach(k => { prima[k] = n ? (n[k] ?? null) : null; });
+            const c = leggiCoda(), i = c.findIndex(v => String(v.id) === String(id));
+            if (i >= 0) { Object.assign(c[i].patch, patch); Object.keys(prima).forEach(k => { if (!(k in c[i].prima)) c[i].prima[k] = prima[k]; }); c[i].etichetta = etichetta; c[i].t = Date.now(); }
+            else c.push({ id: String(id), patch, prima, etichetta, t: Date.now() });
+            scriviCoda(c);
+            if (n) Object.assign(n, patch);
+            aggiornaCodaUI();
+            rinfrescaViste();
+            return { inCoda: true };
+        }
+        async function aggiornaNoleggio(id, patch, etichetta) {
+            if (!navigator.onLine) return metteInCoda(id, patch, etichetta);
+            try {
+                const { error } = await _supabase.from('noleggi').update(patch).eq('id', id);
+                if (error && erroreDiRete(error)) return metteInCoda(id, patch, etichetta);
+                return { error };
+            } catch (e) {
+                if (erroreDiRete(e)) return metteInCoda(id, patch, etichetta);
+                return { error: { message: String(e.message || e) } };
+            }
+        }
+        let codaInCorso = false;
+        async function svuotaCoda() {
+            if (codaInCorso || !navigator.onLine || !_supabase) return;
+            const c = leggiCoda();
+            if (!c.length) { aggiornaCodaUI(); return; }
+            codaInCorso = true;
+            const resto = [], salvate = [], saltate = [];
+            for (const v of c) {
+                try {
+                    const { data: fresco, error: e1 } = await _supabase.from('noleggi').select('*').eq('id', v.id).maybeSingle();
+                    if (e1) { if (erroreDiRete(e1)) { resto.push(v); continue; } saltate.push(v.etichetta + ' (' + e1.message + ')'); continue; }
+                    if (!fresco) { saltate.push(v.etichetta + ' (noleggio eliminato)'); continue; }
+                    // Se nel frattempo un altro telefono ha cambiato gli stessi dati, non li sovrascrivo
+                    const conflitto = Object.keys(v.patch).some(k => !stessoValore(fresco[k], v.prima[k]) && !stessoValore(fresco[k], v.patch[k]));
+                    if (conflitto) { saltate.push(v.etichetta + ' (cambiato intanto da un altro telefono)'); continue; }
+                    const { error } = await _supabase.from('noleggi').update(v.patch).eq('id', v.id);
+                    if (error) { if (erroreDiRete(error)) resto.push(v); else saltate.push(v.etichetta + ' (' + error.message + ')'); }
+                    else salvate.push(v.etichetta);
+                } catch (e) { resto.push(v); }
+            }
+            scriviCoda(resto);
+            codaInCorso = false;
+            aggiornaCodaUI();
+            if (salvate.length || saltate.length) await caricaNoleggi();
+            if (salvate.length) { segnaSalvato(`${salvate.length === 1 ? '1 modifica fatta' : salvate.length + ' modifiche fatte'} senza rete`); toast(`Salvate ${salvate.length === 1 ? '1 modifica fatta' : salvate.length + ' modifiche fatte'} senza rete: ${salvate.join(' · ')}`, 'ok', { durata: 7000 }); }
+            if (saltate.length) toast(`Non salvate: ${saltate.join(' · ')}. Controlla e rifalle a mano.`, 'err');
+        }
+        window.addEventListener('online', () => setTimeout(svuotaCoda, 800));
+
+        // ---------- Cerca cliente da ogni schermata ----------
+        function apriCercaGlobale() {
+            if (isCollab()) { selezionaTab('cerca'); if (E('sem-cerca-q')) E('sem-cerca-q').focus(); return; }
+            E('cerca-modal').style.display = 'flex';
+            const q = E('cerca-globale-q'); q.value = ''; renderCercaGlobale(); setTimeout(() => q.focus(), 30);
+        }
+        function chiudiCercaGlobale() { E('cerca-modal').style.display = 'none'; }
+        function risultatiCerca(q) {
+            const s = q.trim().toLowerCase(), cifre = s.replace(/\D/g, ''), oggi = dataLocaleISO();
+            if (s.length < 2) return [];
+            const r = listaNoleggi.filter(n => String(n.nome_cliente || '').toLowerCase().includes(s) || String(n.barca || '').toLowerCase().includes(s) || (cifre.length >= 3 && String(n.telefono || '').replace(/\D/g, '').includes(cifre)));
+            const fut = r.filter(n => n.data_noleggio >= oggi).sort((a, b) => String(a.data_noleggio).localeCompare(String(b.data_noleggio)));
+            const pas = r.filter(n => n.data_noleggio < oggi).sort((a, b) => String(b.data_noleggio).localeCompare(String(a.data_noleggio)));
+            return fut.concat(pas).slice(0, 20);
+        }
+        function renderCercaGlobale() {
+            const q = val('cerca-globale-q'), box = E('cerca-globale-ris'), r = risultatiCerca(q);
+            if (q.trim().length < 2) { box.innerHTML = '<p class="text-sm text-slate-600 px-1">Scrivi almeno 2 lettere del nome, della barca o il numero di telefono. Invio apre il primo risultato.</p>'; return; }
+            box.innerHTML = r.length ? r.map(n => {
+                const c = coloriBarca(barcaPerId(n.barca_id)), ann = n.stato_noleggio === 'annullato';
+                return `<button type="button" onclick="chiudiCercaGlobale(); apriDettaglioNoleggio('${esc(n.id)}')" class="w-full min-h-[52px] flex items-center gap-3 text-left bg-slate-50 hover:bg-slate-100 rounded-xl p-2.5"><span class="w-1.5 self-stretch rounded-full flex-shrink-0" style="background:${c.solid}"></span><span class="min-w-0 flex-1"><b class="block text-[15px] text-slate-900 truncate ${ann ? 'line-through' : ''}">${esc(n.nome_cliente)}</b><span class="block text-[13px] text-slate-600 truncate">${esc(formattaDataIT(n.data_noleggio))} · ${esc(nomeBarcaDi(n))} · ${esc(n.telefono || '')}${ann ? ' · disdetto' : ''}</span></span><span class="text-[13px] font-bold px-2 py-0.5 rounded-full ${statoPagamento(n).cls}">${esc(statoPagamento(n).label)}</span></button>`;
+            }).join('') : '<p class="text-sm text-slate-600 px-1">Nessun cliente trovato.</p>';
+        }
+        function tastiCercaGlobale(e) {
+            if (e.key === 'Enter') { const r = risultatiCerca(val('cerca-globale-q')); if (r.length) { chiudiCercaGlobale(); apriDettaglioNoleggio(r[0].id); } }
+            if (e.key === 'Escape') chiudiCercaGlobale();
+        }
+
+        // ---------- Scorciatoie da tastiera sul computer: N nuovo, / cerca, frecce per i giorni, Esc chiude ----------
+        const MODALI_ESC = [['dialogo-modal', () => chiudiDialogo(false)], ['cerca-modal', () => chiudiCercaGlobale()], ['orari-modal', () => chiudiOrari()], ['programma-modal', () => chiudiProgramma()],
+            ['checkin-modal', () => chiudiCheckinNoleggio()], ['rientro-modal', () => chiudiRientro()], ['annulla-modal', () => chiudiAnnulla()], ['semplice-modal', () => chiudiSchedaSemplice()], ['dett-modal', () => chiudiDettaglio()]];
+        const modaleAperta = () => MODALI_ESC.find(([id]) => E(id) && E(id).style.display && E(id).style.display !== 'none');
+        document.addEventListener('keydown', e => {
+            if (!pannelloVisibile) return;
+            const t = e.target, scrive = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+            if (e.key === 'Escape') { const m = modaleAperta(); if (m && !(t && t.id === 'cerca-globale-q')) { m[1](); e.preventDefault(); } return; }
+            if (scrive || e.ctrlKey || e.metaKey || e.altKey || isCollab() || modaleAperta()) return;
+            if (e.key === '/') { e.preventDefault(); apriCercaGlobale(); }
+            else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); nuovoNoleggioDa('', tabCorrente === 'calendario' ? calSel : dataLocaleISO(), null); }
+            else if (tabCorrente === 'calendario' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+                e.preventDefault();
+                const d = e.key === 'ArrowRight' ? 1 : -1;
+                if (calVista === 'mese') { calSel = calData = aggiungiGiorni(calSel, d); renderCalendario(); } else calSposta(d);
+            }
+        });
+
+        // ---------- Calendario: sposta un noleggio trascinandolo (computer e tablet) ----------
+        const puoTrascinare = () => !isCollab();
+        let trascinato = null;
+        document.addEventListener('dragstart', e => {
+            const el = e.target.closest && e.target.closest('[data-drag-id]');
+            if (!el || !puoTrascinare()) return;
+            trascinato = el.getAttribute('data-drag-id');
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', trascinato); } catch (x) {}
+            el.classList.add('in-trascinamento');
+            document.body.classList.add('trascina-attivo');
+        });
+        document.addEventListener('dragend', () => { trascinato = null; document.body.classList.remove('trascina-attivo'); document.querySelectorAll('.in-trascinamento, .bersaglio-drop').forEach(x => x.classList.remove('in-trascinamento', 'bersaglio-drop')); });
+        document.addEventListener('dragover', e => {
+            if (!trascinato) return;
+            const z = e.target.closest && e.target.closest('[data-drop-iso]');
+            if (!z) return;
+            e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+            document.querySelectorAll('.bersaglio-drop').forEach(x => { if (x !== z) x.classList.remove('bersaglio-drop'); });
+            z.classList.add('bersaglio-drop');
+        });
+        document.addEventListener('drop', e => {
+            const z = e.target.closest && e.target.closest('[data-drop-iso]');
+            if (!z || !trascinato) return;
+            e.preventDefault();
+            const id = trascinato;
+            trascinato = null;
+            spostaNoleggio(id, { data: z.getAttribute('data-drop-iso'), barcaId: z.getAttribute('data-drop-barca') || null, slot: z.getAttribute('data-drop-slot') || null });
+        });
+        async function spostaNoleggio(id, dest) {
+            const n = trovaNoleggio(id);
+            if (!n) return;
+            const patch = {}, b = dest.barcaId ? barcaPerId(dest.barcaId) : null;
+            if (dest.data && dest.data !== n.data_noleggio) patch.data_noleggio = dest.data;
+            if (b && String(b.id) !== String(n.barca_id)) { patch.barca_id = b.id; patch.barca = b.titolo; }
+            // Una mezza giornata lasciata su mattina/pomeriggio prende quella fascia e i suoi orari; l'intera giornata resta intera
+            if (dest.slot && n.tipo_uscita !== 'intera') {
+                const tipo = dest.slot === 'P' ? 'mezza_pomeriggio' : 'mezza_mattina';
+                if (tipo !== n.tipo_uscita) { patch.tipo_uscita = tipo; patch.ora_uscita = PRESET_USCITA[tipo]; patch.ora_rientro = PRESET_RIENTRO[tipo]; }
+            }
+            if (!Object.keys(patch).length) return;
+            const prev = {}; Object.keys(patch).forEach(k => { prev[k] = n[k] ?? null; });
+            const desc = (d, barca, tipo) => `${semDataLunga(d)} · ${barca} · ${etichettaSlot(tipo)}`;
+            const ok = await chiedi({ titolo: 'Spostare il noleggio?', testo: `${n.nome_cliente}\n\nDa: ${desc(n.data_noleggio, nomeBarcaDi(n), n.tipo_uscita)}\nA: ${desc(patch.data_noleggio || n.data_noleggio, patch.barca || nomeBarcaDi(n), patch.tipo_uscita || n.tipo_uscita)}\n\nPrezzo e caparra restano uguali.`, ok: 'Sposta' });
+            if (!ok) return;
+            const { error } = await _supabase.from('noleggi').update(patch).eq('id', id);
+            if (error) { toast('Non spostato: ' + error.message, 'err'); return; }
+            await caricaNoleggi();
+            segnaSalvato(`${n.nome_cliente} spostato a ${semDataLunga(patch.data_noleggio || n.data_noleggio)}`);
+            toast('Noleggio spostato', 'ok', { azione: { label: 'Annulla', fn: async () => { const r = await _supabase.from('noleggi').update(prev).eq('id', id); if (r.error) toast(r.error.message, 'err'); await caricaNoleggi(); } } });
+        }
+
+        // ---------- Avvio ----------
+        registraInit(() => {
+            applicaCodaLocale(); aggiornaCodaUI(); svuotaCoda();
+            // I ritardi cambiano col passare dei minuti: Oggi si ridisegna ogni 2 minuti se non si sta scrivendo
+            setInterval(() => {
+                if (document.hidden || modaleAperta()) return;
+                const a = document.activeElement;
+                if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+                if (tabCorrente === 'oggi') { const ap = E('oggi-resoconto') && E('oggi-resoconto').open; renderOggi(); if (ap && E('oggi-resoconto')) E('oggi-resoconto').open = true; }
+                if (tabCorrente === 'uscite' && typeof renderUscite === 'function') renderUscite();
+            }, 120000);
         });
     </script>
 
