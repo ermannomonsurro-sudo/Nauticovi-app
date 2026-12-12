@@ -127,7 +127,7 @@
                     <span data-i18n="btn_catalog">Scopri flotta e prezzi</span>
                     <i class="fa-solid fa-arrow-right text-sm"></i>
                 </a>
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-base font-bold px-6 min-h-[52px] rounded-2xl border border-white/30 transition w-full max-w-xs">
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white text-base font-bold px-6 min-h-[52px] rounded-2xl border border-white/30 transition w-full max-w-xs">
                     <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
                     <span data-i18n="btn_whatsapp">Scrivici su WhatsApp</span>
                 </a>
@@ -159,11 +159,11 @@
 
         <!-- DESTINAZIONI ESPANDIBILI (ACCORDION A 3 SLOT, GESTIBILI DAL CMS › Home Page › Slot vetrina) -->
         <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-3">
-            <div class="flex justify-between items-center border-b pb-2">
+            <div class="border-b pb-2">
                 <h3 class="font-extrabold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
                     <i class="fa-solid fa-map-marked-alt text-cyan-600"></i> <span data-i18n="destinations_title">Le Meraviglie da Esplorare</span>
                 </h3>
-                <span class="text-[13px] text-cyan-700 font-bold whitespace-nowrap" data-i18n="destinations_subtitle">Tocca per aprire</span>
+                <span class="block text-[13px] text-cyan-700 font-bold mt-0.5 pl-6" data-i18n="destinations_subtitle">Tocca per aprire</span>
             </div>
 
             <!-- SLOT 1: Isola di Dino & Grotte -->
@@ -249,7 +249,14 @@
 
             <!-- Elfsight Google Reviews Widget -->
             <script src="https://elfsightcdn.com/platform.js" async></script>
-            <div class="elfsight-app-a7d2ad04-84e6-4138-bf19-05221c510fb4 min-h-[800px]" data-elfsight-app-lazy></div>
+            <div class="relative">
+                <div id="recensioni-attesa" class="absolute inset-x-0 top-0 flex flex-col items-center gap-2 py-8 text-slate-600" aria-live="polite">
+                    <i class="fa-brands fa-google text-3xl text-red-500" aria-hidden="true"></i>
+                    <span class="text-amber-500 text-lg tracking-widest" aria-hidden="true">★★★★★</span>
+                    <span class="text-sm font-bold" data-i18n="reviews_loading">Caricamento recensioni Google…</span>
+                </div>
+                <div id="recensioni-widget" class="elfsight-app-a7d2ad04-84e6-4138-bf19-05221c510fb4 min-h-[800px] relative" data-elfsight-app-lazy></div>
+            </div>
 
             <div class="pt-2 border-t border-slate-100 flex justify-center items-center gap-2">
                 <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-700 hover:text-cyan-800 bg-cyan-50 px-4 py-3 rounded-xl border border-cyan-100 shadow-sm transition">
@@ -283,7 +290,7 @@
             </h3>
 
             <div class="grid grid-cols-3 gap-2 pt-1 text-xs font-bold">
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio" target="_blank" class="p-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-center shadow flex flex-col items-center justify-center gap-1 transition">
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" class="p-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-center shadow flex flex-col items-center justify-center gap-1 transition">
                     <i class="fa-brands fa-whatsapp text-lg"></i>
                     <span class="text-[13px]">WhatsApp</span>
                 </a>
@@ -309,6 +316,11 @@
             </a>
         </div>
     </footer>
+
+    <!-- PULSANTE WHATSAPP FISSO (compare dopo la prima schermata) -->
+    <a id="wa-fisso" href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" data-i18n-aria="btn_whatsapp" aria-label="Scrivici su WhatsApp" class="fixed right-4 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xl border-2 border-white flex items-center justify-center transition duration-300 opacity-0 translate-y-4 pointer-events-none" style="bottom: calc(1rem + env(safe-area-inset-bottom));" tabindex="-1">
+        <i class="fa-brands fa-whatsapp text-[28px]" aria-hidden="true"></i>
+    </a>
 
     <!-- SERVICE WORKER REGISTRATION -->
     <script>
@@ -421,6 +433,7 @@
                 dest_maratea_time: "Distanza: 20 minuti • Relax e acque incontaminate",
                 btn_full_guide: "Scopri foto e guida dei posti",
                 reviews_section_title: "Cosa Dicono i Nostri Clienti",
+                reviews_loading: "Caricamento recensioni Google…",
                 btn_read_reviews: "Leggi tutte le recensioni su Google",
                 faq_title: "Hai Domande prima di Noleggiare?",
                 faq_q1: "E se non ho mai guidato una barca?",
@@ -459,6 +472,7 @@
                 dest_maratea_time: "Distance: 20 Minutes • Pure Relaxation & Pristine Sea",
                 btn_full_guide: "Discover Photos & Full Spots Guide",
                 reviews_section_title: "What Our Customers Say",
+                reviews_loading: "Loading Google reviews…",
                 btn_read_reviews: "Read all reviews on Google",
                 faq_title: "Questions before Renting?",
                 faq_q1: "What if I have never driven a boat?",
@@ -497,6 +511,7 @@
                 dest_maratea_time: "Distancia: 20 minutos • Relax y aguas inmaculadas",
                 btn_full_guide: "Descubrir fotos y guía completa",
                 reviews_section_title: "Lo Que Dicen Nuestros Clientes",
+                reviews_loading: "Cargando reseñas de Google…",
                 btn_read_reviews: "Leer todas las reseñas en Google",
                 faq_title: "¿Preguntas antes de Alquilar?",
                 faq_q1: "¿Y si nunca he conducido un barco?",
@@ -524,6 +539,10 @@
                 if (translations[lang] && translations[lang][key]) {
                     el.innerHTML = translations[lang][key];
                 }
+            });
+            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (translations[lang] && translations[lang][key]) el.setAttribute('aria-label', translations[lang][key]);
             });
         }
 
@@ -555,7 +574,35 @@
             const savedLang = localStorage.getItem('nauticovi_lang') || 'it';
             setLanguage(savedLang);
             sincronizzaCMSIndex();
+            avviaWhatsAppFisso();
+            attendiRecensioni();
         });
+
+        // Pulsante WhatsApp fisso: visibile solo quando l'hero non è più sullo schermo
+        function avviaWhatsAppFisso() {
+            const btn = document.getElementById('wa-fisso');
+            const hero = document.querySelector('header.hero-bg');
+            if (!btn || !hero || !('IntersectionObserver' in window)) return;
+            new IntersectionObserver(([e]) => {
+                const mostra = !e.isIntersecting;
+                btn.classList.toggle('opacity-0', !mostra);
+                btn.classList.toggle('translate-y-4', !mostra);
+                btn.classList.toggle('pointer-events-none', !mostra);
+                btn.tabIndex = mostra ? 0 : -1;
+            }).observe(hero);
+        }
+
+        // Segnaposto recensioni: sparisce appena il widget Google ha disegnato qualcosa
+        function attendiRecensioni() {
+            const w = document.getElementById('recensioni-widget');
+            const att = document.getElementById('recensioni-attesa');
+            if (!w || !att) return;
+            const pronto = () => w.firstElementChild && w.firstElementChild.getBoundingClientRect().height > 50;
+            const nascondi = () => { att.remove(); obs.disconnect(); clearInterval(t); };
+            const obs = new MutationObserver(() => { if (pronto()) nascondi(); });
+            obs.observe(w, { childList: true, subtree: true });
+            const t = setInterval(() => { if (pronto()) nascondi(); }, 1000);
+        }
     </script>
 </body>
 </html>
