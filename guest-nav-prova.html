@@ -603,7 +603,7 @@ function distanza(a1, o1, a2, o2) { const R = 6371000, r = Math.PI / 180, dA = (
 function rilevamento(a1, o1, a2, o2) { const r = Math.PI / 180, dO = (o2 - o1) * r; const y = Math.sin(dO) * Math.cos(a2 * r), x = Math.cos(a1 * r) * Math.sin(a2 * r) - Math.sin(a1 * r) * Math.cos(a2 * r) * Math.cos(dO); return (Math.atan2(y, x) / r + 360) % 360; }
 function coord(lat, lng, extra) { const n = (`${lat || ''} ${lng || ''} ${extra || ''}`.replace(/,/g, '.').match(/[-+]?\d*\.\d+|\d+/g) || []).map(parseFloat); let a = null, o = null; n.forEach(v => { if (v >= 38 && v <= 41.5) a = v; else if (v >= 14 && v <= 17.5) o = v; }); return { lat: a, lng: o }; }
 function inPoligono(lat, lng, an) { let d = false; for (let i = 0, j = an.length - 1; i < an.length; j = i++) { const xi = an[i][0], yi = an[i][1], xj = an[j][0], yj = an[j][1]; if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi)) d = !d; } return d; }
-function inZonaVietata(lat, lng) { if (typeof G !== 'undefined' && G) { const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); if (x < 0 || y < 0 || x >= G.w || y >= G.h) return false; const i = y * G.w + x; return !!(G.zona[i] || G.canale[i]); }
+function inZonaVietata(lat, lng) { if (typeof G !== 'undefined' && G) { const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); if (x < 0 || y < 0 || x >= G.w || y >= G.h) return false; const i = y * G.w + x; return !!G.zona[i]; }
   return geoJsonFascia200m.features.some(f => { const g = f.geometry || {}; const P = g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : []; return P.some(p => p[0] && inPoligono(lat, lng, p[0])); }); }
 
 // Rotta sui corridoi (stessa logica di calcolaRotta in guest.html)
@@ -713,11 +713,17 @@ async function costruisciGriglia() {
     //    sopra si stende l'azzurro del mare oltre i 200 m; fuori dall'area di calcolo resta tutto azzurro.
     const { contours } = await import('https://cdn.jsdelivr.net/npm/d3-contour@4/+esm');
     const aLngLat = mp => ({ type: 'MultiPolygon', coordinates: mp.coordinates.map(pol => pol.map(an => an.map(([x, y]) => [px2lng(x0 + x), px2lat(y0 + y)]))) });
-    const largo = aLngLat(contours().size([w, h]).thresholds([fr])(dist)[0]);
+    // Mare libero = fuori da (fascia + canale), con le bocche del canale raccordate da curve morbide
+    // (chiusura morfologica: allarga di RACCORDO e poi restringe della stessa misura).
+    const RACCORDO = 250 / cella;
+    const vicino = distanzaDa(i => terra[i] || canale[i]);
+    const fuoriAllargato = distanzaDa(i => !(vicino[i] < fr + RACCORDO));
+    const vL = new Float32Array(N); for (let i = 0; i < N; i++) vL[i] = -fuoriAllargato[i];
+    const largo = aLngLat(contours().size([w, h]).thresholds([-RACCORDO])(vL)[0]);
     // canale: campo sfumato per un contorno morbido
-    let sf = Float32Array.from(canale);
-    for (let pass = 0; pass < 3; pass++) { const o = new Float32Array(N); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; o[i] = (sf[i] * 4 + sf[i - 1] + sf[i + 1] + sf[i - w] + sf[i + w]) / 8; } sf = o; }
-    const canaleGeo = aLngLat(contours().size([w, h]).thresholds([0.35])(sf)[0]);
+    // Linea tratteggiata che chiude il canale, a metà, dall'isola alla costa
+    let chiusura = null; { const righe = []; for (let y = 0; y < h; y++) { let c1 = -1, c2 = -1; for (let x = 0; x < w; x++) if (canale[y * w + x]) { if (c1 < 0) c1 = x; c2 = x; } if (c1 >= 0) righe.push([y, c1, c2]); }
+      if (righe.length) { const [y, c1, c2] = righe[Math.floor(righe.length / 2)]; chiusura = { type: 'LineString', coordinates: [[px2lng(x0 + c1 - 1), px2lat(y0 + y + 0.5)], [px2lng(x0 + c2 + 2), px2lat(y0 + y + 0.5)]] }; } }
     const fuori = { type: 'Polygon', coordinates: [[[5, 30], [25, 30], [25, 48], [5, 48], [5, 30]], [[AREA.ovest, AREA.sud], [AREA.ovest, AREA.nord], [AREA.est, AREA.nord], [AREA.est, AREA.sud], [AREA.ovest, AREA.sud]].map(([lo, la]) => [lo, la])] };
     fuori.coordinates[1] = [[px2lng(x0), px2lat(y0 + h)], [px2lng(x0 + w), px2lat(y0 + h)], [px2lng(x0 + w), px2lat(y0)], [px2lng(x0), px2lat(y0)], [px2lng(x0), px2lat(y0 + h)]];
     const primoSimbolo = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
@@ -738,10 +744,12 @@ async function costruisciGriglia() {
       if (isola) { const pol = mp.coordinates.find(pl => { let x1 = 1e9, x2 = -1e9; pl[0].forEach(([x]) => { x1 = Math.min(x1, x); x2 = Math.max(x2, x); }); return cxD > x1 && cxD < x2; }); if (pol) pol.push(isola); }
       rossi.push(aLngLat(mp));
     }
-    rossi.push(aLngLat(contours().size([w, h]).thresholds([0])(vA)[0]), canaleGeo);
+    rossi.push(aLngLat(contours().size([w, h]).thresholds([0])(vA)[0]));
     map.addSource('rosso', { type: 'geojson', data: { type: 'FeatureCollection', features: rossi.map(g => ({ type: 'Feature', properties: {}, geometry: g })) } });
     map.addLayer({ id: 'rosso-fill', type: 'fill', source: 'rosso', paint: { 'fill-color': COL_ZONA } }, primoSimbolo);
     map.addLayer({ id: 'rosso-linea', type: 'line', source: 'rosso', paint: { 'line-color': '#E11D48', 'line-width': 1.5 } }, primoSimbolo);
+    if (chiusura) { map.addSource('canale-chiuso', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: chiusura } });
+      map.addLayer({ id: 'canale-chiuso', type: 'line', source: 'canale-chiuso', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#9F1239', 'line-width': 4, 'line-dasharray': [1.5, 1.5] } }, primoSimbolo); }
     console.info('[rotta] griglia pronta', w + 'x' + h, 'cella ' + cella.toFixed(1) + ' m', 'canale Dino celle', celleCanale);
     rottaCache = null; aggiorna();
   } catch (e) { console.warn('[rotta] griglia non disponibile, uso i corridoi', e); }
@@ -802,6 +810,7 @@ function rottaAuto(lat, lng, tLat, tLng) {
   const via = punti.length > 2 ? 'Virata tra ' + (d1 >= 1000 ? (d1 / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(d1 / 10) * 10 + ' m') + ` · ${punti.length - 2} ${punti.length > 3 ? 'virate' : 'virata'}` : null;
   return { distanza: tot, prossimo: punti[1], punti, via: via || (sosta ? 'Fermati al limite della zona protetta' : null), auto: true, sosta: sosta ? [tLat, tLng] : null };
 }
+function inCanale(lat, lng) { if (!G) return false; const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); return x >= 0 && y >= 0 && x < G.w && y < G.h && !!G.canale[y * G.w + x]; }
 function entro200m(lat, lng) { if (!G) return false; const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); if (x < 0 || y < 0 || x >= G.w || y >= G.h) return false; const i = y * G.w + x; return !G.terra[i] && G.dist[i] * G.cella < FASCIA_M; }
 function rottaMigliore(lat, lng, tLat, tLng) {
   if (G) {
@@ -908,7 +917,8 @@ function inquadra() {
 
 function aggiorna() {
   const msg = document.getElementById('msg');
-  if (barca && inZonaVietata(barca[0], barca[1])) { msg.className = 'rosso'; msg.textContent = '⚠ Zona vietata (Dino / Arco Magno): rallenta ed esci verso il largo'; if (navigator.vibrate) navigator.vibrate([300, 150, 300]); }
+  if (barca && inCanale(barca[0], barca[1])) { msg.className = 'rosso'; msg.textContent = '⚠ Passaggio tra Dino e la costa chiuso: esci e gira all\'esterno dell\'isola'; }
+  else if (barca && inZonaVietata(barca[0], barca[1])) { msg.className = 'rosso'; msg.textContent = '⚠ Zona vietata (Dino / Arco Magno): rallenta ed esci verso il largo'; if (navigator.vibrate) navigator.vibrate([300, 150, 300]); }
   else if (barca && entro200m(barca[0], barca[1])) { msg.className = 'info'; msg.textContent = 'Entro ' + FASCIA_M + ' m dalla costa: procedi piano e allontanati'; }
   else msg.className = '';
   if (!barca || !meta) { map.getSource('rotta') && map.getSource('rotta').setData(vuoto()); map.getSource('rotta-fine') && map.getSource('rotta-fine').setData(vuoto()); return; }
