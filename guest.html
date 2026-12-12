@@ -44,7 +44,7 @@
     
     <style>
         #map {
-            height: 400px !important;
+            height: min(360px, 48vh) !important;
             width: 100% !important;
             border-radius: 1rem;
             z-index: 10;
@@ -161,13 +161,17 @@
                 <a href="tel:+393484364498" class="bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 shadow min-h-[48px]" title="Chiama Assistenza">
                     <i class="fa-solid fa-phone"></i> <span data-i18n="btn_call">Chiama</span>
                 </a>
-                <a href="https://wa.me/393484364498?text=SOS%20Assistenza%20in%20mare!%20Ho%20bisogno%20di%20supporto." target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 shadow min-h-[48px]" title="Scrivi su WhatsApp">
+                <a href="https://wa.me/393484364498?text=Ciao!%20Sono%20in%20mare%20con%20una%20vostra%20barca." target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 shadow min-h-[48px]" title="Scrivi su WhatsApp">
                     <i class="fa-brands fa-whatsapp text-lg"></i> <span>WhatsApp</span>
                 </a>
             </div>
             <!-- TASTO ROTTA RIENTRO BANCHINA DI PARTENZA -->
             <button onclick="rottaRientroBanchina()" class="w-full bg-cyan-500 hover:bg-cyan-600 text-slate-900 font-extrabold px-4 rounded-xl shadow flex items-center justify-center gap-2 text-base transition active:scale-95 min-h-[48px]">
                 <i class="fa-solid fa-anchor"></i> <span data-i18n="btn_return_base">Torna in banchina</span>
+            </button>
+            <!-- SOS con posizione GPS, sempre a portata di mano -->
+            <button onclick="inviaSOSPosizioneGPS()" class="w-full bg-transparent hover:bg-red-600/20 text-white font-extrabold px-4 rounded-xl border-2 border-red-500 flex items-center justify-center gap-2 text-base transition active:scale-95 min-h-[48px]">
+                <span data-i18n="btn_sos_gps">🆘 SOS: invia la mia posizione</span>
             </button>
 
             <!-- Promemoria Rientro Obbligatorio -->
@@ -186,10 +190,10 @@
                 <h3 class="font-extrabold text-slate-800 flex items-center gap-1.5 uppercase text-sm">
                     <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Meteo e condizioni del mare</span>
                 </h3>
-                <span id="weather-status-badge" class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full uppercase" data-i18n="weather_status">Favorevole</span>
+                <span id="weather-status-badge" class="text-xs bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full uppercase">…</span>
             </div>
 
-            <div class="grid grid-cols-4 gap-1.5 text-center pt-1">
+            <div class="grid grid-cols-2 gap-1.5 text-center pt-1">
                 <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
                     <span class="text-xs text-slate-500 uppercase font-bold block" data-i18n="weather_sea">Stato Mare</span>
                     <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-sea">
@@ -216,9 +220,7 @@
                 </div>
             </div>
 
-            <p class="text-[13px] text-cyan-800 bg-cyan-50 p-2 rounded-lg border border-cyan-100 font-medium" data-i18n="weather_tip">
-                💡 <b>Consiglio di bordo:</b> Condizioni ideali per la navigazione costiera tra Isola di Dino ed Arco Magno.
-            </p>
+            <p id="weather-tip" class="text-[13px] p-2 rounded-lg border font-medium hidden"></p>
         </div>
 
         <!-- TAB NAVIGAZIONE INTERNA (5 TAB COMPLETI), fissi sotto l'intestazione durante lo scorrimento -->
@@ -246,10 +248,10 @@
             <h3 class="font-black text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5 px-1">
                 <i class="fa-solid fa-map-pin text-cyan-600"></i> <span data-i18n="dest_section_title">Destinazioni singole e punti GPS</span>
             </h3>
-            <p class="text-[15px] text-slate-600 px-1" data-i18n="dest_section_desc">Scegli una meta specifica gestita dal CMS per avviare il navigatore GPS diretto verso la posizione esatta.</p>
+            <p class="text-[15px] text-slate-600 px-1" data-i18n="dest_section_desc">Scegli una meta per avviare il navigatore GPS.</p>
 
             <div id="punti-esatti-lista" class="space-y-3 pt-1">
-                <p class="text-[15px] text-slate-600 italic text-center py-4" data-i18n="loading_dest">Caricamento destinazioni dal CMS...</p>
+                <p class="text-[15px] text-slate-600 italic text-center py-4" data-i18n="loading_dest">Caricamento destinazioni…</p>
             </div>
         </div>
 
@@ -391,18 +393,10 @@
                 <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="bg-gradient-to-r from-purple-600 via-rose-500 to-amber-500 text-white font-bold py-3 px-3 min-h-[44px] rounded-xl shadow flex items-center justify-center gap-1.5 text-[13px]">
                     <i class="fa-brands fa-instagram text-sm"></i> @nauticovi
                 </a>
-                <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="bg-slate-900 text-white font-bold py-3 px-3 min-h-[44px] rounded-xl shadow flex items-center justify-center gap-1.5 text-[13px]">
+                <a id="btn-recensione" href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="bg-slate-900 text-white font-bold py-3 px-3 min-h-[44px] rounded-xl shadow flex items-center justify-center gap-1.5 text-[13px]">
                     <i class="fa-brands fa-google text-red-400 text-sm"></i> <span data-i18n="btn_review">Recensione</span>
                 </a>
             </div>
-        </div>
-
-        <!-- PULSANTE SOS ASSISTENZA GPS -->
-        <div class="pt-1">
-            <button onclick="inviaSOSPosizioneGPS()" class="w-full bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-extrabold p-4 rounded-2xl shadow-xl flex items-center justify-center gap-2.5 text-sm transition active:scale-95 border border-red-400/40 min-h-[44px]">
-                <i class="fa-solid fa-circle-radiation text-base animate-pulse"></i>
-                <span data-i18n="btn_sos_gps">🆘 SOS - Invia la posizione GPS all'assistenza</span>
-            </button>
         </div>
 
     </main>
@@ -460,13 +454,23 @@
                 weather_air: "Temp. Aria",
                 weather_water: "Temp. Acqua",
                 weather_tip: "💡 <b>Consiglio di bordo:</b> Condizioni ideali per la navigazione costiera tra Isola di Dino ed Arco Magno.",
+                meteo_lvl_ok: "Favorevole",
+                meteo_lvl_warn: "Attenzione",
+                meteo_lvl_bad: "Sconsigliato",
+                meteo_tip_ok: "💡 <b>Consiglio di bordo:</b> condizioni buone per la navigazione costiera tra Isola di Dino e Arco Magno.",
+                meteo_tip_warn: "⚠️ <b>Attenzione:</b> mare o vento in aumento. Resta sotto costa e rientra se peggiora.",
+                meteo_tip_bad: "⛔ <b>Uscita sconsigliata:</b> resta sotto costa e contattaci prima di uscire.",
+                meteo_sea_calm: "Calmo",
+                meteo_sea_slight: "Poco mosso",
+                meteo_sea_rough: "Mosso",
+                meteo_share_desc_live: "Taggaci nelle tue Storie Instagram!",
                 tab_dest: "Destinazioni",
                 tab_itineraries: "Itinerari",
                 tab_map: "Mappa GPS",
                 tab_tips: "Tips Barca",
                 tab_rules: "Divieti",
                 dest_section_title: "Destinazioni singole e punti GPS",
-                dest_section_desc: "Scegli una meta specifica gestita dal CMS per avviare il navigatore GPS diretto verso la posizione esatta.",
+                dest_section_desc: "Scegli una meta per avviare il navigatore GPS.",
                 itin_section_title: "Itinerari consigliati in base al tempo",
                 itin_section_desc: "Tour raggruppati che collegano 2 o più destinazioni per sfruttare al meglio il tuo tempo a bordo.",
                 btn_start_gps: "Avvia navigatore GPS",
@@ -505,7 +509,7 @@
                 share_title: "Scatta e condividi i tuoi momenti",
                 share_desc: "Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!",
                 btn_review: "Recensione",
-                btn_sos_gps: "🆘 SOS - Invia la posizione GPS all'assistenza",
+                btn_sos_gps: "🆘 SOS: invia la mia posizione",
                 modal_title: "Avviare il navigatore GPS?",
                 modal_sub: "Confermi di voler avviare la navigazione in tempo reale verso:",
                 btn_cancel: "Annulla",
@@ -534,13 +538,23 @@
                 weather_air: "Air Temp.",
                 weather_water: "Water Temp.",
                 weather_tip: "💡 <b>Onboard Tip:</b> Ideal conditions for coastal navigation between Dino Island and Arco Magno.",
+                meteo_lvl_ok: "Favorable",
+                meteo_lvl_warn: "Caution",
+                meteo_lvl_bad: "Not advised",
+                meteo_tip_ok: "💡 <b>Onboard tip:</b> good conditions for coastal navigation between Dino Island and Arco Magno.",
+                meteo_tip_warn: "⚠️ <b>Caution:</b> sea or wind picking up. Stay close to the coast and head back if it gets worse.",
+                meteo_tip_bad: "⛔ <b>Going out not advised:</b> stay close to the coast and contact us before leaving.",
+                meteo_sea_calm: "Calm",
+                meteo_sea_slight: "Slight",
+                meteo_sea_rough: "Rough",
+                meteo_share_desc_live: "Tag us in your Instagram Stories!",
                 tab_dest: "Destinations",
                 tab_itineraries: "Itineraries",
                 tab_map: "GPS Map",
                 tab_tips: "Boat Tips",
                 tab_rules: "Rules",
                 dest_section_title: "Single Destinations & GPS Points",
-                dest_section_desc: "Choose a specific destination from the CMS to start GPS navigation directly to the exact point.",
+                dest_section_desc: "Choose a destination to start the GPS navigator.",
                 itin_section_title: "Recommended Time-Based Itineraries",
                 itin_section_desc: "Grouped tours connecting 2 or more destinations to make the most of your time on board.",
                 btn_start_gps: "Start GPS Navigation",
@@ -579,7 +593,7 @@
                 share_title: "Capture & Share Your Moments",
                 share_desc: "Tag us in your Instagram Stories or leave us a review upon return!",
                 btn_review: "Review",
-                btn_sos_gps: "🆘 SOS - Send GPS Position to Support",
+                btn_sos_gps: "🆘 SOS: send my location",
                 modal_title: "Start GPS Navigation?",
                 modal_sub: "Confirm starting real-time navigation to:",
                 btn_cancel: "Cancel",
@@ -608,13 +622,23 @@
                 weather_air: "Temp. Aire",
                 weather_water: "Temp. Agua",
                 weather_tip: "💡 <b>Consejo de Bordo:</b> Condiciones ideales para la navegación costera entre Isla de Dino y Arco Magno.",
+                meteo_lvl_ok: "Favorable",
+                meteo_lvl_warn: "Atención",
+                meteo_lvl_bad: "Desaconsejado",
+                meteo_tip_ok: "💡 <b>Consejo de bordo:</b> buenas condiciones para la navegación costera entre la Isla de Dino y el Arco Magno.",
+                meteo_tip_warn: "⚠️ <b>Atención:</b> mar o viento en aumento. Navega cerca de la costa y regresa si empeora.",
+                meteo_tip_bad: "⛔ <b>Salida desaconsejada:</b> quédate cerca de la costa y contáctanos antes de salir.",
+                meteo_sea_calm: "Calma",
+                meteo_sea_slight: "Marejadilla",
+                meteo_sea_rough: "Marejada",
+                meteo_share_desc_live: "¡Etiquétanos en tus Stories de Instagram!",
                 tab_dest: "Destinos",
                 tab_itineraries: "Itinerarios",
                 tab_map: "Mapa GPS",
                 tab_tips: "Tips Barco",
                 tab_rules: "Prohibiciones",
                 dest_section_title: "Destinos Individuales y Puntos GPS",
-                dest_section_desc: "Elige un destino concreto para iniciar el navegador GPS directamente hacia su posición exacta.",
+                dest_section_desc: "Elige un destino para iniciar el navegador GPS.",
                 btn_start_gps: "Iniciar navegador GPS",
                 itin_section_title: "Itinerarios Recomendados por Tiempo",
                 itin_section_desc: "Rutas agrupadas que conectan 2 o más destinos para aprovechar al máximo tu tiempo a bordo.",
@@ -653,7 +677,7 @@
                 share_title: "Captura y Comparte tus Momentos",
                 share_desc: "¡Etiquétanos en tus Stories de Instagram o déjanos una reseña al regresar!",
                 btn_review: "Reseña",
-                btn_sos_gps: "🆘 SOS - Enviar Posición GPS a Soporte",
+                btn_sos_gps: "🆘 SOS: enviar mi ubicación",
                 modal_title: "¿Iniciar Navegador GPS?",
                 modal_sub: "Confirmas que deseas iniciar la navegación en tiempo real hacia:",
                 btn_cancel: "Cancelar",
@@ -765,6 +789,8 @@
                 }
             }
 
+            aggiornaMeteoUI();
+            aggiornaRecensione();
             renderPoiCards();
             renderItinerariCards();
             renderTipsAndDivieti();
@@ -1922,6 +1948,56 @@
             if (card) card.classList.add('hidden');
         }
 
+        // Livello meteo calcolato su onde (m) e vento (nodi). Soglie scelte il 12/12/2026:
+        // Favorevole onde <= 0,5 e vento <= 10; Attenzione onde <= 1,25 e vento <= 15; oltre: Sconsigliato.
+        let meteoAttuale = null;
+        function aggiornaMeteoUI() {
+            if (!meteoAttuale) return;
+            const t = translations[currentLang] || translations.it;
+            const { onde, vento } = meteoAttuale;
+            const statoMare = onde <= 0.5 ? t.meteo_sea_calm : (onde <= 1.25 ? t.meteo_sea_slight : t.meteo_sea_rough);
+            const livello = (onde <= 0.5 && vento <= 10) ? 'ok' : ((onde <= 1.25 && vento <= 15) ? 'warn' : 'bad');
+            const stili = {
+                ok:   ['bg-emerald-100 text-emerald-800', 'text-cyan-800 bg-cyan-50 border-cyan-100'],
+                warn: ['bg-amber-100 text-amber-900',     'text-amber-900 bg-amber-50 border-amber-200'],
+                bad:  ['bg-red-100 text-red-800',         'text-red-800 bg-red-50 border-red-200']
+            }[livello];
+            const seaValEl = document.getElementById('live-sea-val');
+            const windValEl = document.getElementById('live-wind-val');
+            if (seaValEl) seaValEl.innerText = `${statoMare} (${formattaDecimale(onde.toFixed(1))} m)`;
+            if (windValEl) windValEl.innerText = `${vento} ${t.unit_kn || 'nodi'}`;
+            const badge = document.getElementById('weather-status-badge');
+            if (badge) {
+                badge.className = 'text-xs font-bold px-2 py-0.5 rounded-full uppercase ' + stili[0];
+                badge.innerText = t['meteo_lvl_' + livello];
+            }
+            const tip = document.getElementById('weather-tip');
+            if (tip) {
+                tip.className = 'text-[13px] p-2 rounded-lg border font-medium ' + stili[1];
+                tip.innerHTML = t['meteo_tip_' + livello];
+            }
+        }
+
+        // Recensione Google: durante il noleggio resta nascosta, compare dopo l'orario di rientro
+        function aggiornaRecensione() {
+            const btn = document.getElementById('btn-recensione');
+            const desc = document.querySelector('[data-i18n="share_desc"]');
+            if (!btn || typeof datiNoleggio === 'undefined') return;
+            const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec((datiNoleggio.rientro || '').trim());
+            let inMare = false;
+            if (m) {
+                const ora = new Date();
+                const oggi = `${ora.getFullYear()}-${String(ora.getMonth() + 1).padStart(2, '0')}-${String(ora.getDate()).padStart(2, '0')}`;
+                const dataN = (datiNoleggio.date || '').slice(0, 10);
+                const minuti = ora.getHours() * 60 + ora.getMinutes();
+                inMare = (!dataN || dataN === oggi) && minuti < (+m[1]) * 60 + (+m[2]);
+            }
+            btn.classList.toggle('hidden', inMare);
+            btn.parentElement.classList.toggle('grid-cols-2', !inMare);
+            const t = translations[currentLang] || translations.it;
+            if (desc) desc.innerHTML = inMare ? t.meteo_share_desc_live : t.share_desc;
+        }
+
         async function caricaMeteoRealeOpenMeteo() {
             const LAT = 39.8981;
             const LON = 15.7772;
@@ -1933,8 +2009,8 @@
                 const resMarine = await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${LAT}&longitude=${LON}&current=wave_height`);
                 const dataMarine = await resMarine.json();
 
-                const tempAria = Math.round(dataMeteo.current?.temperature_2m || 26);
-                const ventoNodi = Math.round(dataMeteo.current?.wind_speed_10m || 6);
+                const tempAria = Math.round(dataMeteo.current?.temperature_2m ?? 26);
+                const ventoNodi = Math.round(dataMeteo.current?.wind_speed_10m ?? 6);
                 const altezzaOnde = (dataMarine.current && dataMarine.current.wave_height !== undefined) ? dataMarine.current.wave_height.toFixed(1) : "0.2";
 
                 const mese = new Date().getMonth();
@@ -1943,17 +2019,14 @@
                 else if (mese === 9) tempMareEstima = 21;
                 else if (mese >= 10 || mese <= 4) tempMareEstima = 16;
 
-                let statoMare = "Calmo";
-                if (altezzaOnde > 0.5 && altezzaOnde <= 1.25) statoMare = "Poco mosso";
-                else if (altezzaOnde > 1.25) statoMare = "Mosso";
+                meteoAttuale = { onde: parseFloat(altezzaOnde), vento: ventoNodi };
 
                 const seaValEl = document.getElementById('live-sea-val');
                 const windValEl = document.getElementById('live-wind-val');
                 const airValEl = document.getElementById('live-air-val');
                 const waterValEl = document.getElementById('live-water-val');
 
-                if (seaValEl) seaValEl.innerText = `${statoMare} (${formattaDecimale(altezzaOnde)} m)`;
-                if (windValEl) windValEl.innerText = `${ventoNodi} ${translations[currentLang]?.unit_kn || 'nodi'}`;
+                aggiornaMeteoUI();
                 if (airValEl) airValEl.innerText = `${tempAria}°C`;
                 if (waterValEl) waterValEl.innerText = `${tempMareEstima}°C`;
 
@@ -2164,6 +2237,7 @@
                 if (rientroEl) rientroEl.innerText = mRientro[1].padStart(2, '0') + ':' + mRientro[2];
                 if (rientroBox) rientroBox.classList.remove('hidden');
             }
+            aggiornaRecensione();
 
             const oraAttuale = new Date();
             const anno = oraAttuale.getFullYear();

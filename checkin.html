@@ -55,7 +55,7 @@
             <span class="bg-emerald-500/20 text-emerald-300 text-xs px-3 py-1 rounded-full font-bold border border-emerald-500/40 uppercase" data-i18n="badge_fast">
                 ⚡ Imbarco Prioritario
             </span>
-            <h2 class="text-lg font-black mt-2" data-i18n="banner_title">Velocizza il tuo imbarco inserendo i dati</h2>
+            <h2 class="text-lg font-black mt-2" data-i18n="banner_title">Check-in online: 1 minuto e sei pronto a salpare</h2>
             <p class="text-[15px] text-slate-300 mt-1 leading-relaxed" data-i18n="banner_desc">
                 Compila i dati anagrafici e fiscali prima di arrivare al punto di noleggio per risparmiare tempo ed evitare attese in banchina.
             </p>
@@ -70,18 +70,18 @@
 
             <div>
                 <label class="block font-bold text-slate-700 uppercase" data-i18n="label_nome">Nome e Cognome / Ragione Sociale *</label>
-                <input type="text" id="checkin-nome" required placeholder="Mario Rossi" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
+                <input type="text" id="checkin-nome" required placeholder="Es. Mario Rossi" autocomplete="name" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
             </div>
 
-            <div class="grid grid-cols-2 gap-2">
+            <div class="space-y-4">
                 <div>
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_cf">Codice Fiscale *</label>
-                    <input type="text" id="checkin-cf" required maxlength="16" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="RSSMRA80A01H501U" oninput="validaCampo('cf', false)" onblur="validaCampo('cf', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none uppercase text-base">
+                    <input type="text" id="checkin-cf" required maxlength="16" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Es. RSSMRA80A01H501U" oninput="validaCampo('cf', false)" onblur="validaCampo('cf', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 uppercase text-base">
                     <p id="err-cf" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 </div>
                 <div>
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_tel">Telefono *</label>
-                    <input type="tel" id="checkin-tel" required placeholder="+39 333 1234567" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
+                    <input type="tel" id="checkin-tel" required autocomplete="tel" placeholder="Es. +39 333 1234567" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
             </div>
 
@@ -92,7 +92,7 @@
 
             <div>
                 <label class="block font-bold text-slate-700 uppercase" data-i18n="label_email">Email (per Invio Fattura/Ricevuta) *</label>
-                <input type="email" id="checkin-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="mario.rossi@email.it" oninput="emailModificata()" onblur="validaCampo('email', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
+                <input type="email" id="checkin-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Es. mario.rossi@email.it" oninput="emailModificata()" onblur="validaCampo('email', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 <p id="err-email" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 <div id="sugg-email" class="hidden mt-1.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm text-amber-900 space-y-2"></div>
             </div>
@@ -100,28 +100,29 @@
             <div class="grid grid-cols-3 gap-2">
                 <div class="col-span-2">
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_indirizzo">Indirizzo di Residenza *</label>
-                    <input type="text" id="checkin-indirizzo" required placeholder="Via Roma 12" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
+                    <input type="text" id="checkin-indirizzo" required placeholder="Es. Via Roma 12" autocomplete="street-address" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
                 <div>
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_cap">CAP *</label>
-                    <input type="text" id="checkin-cap" required placeholder="87028" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
+                    <input type="text" id="checkin-cap" required inputmode="numeric" autocomplete="postal-code" placeholder="Es. 87028" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
                 <div>
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_citta">Città *</label>
-                    <input type="text" id="checkin-citta" required placeholder="Praia a Mare" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
+                    <input type="text" id="checkin-citta" required placeholder="Es. Praia a Mare" autocomplete="address-level2" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
                 <div>
                     <label class="block font-bold text-slate-700 uppercase" data-i18n="label_doc">Num. Carta d'Identità / Patente *</label>
-                    <input type="text" id="checkin-doc" required placeholder="CA12345AA" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base">
+                    <input type="text" id="checkin-doc" required placeholder="Es. CA12345AA" autocomplete="off" autocapitalize="characters" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
             </div>
 
             <button type="submit" id="btn-submit-checkin" class="w-full bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-700 hover:to-emerald-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-[19px] mt-4">
                 <i class="fa-solid fa-check-circle text-base"></i> <span data-i18n="btn_submit">Conferma il check-in</span>
             </button>
+            <p class="text-[13px] text-slate-500 leading-snug text-center" data-i18n="privacy_note">I tuoi dati servono solo per il contratto di noleggio e la fattura, e li tratta Nauticovi.</p>
         </form>
 
         <!-- MESSAGGIO DI CONFERMA / RICORDATORIO CONTRATTO CARTACEO -->
@@ -162,7 +163,7 @@
             it: {
                 header_sub: "WEB CHECK-IN RAPIDO",
                 badge_fast: "⚡ Imbarco Prioritario",
-                banner_title: "Velocizza il tuo imbarco inserendo i dati",
+                banner_title: "Check-in online: 1 minuto e sei pronto a salpare",
                 banner_desc: "Compila i dati anagrafici e fiscali prima di arrivare al punto di noleggio per risparmiare tempo ed evitare attese in banchina.",
                 form_header: "Dati Intestatario Contratto & Fattura",
                 label_nome: "Nome e Cognome / Ragione Sociale *",
@@ -182,6 +183,7 @@
                 label_citta: "Città *",
                 label_doc: "Num. Carta d'Identità / Patente *",
                 btn_submit: "Conferma il check-in",
+                privacy_note: "I tuoi dati servono solo per il contratto di noleggio e la fattura, e li tratta Nauticovi.",
                 success_title: "Check-in completato!",
                 success_desc: "Grazie! I tuoi dati sono stati registrati con successo. Al tuo arrivo in banchina dovrai unicamente firmare il contratto cartaceo e prendere le chiavi dell'imbarcazione!",
                 btn_home: "Torna alla Home",
@@ -192,7 +194,7 @@
             en: {
                 header_sub: "FAST WEB CHECK-IN",
                 badge_fast: "⚡ Priority Boarding",
-                banner_title: "Speed up your boarding by entering your details",
+                banner_title: "Online check-in: 1 minute and you're ready to sail",
                 banner_desc: "Fill in your personal and tax details before arriving at the rental point to save time and avoid waiting on the dock.",
                 form_header: "Contract Holder & Invoice Details",
                 label_nome: "Full Name / Company Name *",
@@ -212,6 +214,7 @@
                 label_citta: "City *",
                 label_doc: "ID Card / Driver License Number *",
                 btn_submit: "Confirm Check-in",
+                privacy_note: "Your details are used only for the rental contract and the invoice, and are handled by Nauticovi.",
                 success_title: "Web Check-in Completed!",
                 success_desc: "Thank you! Your details have been successfully registered. Upon arrival at the dock, you will only need to sign the paper contract and collect your boat keys!",
                 btn_home: "Back to Home",
@@ -222,7 +225,7 @@
             es: {
                 header_sub: "WEB CHECK-IN RÁPIDO",
                 badge_fast: "⚡ Embarque Prioritario",
-                banner_title: "Acelera tu embarque introduciendo tus datos",
+                banner_title: "Check-in online: 1 minuto y listo para zarpar",
                 banner_desc: "Rellena tus datos personales y fiscales antes de llegar al punto de alquiler para ahorrar tiempo y evitar esperas en el muelle.",
                 form_header: "Datos del Titular del Contrato y Factura",
                 label_nome: "Nombre y Apellidos / Razón Social *",
@@ -242,6 +245,7 @@
                 label_citta: "Ciudad *",
                 label_doc: "Nº DNI / Pasaporte / Carnet *",
                 btn_submit: "Confirmar check-in",
+                privacy_note: "Tus datos se usan solo para el contrato de alquiler y la factura, y los trata Nauticovi.",
                 success_title: "¡Web Check-in Completado!",
                 success_desc: "¡Gracias! Tus datos se han registrado correctamente. A tu llegada al muelle, únicamente tendrás que firmar el contrato en papel y recoger las llaves del barco.",
                 btn_home: "Volver al Inicio",
@@ -307,6 +311,7 @@
             if (on) { inp.value = ''; }
             inp.disabled = on;
             inp.classList.toggle('opacity-50', on);
+            document.getElementById('checkin-cap').inputMode = on ? 'text' : 'numeric';
             mostraErrore('err-cf', 'checkin-cf', '');
         }
 
