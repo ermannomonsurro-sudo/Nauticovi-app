@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NAUTICOVI - Flotta & Prezzi Noleggio</title>
     <meta name="description" content="Flotta e prezzi Nauticovi: gommoni, scafi e lance senza patente a Praia a Mare, noleggio SUP, caparra e garanzia meteo.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Nauticovi">
+    <meta property="og:title" content="Nauticovi · Barche e prezzi">
+    <meta property="og:description" content="Gommoni, scafi e lance senza patente a Praia a Mare: prezzi di mezza e intera giornata, SUP a ore, garanzia meteo.">
+    <meta property="og:image" content="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="contatti.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tema.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,14 +88,14 @@
                 <div class="flex items-center gap-2">
                     <img src="logo.png" alt="Nauticovi" class="h-10 w-auto object-contain">
                 </div>
-                <p class="text-xs tracking-widest text-cyan-400 font-bold uppercase hidden min-[400px]:block" data-i18n="nav_sub">NOLEGGIO BARCHE & SUP</p>
+                <p class="text-[13px] tracking-wide text-cyan-300 font-bold uppercase hidden min-[400px]:block" data-i18n="nav_sub">NOLEGGIO BARCHE & SUP</p>
             </div>
 
             <!-- Bandiere Lingua -->
             <div class="flex gap-1.5">
-                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">IT</span></button>
-                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">EN</span></button>
-                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">ES</span></button>
+                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="bandiera text-[22px] leading-none" aria-hidden="true">🇮🇹</span></button>
+                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="bandiera text-[22px] leading-none" aria-hidden="true">🇬🇧</span></button>
+                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="bandiera text-[22px] leading-none" aria-hidden="true">🇪🇸</span></button>
             </div>
         </div>
     </header>
@@ -108,6 +115,7 @@
             <a href="#info-caparra" class="-mt-2 inline-flex items-center gap-1.5 text-[14px] text-cyan-800 font-bold min-h-[44px]">
                 <i class="fa-solid fa-circle-info text-cyan-700" aria-hidden="true"></i> <span data-i18n="terms_link">Caparra 50% · Garanzia meteo · Carburante escluso</span> <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
             </a>
+            <p class="-mt-2 flex items-start gap-2 text-[15px] text-slate-700"><i class="fa-regular fa-clock text-cyan-700 mt-1" aria-hidden="true"></i> <span data-orari-uscite>Mattina 9–13 · Pomeriggio 14–18 · Giornata intera 9–18</span></p>
 
             <div id="filtro-flotta" class="flex gap-2 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0 pb-1 scrollbar-nascosta" aria-label="Filtra per tipo di barca" data-i18n-attr="aria-label:a_filtro"></div>
 
@@ -118,7 +126,7 @@
         <!-- SUP e calcolatore affiancati -->
         <div class="largo grid md:grid-cols-2 gap-5 md:items-stretch">
         <!-- 3. SEZIONE NOLEGGIO SUP -->
-        <div class="bg-cyan-800 text-white rounded-[2rem] p-6 space-y-3 flex flex-col">
+        <div id="sup" class="scroll-mt-24 bg-cyan-800 text-white rounded-[2rem] p-6 space-y-3 flex flex-col">
             <div class="flex justify-between items-start">
                 <div>
                     <span class="bg-onda text-slate-900 text-[13px] font-bold px-3 py-1 rounded-full" data-i18n="sup_tag">Attività oraria</span>
@@ -132,7 +140,7 @@
             <p class="text-[16px] text-cyan-50 leading-relaxed flex-1" data-i18n="sup_desc">
                 Noleggio indipendente ad ore per esplorare la costa in totale relax.
             </p>
-            <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20sul%20noleggio%20SUP" target="_blank" class="w-full bg-onda hover:bg-onda-300 text-slate-900 font-bold rounded-full transition flex justify-center items-center gap-2 text-base min-h-[52px]">
+            <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20sul%20noleggio%20SUP" data-wa="sup" rel="noopener" target="_blank" class="w-full bg-onda hover:bg-onda-300 text-slate-900 font-bold rounded-full transition flex justify-center items-center gap-2 text-base min-h-[52px]">
                 <i class="fa-brands fa-whatsapp text-base"></i> <span data-i18n="btn_sup_wa">Prenota SUP su WhatsApp</span>
             </a>
         </div>
@@ -194,8 +202,9 @@
         <!-- Chiusura: contatti -->
         <section class="largo rounded-[2rem] bg-slate-900 text-white p-6 md:p-10">
             <h2 class="font-display font-black text-[44px] md:text-6xl leading-[0.88]" data-i18n="closing_title">Ci vediamo in banchina</h2>
+            <div data-blocco-banchina class="mt-4 text-white"></div>
             <div class="mt-5 flex flex-col sm:flex-row gap-3">
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full">
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" data-wa="generico" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full">
                     <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> WhatsApp
                 </a>
                 <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/50 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full">
@@ -207,6 +216,7 @@
             </div>
         </section>
 
+        <p class="text-center"><a href="privacy.html" data-link-privacy class="inline-flex items-center min-h-[44px] text-[13px] text-slate-700 underline underline-offset-4">Privacy e cookie</a></p>
     </main>
 
     <!-- TRADUZIONI MULTILINGUA CATALOGO & SUPABASE JS -->
@@ -269,7 +279,8 @@
                 sup_desc: "A ore, per esplorare la costa con calma.",
                 btn_sup_wa: "Prenota il SUP su WhatsApp",
                 info_deposit_title: "Informazioni e caparra",
-                info_deposit_body: "• <b>Caparra:</b> 50% del totale entro il giorno prima (bonifico istantaneo, PayPal o contanti in banchina).<br>• <b>Frigo con ghiaccio:</b> su richiesta, <b>15 €</b>.<br>• <b>Carburante:</b> non incluso; si paga al rientro in base al consumo.",
+                info_deposit_body: "• <b>Caparra:</b> 50% del totale entro il giorno prima (bonifico istantaneo, PayPal o contanti in banchina).<br>• <b>Frigo con ghiaccio:</b> su richiesta, <b>15 €</b>.<br>• <b>Carburante:</b> non incluso; si paga al rientro in base al consumo.<br>• <b>Maggio e ottobre:</b> si esce su richiesta, chiedi il prezzo su WhatsApp.",
+                page_title: "NAUTICOVI - Barche e prezzi", ideale_gommone: "Agile e veloce: ideale per coppie e gruppi di amici.", ideale_scafo: "Più stabile e asciutto: ideale per famiglie con bambini.", ideale_lancia: "Ampio prendisole e prezzo più basso: ideale per una giornata tranquilla.",
                 weather_title: "Garanzia meteo",
                 weather_body: "Se mare mosso o maltempo non permettono di uscire in sicurezza, ti <b>rimborsiamo tutta la caparra</b> oppure spostiamo l'uscita a un'altra data a tua scelta."
             },
@@ -312,7 +323,8 @@
                 sup_desc: "By the hour, to explore the coast at your own pace.",
                 btn_sup_wa: "Book a SUP on WhatsApp",
                 info_deposit_title: "Booking and deposit",
-                info_deposit_body: "• <b>Deposit:</b> 50% of the total by the day before (instant bank transfer, PayPal or cash at the dock).<br>• <b>Cool box with ice:</b> on request, <b>€15</b>.<br>• <b>Fuel:</b> not included; you pay on return for what you used.",
+                info_deposit_body: "• <b>Deposit:</b> 50% of the total by the day before (instant bank transfer, PayPal or cash at the dock).<br>• <b>Cool box with ice:</b> on request, <b>€15</b>.<br>• <b>Fuel:</b> not included; you pay on return for what you used.<br>• <b>May and October:</b> trips on request, ask for the price on WhatsApp.",
+                page_title: "NAUTICOVI - Boats and prices", ideale_gommone: "Nimble and quick: great for couples and groups of friends.", ideale_scafo: "More stable and drier: great for families with children.", ideale_lancia: "Large sunbathing area and the lowest price: great for a relaxed day.",
                 weather_title: "Weather guarantee",
                 weather_body: "If rough sea or bad weather make it unsafe to go out, we <b>refund your full deposit</b> or move your trip to another date of your choice."
             },
@@ -355,7 +367,8 @@
                 sup_desc: "Por horas, para explorar la costa con calma.",
                 btn_sup_wa: "Reserva el SUP por WhatsApp",
                 info_deposit_title: "Reserva y señal",
-                info_deposit_body: "• <b>Señal:</b> 50% del total hasta el día anterior (transferencia inmediata, PayPal o efectivo en el muelle).<br>• <b>Nevera con hielo:</b> bajo petición, <b>15 €</b>.<br>• <b>Combustible:</b> no incluido; se paga al regresar según el consumo.",
+                info_deposit_body: "• <b>Señal:</b> 50% del total hasta el día anterior (transferencia inmediata, PayPal o efectivo en el muelle).<br>• <b>Nevera con hielo:</b> bajo petición, <b>15 €</b>.<br>• <b>Combustible:</b> no incluido; se paga al regresar según el consumo.<br>• <b>Mayo y octubre:</b> salidas bajo petición, pregunta el precio por WhatsApp.",
+                page_title: "NAUTICOVI - Barcos y precios", ideale_gommone: "Ágil y rápida: ideal para parejas y grupos de amigos.", ideale_scafo: "Más estable y seca: ideal para familias con niños.", ideale_lancia: "Amplio solárium y el precio más bajo: ideal para un día tranquilo.",
                 weather_title: "Garantía meteorológica",
                 weather_body: "Si el mar agitado o el mal tiempo no permiten salir con seguridad, te <b>devolvemos toda la señal</b> o cambiamos la salida a otra fecha a tu elección."
             }
@@ -407,6 +420,8 @@
             document.getElementById('opt-completo').innerText = translations[lang].opt_completo;
 
             calcolaCarburante();
+            if (translations[lang].page_title) document.title = translations[lang].page_title;
+            if (window.Contatti) Contatti.aggiorna();
             // Ridisegna le schede barca con i testi del CMS nella nuova lingua
             if (flottaCache && !ridisegnoFlotta) caricaFlottaDinamica(true);
         }
@@ -458,7 +473,7 @@
                 if (error || flottaData.length === 0) {
                     container.innerHTML = `<div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 text-center text-base text-slate-600 space-y-3">
                         <p>${esc(tt(error ? 'err_flotta' : 'vuota_flotta'))} ${esc(tt('cta_wa_dispo'))}</p>
-                        <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio" target="_blank" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl shadow"><i class="fa-brands fa-whatsapp"></i> ${esc(tt('btn_wa_chiedi'))}</a>
+                        <a href="${window.Contatti ? Contatti.linkWA('generico') : 'https://wa.me/393484364498'}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl shadow"><i class="fa-brands fa-whatsapp"></i> ${esc(tt('btn_wa_chiedi'))}</a>
                     </div>`;
                     return;
                 }
@@ -501,6 +516,7 @@
                                     <span class="bg-cyan-100 text-cyan-800 text-[13px] font-bold px-2.5 py-1 rounded-full uppercase">${esc(categoria)}</span>
                                 </div>
                                 <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${esc(trCMS(item, 'titolo'))}</h4>
+                                ${item.tipo_barca && translations.it['ideale_' + item.tipo_barca] ? `<p class="text-[16px] font-bold text-slate-900 leading-snug"><i class="fa-solid fa-thumbs-up text-cyan-700" aria-hidden="true"></i> ${esc(tt('ideale_' + item.tipo_barca))}</p>` : ''}
                                 <p class="text-base text-slate-600 leading-relaxed whitespace-pre-line">${esc(trCMS(item, 'descrizione'))}</p>
 
                                 <div class="bg-slate-100 px-4 py-2.5 rounded-2xl text-sm grid grid-cols-[1fr_auto_auto] gap-x-4 items-center">
@@ -515,7 +531,7 @@
                                     <span class="font-display text-2xl font-black text-emerald-700 text-right py-1.5 border-t border-slate-200">${esc(euro(pAltaIntera))}</span>
                                 </div>
 
-                                <a href="https://wa.me/393484364498?text=${msgWa}" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-full transition flex justify-center items-center gap-2 text-base min-h-[52px]">
+                                <a href="https://wa.me/393484364498?text=${msgWa}" data-wa="barca:${esc(item.titolo)}" target="_blank" rel="noopener" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-full transition flex justify-center items-center gap-2 text-base min-h-[52px]">
                                     <i class="fa-brands fa-whatsapp text-lg text-onda"></i> <span data-i18n="btn_wa">Chiedi informazioni su WhatsApp</span>
                                 </a>
                             </div>

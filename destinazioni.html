@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nauticovi · Guida ai posti da vedere in barca</title>
+    <meta name="description" content="Isola di Dino, Arco Magno e costa di Maratea: cosa vedere in barca da Praia a Mare, quanto ci vuole e quanto carburante serve.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Nauticovi">
+    <meta property="og:title" content="Nauticovi · I posti da vedere in barca">
+    <meta property="og:description" content="Isola di Dino, Arco Magno e costa di Maratea: tempi, carburante e consigli per il giro in barca da Praia a Mare.">
+    <meta property="og:image" content="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="contatti.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tema.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,9 +101,9 @@
 
             <!-- Bandiere Lingua -->
             <div class="flex gap-2">
-                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Italiano"><span class="text-sm font-bold" aria-hidden="true">IT</span></button>
-                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="English"><span class="text-sm font-bold" aria-hidden="true">EN</span></button>
-                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Español"><span class="text-sm font-bold" aria-hidden="true">ES</span></button>
+                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Italiano"><span class="bandiera text-[22px] leading-none" aria-hidden="true">🇮🇹</span></button>
+                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="English"><span class="bandiera text-[22px] leading-none" aria-hidden="true">🇬🇧</span></button>
+                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Español"><span class="bandiera text-[22px] leading-none" aria-hidden="true">🇪🇸</span></button>
             </div>
         </div>
 
@@ -108,7 +116,7 @@
                 Scopri le meraviglie della costa
             </h1>
             <p class="text-lg md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed" data-i18n="main_desc">
-                Cosa vedere, dove fare snorkeling e la storia dei posti più belli della Riviera dei Cedri e della Costa Lucana.
+                Cosa vedere, quanto ci vuole in barca e dove fermarsi per il bagno nei posti più belli della Riviera dei Cedri e della Costa Lucana.
             </p>
         </div>
     </header>
@@ -230,7 +238,7 @@
             <p class="text-base text-slate-300" data-i18n="closing_desc">Le barche sono senza patente e partono da Praia a Mare.</p>
             <div class="flex flex-col sm:flex-row gap-3 pt-2">
                 <a href="catalogo.html" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full"><i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_fleet">Scopri flotta e prezzi</span></a>
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full"><i class="fa-brands fa-whatsapp text-emerald-400 text-lg" aria-hidden="true"></i> WhatsApp</a>
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" data-wa="generico" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full"><i class="fa-brands fa-whatsapp text-emerald-400 text-lg" aria-hidden="true"></i> WhatsApp</a>
             </div>
         </div>
 
@@ -238,7 +246,8 @@
 
     <footer class="mt-8 text-center pb-8 border-t border-slate-200 pt-6 bg-white">
         <p class="text-base font-bold text-slate-700">NAUTICOVI • Praia a Mare (CS)</p>
-        <p class="text-[13px] text-slate-500 mt-0.5" data-i18n="footer_sub">Noleggio Barche & SUP senza patente</p>
+        <p class="text-[13px] text-slate-500 mt-0.5" data-i18n="footer_sub">Noleggio barche e SUP senza patente</p>
+        <p class="mt-1"><a href="privacy.html" data-link-privacy class="inline-flex items-center min-h-[44px] text-[13px] text-slate-700 underline underline-offset-4">Privacy e cookie</a></p>
     </footer>
 
     <!-- LOGICA CAROSELLO, SUPABASE & TRADUZIONI -->
@@ -354,7 +363,7 @@
                         <article class="space-y-4">
                             <div class="relative aspect-[4/3] group" data-swipe="${keyId}">
                                 <div class="absolute inset-0 ft-box arco shadow-xl">
-                                    ${foto.map((u, i) => `<img id="img-${keyId}-${i}" src="${esc(u)}" alt="${esc(trCMS(item, 'titolo'))}" class="ft transition-opacity duration-500 ${i === 0 ? 'block' : 'hidden'}">`).join('')}
+                                    ${foto.map((u, i) => `<img id="img-${keyId}-${i}" src="${esc(u)}" alt="${esc(trCMS(item, 'titolo'))} · ${esc(tt('a_foto').replace('{i}', i + 1).replace('{n}', foto.length))}" class="ft transition-opacity duration-500 ${i === 0 ? 'block' : 'hidden'}">`).join('')}
                                 </div>
                                 
                                 ${multi ? `
@@ -368,11 +377,12 @@
                                 ${badge}
                                 <h2 id="tit-${keyId}" class="font-display font-black uppercase text-[34px] leading-[0.92] text-slate-900">${esc(trCMS(item, 'titolo'))}</h2>
                                 <p id="desc-${keyId}" class="whitespace-pre-line">${item.descrizione || ''}</p>
+                                <div id="info-${keyId}">${infoPosto(item)}</div>
                                 <div class="flex gap-2">
                                     <a href="catalogo.html" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[52px] rounded-full transition text-center flex items-center justify-center gap-2">
                                         <i class="fa-solid fa-ship text-onda" aria-hidden="true"></i> <span data-i18n="btn_book_generic">Vedi barche e prezzi</span>
                                     </a>
-                                    <a href="https://wa.me/393484364498?text=${encodeURIComponent('Ciao! Vorrei una barca per andare a ' + (item.titolo || '') + '.\nData: \nPersone: ')}" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp per questa meta" data-i18n-attr="aria-label:a_wa_meta" class="w-[52px] min-h-[52px] rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
+                                    <a href="https://wa.me/393484364498" data-wa="posto:${esc(item.titolo || '')}" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp per questa meta" data-i18n-attr="aria-label:a_wa_meta" class="w-[52px] min-h-[52px] rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
                                         <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
                                     </a>
                                 </div>
@@ -391,10 +401,10 @@
 
         const translations = {
             it: {
-                footer_sub: "Noleggio Barche & SUP senza patente", a_prev: "Foto precedente", a_next: "Foto successiva", a_wa_meta: "Chiedi su WhatsApp per questa meta",
+                footer_sub: "Noleggio barche e SUP senza patente", a_prev: "Foto precedente", a_next: "Foto successiva", a_wa_meta: "Chiedi su WhatsApp per questa meta",
                 tagline: "Guida al mare di Praia a Mare e dintorni",
                 main_title: "Scopri le meraviglie della costa",
-                main_desc: "Cosa vedere, dove fare snorkeling e la storia dei posti più belli della Riviera dei Cedri e della Costa Lucana.",
+                main_desc: "Cosa vedere, quanto ci vuole in barca e dove fermarsi per il bagno nei posti più belli della Riviera dei Cedri e della Costa Lucana.",
                 dino_card_title: "Isola di Dino e le sue grotte",
                 btn_book_spot: "Noleggia una barca per l'Isola di Dino",
                 arcomagno_card_title: "Arco Magno & Grotta del Saraceno",
@@ -404,13 +414,16 @@
                 read_less: "Mostra meno",
                 closing_title: "Hai scelto dove andare?",
                 closing_desc: "Le barche sono senza patente e partono da Praia a Mare.",
+                page_title: "Nauticovi · Guida ai posti da vedere in barca", a_foto: "foto {i} di {n}", info_label: "Informazioni pratiche",
+                info_min: "{n} min da Praia", info_litri: "circa {l} litri", info_mezza: "Basta la mezza giornata", info_intera: "Meglio la giornata intera",
+                nota_dino: "Ideale per snorkeling e tuffi: entra nelle grotte solo a motore al minimo.", nota_arco: "Scorcio fotografico unico: la caletta si raggiunge solo dal mare.", nota_maratea: "Relax e acque incontaminate: porta il pranzo e fermati in una caletta.",
                 btn_fleet: "Scopri flotta e prezzi"
             },
             en: {
                 footer_sub: "Boat & SUP rental, no licence needed", a_prev: "Previous photo", a_next: "Next photo", a_wa_meta: "Ask on WhatsApp about this place",
                 tagline: "Sea guide to Praia a Mare and around",
                 main_title: "Discover the wonders of the coast",
-                main_desc: "What to see, where to snorkel and the history of the most beautiful spots along the coast.",
+                main_desc: "What to see, how long it takes by boat and where to stop for a swim along the coast.",
                 dino_card_title: "Dino Island & Its Caves",
                 btn_book_spot: "Rent Boat for Dino Island",
                 arcomagno_card_title: "Arco Magno & Saracen Cave",
@@ -420,13 +433,16 @@
                 read_less: "Show less",
                 closing_title: "Picked your spot?",
                 closing_desc: "Our boats need no licence and leave from Praia a Mare.",
+                page_title: "Nauticovi · Guide to the places to see by boat", a_foto: "photo {i} of {n}", info_label: "Practical information",
+                info_min: "{n} min from Praia", info_litri: "about {l} litres", info_mezza: "A half day is enough", info_intera: "Better a full day",
+                nota_dino: "Great for snorkelling and jumping in: enter the caves only at idle speed.", nota_arco: "A unique photo spot: the cove can only be reached from the sea.", nota_maratea: "Relaxing, unspoilt water: bring lunch and stop in a cove.",
                 btn_fleet: "See boats and prices"
             },
             es: {
                 footer_sub: "Alquiler de barcos y SUP sin titulación", a_prev: "Foto anterior", a_next: "Foto siguiente", a_wa_meta: "Pregunta por WhatsApp sobre este lugar",
                 tagline: "Guía del mar de Praia a Mare y alrededores",
                 main_title: "Descubre las maravillas de la costa",
-                main_desc: "Qué ver, dónde hacer snorkel y la historia de las mejores calas de la costa.",
+                main_desc: "Qué ver, cuánto se tarda en barco y dónde parar a bañarse en las mejores calas de la costa.",
                 dino_card_title: "Isla de Dino y sus cuevas",
                 btn_book_spot: "Alquilar barco para la Isla de Dino",
                 arcomagno_card_title: "Arco Magno y Cueva del Saraceno",
@@ -436,6 +452,9 @@
                 read_less: "Mostrar menos",
                 closing_title: "¿Ya sabes adónde ir?",
                 closing_desc: "Los barcos no necesitan licencia y salen de Praia a Mare.",
+                page_title: "Nauticovi · Guía de los lugares para ver en barco", a_foto: "foto {i} de {n}", info_label: "Información práctica",
+                info_min: "{n} min desde Praia", info_litri: "unos {l} litros", info_mezza: "Basta con medio día", info_intera: "Mejor el día completo",
+                nota_dino: "Ideal para snorkel y saltos: entra en las grutas solo al ralentí.", nota_arco: "Un rincón único para fotos: a la cala solo se llega por mar.", nota_maratea: "Relax y aguas vírgenes: lleva la comida y para en una cala.",
                 btn_fleet: "Ver barcos y precios"
             }
         };
@@ -458,6 +477,24 @@
                 const [a, k] = p.split(':'); const v = translations[lang] && translations[lang][k]; if (v) el.setAttribute(a, v);
             }));
             aggiornaTestiGuida();
+            (guidaCache || []).forEach((item, idx) => { const el = document.getElementById('info-cms-' + idx); if (el) el.innerHTML = infoPosto(item); });
+            if (translations[lang] && translations[lang].page_title) document.title = translations[lang].page_title;
+            if (window.Contatti) Contatti.aggiorna();
+        }
+
+        // Dati pratici per scegliere il giro: tempo da Praia, carburante stimato (come nel catalogo) e mezza o intera
+        const INFO_POSTI = [
+            { k: /dino/i, min: 5, litri: '4–7', durata: 'mezza', nota: 'nota_dino' },
+            { k: /arco|saracen|arcella/i, min: 12, litri: '10–15', durata: 'mezza', nota: 'nota_arco' },
+            { k: /maratea|sciabella|castrocucco/i, min: 20, litri: '15–20', durata: 'intera', nota: 'nota_maratea' }
+        ];
+        const tt = k => (translations[currentLang] && translations[currentLang][k]) || translations.it[k] || '';
+        function infoPosto(item) {
+            const p = INFO_POSTI.find(x => x.k.test(String(item.titolo || '') + ' ' + String(item.sottotitolo || '')));
+            if (!p) return '';
+            const chip = (ico, t) => `<li class="inline-flex items-center gap-1.5 bg-white rounded-full px-3 py-1.5 text-[15px] font-bold text-slate-800 shadow-sm"><i class="fa-solid ${ico} text-cyan-700" aria-hidden="true"></i>${t}</li>`;
+            return `<ul class="flex flex-wrap gap-2" aria-label="${tt('info_label')}">${chip('fa-clock', tt('info_min').replace('{n}', p.min))}${chip('fa-gas-pump', tt('info_litri').replace('{l}', p.litri))}${chip('fa-sun', tt(p.durata === 'intera' ? 'info_intera' : 'info_mezza'))}</ul>
+                <p class="text-[15px] text-slate-700 mt-2"><i class="fa-solid fa-person-swimming text-cyan-700" aria-hidden="true"></i> ${tt(p.nota)}</p>`;
         }
 
         window.addEventListener('DOMContentLoaded', () => {

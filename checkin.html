@@ -53,13 +53,13 @@
             <!-- Selettore Lingua -->
             <div class="flex gap-1.5">
                 <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
-                    <span class="text-sm font-bold" aria-hidden="true">IT</span>
+                    <span class="bandiera text-[22px] leading-none" aria-hidden="true">🇮🇹</span>
                 </button>
                 <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
-                    <span class="text-sm font-bold" aria-hidden="true">EN</span>
+                    <span class="bandiera text-[22px] leading-none" aria-hidden="true">🇬🇧</span>
                 </button>
                 <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
-                    <span class="text-sm font-bold" aria-hidden="true">ES</span>
+                    <span class="bandiera text-[22px] leading-none" aria-hidden="true">🇪🇸</span>
                 </button>
             </div>
         </div>
@@ -78,8 +78,22 @@
             </p>
         </div>
 
+        <!-- Di quale prenotazione è il check-in (letto con get_guest_info) -->
+        <div id="checkin-prenotazione" class="hidden bg-white rounded-[1.5rem] shadow p-4 flex items-center gap-3">
+            <i class="fa-solid fa-ship text-cyan-700 text-2xl" aria-hidden="true"></i>
+            <div class="min-w-0"><p class="text-[13px] font-bold text-slate-600" data-i18n="pren_label">La tua prenotazione</p><p id="checkin-pren-testo" class="text-[17px] font-extrabold text-slate-900 leading-snug"></p></div>
+        </div>
+        <!-- Check-in già inviato da questo telefono -->
+        <div id="checkin-gia-fatto" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-[1.5rem] p-4 space-y-3">
+            <p class="text-[16px] font-bold"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span id="checkin-gia-testo"></span></p>
+            <div class="flex flex-col sm:flex-row gap-2">
+                <a id="btn-gia-portale" href="guest.html" class="inline-flex items-center justify-center gap-2 bg-slate-900 text-white font-bold px-5 min-h-[48px] rounded-full"><i class="fa-solid fa-compass" aria-hidden="true"></i> <span data-i18n="btn_guest">Apri il portale di bordo</span></a>
+                <button type="button" onclick="correggiCheckin()" class="inline-flex items-center justify-center gap-2 bg-white border-2 border-emerald-700 text-emerald-900 font-bold px-5 min-h-[48px] rounded-full"><i class="fa-solid fa-pen" aria-hidden="true"></i> <span data-i18n="btn_correggi_dati">Correggi i dati</span></button>
+            </div>
+        </div>
+
         <!-- FORM CHECK-IN (DATI ANAGRAFICI E FISCALI) -->
-        <form id="checkin-form" onsubmit="inviaCheckin(event)" class="bg-white p-6 rounded-[2rem] shadow-xl space-y-5 text-xs">
+        <form id="checkin-form" novalidate onsubmit="inviaCheckin(event)" class="bg-white p-6 rounded-[2rem] shadow-xl space-y-5 text-xs">
             
             <h3 class="font-extrabold text-slate-800 text-sm uppercase tracking-wider border-b pb-2 flex items-center gap-2">
                 <i class="fa-solid fa-user text-cyan-600"></i> <span data-i18n="grp_chi">Chi firma il contratto</span>
@@ -113,7 +127,7 @@
             </div>
 
             <div>
-                <label for="checkin-email" class="block font-bold text-slate-700 uppercase" data-i18n="label_email">Email (ti mandiamo la ricevuta) *</label>
+                <label for="checkin-email" class="block font-bold text-slate-700 uppercase" data-i18n="label_email">Email (per la fattura) *</label>
                 <input type="email" id="checkin-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Es. mario.rossi@email.it" data-i18n-attr="placeholder:ph_email" oninput="emailModificata()" onblur="validaCampo('email', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 <p id="err-email" aria-live="polite" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 <div id="sugg-email" class="hidden mt-1.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm text-amber-900 space-y-2"></div>
@@ -148,7 +162,7 @@
             <button type="submit" id="btn-submit-checkin" class="w-full bg-onda hover:bg-onda-300 text-slate-900 font-bold py-4 rounded-full shadow-lg transition flex items-center justify-center gap-2 text-[19px] mt-4">
                 <i class="fa-solid fa-check-circle text-base"></i> <span data-i18n="btn_submit">Conferma il check-in</span>
             </button>
-            <p class="text-[13px] text-slate-500 leading-snug text-center" data-i18n="privacy_note">I tuoi dati servono solo per il contratto di noleggio e la fattura, e li tratta Nauticovi.</p>
+            <p class="text-[13px] text-slate-600 leading-snug text-center"><span data-i18n="privacy_note">I tuoi dati servono solo per il contratto di noleggio e la fattura, e li tratta Nauticovi.</span> <a href="privacy.html" target="_blank" class="underline underline-offset-4 font-bold inline-flex items-center min-h-[44px]" data-i18n="privacy_link">Leggi l'informativa</a></p>
         </form>
 
         <!-- MESSAGGIO DI CONFERMA / RICORDATORIO CONTRATTO CARTACEO -->
@@ -200,17 +214,18 @@
                 chk_straniero: "Non ho un codice fiscale italiano (residente all'estero)",
                 err_cf_vuoto: "Inserisci il codice fiscale (o spunta la casella se non ne hai uno italiano).",
                 err_cf_invalido: "Il codice fiscale non sembra corretto: sono 16 tra lettere e cifre. Controlla di averlo scritto bene.",
-                err_email_vuoto: "Inserisci la tua email: ti serve per ricevere la ricevuta.",
+                err_email_vuoto: "Inserisci la tua email: serve per la fattura.",
                 err_email_invalido: "L'email non sembra corretta. Controlla di aver scritto @ e il dominio (es. nome@gmail.com).",
                 sugg_email: "Intendevi <b>{email}</b>?",
                 btn_correggi: "Sì, correggi",
                 btn_no_giusta: "No, è giusta così",
                 label_tel: "Telefono *",
-                label_email: "Email (ti mandiamo la ricevuta) *",
+                label_email: "Email (per la fattura) *",
                 label_indirizzo: "Indirizzo di residenza *",
                 label_cap: "CAP *",
                 label_citta: "Città *",
-                label_doc: "Numero di carta d'identità o patente *",
+                label_doc: "Numero di carta d'identità o patente *", label_doc_estero: "Numero del passaporto o della carta d'identità *",
+                pren_label: "La tua prenotazione", pren_testo: "{data} · {barca}", gia_fatto: "Hai già fatto il check-in da questo telefono il {data}.", btn_correggi_dati: "Correggi i dati", privacy_link: "Leggi l'informativa", err_vuoto: "Compila questo campo.",
                 btn_submit: "Conferma il check-in",
                 privacy_note: "I tuoi dati servono solo per il contratto di noleggio e la fattura, e li tratta Nauticovi.",
                 success_title: "Check-in completato!",
@@ -236,17 +251,18 @@
                 chk_straniero: "I don't have an Italian tax code (resident abroad)",
                 err_cf_vuoto: "Enter your Italian tax code (or tick the box if you don't have one).",
                 err_cf_invalido: "The tax code doesn't look right: it has 16 letters and digits. Please check it.",
-                err_email_vuoto: "Enter your email: we need it to send your receipt.",
+                err_email_vuoto: "Enter your email: we need it for the invoice.",
                 err_email_invalido: "The email doesn't look right. Check the @ and the domain (e.g. name@gmail.com).",
                 sugg_email: "Did you mean <b>{email}</b>?",
                 btn_correggi: "Yes, fix it",
                 btn_no_giusta: "No, it's correct",
                 label_tel: "Phone Number *",
-                label_email: "Email (we send your receipt here) *",
+                label_email: "Email (for the invoice) *",
                 label_indirizzo: "Home address *",
                 label_cap: "ZIP / Postal Code *",
                 label_citta: "City *",
-                label_doc: "ID card or driving licence number *",
+                label_doc: "ID card or driving licence number *", label_doc_estero: "Passport or ID card number *",
+                pren_label: "Your booking", pren_testo: "{data} · {barca}", gia_fatto: "You already checked in from this phone on {data}.", btn_correggi_dati: "Edit your details", privacy_link: "Read the privacy notice", err_vuoto: "Please fill in this field.",
                 btn_submit: "Confirm Check-in",
                 privacy_note: "Your details are used only for the rental contract and the invoice, and are handled by Nauticovi.",
                 success_title: "Check-in completed!",
@@ -272,17 +288,18 @@
                 chk_straniero: "No tengo código fiscal italiano (resido en el extranjero)",
                 err_cf_vuoto: "Introduce tu código fiscal italiano (o marca la casilla si no tienes uno).",
                 err_cf_invalido: "El código fiscal no parece correcto: tiene 16 letras y cifras. Compruébalo.",
-                err_email_vuoto: "Introduce tu correo: lo necesitamos para enviarte el recibo.",
+                err_email_vuoto: "Introduce tu correo: lo necesitamos para la factura.",
                 err_email_invalido: "El correo no parece correcto. Comprueba la @ y el dominio (p. ej. nombre@gmail.com).",
                 sugg_email: "¿Querías decir <b>{email}</b>?",
                 btn_correggi: "Sí, corregir",
                 btn_no_giusta: "No, es correcto",
                 label_tel: "Teléfono *",
-                label_email: "Correo electrónico (te enviamos el recibo) *",
+                label_email: "Correo electrónico (para la factura) *",
                 label_indirizzo: "Dirección de residencia *",
                 label_cap: "Código Postal *",
                 label_citta: "Ciudad *",
-                label_doc: "Nº de DNI, pasaporte o carné *",
+                label_doc: "Nº de DNI, pasaporte o carné *", label_doc_estero: "Nº de pasaporte o documento de identidad *",
+                pren_label: "Tu reserva", pren_testo: "{data} · {barca}", gia_fatto: "Ya hiciste el check-in desde este teléfono el {data}.", btn_correggi_dati: "Corregir los datos", privacy_link: "Leer la información de privacidad", err_vuoto: "Rellena este campo.",
                 btn_submit: "Confirmar check-in",
                 privacy_note: "Tus datos se usan solo para el contrato de alquiler y la factura, y los trata Nauticovi.",
                 success_title: "¡Check-in completado!",
@@ -356,6 +373,11 @@
             inp.classList.toggle('opacity-50', on);
             document.getElementById('checkin-cap').inputMode = on ? 'text' : 'numeric';
             mostraErrore('err-cf', 'checkin-cf', '');
+            aggiornaEtichettaDoc();
+        }
+        function aggiornaEtichettaDoc() {
+            const l = document.querySelector('label[for="checkin-doc"]');
+            if (l) l.textContent = t(document.getElementById('checkin-straniero').checked ? 'label_doc_estero' : 'label_doc');
         }
 
         function emailModificata() { emailConfermata = false; document.getElementById('sugg-email').classList.add('hidden'); mostraErrore('err-email', 'checkin-email', ''); }
@@ -398,7 +420,19 @@
         }
 
         function validaTutto() {
+            // Campi obbligatori vuoti: stesso stile d'errore degli altri, sotto il campo
+            let primoVuoto = null;
+            ['checkin-nome', 'checkin-tel', 'checkin-indirizzo', 'checkin-cap', 'checkin-citta', 'checkin-doc'].forEach(id => {
+                const inp = document.getElementById(id); if (!inp) return;
+                let p = document.getElementById('err-' + id);
+                if (!p) { p = document.createElement('p'); p.id = 'err-' + id; p.setAttribute('aria-live', 'polite'); p.className = 'hidden text-[13px] text-red-600 font-semibold mt-1'; inp.insertAdjacentElement('afterend', p); inp.setAttribute('aria-describedby', p.id); inp.addEventListener('input', () => { if (inp.value.trim()) { p.classList.add('hidden'); inp.classList.remove('ring-2', 'ring-red-500'); inp.removeAttribute('aria-invalid'); } }); }
+                const vuoto = !inp.value.trim();
+                p.textContent = vuoto ? t('err_vuoto') : ''; p.classList.toggle('hidden', !vuoto);
+                inp.classList.toggle('ring-2', vuoto); inp.classList.toggle('ring-red-500', vuoto);
+                if (vuoto) { inp.setAttribute('aria-invalid', 'true'); if (!primoVuoto) primoVuoto = inp; } else inp.removeAttribute('aria-invalid');
+            });
             const okCf = validaCampo('cf', true), okMail = validaCampo('email', true);
+            if (primoVuoto) { primoVuoto.scrollIntoView({ behavior: 'smooth', block: 'center' }); primoVuoto.focus({ preventScroll: true }); return false; }
             if (okCf && okMail) return true;
             const primo = !okCf ? document.getElementById('checkin-cf') : document.getElementById('checkin-email');
             primo.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -422,6 +456,47 @@
             document.querySelectorAll('[data-i18n-attr]').forEach(el => el.getAttribute('data-i18n-attr').split(';').forEach(p => {
                 const [a, k] = p.split(':'); const v = translations[lang] && translations[lang][k]; if (v) el.setAttribute(a, v);
             }));
+            if (document.getElementById('checkin-straniero')) aggiornaEtichettaDoc();
+            mostraPrenotazione();
+            mostraGiaFatto();
+        }
+
+        // K1: di quale prenotazione è il check-in
+        let prenotazione = null;
+        function dataLunga(iso) {
+            const d = new Date(iso + 'T12:00:00');
+            if (isNaN(d)) return iso || '';
+            return d.toLocaleDateString(currentLang === 'en' ? 'en-GB' : currentLang, { weekday: 'long', day: 'numeric', month: 'long' });
+        }
+        function mostraPrenotazione() {
+            const box = document.getElementById('checkin-prenotazione');
+            if (!box || !prenotazione) return;
+            document.getElementById('checkin-pren-testo').textContent = t('pren_testo').replace('{data}', dataLunga(prenotazione.data_noleggio)).replace('{barca}', prenotazione.barca || '');
+            box.classList.remove('hidden');
+        }
+        async function caricaPrenotazione(id) {
+            try {
+                const { data } = await _supabase.rpc('get_guest_info', { p_id: id });
+                if (data) { prenotazione = data; mostraPrenotazione(); }
+            } catch (e) { /* senza prenotazione il modulo resta usabile */ }
+        }
+        // K2: check-in già inviato da questo telefono
+        const chiaveFatto = id => 'nauticovi_checkin_' + id;
+        function mostraGiaFatto() {
+            const id = new URLSearchParams(location.search).get('id');
+            let quando = null; try { quando = id && localStorage.getItem(chiaveFatto(id)); } catch (e) {}
+            const box = document.getElementById('checkin-gia-fatto');
+            if (!box || !quando || box.dataset.chiuso || !document.getElementById('checkin-success').classList.contains('hidden')) return;
+            document.getElementById('checkin-gia-testo').textContent = t('gia_fatto').replace('{data}', new Date(Number(quando)).toLocaleDateString(currentLang === 'en' ? 'en-GB' : currentLang, { day: 'numeric', month: 'long' }));
+            document.getElementById('btn-gia-portale').href = 'guest.html?id=' + encodeURIComponent(id);
+            box.classList.remove('hidden');
+            document.getElementById('checkin-form').classList.add('hidden');
+        }
+        function correggiCheckin() {
+            const box = document.getElementById('checkin-gia-fatto');
+            box.dataset.chiuso = '1'; box.classList.add('hidden');
+            document.getElementById('checkin-form').classList.remove('hidden');
+            document.getElementById('checkin-nome').focus();
         }
 
        async function inviaCheckin(e) {
@@ -479,6 +554,7 @@
         return;
     }
 
+    try { localStorage.setItem(chiaveFatto(noleggioId), String(Date.now())); } catch (e) {}
     // Mostra la schermata di successo e collega il Guest Portal personale del cliente
     document.getElementById('btn-guest-portal').href = 'guest.html?id=' + encodeURIComponent(noleggioId);
     document.getElementById('checkin-form').classList.add('hidden');
@@ -490,7 +566,9 @@
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('nauticovi_lang') || 'it';
             setLanguage(savedLang);
-            if (!new URLSearchParams(location.search).get('id')) {
+            const idUrl = new URLSearchParams(location.search).get('id');
+            if (idUrl && _supabase) caricaPrenotazione(idUrl);
+            if (!idUrl) {
                 const f = document.getElementById('checkin-form');
                 f.insertAdjacentHTML('beforebegin', '<div id="checkin-senza-id" role="alert" class="bg-amber-50 border border-amber-300 text-amber-900 rounded-[1.5rem] p-4 text-[15px] space-y-3"><p data-i18n="no_id">' + t('no_id') + '</p><a href="https://wa.me/393484364498?text=Ciao!%20Mi%20serve%20il%20link%20per%20il%20check-in." target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-700 text-white font-bold px-5 min-h-[48px] rounded-full"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-i18n="btn_wa_link">' + t('btn_wa_link') + '</span></a></div>');
                 f.classList.add('hidden');

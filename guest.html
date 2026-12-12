@@ -17,7 +17,7 @@
         .pin-meta-foto { width: 52px; height: 52px; border-radius: 9999px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(5,24,32,.45); background: #0B5262; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; }
         .pin-meta-foto img { width: 100%; height: 100%; object-fit: cover; }
         .pin-base-cerchio { width: 44px; height: 44px; border-radius: 9999px; background: #0A2430; color: #fff; border: 3px solid #3CD6C6; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 6px 16px rgba(5,24,32,.45); }
-        .pin-etichetta { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px; white-space: nowrap; background: rgba(10,36,48,.9); color: #fff; font: 700 12px/1.2 "Figtree", sans-serif; padding: 3px 8px; border-radius: 9999px; pointer-events: none; }
+        .pin-etichetta { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px; white-space: nowrap; background: rgba(10,36,48,.9); color: #fff; font: 700 13px/1.2 "Figtree", sans-serif; padding: 4px 9px; border-radius: 9999px; pointer-events: none; }
         .mappa-lontana .pin-etichetta { display: none; }
         .pin-base-cerchio { padding: 4px; overflow: hidden; }
         .pin-base-cerchio img { width: 100%; height: 100%; object-fit: contain; }
@@ -214,9 +214,9 @@
             <!-- Bandiere Lingua + pieno sole -->
             <div class="flex gap-1">
                 <button type="button" onclick="cambiaPienoSole()" id="btn-sole" aria-pressed="false" class="bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-onda" title="Pieno sole" aria-label="Pieno sole" data-i18n-attr="aria-label:a_sole;title:a_sole"><i class="fa-solid fa-sun"></i></button>
-                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">IT</span></button>
-                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">EN</span></button>
-                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="text-sm font-bold" aria-hidden="true">ES</span></button>
+                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="bandiera text-[22px] leading-none" aria-hidden="true">🇮🇹</span></button>
+                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="bandiera text-[22px] leading-none" aria-hidden="true">🇬🇧</span></button>
+                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-600 w-11 h-11 flex items-center justify-center text-lg"><span class="bandiera text-[22px] leading-none" aria-hidden="true">🇪🇸</span></button>
             </div>
         </div>
     </header>
@@ -351,23 +351,23 @@
             <div class="bg-slate-900 text-white p-3 rounded-2xl shadow-md border border-cyan-500/30 text-center font-mono">
                 <div class="grid grid-cols-3 gap-1">
                     <div>
-                        <span class="text-slate-400 text-xs block uppercase" data-i18n="telemetry_speed">Velocità</span>
+                        <span class="text-slate-300 text-[14px] font-bold block uppercase" data-i18n="telemetry_speed">Velocità</span>
                         <b class="text-cyan-400 text-[28px] leading-tight block" id="live-speed">0,0</b>
-                        <span class="text-slate-400 text-xs" data-i18n="unit_kn">nodi</span>
+                        <span class="text-slate-300 text-[14px]" data-i18n="unit_kn">nodi</span>
                     </div>
                     <div class="border-l border-slate-700">
-                        <span class="text-slate-400 text-xs block uppercase" data-i18n="telemetry_dist">Distanza</span>
+                        <span class="text-slate-300 text-[14px] font-bold block uppercase" data-i18n="telemetry_dist">Distanza</span>
                         <b class="text-emerald-400 text-[28px] leading-tight block" id="live-dist">---</b>
-                        <span class="text-slate-400 text-xs" id="live-dist-unit">&nbsp;</span>
+                        <span class="text-slate-300 text-[14px]" id="live-dist-unit">&nbsp;</span>
                     </div>
                     <div class="border-l border-slate-700">
-                        <span class="text-slate-400 text-xs block uppercase" data-i18n="telemetry_eta">Tempo</span>
+                        <span class="text-slate-300 text-[14px] font-bold block uppercase" data-i18n="telemetry_eta">Tempo</span>
                         <b class="text-cyan-300 text-[28px] leading-tight block" id="live-eta">---</b>
-                        <span class="text-slate-400 text-xs">min</span>
+                        <span class="text-slate-300 text-[14px]">min</span>
                     </div>
                 </div>
                 <div class="mt-2 pt-2 border-t border-slate-700 flex items-center justify-center gap-2 text-sm">
-                    <span class="text-slate-400 text-xs uppercase" data-i18n="telemetry_target">Destinazione</span>
+                    <span class="text-slate-300 text-[14px] font-bold uppercase" data-i18n="telemetry_target">Destinazione</span>
                     <b class="text-amber-400 truncate" id="target-poi-name" data-i18n="target_none">Nessuna</b>
                 </div>
             </div>
@@ -402,8 +402,8 @@
                         <i id="guidance-icon" class="fa-solid fa-location-dot"></i>
                     </div>
                     <div>
-                        <span class="text-xs uppercase tracking-wider font-bold text-cyan-400 block" id="guidance-status-label" data-i18n="assistant_label">Assistente di Rotta</span>
-                        <h4 class="text-sm font-extrabold text-white leading-tight" id="guidance-msg" data-i18n="assistant_select_prompt">Seleziona una destinazione per iniziare</h4>
+                        <span class="text-[14px] uppercase tracking-wide font-bold text-cyan-300 block" id="guidance-status-label" data-i18n="assistant_label">Assistente di Rotta</span>
+                        <h4 class="text-[16px] font-extrabold text-white leading-tight" id="guidance-msg" data-i18n="assistant_select_prompt">Seleziona una destinazione per iniziare</h4>
                     </div>
                 </div>
                 <div class="flex items-center gap-1">
@@ -419,7 +419,7 @@
             <!-- Mappa GPS Live -->
             <div class="bg-white p-2.5 rounded-2xl shadow-md border border-slate-200 relative">
                 <div id="map"></div>
-                <button onclick="ricentraGPS()" class="absolute bottom-6 right-6 z-20 bg-slate-900 text-cyan-400 p-3 rounded-full shadow-2xl border border-cyan-500/40 text-sm" title="Ricentra Posizione Barca" data-i18n-attr="title:a_ricentra">
+                <button onclick="ricentraGPS()" class="absolute bottom-6 right-6 z-20 bg-slate-900 text-cyan-400 w-12 h-12 flex items-center justify-center rounded-full shadow-2xl border border-cyan-500/40 text-lg" title="Ricentra sulla barca" aria-label="Ricentra sulla barca" data-i18n-attr="title:a_ricentra;aria-label:a_ricentra">
                     <i class="fa-solid fa-crosshairs"></i>
                 </button>
             </div>
@@ -468,7 +468,7 @@
             <p class="text-[14px] text-slate-500" data-i18n="share_desc">Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!</p>
             <div class="grid grid-cols-2 gap-2 pt-1">
                 <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 px-3 min-h-[48px] rounded-full flex items-center justify-center gap-1.5 text-[14px] transition">
-                    <i class="fa-brands fa-instagram text-sm"></i> @nauticovi
+                    <i class="fa-brands fa-instagram text-sm"></i> @noleggio_barche_praia
                 </a>
                 <a id="btn-recensione" href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="bg-slate-900 text-white font-bold py-3 px-3 min-h-[48px] rounded-full shadow flex items-center justify-center gap-1.5 text-[14px]">
                     <i class="fa-brands fa-google text-red-400 text-sm"></i> <span data-i18n="btn_review">Recensione</span>
@@ -497,8 +497,8 @@
         <button type="button" id="hud-ricentra" onclick="seguiBarca(true)" class="hidden fixed right-4 z-[70] bg-white text-slate-900 font-bold rounded-full shadow-2xl px-4 min-h-[48px] flex items-center gap-2" style="bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));">
             <i class="fa-solid fa-crosshairs" aria-hidden="true"></i> <span data-t2="ricentra">Segui la barca</span>
         </button>
-        <div id="hud-vista" class="fixed right-4 z-[70] flex-col gap-2" style="top: 50%; transform: translateY(-50%);">
-            <button type="button" id="b-orient" onclick="cambiaOrientamento()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl flex flex-col items-center justify-center" aria-label="Orientamento mappa" data-i18n-attr="aria-label:a_orient"><i class="fa-solid fa-location-arrow"></i><small class="block text-[9px] font-extrabold">ROTTA</small></button>
+        <div id="hud-vista" class="fixed right-4 z-[70] flex-col gap-3" style="top: 50%; transform: translateY(-50%);">
+            <button type="button" id="b-orient" onclick="cambiaOrientamento()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl flex flex-col items-center justify-center" aria-label="Orientamento mappa" data-i18n-attr="aria-label:a_orient"><i class="fa-solid fa-location-arrow"></i><small class="block text-[13px] leading-none mt-0.5 font-extrabold">ROTTA</small></button>
             <button type="button" id="b-3d" onclick="cambia3D()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl font-display font-extrabold text-lg" aria-label="Vista inclinata" data-i18n-attr="aria-label:a_3d">3D</button>
         </div>
         <button type="button" id="hud-audio" onclick="riproduciAudioguida()" class="hidden fixed left-4 z-[70] bg-onda text-slate-900 font-bold rounded-full shadow-2xl px-4 min-h-[48px] flex items-center gap-2" style="bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));">
@@ -644,11 +644,11 @@
                 btn_start_card: "Avvia il navigatore verso questo punto",
                 tips_title: "Consigli per la navigazione",
                 tip1_h: "Accensione motore",
-                tip1_p: "Mettere la leva in folle (N) e agganciare lo stacco di sicurezza prima di girare la chiave.",
+                tip1_p: "Metti la leva in folle (N) e aggancia lo stacco di sicurezza prima di girare la chiave.",
                 tip2_h: "Ancoraggio corretto",
-                tip2_p: "Calare l'ancora sempre su fondale sabbioso di colore chiaro, mai sulla roccia o sulla posidonia.",
+                tip2_p: "Cala l'ancora sempre su fondale sabbioso chiaro, mai sulla roccia o sulla posidonia.",
                 tip3_h: "Tendalino parasole",
-                tip3_p: "Fissare il tendalino solo a barca ferma o a velocità bassissima per evitare danni alla struttura.",
+                tip3_p: "Monta il tendalino solo a barca ferma o a velocità bassissima, per non rovinarlo.",
                 rules_title: "Regole tassative di bordo",
                 rule1_h: "Distanza dai bagnanti",
                 rule1_p: "Vietato avvicinarsi a meno di 200 metri dalle spiagge con bagnanti.",
@@ -658,6 +658,7 @@
                 rule3_p: "Vietato gettare l'ancora sulle praterie protette di Posidonia oceanica.",
                 share_title: "Scatta e condividi i tuoi momenti",
                 share_desc: "Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!",
+                km_banchina: "A {km} km dalla banchina, in linea d'aria",
                 btn_review: "Recensione",
                 btn_sos_gps: "🆘 SOS: invia la mia posizione",
                 modal_title: "Avviare il navigatore GPS?",
@@ -745,6 +746,7 @@
                 rule3_p: "Do not drop anchor on protected Posidonia oceanica beds.",
                 share_title: "Capture and share your moments",
                 share_desc: "Tag us in your Instagram Stories or leave us a review upon return!",
+                km_banchina: "{km} km from the dock, as the crow flies",
                 btn_review: "Review",
                 btn_sos_gps: "🆘 SOS: send my location",
                 modal_title: "Start GPS navigation?",
@@ -832,6 +834,7 @@
                 rule3_p: "Prohibido echar el ancla sobre las praderas protegidas de Posidonia oceanica.",
                 share_title: "Captura y comparte tus momentos",
                 share_desc: "¡Etiquétanos en tus Stories de Instagram o déjanos una reseña al regresar!",
+                km_banchina: "A {km} km del muelle, en línea recta",
                 btn_review: "Reseña",
                 btn_sos_gps: "🆘 SOS: enviar mi ubicación",
                 modal_title: "¿Iniciar el navegador GPS?",
@@ -962,9 +965,10 @@
             document.querySelectorAll('.pin-meta-foto[data-poi]').forEach(d => {
                 const poi = (poiList || []).find(p => String(p.id) === d.dataset.poi);
                 const lab = d.parentElement && d.parentElement.querySelector('.pin-etichetta');
-                if (poi && lab) lab.textContent = trCMS(poi, 'titolo');
+                if (poi && lab) lab.textContent = String(trCMS(poi, 'titolo') || '').split(/\s+\(|\s+&\s+/)[0];
             });
             document.querySelectorAll('.pin-base-etichetta').forEach(el => { el.textContent = typeof t2 === 'function' ? t2('banchina_pin') : el.textContent; });
+            try { if (map && mappaPronta) nomiMappaLingua(); } catch (e) {}
         }
 
         // Altezza dell'intestazione fissa: le linguette si fermano subito sotto
@@ -1032,6 +1036,7 @@
                         <img src="${poi.immagine_url || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80'}" alt="${trCMS(poi, 'titolo')}" class="w-full h-auto min-h-[190px] max-h-[440px] object-cover arco-basso shadow-lg bg-slate-200" loading="lazy">
                         <div class="px-1 space-y-2">
                             <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${trCMS(poi, 'titolo')}</h4>
+                            ${poi._km && poi._km < 900 ? `<p class="text-[15px] font-bold text-cyan-800"><i class="fa-solid fa-route" aria-hidden="true"></i> ${(translations[currentLang]?.km_banchina || translations.it.km_banchina).replace('{km}', poi._km.toLocaleString(currentLang === 'en' ? 'en-GB' : currentLang, { maximumFractionDigits: 1 }))}</p>` : ''}
                             <p class="text-[15px] text-slate-600 leading-relaxed">${descTradotta}</p>
                             <button onclick="chiediConfermaNavigazione('${poi.id}')" class="w-full bg-transparent border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 px-3 rounded-full text-base flex items-center justify-center gap-1.5 min-h-[48px] transition">
                                 <i class="fa-solid fa-location-arrow"></i> ${btnNavText}
@@ -1155,6 +1160,15 @@
             }
         }
 
+        // Nomi dei luoghi sulla mappa nella lingua scelta (le tessere OpenMapTiles hanno name:it, name:en, name:es)
+        function nomiMappaLingua() {
+            if (!map || !map.getStyle()) return;
+            const campo = ['coalesce', ['get', 'name:' + (currentLang || 'it')], ['get', 'name:it'], ['get', 'name']];
+            map.getStyle().layers.forEach(l => {
+                if (l.type === 'symbol' && l.layout && l.layout['text-field'] && l.source !== 'seamark') { try { map.setLayoutProperty(l.id, 'text-field', campo); } catch (e) {} }
+            });
+        }
+
         let segnapostiMappa = [];
         function aggiungiSegnaposto(el, lat, lng, popupHtml) {
             const m = new maplibregl.Marker({ element: el }).setLngLat([lng, lat]);
@@ -1187,7 +1201,7 @@
                 const foto = poi.immagine_url ? `<img src="${String(poi.immagine_url).replace(/"/g, '%22')}" alt="">` : '<i class="fa-solid fa-location-dot"></i>';
                 const el = document.createElement('div');
                 el.className = 'pin-meta'; el.style.width = el.style.height = '52px';
-                el.innerHTML = `<div class="pin-meta-foto" data-poi="${poi.id}">${foto}</div><span class="pin-etichetta">${String(trCMS(poi, 'titolo') || '').replace(/</g, '&lt;')}</span>`;
+                el.innerHTML = `<div class="pin-meta-foto" data-poi="${poi.id}">${foto}</div><span class="pin-etichetta">${String(trCMS(poi, 'titolo') || '').split(/\s+\(|\s+&\s+/)[0].replace(/</g, '&lt;')}</span>`;
                 el.addEventListener('click', e => {
                     e.stopPropagation();
                     document.getElementById('poi-title').innerText = trCMS(poi, 'titolo');
@@ -1732,6 +1746,7 @@
                         if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#F3EFE6');
                         if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', COL_MARE);
                     });
+                    nomiMappaLingua();
                     map.addSource('seamark', { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256, minzoom: 12, attribution: '© OpenSeaMap' });
                     map.addLayer({ id: 'seamark', type: 'raster', source: 'seamark', minzoom: 12 });
                     map.addSource('precisione', { type: 'geojson', data: vuotoGeo() });
@@ -1745,7 +1760,7 @@
                     if (destinazioneAttiva) tracciaRottaSullaMappa();
                     costruisciGriglia().then(() => setTimeout(scaricaMappaOffline, 3000));
                 });
-                const etichette = () => mapContainer.classList.toggle('mappa-lontana', map.getZoom() < 14);
+                const etichette = () => mapContainer.classList.toggle('mappa-lontana', map.getZoom() < 12.5);
                 map.on('zoom', etichette); etichette();
                 map.on('dragstart', e => { if (e.originalEvent && document.body.classList.contains('nav-on')) seguiBarca(false); });
             }
@@ -1790,7 +1805,7 @@
         }
         function cambiaOrientamento() {
             rottaInAlto = !rottaInAlto;
-            const b = document.getElementById('b-orient'); if (b) { b.classList.toggle('attivo', rottaInAlto); b.innerHTML = rottaInAlto ? '<i class="fa-solid fa-location-arrow"></i><small class="block text-[9px] font-extrabold">ROTTA</small>' : '<b class="text-lg">N</b><small class="block text-[9px] font-extrabold">NORD</small>'; }
+            const b = document.getElementById('b-orient'); if (b) { b.classList.toggle('attivo', rottaInAlto); b.innerHTML = rottaInAlto ? '<i class="fa-solid fa-location-arrow"></i><small class="block text-[13px] leading-none mt-0.5 font-extrabold">ROTTA</small>' : '<b class="text-lg">N</b><small class="block text-[13px] leading-none mt-0.5 font-extrabold">NORD</small>'; }
             if (seguire) inquadraBarca(); else if (map && !rottaInAlto) map.easeTo({ bearing: 0 });
         }
         function cambia3D() {
@@ -2296,6 +2311,10 @@
                 }
 
                 const destData = data.filter(i => String(i.categoria).toLowerCase() === 'destinazioni' && i.id !== baseCMS?.id);
+                // Mete dalla più vicina alla più lontana rispetto alla banchina
+                const kmDaBanchina = m => { const la = Number(m.latitudine), lo = Number(m.longitudine); if (!la || !lo) return 999; const R = 6371, r = x => x * Math.PI / 180; const dLa = r(la - BANCHINA_PARTENZA.latitudine), dLo = r(lo - BANCHINA_PARTENZA.longitudine); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(la)) * Math.cos(r(BANCHINA_PARTENZA.latitudine)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+                destData.forEach(m => { m._km = kmDaBanchina(m); });
+                destData.sort((x, y) => x._km - y._km);
                 if (destData.length > 0) poiList = destData;
                 
                 const pericoliData = data.filter(i => String(i.categoria).toLowerCase() === 'pericoli');
