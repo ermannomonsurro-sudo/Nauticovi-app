@@ -109,7 +109,7 @@ body { background: #EAF0F1; }
 /* ===== Analisi funzionale 12/12: correzioni ===== */
 /* 1. Su telefono e tablet ogni comando è alto almeno 44 px (si tocca col pollice anche in banchina) */
 @media (pointer: coarse), (max-width: 1023px) {
-  :is(#admin-panel, #pane-uscite, #rientro-modal, #checkin-modal, #annulla-modal, #dialogo-modal) :is(button, summary, select, input:not([type=checkbox]):not([type=radio]):not([type=hidden])) { min-height: 44px; }
+  :is(#admin-panel, #pane-uscite, [id$="-modal"]) :is(button, a[class*="rounded"], summary, select, input:not([type=checkbox]):not([type=radio]):not([type=hidden])) { min-height: 44px; }
   :is(#admin-panel, #pane-uscite) button { min-width: 44px; }
   :is(#admin-panel, #pane-uscite) a[class*="rounded"] { min-height: 44px; }
   #admin-panel summary { display: flex; align-items: center; }
