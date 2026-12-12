@@ -91,3 +91,11 @@ body { background: #EAF0F1; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Leggibilità al sole: niente testo sotto 13 px (il calendario del mese resta compatto) */
+#admin-panel .text-xs, .fixed .text-xs { font-size: 13px; line-height: 1.2rem; }
+#admin-panel .grid-cols-7 .text-xs { font-size: 12px; line-height: 1rem; }
+/* Grigio chiaro troppo tenue su fondo chiaro: scurito per il contrasto */
+#admin-panel .bg-white .text-slate-400, #admin-panel .bg-slate-50 .text-slate-400, .fixed .bg-white .text-slate-400 { color: #5F737A; }
+/* Focus da tastiera visibile su fondo chiaro e scuro */
+#admin-panel :focus-visible, .fixed :focus-visible { outline: 3px solid #0A2430; outline-offset: 2px; box-shadow: 0 0 0 6px #3CD6C6; }

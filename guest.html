@@ -75,7 +75,8 @@
         main > div:first-child { border-radius: 2rem; }
         #punti-esatti-lista { display: grid; gap: 2.25rem; }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
-        :focus-visible { outline: 3px solid #3CD6C6; outline-offset: 2px; }
+        .sel-vuoto { display: none !important; }
+        :focus-visible { outline: 3px solid #0A2430; outline-offset: 2px; box-shadow: 0 0 0 6px #3CD6C6; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .ft-box{position:relative;overflow:hidden;background:#0f172a}
@@ -513,9 +514,9 @@
     </div>
 
     <!-- CONFERMA FINE NAVIGAZIONE (evita tocchi per sbaglio in barca) -->
-    <div id="conferma-fine" class="hidden fixed inset-0 z-[95] bg-slate-950/80 flex items-end sm:items-center justify-center p-3" onclick="if (event.target === this) this.classList.add('hidden')">
+    <div id="conferma-fine" role="dialog" aria-modal="true" aria-labelledby="fine-titolo" class="hidden fixed inset-0 z-[95] bg-slate-950/80 flex items-end sm:items-center justify-center p-3" onclick="if (event.target === this) this.classList.add('hidden')">
         <div class="bg-white rounded-[2rem] p-5 w-full max-w-md space-y-3 shadow-2xl">
-            <h2 class="font-display font-black uppercase text-[32px] leading-none text-slate-900" data-t2="fine_titolo">Terminare la navigazione?</h2>
+            <h2 id="fine-titolo" class="font-display font-black uppercase text-[32px] leading-none text-slate-900" data-t2="fine_titolo">Terminare la navigazione?</h2>
             <p class="text-[15px] text-slate-600" data-t2="fine_desc">La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.</p>
             <div class="grid grid-cols-2 gap-2 pt-1">
                 <button type="button" onclick="document.getElementById('conferma-fine').classList.add('hidden')" class="min-h-[56px] rounded-full bg-slate-100 text-slate-900 font-bold" data-t2="continua">Continua</button>
@@ -555,7 +556,7 @@
             </div>
             <div>
                 <h3 id="modal-titolo" class="font-display font-black uppercase text-[26px] leading-none text-slate-900" data-i18n="modal_title">Avviare il navigatore GPS?</h3>
-                <p class="text-[15px] text-slate-600 mt-1" data-i18n="modal_sub">Confermi di voler avviare la navigazione in tempo reale verso:</p>
+                <p class="text-[15px] text-slate-600 mt-1" data-i18n="modal_sub">Il navigatore ti guida in tempo reale fino a:</p>
                 <b class="text-cyan-700 text-sm block mt-1" id="modal-target-name">Destinazione</b>
             </div>
             <div class="grid grid-cols-2 gap-2 pt-2 text-base font-bold">
@@ -625,8 +626,8 @@
                 btn_start_gps: "Avvia navigatore GPS",
                 btn_start_tour: "Avvia questo tour",
                 loading_itin: "Caricamento itinerari dal CMS...",
-                no_itin_cms: "Nessun itinerario trovato nel CMS.",
-                no_dest_cms: "Nessuna destinazione trovata nel CMS.",
+                no_itin_cms: "Al momento non ci sono giri consigliati.",
+                no_dest_cms: "Le mete non sono disponibili in questo momento. Scrivici su WhatsApp.",
                 telemetry_speed: "Velocità",
                 telemetry_dist: "Distanza",
                 telemetry_eta: "Tempo",
@@ -660,9 +661,9 @@
                 btn_review: "Recensione",
                 btn_sos_gps: "🆘 SOS: invia la mia posizione",
                 modal_title: "Avviare il navigatore GPS?",
-                modal_sub: "Confermi di voler avviare la navigazione in tempo reale verso:",
+                modal_sub: "Il navigatore ti guida in tempo reale fino a:",
                 btn_cancel: "Annulla",
-                btn_start_confirm: "Sì, avvia!",
+                btn_start_confirm: "Avvia navigatore",
                 msg_keep_course: "Sei sulla rotta giusta! Prosegui diritto.",
                 msg_turn_right: "Gira a DESTRA per rimetterti in rotta!",
                 msg_turn_left: "Gira a SINISTRA per rimetterti in rotta!",
@@ -712,8 +713,8 @@
                 btn_start_gps: "Start GPS Navigation",
                 btn_start_tour: "Start This Tour",
                 loading_itin: "Loading itineraries from CMS...",
-                no_itin_cms: "No itineraries found in CMS.",
-                no_dest_cms: "No destinations found in CMS.",
+                no_itin_cms: "No suggested tours at the moment.",
+                no_dest_cms: "Places are not available right now. Message us on WhatsApp.",
                 telemetry_speed: "Speed",
                 telemetry_dist: "Distance",
                 telemetry_eta: "Time",
@@ -747,9 +748,9 @@
                 btn_review: "Review",
                 btn_sos_gps: "🆘 SOS: send my location",
                 modal_title: "Start GPS navigation?",
-                modal_sub: "Confirm starting real-time navigation to:",
+                modal_sub: "The navigator guides you in real time to:",
                 btn_cancel: "Cancel",
-                btn_start_confirm: "Yes, Start!",
+                btn_start_confirm: "Start navigator",
                 msg_keep_course: "You're on the right course! Proceed straight.",
                 msg_turn_right: "Turn RIGHT to get back on course!",
                 msg_turn_left: "Turn LEFT to get back on course!",
@@ -799,8 +800,8 @@
                 itin_section_desc: "Rutas agrupadas que conectan 2 o más destinos para aprovechar al máximo tu tiempo a bordo.",
                 btn_start_tour: "Iniciar Este Tour",
                 loading_itin: "Cargando itinerarios desde el CMS...",
-                no_itin_cms: "No se encontraron itinerarios en el CMS.",
-                no_dest_cms: "No se encontraron destinos en el CMS.",
+                no_itin_cms: "Por ahora no hay rutas recomendadas.",
+                no_dest_cms: "Los destinos no están disponibles ahora. Escríbenos por WhatsApp.",
                 telemetry_speed: "Velocidad",
                 telemetry_dist: "Distancia",
                 telemetry_eta: "Tiempo",
@@ -834,9 +835,9 @@
                 btn_review: "Reseña",
                 btn_sos_gps: "🆘 SOS: enviar mi ubicación",
                 modal_title: "¿Iniciar el navegador GPS?",
-                modal_sub: "Confirmas que deseas iniciar la navegación en tiempo real hacia:",
+                modal_sub: "El navegador te guía en tiempo real hasta:",
                 btn_cancel: "Cancelar",
-                btn_start_confirm: "¡Sí, Iniciar!",
+                btn_start_confirm: "Iniciar navegador",
                 msg_keep_course: "¡Vas en el rumbo correcto! Sigue recto.",
                 msg_turn_right: "¡Gira a la DERECHA para corregir el rumbo!",
                 msg_turn_left: "¡Gira a la IZQUIERDA para corregir el rumbo!",
@@ -963,7 +964,7 @@
                 const lab = d.parentElement && d.parentElement.querySelector('.pin-etichetta');
                 if (poi && lab) lab.textContent = trCMS(poi, 'titolo');
             });
-            document.querySelectorAll('.pin-base-etichetta').forEach(el => { el.textContent = typeof t2 === 'function' ? t2('banchina') : el.textContent; });
+            document.querySelectorAll('.pin-base-etichetta').forEach(el => { el.textContent = typeof t2 === 'function' ? t2('banchina_pin') : el.textContent; });
         }
 
         // Altezza dell'intestazione fissa: le linguette si fermano subito sotto
@@ -993,6 +994,7 @@
             if (tab === 'tips') document.getElementById('sec-divieti')?.classList.remove('hidden');
             const activeTabBtn = document.getElementById('tab-' + tab);
             if (activeTabBtn) activeTabBtn.classList.add('bg-white', 'text-slate-900', 'shadow');
+            document.querySelectorAll('.tab-btn').forEach(el => el.setAttribute('aria-pressed', el === activeTabBtn ? 'true' : 'false'));
 
             // Se le linguette sono già fisse in alto, riporta l'inizio della sezione subito sotto di loro
             const ancora = document.getElementById('tabs-anchor');
@@ -1015,7 +1017,7 @@
             if (!container) return;
 
             if (!poiList || poiList.length === 0) {
-                container.innerHTML = `<p class="text-[15px] text-slate-600 italic text-center py-4">${translations[currentLang]?.no_dest_cms || 'Nessuna destinazione trovata nel CMS.'}</p>`;
+                container.innerHTML = `<p class="text-[15px] text-slate-600 italic text-center py-4">${translations[currentLang]?.no_dest_cms || 'Le mete non sono disponibili in questo momento.'}</p>`;
                 return;
             }
 
@@ -1047,8 +1049,10 @@
 
             const btnTourText = translations[currentLang]?.btn_start_tour || "Avvia questo tour";
 
+            document.getElementById('sec-selettore-mete')?.classList.toggle('sel-vuoto', itinerariList.length === 0);
+            if (itinerariList.length === 0 && window.modoMete === 'giri' && typeof scegliMete === 'function') scegliMete('posti', true);
             if (itinerariList.length === 0) {
-                container.innerHTML = `<p class="text-[15px] text-slate-600 italic text-center py-4">${translations[currentLang]?.no_itin_cms || 'Nessun itinerario trovato nel CMS.'}</p>`;
+                container.innerHTML = `<p class="text-[15px] text-slate-600 italic text-center py-4">${translations[currentLang]?.no_itin_cms || 'Al momento non ci sono giri consigliati.'}</p>`;
                 return;
             }
 
@@ -1169,7 +1173,7 @@
             };
             const elBase = document.createElement('div');
             elBase.className = 'pin-base'; elBase.style.width = elBase.style.height = '44px';
-            elBase.innerHTML = `<div class="pin-base-cerchio"><img src="logo.png" alt="Nauticovi"></div><span class="pin-etichetta pin-base-etichetta">${escH(t2('banchina'))}</span>`;
+            elBase.innerHTML = `<div class="pin-base-cerchio"><img src="logo.png" alt="Nauticovi"></div><span class="pin-etichetta pin-base-etichetta">${escH(t2('banchina_pin'))}</span>`;
             aggiungiSegnaposto(elBase, coordsBase.lat, coordsBase.lng, `
                     <div class="text-xs p-1 text-center">
                         <b class="text-cyan-700 block text-sm">⚓ ${escH((baseCMS && trCMS(baseCMS, 'titolo')) || BANCHINA_PARTENZA.nome)}</b>
@@ -2551,10 +2555,10 @@
     <script>
         const T2 = {
             it: {
-                banchina: 'Banchina Nauticovi', sosta_via: 'Fermati al limite della zona protetta', mappa_scarico: 'Scarico la mappa per il mare: {p}%', mappa_pronta: 'Mappa pronta anche senza campo ✓',
+                banchina_pin: 'Banchina Nauticovi', sosta_via: 'Fermati al limite della zona protetta', mappa_scarico: 'Scarico la mappa per il mare: {p}%', mappa_pronta: 'Mappa pronta anche senza campo ✓',
                 tab_mete: 'Mete', tab_mappa: 'Mappa', tab_regole: 'Regole',
                 lento: 'Parti piano: sto calcolando la direzione', dritto: 'Dritto così', destra: 'Gira a destra', sinistra: 'Gira a sinistra', arrivato: 'Sei arrivato!', vicino: 'Quasi arrivato: meno di 200 m',
-                attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua', si_termina: 'Sì, termina', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
+                attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua a navigare', si_termina: 'Termina navigazione', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
                 canale: 'Passaggio tra Dino e la costa chiuso: esci e gira all\'esterno dell\'isola.', fuori_zona: 'Sei fuori dalla zona Nauticovi (Porto di Maratea – Scalea): linea dritta fino alla zona, poi rotta sicura.', fascia: 'Sei entro {m} m dalla costa: procedi piano e allontanati.', sosta: 'Limite della zona protetta: non entrare con il motore.', virata_tra: 'virata tra',
                 zona: 'Sei in una zona di rispetto: vietato ancorare e navigare a motore. Allontanati verso il largo.',
                 pericolo: 'Attenzione: {nome} a {m} m. Rallenta e tieniti a distanza.',
@@ -2565,10 +2569,10 @@
                 sos_wa: 'Invia la posizione su WhatsApp', sos_chiama: 'Chiama Nauticovi', sos_gc: 'Guardia Costiera 1530', nodi: 'nodi'
             },
             en: {
-                banchina: 'Nauticovi pier', sosta_via: 'Stop at the edge of the protected zone', mappa_scarico: 'Downloading the sea map: {p}%', mappa_pronta: 'Map ready, even without signal ✓',
+                banchina_pin: 'Nauticovi pier', sosta_via: 'Stop at the edge of the protected zone', mappa_scarico: 'Downloading the sea map: {p}%', mappa_pronta: 'Map ready, even without signal ✓',
                 tab_mete: 'Places', tab_mappa: 'Map', tab_regole: 'Rules',
                 lento: 'Move off slowly: working out your heading', dritto: 'Keep straight', destra: 'Turn right', sinistra: 'Turn left', arrivato: 'You have arrived!', vicino: 'Almost there: under 200 m',
-                attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep going', si_termina: 'Yes, stop', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
+                attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep navigating', si_termina: 'Stop navigation', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
                 canale: 'The passage between Dino and the coast is closed: go out and round the island on the outside.', fuori_zona: 'You are outside the Nauticovi area (Port of Maratea – Scalea): straight line to the area, then safe route.', fascia: 'You are within {m} m of the coast: go slowly and move away.', sosta: 'Edge of the protected zone: do not enter under motor.', virata_tra: 'turn in',
                 zona: 'You are in a protected zone: no anchoring and no motor. Head out to open sea.',
                 pericolo: 'Caution: {nome} {m} m away. Slow down and keep your distance.',
@@ -2579,10 +2583,10 @@
                 sos_wa: 'Send my position on WhatsApp', sos_chiama: 'Call Nauticovi', sos_gc: 'Coast Guard 1530', nodi: 'kn'
             },
             es: {
-                banchina: 'Muelle Nauticovi', sosta_via: 'Detente en el límite de la zona protegida', mappa_scarico: 'Descargando el mapa del mar: {p}%', mappa_pronta: 'Mapa listo, incluso sin cobertura ✓',
+                banchina_pin: 'Muelle Nauticovi', sosta_via: 'Detente en el límite de la zona protegida', mappa_scarico: 'Descargando el mapa del mar: {p}%', mappa_pronta: 'Mapa listo, incluso sin cobertura ✓',
                 tab_mete: 'Destinos', tab_mappa: 'Mapa', tab_regole: 'Normas',
                 lento: 'Avanza despacio: calculando la dirección', dritto: 'Sigue recto', destra: 'Gira a la derecha', sinistra: 'Gira a la izquierda', arrivato: '¡Has llegado!', vicino: 'Casi has llegado: menos de 200 m',
-                attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir', si_termina: 'Sí, terminar', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
+                attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir navegando', si_termina: 'Terminar navegación', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
                 canale: 'El paso entre Dino y la costa está cerrado: sal y rodea la isla por fuera.', fuori_zona: 'Estás fuera de la zona Nauticovi (Puerto de Maratea – Scalea): línea recta hasta la zona, luego ruta segura.', fascia: 'Estás a menos de {m} m de la costa: avanza despacio y aléjate.', sosta: 'Límite de la zona protegida: no entres a motor.', virata_tra: 'giro en',
                 zona: 'Estás en una zona protegida: prohibido fondear y navegar a motor. Aléjate mar adentro.',
                 pericolo: 'Atención: {nome} a {m} m. Reduce la velocidad y mantén la distancia.',

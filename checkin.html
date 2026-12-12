@@ -17,12 +17,13 @@
         #checkin-hero { background: linear-gradient(to top, rgba(5,24,32,.97) 0%, rgba(5,24,32,.7) 50%, rgba(5,24,32,.2) 100%), url('https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587592246_42gx2.jpg') center 55%/cover; }
         #checkin-form label { text-transform: none !important; font-size: 14px; color: #33444A; letter-spacing: 0; }
         #checkin-form input:not([type=checkbox]) { border-radius: 1rem !important; background: #fff !important; border: 1.5px solid #D6E0E2 !important; min-height: 52px; padding-left: 1rem !important; }
+        #checkin-form input.border-red-500 { border-color: #DC2626 !important; }
         #checkin-form input:focus { border-color: #0A2430 !important; box-shadow: 0 0 0 3px #3CD6C6 !important; }
         #checkin-success h3 { font-family: "Big Shoulders Display", sans-serif; font-size: 2.2rem; text-transform: uppercase; color: #3CD6C6; }
         #checkin-success a { border-radius: 9999px !important; }
         body { background: #EAF0F1; }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
-        :focus-visible { outline: 3px solid #3CD6C6; outline-offset: 2px; }
+        :focus-visible { outline: 3px solid #0A2430; outline-offset: 2px; box-shadow: 0 0 0 6px #3CD6C6; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .flag-btn {
@@ -93,7 +94,7 @@
                 <div>
                     <label for="checkin-cf" class="block font-bold text-slate-700 uppercase" data-i18n="label_cf">Codice Fiscale *</label>
                     <input type="text" id="checkin-cf" required maxlength="16" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Es. RSSMRA80A01H501U" data-i18n-attr="placeholder:ph_cf" oninput="validaCampo('cf', false)" onblur="validaCampo('cf', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 placeholder:normal-case uppercase text-base">
-                    <p id="err-cf" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
+                    <p id="err-cf" aria-live="polite" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 </div>
             </div>
 
@@ -114,7 +115,7 @@
             <div>
                 <label for="checkin-email" class="block font-bold text-slate-700 uppercase" data-i18n="label_email">Email (ti mandiamo la ricevuta) *</label>
                 <input type="email" id="checkin-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Es. mario.rossi@email.it" data-i18n-attr="placeholder:ph_email" oninput="emailModificata()" onblur="validaCampo('email', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
-                <p id="err-email" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
+                <p id="err-email" aria-live="polite" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 <div id="sugg-email" class="hidden mt-1.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm text-amber-900 space-y-2"></div>
             </div>
 
@@ -140,7 +141,7 @@
                 </div>
                 <div>
                     <label for="checkin-doc" class="block font-bold text-slate-700 uppercase" data-i18n="label_doc">Numero di carta d'identità o patente *</label>
-                    <input type="text" id="checkin-doc" required placeholder="Es. CA12345AA" data-i18n-attr="placeholder:ph_doc" autocomplete="off" autocapitalize="characters" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
+                    <input type="text" id="checkin-doc" autocapitalize="characters" spellcheck="false" required placeholder="Es. CA12345AA" data-i18n-attr="placeholder:ph_doc" autocomplete="off" autocapitalize="characters" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
             </div>
 
@@ -157,9 +158,9 @@
             <p class="text-[15px] opacity-95 leading-relaxed" data-i18n="success_desc">Fatto! In banchina ti resta solo da firmare il contratto e prendere la barca.</p>
             <div class="flex flex-col items-center gap-2 pt-1">
                 <a id="btn-guest-portal" href="guest.html" class="inline-block bg-white text-slate-900 font-bold px-5 py-3 rounded-xl text-sm shadow hover:bg-cyan-50 transition min-h-[44px]">
-                    <i class="fa-solid fa-compass text-cyan-600"></i> <span data-i18n="btn_guest">Apri il tuo Guest Portal</span>
+                    <i class="fa-solid fa-compass text-cyan-600"></i> <span data-i18n="btn_guest">Apri il portale di bordo</span>
                 </a>
-                <p class="text-[13px] opacity-90 leading-relaxed" data-i18n="tip_home">Il Guest Portal si attiva il giorno del noleggio. Salvalo nella schermata Home del telefono per ritrovarlo subito in mare.</p>
+                <p class="text-[13px] opacity-90 leading-relaxed" data-i18n="tip_home">Il portale di bordo si attiva il giorno del noleggio. Salvalo nella schermata Home del telefono per ritrovarlo subito in mare.</p>
                 <a href="index.html" class="inline-block bg-slate-900 text-white font-bold px-5 py-3 rounded-xl text-sm shadow hover:bg-slate-800 transition min-h-[44px]">
                     <i class="fa-solid fa-house"></i> <span data-i18n="btn_home">Torna alla Home</span>
                 </a>
@@ -184,6 +185,7 @@
         // TRADUZIONI MULTILINGUA
         const translations = {
             it: {
+                no_id: "Questo link non contiene il codice del tuo noleggio. Usa il link che ti abbiamo mandato su WhatsApp, oppure chiedici di rinviarlo.", btn_wa_link: "Chiedi il link su WhatsApp",
                 ph_nome: "Es. Mario Rossi", ph_cf: "Es. RSSMRA80A01H501U", ph_tel: "Es. +39 333 1234567", ph_email: "Es. mario.rossi@email.it", ph_indirizzo: "Es. Via Roma 12", ph_cap: "Es. 87028", ph_citta: "Es. Praia a Mare", ph_doc: "Es. CA12345AA", err_salva: "Registrazione non riuscita. Riprova o scrivici su WhatsApp. Dettaglio: ", err_rete: "Connessione non riuscita. Controlla la rete e riprova tra poco.",
                 header_sub: "WEB CHECK-IN RAPIDO",
                 badge_fast: "Prima di arrivare",
@@ -214,11 +216,12 @@
                 success_title: "Check-in completato!",
                 success_desc: "Fatto! In banchina ti resta solo da firmare il contratto e prendere la barca.",
                 btn_home: "Torna alla Home",
-                btn_guest: "Apri il tuo Guest Portal",
+                btn_guest: "Apri il portale di bordo",
                 invio_in_corso: "Invio in corso…",
-                tip_home: "Il Guest Portal si attiva il giorno del noleggio. Salvalo nella schermata Home del telefono per ritrovarlo subito in mare."
+                tip_home: "Il portale di bordo si attiva il giorno del noleggio. Salvalo nella schermata Home del telefono per ritrovarlo subito in mare."
             },
             en: {
+                no_id: "This link doesn't include your rental code. Use the link we sent you on WhatsApp, or ask us to send it again.", btn_wa_link: "Ask for the link on WhatsApp",
                 ph_nome: "e.g. John Smith", ph_cf: "e.g. RSSMRA80A01H501U", ph_tel: "e.g. +44 7700 900123", ph_email: "e.g. john.smith@email.com", ph_indirizzo: "e.g. 10 High Street", ph_cap: "e.g. SW1A 1AA", ph_citta: "e.g. London", ph_doc: "e.g. 123456789", err_salva: "Registration failed. Try again or message us on WhatsApp. Details: ", err_rete: "Connection failed. Check your network and try again shortly.",
                 header_sub: "FAST WEB CHECK-IN",
                 badge_fast: "Before you arrive",
@@ -246,14 +249,15 @@
                 label_doc: "ID card or driving licence number *",
                 btn_submit: "Confirm Check-in",
                 privacy_note: "Your details are used only for the rental contract and the invoice, and are handled by Nauticovi.",
-                success_title: "Web Check-in Completed!",
+                success_title: "Check-in completed!",
                 success_desc: "Done! At the dock you just sign the contract and take the boat.",
                 btn_home: "Back to Home",
-                btn_guest: "Open your Guest Portal",
+                btn_guest: "Open the on-board portal",
                 invio_in_corso: "Sending…",
-                tip_home: "The Guest Portal unlocks on your rental day. Add it to your phone Home Screen to find it quickly at sea."
+                tip_home: "The on-board portal unlocks on your rental day. Add it to your phone Home Screen to find it quickly at sea."
             },
             es: {
+                no_id: "Este enlace no contiene el código de tu alquiler. Usa el enlace que te enviamos por WhatsApp o pídenos que te lo reenviemos.", btn_wa_link: "Pide el enlace por WhatsApp",
                 ph_nome: "Ej. Juan García", ph_cf: "Ej. RSSMRA80A01H501U", ph_tel: "Ej. +34 612 345 678", ph_email: "Ej. juan.garcia@email.es", ph_indirizzo: "Ej. Calle Mayor 10", ph_cap: "Ej. 28013", ph_citta: "Ej. Madrid", ph_doc: "Ej. 12345678Z", err_salva: "No se pudo completar el registro. Inténtalo de nuevo o escríbenos por WhatsApp. Detalle: ", err_rete: "Error de conexión. Revisa la red y vuelve a intentarlo en un momento.",
                 header_sub: "WEB CHECK-IN RÁPIDO",
                 badge_fast: "Antes de llegar",
@@ -281,12 +285,12 @@
                 label_doc: "Nº de DNI, pasaporte o carné *",
                 btn_submit: "Confirmar check-in",
                 privacy_note: "Tus datos se usan solo para el contrato de alquiler y la factura, y los trata Nauticovi.",
-                success_title: "¡Web Check-in Completado!",
+                success_title: "¡Check-in completado!",
                 success_desc: "¡Listo! En el muelle solo tienes que firmar el contrato y llevarte el barco.",
                 btn_home: "Volver al Inicio",
-                btn_guest: "Abre tu Guest Portal",
+                btn_guest: "Abre el portal de a bordo",
                 invio_in_corso: "Enviando…",
-                tip_home: "El Guest Portal se activa el día del alquiler. Añádelo a la pantalla de inicio del teléfono para encontrarlo enseguida en el mar."
+                tip_home: "El portal de a bordo se activa el día del alquiler. Añádelo a la pantalla de inicio del teléfono para encontrarlo enseguida en el mar."
             }
         };
 
@@ -336,7 +340,11 @@
         function mostraErrore(id, campo, testo) {
             const el = document.getElementById(id), inp = document.getElementById(campo);
             if (el) { el.textContent = testo || ''; el.classList.toggle('hidden', !testo); }
-            if (inp) inp.classList.toggle('border-red-500', !!testo);
+            if (inp) {
+                inp.classList.toggle('border-red-500', !!testo);
+                if (testo) { inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', id); }
+                else { inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby'); }
+            }
         }
 
         function statoStraniero() {
@@ -474,6 +482,7 @@
     // Mostra la schermata di successo e collega il Guest Portal personale del cliente
     document.getElementById('btn-guest-portal').href = 'guest.html?id=' + encodeURIComponent(noleggioId);
     document.getElementById('checkin-form').classList.add('hidden');
+    document.getElementById('checkin-hero')?.classList.add('hidden');
     document.getElementById('checkin-success').classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -481,6 +490,11 @@
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('nauticovi_lang') || 'it';
             setLanguage(savedLang);
+            if (!new URLSearchParams(location.search).get('id')) {
+                const f = document.getElementById('checkin-form');
+                f.insertAdjacentHTML('beforebegin', '<div id="checkin-senza-id" role="alert" class="bg-amber-50 border border-amber-300 text-amber-900 rounded-[1.5rem] p-4 text-[15px] space-y-3"><p data-i18n="no_id">' + t('no_id') + '</p><a href="https://wa.me/393484364498?text=Ciao!%20Mi%20serve%20il%20link%20per%20il%20check-in." target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-700 text-white font-bold px-5 min-h-[48px] rounded-full"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-i18n="btn_wa_link">' + t('btn_wa_link') + '</span></a></div>');
+                f.classList.add('hidden');
+            }
         });
     </script>
 </body>

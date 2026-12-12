@@ -3905,6 +3905,18 @@
 
 
         registraInit(() => selezionaMacroTab('guest'));
+
+        // Accessibilità: ogni etichetta punta al suo campo (il lettore vocale legge il nome del campo)
+        function collegaEtichette() {
+            document.querySelectorAll('#admin-panel label:not([for]), .fixed label:not([for])').forEach(l => {
+                if (l.querySelector('input,select,textarea')) return;
+                const n = l.nextElementSibling;
+                const c = n && (n.matches('input,select,textarea') ? n : n.querySelector && n.querySelector('input,select,textarea'));
+                if (c && c.id) l.htmlFor = c.id;
+            });
+        }
+        registraInit(collegaEtichette);
+        new MutationObserver(() => { clearTimeout(window._etichetteT); window._etichetteT = setTimeout(collegaEtichette, 300); }).observe(document.body, { childList: true, subtree: true });
     </script>
 
 </body>
