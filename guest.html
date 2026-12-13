@@ -2401,7 +2401,9 @@
                     cliente: data.nome_cliente || '',
                     barca: data.barca || '',
                     date: data.data_noleggio || '',
-                    rientro: data.ora_rientro || ''
+                    rientro: data.ora_rientro || '',
+                    uscita: data.ora_uscita || '',
+                    tipo: data.tipo_uscita || ''
                 };
                 return 'ok';
             } catch (e) {
@@ -2415,7 +2417,7 @@
                 ciao: 'Ciao {nome}! ',
                 attesa_t: 'Il navigatore si attiva il {data}',
                 attesa_p: 'Il tuo portale di bordo (navigatore GPS, meteo e audioguide) si apre il giorno del noleggio{barca}. Salva questa pagina nella schermata Home del telefono per ritrovarla subito.', checkin_btn: 'Fai il check-in adesso', checkin_nota: 'Con il check-in fatto, in banchina firmi e parti.',
-                rientro: 'Rientro in banchina entro le {rientro}',
+                rientro: 'Rientro in banchina entro le {rientro}', orari: 'In banchina alle {uscita} · rientro entro le {rientro}',
                 nonvalido_t: 'Link non valido',
                 nonvalido_p: 'Questo link non corrisponde a nessun noleggio. Scrivici su WhatsApp e te ne mandiamo uno nuovo.',
                 errore_t: 'Connessione non riuscita',
@@ -2427,7 +2429,7 @@
                 ciao: 'Hi {nome}! ',
                 attesa_t: 'Your navigator unlocks on {data}',
                 attesa_p: 'Your on-board portal (GPS navigator, weather and audio guides) opens on your rental day{barca}. Add this page to your phone Home Screen to find it quickly.', checkin_btn: 'Check in now', checkin_nota: 'With check-in done, at the dock you just sign and go.',
-                rientro: 'Return to the dock by {rientro}',
+                rientro: 'Return to the dock by {rientro}', orari: 'At the dock at {uscita} · back by {rientro}',
                 nonvalido_t: 'Invalid link',
                 nonvalido_p: 'This link does not match any rental. Message us on WhatsApp and we will send you a new one.',
                 errore_t: 'Connection failed',
@@ -2439,7 +2441,7 @@
                 ciao: '¡Hola {nome}! ',
                 attesa_t: 'El navegador se activa el {data}',
                 attesa_p: 'Tu portal de a bordo (navegador GPS, tiempo y audioguías) se abre el día del alquiler{barca}. Añade esta página a la pantalla de inicio del teléfono para encontrarla enseguida.', checkin_btn: 'Haz el check-in ahora', checkin_nota: 'Con el check-in hecho, en el muelle solo firmas y sales.',
-                rientro: 'Regreso al muelle antes de las {rientro}',
+                rientro: 'Regreso al muelle antes de las {rientro}', orari: 'En el muelle a las {uscita} · regreso antes de las {rientro}',
                 nonvalido_t: 'Enlace no válido',
                 nonvalido_p: 'Este enlace no corresponde a ningún alquiler. Escríbenos por WhatsApp y te enviaremos uno nuevo.',
                 errore_t: 'Conexión fallida',
@@ -2456,11 +2458,14 @@
             const nome = primoNome ? primoNome.charAt(0).toUpperCase() + primoNome.slice(1).toLowerCase() : '';
             const mR = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec((datiNoleggio.rientro || '').trim());
             const rientro = mR ? mR[1].padStart(2, '0') + ':' + mR[2] : '';
+            const mU = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec((datiNoleggio.uscita || '').trim());
+            const uscita = mU ? mU[1].padStart(2, '0') + ':' + mU[2] : '';
             const barcaTxt = datiNoleggio.barca ? ` (${datiNoleggio.barca})` : '';
             const riempi = s => escH(s)
                 .replace('{data}', escH(dataLungaStato(datiNoleggio.date, lang)))
                 .replace('{barca}', escH(barcaTxt))
-                .replace('{rientro}', escH(rientro));
+                .replace('{rientro}', escH(rientro))
+                .replace('{uscita}', escH(uscita));
 
             let icona = 'fa-hourglass-half', colore = 'cyan', titolo, testo, azioni = '';
             const btnHome = `<a href="index.html" class="inline-block w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-xl transition text-sm min-h-[44px]">${escH(T.home)}</a>`;
@@ -2468,7 +2473,8 @@
             if (tipo === 'attesa') {
                 titolo = riempi(T.attesa_t);
                 testo = (nome ? escH(T.ciao.replace('{nome}', nome)) : '') + riempi(T.attesa_p);
-                if (rientro) testo += `<br><br><b class="text-cyan-300">${riempi(T.rientro)}</b>`;
+                // G7: ora di partenza e di rientro
+                if (rientro) testo += `<br><br><b class="text-cyan-300">${riempi(uscita ? T.orari : T.rientro)}</b>`;
                 // G7: dal giorno prima si può già fare il check-in
                 const idN = new URLSearchParams(location.search).get('id');
                 azioni = (idN ? `<a href="checkin.html?id=${encodeURIComponent(idN)}" class="inline-flex items-center justify-center gap-2 w-full bg-onda text-slate-900 font-black py-3 rounded-xl text-[17px] min-h-[52px]"><i class="fa-solid fa-id-card" aria-hidden="true"></i> ${escH(T.checkin_btn)}</a><p class="text-[14px] text-slate-300">${escH(T.checkin_nota)}</p>` : '') + btnHome;
