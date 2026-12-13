@@ -3046,28 +3046,28 @@ function calcolaRotta(lat, lng, tLat, tLng) {
         }
         let rottaVietataSegnalata = false;
         function segnalaRottaVietata(si) {
-            if (si && !rottaVietataSegnalata && document.body.classList.contains('nav-on')) mostraAllarme(t2('rotta_vietata'), 'ambra');
+            if (si && !rottaVietataSegnalata && document.body.classList.contains('nav-on')) mostraAllarmeT('rotta_vietata', undefined, 'ambra');
             rottaVietataSegnalata = si;
         }
         let eraInZona = false, eraInCanale = false, eraInFascia = null, eraFuoriZona = false;
         const pericoliAvvisati = new Set();
         function controllaSicurezza(lat, lng) {
             const fuori = !inAreaNauticovi(lat, lng);
-            if (document.body.classList.contains('nav-on')) { if (fuori && !eraFuoriZona) mostraAllarme(t2('fuori_zona'), 'ambra'); eraFuoriZona = fuori; }
+            if (document.body.classList.contains('nav-on')) { if (fuori && !eraFuoriZona) mostraAllarmeT('fuori_zona', undefined, 'ambra'); eraFuoriZona = fuori; }
             const ora = inZonaVietata(lat, lng);
-            if (ora && !eraInZona) mostraAllarme(t2('zona'), 'rosso');
+            if (ora && !eraInZona) mostraAllarmeT('zona', undefined, 'rosso');
             eraInZona = ora;
             const nelCanale = inCanale(lat, lng);
-            if (nelCanale && !eraInCanale) mostraAllarme(t2('canale'), 'rosso');
+            if (nelCanale && !eraInCanale) mostraAllarmeT('canale', undefined, 'rosso');
             eraInCanale = nelCanale;
             const inFascia = !ora && !nelCanale && entro200m(lat, lng);
-            if (inFascia && eraInFascia === false) mostraAllarme(t2('fascia', { m: FASCIA_M }), 'ambra'); // non alla partenza dalla banchina
+            if (inFascia && eraInFascia === false) mostraAllarmeT('fascia', { m: FASCIA_M }, 'ambra'); // non alla partenza dalla banchina
             eraInFascia = inFascia;
             (pericoliList || []).forEach(p => {
                 const c = parseSmartCoords(p.latitudine, p.longitudine, p.sottotitolo);
                 if (c.lat == null || c.lng == null) return;
                 const d = calculateDistanceMeters(lat, lng, c.lat, c.lng);
-                if (d <= 150 && !pericoliAvvisati.has(p.id)) { pericoliAvvisati.add(p.id); mostraAllarme(t2('pericolo', { nome: trCMS(p, 'titolo') || '', m: Math.round(d) }), 'rosso'); }
+                if (d <= 150 && !pericoliAvvisati.has(p.id)) { pericoliAvvisati.add(p.id); mostraAllarmeT('pericolo', { nome: trCMS(p, 'titolo') || '', m: Math.round(d) }, 'rosso'); }
                 if (d > 300) pericoliAvvisati.delete(p.id);
             });
         }
