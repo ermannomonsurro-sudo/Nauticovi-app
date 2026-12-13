@@ -136,7 +136,7 @@
         .flag-btn.active {
             filter: grayscale(0%);
             transform: scale(1.15);
-            border-color: #06b6d4;
+            border-color: #3CD6C6;
         }
         /* Style per i Marker di Pericolo Rossi */
         .danger-marker-icon {
@@ -162,7 +162,7 @@
         /* Style per Marker Base Nauticovi con Logo */
         .base-marker-icon {
             background-color: #0f172a;
-            border: 2px solid #06b6d4;
+            border: 2px solid #3CD6C6;
             border-radius: 50%;
             width: 36px;
             height: 36px;
@@ -201,6 +201,7 @@
     </script>
 </head>
 <body class="bg-slate-100 text-slate-800 pb-20 font-sans">
+    <a href="#contenuto" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-slate-900 focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl" data-i18n="skip_link">Salta al contenuto</a>
 
     <!-- Header Brand con Bandiere (niente tasto Home: in mare non si esce dal portale per sbaglio) -->
     <header class="bg-slate-900 text-white py-3 px-4 shadow-xl border-b-[3px] border-onda sticky top-0 z-50">
@@ -223,7 +224,7 @@
     </header>
 
     <p id="avviso-offline" role="status" class="hidden fixed left-3 right-3 top-[76px] z-[85] max-w-md mx-auto bg-amber-100 text-slate-900 border-2 border-amber-500 rounded-2xl px-4 py-2 text-[15px] font-bold text-center shadow-lg"></p>
-    <main class="max-w-md md:max-w-2xl mx-auto p-4 md:py-6 space-y-5">
+    <main id="contenuto" class="max-w-md md:max-w-2xl mx-auto p-4 md:py-6 space-y-5">
 
         <!-- Banner Benvenuto Personalizzato, Tasto Rientro Banchina & Promemoria -->
         <div id="guest-hero" class="rounded-[2rem] p-5 pt-24 text-white shadow-xl space-y-3 overflow-hidden">
@@ -432,7 +433,7 @@
                     <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase" id="poi-cat" data-i18n="poi_cat_attraction">Attrazione</span>
                     <button onclick="chiudiPoiCard()" class="text-slate-500 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
                 </div>
-                <h3 class="font-extrabold text-slate-800 text-sm" id="poi-title">Nome Punto</h3>
+                <h3 class="font-display text-2xl font-extrabold text-slate-800" id="poi-title">Nome Punto</h3>
                 <p class="text-slate-600 text-[13px] leading-relaxed" id="poi-desc">Descrizione del punto.</p>
                 
                 <button id="btn-avvia-card" class="w-full mt-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow text-sm flex justify-center items-center gap-1.5 min-h-[44px]">
@@ -591,6 +592,7 @@
 
         const translations = {
             it: {
+                skip_link: "Salta al contenuto",
                 a_sole: "Pieno sole", a_chiama: "Chiama l'assistenza", a_wa: "Scrivi su WhatsApp", a_ricentra: "Ricentra sulla barca", a_orient: "Orientamento della mappa", a_3d: "Vista inclinata", a_chiudi_avviso: "Chiudi avviso", a_chiudi: "Chiudi",
                 header_sub: "Il tuo portale di bordo",
                 unit_kn: "nodi",
@@ -679,6 +681,7 @@
                 route_active_prefix: "Rotta attiva verso: "
             },
             en: {
+                skip_link: "Skip to content",
                 a_sole: "Bright sun mode", a_chiama: "Call assistance", a_wa: "Message us on WhatsApp", a_ricentra: "Centre on the boat", a_orient: "Map orientation", a_3d: "Tilted view", a_chiudi_avviso: "Close alert", a_chiudi: "Close",
                 header_sub: "Your onboard portal",
                 unit_kn: "kn",
@@ -767,6 +770,7 @@
                 route_active_prefix: "Active route to: "
             },
             es: {
+                skip_link: "Saltar al contenido",
                 a_sole: "Modo pleno sol", a_chiama: "Llamar a asistencia", a_wa: "Escríbenos por WhatsApp", a_ricentra: "Centrar en el barco", a_orient: "Orientación del mapa", a_3d: "Vista inclinada", a_chiudi_avviso: "Cerrar aviso", a_chiudi: "Cerrar",
                 header_sub: "Tu portal de a bordo",
                 unit_kn: "nudos",
@@ -1045,7 +1049,7 @@
                     <div class="space-y-3">
                         <img src="${poi.immagine_url || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80'}" alt="${trCMS(poi, 'titolo')}" class="w-full h-auto min-h-[190px] max-h-[440px] object-cover arco-basso shadow-lg bg-slate-200" loading="lazy">
                         <div class="px-1 space-y-2">
-                            <h3 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${trCMS(poi, 'titolo')}</h3>
+                            <h3 class="font-display font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${trCMS(poi, 'titolo')}</h3>
                             ${poi._km && poi._km < 900 ? `<p class="text-[15px] font-bold text-cyan-800"><i class="fa-solid fa-route" aria-hidden="true"></i> ${(translations[currentLang]?.km_banchina || translations.it.km_banchina).replace('{km}', poi._km.toLocaleString(currentLang === 'en' ? 'en-GB' : currentLang, { maximumFractionDigits: 1 }))}</p>` : ''}
                             <p class="text-[15px] text-slate-600 leading-relaxed">${descTradotta}</p>
                             <button onclick="chiediConfermaNavigazione('${poi.id}')" class="w-full bg-transparent border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 px-3 rounded-full text-base flex items-center justify-center gap-1.5 min-h-[48px] transition">
@@ -1080,7 +1084,7 @@
                             <div class="flex justify-between items-start">
                                 <span class="bg-onda text-slate-900 text-xs font-bold px-3 py-1 rounded-full">${trCMS(itin, 'sottotitolo') || 'Tour'}</span>
                             </div>
-                            <h3 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${trCMS(itin, 'titolo')}</h3>
+                            <h3 class="font-display font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${trCMS(itin, 'titolo')}</h3>
                             <p class="text-[15px] text-slate-600 leading-relaxed">${trCMS(itin, 'descrizione')}</p>
                             <button onclick="avviaItinerarioCMS('${itin.id}')" class="w-full mt-3 bg-transparent border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 rounded-full transition flex justify-center items-center gap-2 text-base min-h-[48px]">
                                 <i class="fa-solid fa-route"></i> ${btnTourText}

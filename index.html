@@ -95,7 +95,7 @@
         .flag-btn.active {
             filter: grayscale(0%);
             transform: scale(1.15);
-            border-color: #06b6d4;
+            border-color: #3CD6C6;
         }
         /* FAQ apribili una a una (details/summary) */
         details.faq-item summary { list-style: none; cursor: pointer; }
@@ -113,6 +113,7 @@
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans pb-16">
+    <a href="#contenuto" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-slate-900 focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl" data-i18n="skip_link">Salta al contenuto</a>
 
     <!-- HERO SECTION SCENOGRAFICA CON LOGO & COVER MARE -->
     <header class="hero-bg text-white relative overflow-hidden border-b-4 border-onda">
@@ -141,7 +142,7 @@
                     <i class="fa-solid fa-ship" aria-hidden="true"></i>
                     <span data-i18n="btn_catalog">Scopri flotta e prezzi</span>
                 </a>
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" data-wa="generico" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur text-white text-base font-bold px-7 min-h-[58px] rounded-full border border-white/40 transition">
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" data-wa="generico" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-white/70 hover:bg-white/10 text-white text-base font-bold px-7 min-h-[58px] rounded-full border border-white/40 transition">
                     <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
                     <span data-i18n="btn_whatsapp">Scrivici su WhatsApp</span>
                 </a>
@@ -150,7 +151,7 @@
         </div>
     </header>
 
-    <main class="pagina max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-8 -mt-10 relative z-20">
+    <main id="contenuto" class="pagina max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-8 -mt-10 relative z-20">
 
         <!-- STATS / HIGHLIGHTS AD IMPATTO VISIVO -->
         <div class="grid grid-cols-3 divide-x divide-slate-200 bg-white rounded-2xl shadow-lg text-center text-xs">
@@ -266,7 +267,7 @@
             <div class="relative">
                 <div id="recensioni-attesa" class="absolute inset-x-0 top-0 flex flex-col items-center gap-2 py-8 text-slate-600" aria-live="polite">
                     <i class="fa-brands fa-google text-3xl text-red-500" aria-hidden="true"></i>
-                    <span class="text-amber-500 text-lg tracking-widest" aria-hidden="true">★★★★★</span>
+                    <span class="text-amber-700 text-lg tracking-widest" aria-hidden="true">★★★★★</span>
                     <span class="text-sm font-bold" data-i18n="reviews_loading">Caricamento recensioni Google…</span>
                 </div>
                 <div id="recensioni-widget" class="elfsight-app-a7d2ad04-84e6-4138-bf19-05221c510fb4 min-h-[800px] relative" data-elfsight-app-lazy></div>
@@ -424,6 +425,7 @@
 
         const translations = {
             it: {
+                skip_link: "Salta al contenuto",
                 tagline: "Noleggio barche e SUP a Praia a Mare",
                 hero_title: "Il tuo mare, la tua barca, zero pensieri.",
                 hero_desc: "Noleggia gommoni e scafi nuovi <b>100% senza patente</b>. Vivi l'Isola di Dino, la Grotta Azzurra e l'Arco Magno in totale autonomia.",
@@ -475,6 +477,7 @@
                 admin_access: "Area riservata gestore"
             },
             en: {
+                skip_link: "Skip to content",
                 tagline: "Boat and SUP rental in Praia a Mare",
                 hero_title: "Your Sea, Your Boat, Zero Worries.",
                 hero_desc: "Rent new RIBs and motorboats <b>100% no license required</b>. Explore Dino Island, the Blue Grotto and Arco Magno on your own.",
@@ -526,6 +529,7 @@
                 admin_access: "Staff area"
             },
             es: {
+                skip_link: "Saltar al contenido",
                 tagline: "Alquiler de barcos y SUP en Praia a Mare",
                 hero_title: "Tu mar, tu barco, cero preocupaciones.",
                 hero_desc: "Alquila lanchas y neumáticas <b>100% sin licencia</b>. Descubre la Isla de Dino, la Cueva Azul y el Arco Magno a tu ritmo.",

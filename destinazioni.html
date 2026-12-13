@@ -74,7 +74,7 @@
         .flag-btn.active {
             filter: grayscale(0%);
             transform: scale(1.15);
-            border-color: #06b6d4;
+            border-color: #3CD6C6;
         }
         .dot {
             width: 8px;
@@ -84,19 +84,20 @@
             transition: all 0.3s ease;
         }
         .dot.active {
-            background-color: #06b6d4;
+            background-color: #3CD6C6;
             width: 18px;
             border-radius: 999px;
         }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans pb-16">
+    <a href="#contenuto" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-slate-900 focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl" data-i18n="skip_link">Salta al contenuto</a>
 
     <!-- HEADER CON BANDIERE & NAVIGAZIONE -->
     <header id="hero-dest" class="hero-dest text-white pt-5 pb-16 md:pb-24 px-5 border-b-4 border-onda relative">
         <div class="max-w-md md:max-w-5xl mx-auto flex justify-between items-center mb-6 relative z-30">
             <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1.5 bg-slate-800/80 px-3 py-3 rounded-xl border border-slate-700 shadow min-h-[44px]">
-                <i class="fa-solid fa-house"></i> Home
+                <i class="fa-solid fa-house" aria-hidden="true"></i> <span data-i18n="nav_home">Home</span>
             </a>
 
             <!-- Bandiere Lingua -->
@@ -121,7 +122,7 @@
         </div>
     </header>
 
-    <main class="max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-10 pt-10 relative z-20">
+    <main id="contenuto" class="max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-10 pt-10 relative z-20">
 
         <!-- SCHEDE FISSE DI RIPIEGO (nascoste quando il CMS contiene schede) -->
         <div id="destinazioni-statiche" class="space-y-6 md:space-y-0 md:grid md:grid-cols-2 md:gap-6 md:items-start">
@@ -402,6 +403,8 @@
 
         const translations = {
             it: {
+                skip_link: "Salta al contenuto",
+                nav_home: "Home",
                 footer_sub: "Noleggio barche e SUP senza patente", a_prev: "Foto precedente", a_next: "Foto successiva", a_wa_meta: "Chiedi su WhatsApp per questa meta", a_wa_meta_posto: "Chiedi su WhatsApp: {posto}", info_litri_giro: "circa {l} litri per il giro Dino + Arco Magno",
                 tagline: "Guida al mare di Praia a Mare e dintorni",
                 main_title: "Scopri le meraviglie della costa",
@@ -421,6 +424,8 @@
                 btn_fleet: "Scopri flotta e prezzi"
             },
             en: {
+                skip_link: "Skip to content",
+                nav_home: "Home",
                 footer_sub: "Boat & SUP rental, no licence needed", a_prev: "Previous photo", a_next: "Next photo", a_wa_meta: "Ask on WhatsApp about this place", a_wa_meta_posto: "Ask on WhatsApp: {posto}", info_litri_giro: "about {l} litres for the Dino + Arco Magno tour",
                 tagline: "Sea guide to Praia a Mare and around",
                 main_title: "Discover the wonders of the coast",
@@ -440,6 +445,8 @@
                 btn_fleet: "See boats and prices"
             },
             es: {
+                skip_link: "Saltar al contenido",
+                nav_home: "Inicio",
                 footer_sub: "Alquiler de barcos y SUP sin titulación", a_prev: "Foto anterior", a_next: "Foto siguiente", a_wa_meta: "Pregunta por WhatsApp sobre este lugar", a_wa_meta_posto: "Pregunta por WhatsApp: {posto}", info_litri_giro: "unos {l} litros para la ruta Dino + Arco Magno",
                 tagline: "Guía del mar de Praia a Mare y alrededores",
                 main_title: "Descubre las maravillas de la costa",

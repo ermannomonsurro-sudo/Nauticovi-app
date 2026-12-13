@@ -35,7 +35,7 @@
         :focus-visible { outline: 3px solid #3CD6C6; outline-offset: 2px; }
         .f-lbl{display:block;font-weight:700;color:#475569;text-transform:uppercase}
         .f-in{width:100%;margin-top:.25rem;padding:.5rem;border:1px solid #cbd5e1;border-radius:.5rem;background:#fff;outline:none}
-        .f-in:focus{box-shadow:0 0 0 2px #06b6d4}
+        .f-in:focus{box-shadow:0 0 0 3px #3CD6C6}
         .f-file{width:100%;font-size:.7rem;border:1px solid #cbd5e1;border-radius:.5rem;padding:.25rem;background:#fff}
         .macro-tab-btn {
             transition: all 0.2s ease-in-out;
@@ -123,23 +123,23 @@
     </div>
 
     <!-- PANNELLO ADMIN: schede Noleggi / Flotta / Dashboard / CMS -->
-    <div id="admin-panel" style="display: none;">
+    <main id="admin-panel" style="display: none;">
         <!-- Header Navbar -->
-        <nav class="bg-slate-900 text-white p-4 shadow-xl border-b border-cyan-500/30 flex justify-between items-center sticky top-0 z-50">
+        <nav aria-label="Barra principale" class="bg-slate-900 text-white px-3 py-4 sm:p-4 shadow-xl border-b border-cyan-500/30 flex justify-between items-center gap-2 sticky top-0 z-50">
             <div class="flex items-center space-x-3">
                 <div class="flex items-center gap-2">
                     <img src="logo.png" alt="Nauticovi" class="h-8 w-auto object-contain">
-                    <span class="font-display text-2xl font-black uppercase tracking-wide text-onda leading-none">Nauticovi</span>
+                    <h1 class="sr-only min-[360px]:not-sr-only font-display text-2xl font-black uppercase tracking-wide text-onda leading-none">Nauticovi</h1>
                 </div>
                 <span class="hidden sm:flex text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded font-bold uppercase items-center gap-1">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span id="nav-oggi">ONLINE</span>
                 </span>
             </div>
-            <div class="flex gap-3 items-center">
+            <div class="flex gap-1 sm:gap-3 items-center">
                 <button type="button" onclick="apriCercaGlobale()" aria-label="Cerca cliente (tasto /)" title="Cerca cliente (tasto /)" class="solo-gestore text-sm text-slate-200 hover:text-white min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 font-bold"><i class="fa-solid fa-magnifying-glass"></i> <span class="hidden sm:inline text-xs">Cerca</span></button>
                 <a href="index.html" aria-label="Sito pubblico" title="Sito pubblico" class="text-xs text-cyan-400 hover:text-white font-bold min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1"><i class="fa-solid fa-house"></i> <span class="hidden sm:inline">Home</span></a>
-                <button type="button" onclick="toggleContrasto()" title="Alto contrasto (pieno sole)" aria-label="Alto contrasto (pieno sole)" class="text-sm text-slate-300 hover:text-white min-h-[44px] min-w-[44px]"><i class="fa-solid fa-circle-half-stroke"></i></button>
-                <button type="button" onclick="logout()" class="text-xs text-slate-300 hover:text-white font-bold min-h-[44px] min-w-[44px] px-3">Esci</button>
+                <button type="button" id="btn-contrasto" aria-pressed="false" onclick="toggleContrasto()" title="Alto contrasto (pieno sole)" aria-label="Alto contrasto (pieno sole)" class="text-sm text-slate-300 hover:text-white min-h-[44px] min-w-[44px]"><i class="fa-solid fa-circle-half-stroke"></i></button>
+                <button type="button" onclick="logout()" class="text-[15px] text-slate-200 hover:text-white font-bold min-h-[44px] min-w-[44px] px-2">Esci</button>
             </div>
         </nav>
 
@@ -179,7 +179,7 @@
                 <div class="max-w-md mx-auto space-y-3">
                     <div class="bg-slate-900 rounded-2xl border-b-4 border-cyan-500 p-4 space-y-3 text-white">
                         <h2 class="text-[28px] leading-tight font-black">Cerca cliente</h2>
-                        <input id="sem-cerca-q" type="search" oninput="renderCerca()" placeholder="Nome o telefono" autocomplete="off" class="w-full min-h-[60px] rounded-xl px-4 text-xl text-slate-900 font-bold">
+                        <input id="sem-cerca-q" type="search" aria-label="Cerca cliente per nome o telefono" oninput="renderCerca()" placeholder="Nome o telefono" autocomplete="off" class="w-full min-h-[60px] rounded-xl px-4 text-xl text-slate-900 font-bold">
                     </div>
                     <div id="sem-cerca-ris" class="space-y-3"></div>
                 </div>
@@ -594,25 +594,25 @@
 
         <!-- BARRA SCHEDE MOBILE -->
         <div id="tabs-mobile" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900 border-t border-cyan-500/30 flex" style="padding-bottom: env(safe-area-inset-bottom, 0px);"></div>
-    </div>
+    </main>
 
     <!-- MODALE DETTAGLIO NOLEGGIO (dal calendario) -->
-    <div id="dett-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[90] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiDettaglio()">
+    <div id="dett-modal" role="dialog" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[90] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiDettaglio()">
         <div id="dett-body" class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs shadow-2xl"></div>
     </div>
 
     <!-- MODALE SCHEDA NOLEGGIO (vista semplice collaboratori) -->
-    <div id="semplice-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[92] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiSchedaSemplice()">
+    <div id="semplice-modal" role="dialog" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[92] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiSchedaSemplice()">
         <div id="semplice-body" class="bg-slate-100 rounded-2xl w-full max-w-md max-h-[92vh] overflow-y-auto shadow-2xl"></div>
     </div>
 
     <!-- MODALE DATI CHECK-IN (consultazione e inserimento manuale) -->
-    <div id="checkin-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[95] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiCheckinNoleggio()">
+    <div id="checkin-modal" role="dialog" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[95] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiCheckinNoleggio()">
         <div id="checkin-body" class="bg-white rounded-2xl p-3.5 w-full max-w-sm space-y-2 text-xs shadow-2xl max-h-[92vh] overflow-y-auto"></div>
     </div>
 
     <!-- MODALE RIENTRO E SALDO -->
-    <div id="rientro-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[90] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiRientro()">
+    <div id="rientro-modal" role="dialog" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[90] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiRientro()">
         <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs shadow-2xl max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center gap-2">
                 <h3 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-anchor text-cyan-600"></i> Rientro e saldo</h3>
@@ -632,6 +632,7 @@
                 </div>
             </div>
             <div class="flex flex-wrap gap-1.5" role="group" aria-label="Litri rapidi">
+                <button type="button" onclick="litriRapidi(0)" class="litri-rapidi flex-1 min-h-[44px] px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm">0 L</button>
                 <button type="button" onclick="litriRapidi(10)" class="litri-rapidi flex-1 min-h-[44px] px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm">10 L</button>
                 <button type="button" onclick="litriRapidi(15)" class="litri-rapidi flex-1 min-h-[44px] px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm">15 L</button>
                 <button type="button" onclick="litriRapidi(20)" class="litri-rapidi flex-1 min-h-[44px] px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm">20 L</button>
@@ -652,7 +653,7 @@
     </div>
 
     <!-- MODALE CERCA CLIENTE (da ogni schermata, tasto /) -->
-    <div id="cerca-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[96] items-start justify-center p-3 pt-16" onclick="if (event.target === this) chiudiCercaGlobale()">
+    <div id="cerca-modal" role="dialog" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[96] items-start justify-center p-3 pt-16" onclick="if (event.target === this) chiudiCercaGlobale()">
         <div class="bg-white rounded-2xl p-4 w-full max-w-lg space-y-3 shadow-2xl max-h-[85vh] flex flex-col">
             <div class="flex items-center gap-2">
                 <label for="cerca-globale-q" class="sr-only">Cerca cliente</label>
@@ -664,7 +665,7 @@
     </div>
 
     <!-- MODALE CAMBIA ORARI -->
-    <div id="orari-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[96] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiOrari()">
+    <div id="orari-modal" role="dialog" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[96] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiOrari()">
         <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-sm shadow-2xl">
             <div class="flex justify-between items-center gap-2">
                 <h3 class="font-extrabold text-base text-slate-800"><i class="fa-solid fa-clock text-cyan-600"></i> Cambia orari</h3>
@@ -686,7 +687,7 @@
     </div>
 
     <!-- MODALE PROGRAMMA DEL GIORNO (da mandare ai collaboratori o stampare) -->
-    <div id="programma-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[96] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiProgramma()">
+    <div id="programma-modal" role="dialog" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[96] items-end sm:items-center justify-center p-3" onclick="if (event.target === this) chiudiProgramma()">
         <div class="bg-white rounded-2xl p-5 w-full max-w-md space-y-3 text-sm shadow-2xl max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center gap-2">
                 <h3 class="font-extrabold text-base text-slate-800"><i class="fa-solid fa-clipboard-list text-cyan-600"></i> Programma del giorno</h3>
@@ -703,10 +704,10 @@
     </div>
 
     <!-- AVVISI (TOAST) -->
-    <div id="toast-box" class="fixed left-0 right-0 bottom-20 md:bottom-5 z-[140] flex flex-col items-center gap-2 px-3 pointer-events-none"></div>
+    <div id="toast-box" aria-live="polite" role="status" class="fixed left-0 right-0 bottom-20 md:bottom-5 z-[140] flex flex-col items-center gap-2 px-3 pointer-events-none"></div>
 
     <!-- FINESTRA DI CONFERMA INTERNA -->
-    <div id="dialogo-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[130] items-center justify-center p-4" onclick="if (event.target === this) chiudiDialogo(false)">
+    <div id="dialogo-modal" role="dialog" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[130] items-center justify-center p-4" onclick="if (event.target === this) chiudiDialogo(false)">
         <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 shadow-2xl text-sm">
             <h3 id="dialogo-titolo" class="font-extrabold text-base text-slate-800"></h3>
             <p id="dialogo-testo" class="text-slate-600 whitespace-pre-line leading-relaxed"></p>
@@ -718,7 +719,7 @@
     </div>
 
     <!-- MODALE ANNULLAMENTO NOLEGGIO -->
-    <div id="annulla-modal" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[90] items-center justify-center p-4">
+    <div id="annulla-modal" role="dialog" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[90] items-center justify-center p-4">
         <div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 shadow-2xl text-xs">
             <h3 class="font-extrabold text-sm text-slate-800"><i class="fa-solid fa-ban text-red-500"></i> Disdici noleggio</h3>
             <p id="annulla-info" class="text-slate-600 font-semibold"></p>
@@ -829,17 +830,21 @@
         const tabsVisibili = () => isCollab() ? TABS_SEMPLICI : TABS;
 
         function renderTabs() {
+            // M7: il numero dice cosa conta (rosso = cose da sistemare, turchese = uscite di oggi)
+            const bdgTesto = k => k === 'oggi' ? `${BADGE[k]} ${BADGE[k] === 1 ? 'uscita' : 'uscite'} oggi` : `${BADGE[k]} da sistemare: saldi, caparre e fatture (elenco in Oggi › Da fare adesso)`;
+            const bdgColore = k => k === 'oggi' ? 'bg-onda text-slate-900' : 'bg-red-700 text-white';
             const bdg = (k, mobile) => (BADGE[k] > 0)
-                ? (mobile ? `<span title="Cose da sistemare" class="absolute top-1 right-[18%] min-w-[16px] h-4 px-1 rounded-full bg-red-700 text-white text-xs font-black flex items-center justify-center">${BADGE[k]}</span>`
-                          : `<span class="ml-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-700 text-white text-xs font-black inline-flex items-center justify-center">${BADGE[k]}</span>`)
+                ? (mobile ? `<span aria-hidden="true" class="absolute top-1 right-[18%] min-w-[16px] h-4 px-1 rounded-full ${bdgColore(k)} text-xs font-black flex items-center justify-center">${BADGE[k]}</span>`
+                          : `<span aria-hidden="true" class="ml-1 min-w-[18px] h-[18px] px-1 rounded-full ${bdgColore(k)} text-xs font-black inline-flex items-center justify-center">${BADGE[k]}</span>`)
                 : '';
+            const etichettaTab = t => BADGE[t.k] > 0 ? ` aria-label="${t.label}, ${bdgTesto(t.k)}" title="${bdgTesto(t.k)}"` : '';
             const mobile = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
-                return `<button type="button" onclick="selezionaTab('${t.k}')" class="relative flex-auto px-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-xs font-bold ${on ? 'text-onda' : 'text-slate-300'}"><i class="fa-solid ${t.ico} text-lg"></i><span class="whitespace-nowrap">${t.corto || t.label}</span>${bdg(t.k, true)}</button>`;
+                return `<button type="button"${etichettaTab(t)} aria-current="${on ? 'page' : 'false'}" onclick="selezionaTab('${t.k}')" class="relative flex-auto px-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-xs font-bold ${on ? 'text-onda' : 'text-slate-300'}"><i class="fa-solid ${t.ico} text-lg"></i><span class="whitespace-nowrap">${t.corto || t.label}</span>${bdg(t.k, true)}</button>`;
             }).join('');
             const desktop = tabsVisibili().map(t => {
                 const on = t.k === tabCorrente;
-                return `<button type="button" onclick="selezionaTab('${t.k}')" class="voce-menu ${on ? 'attiva' : ''} px-4 py-2 rounded-xl text-xs font-extrabold border ${on ? 'bg-slate-900 text-onda border-slate-900 shadow' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}"><i class="fa-solid ${t.ico} w-5 text-center"></i> ${t.label}${bdg(t.k, false)}</button>`;
+                return `<button type="button"${etichettaTab(t)} aria-current="${on ? 'page' : 'false'}" onclick="selezionaTab('${t.k}')" class="voce-menu ${on ? 'attiva' : ''} px-4 py-2 rounded-xl text-xs font-extrabold border ${on ? 'bg-slate-900 text-onda border-slate-900 shadow' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}"><i class="fa-solid ${t.ico} w-5 text-center"></i> ${t.label}${bdg(t.k, false)}</button>`;
             }).join('');
             if (E('tabs-mobile')) E('tabs-mobile').innerHTML = mobile;
             if (E('tabs-desktop')) E('tabs-desktop').innerHTML = desktop + (isCollab() ? '' : '<p class="tasti-aiuto">Tasti: <kbd>N</kbd> nuovo · <kbd>/</kbd> cerca · <kbd>←</kbd><kbd>→</kbd> giorni · <kbd>Esc</kbd> chiude</p>');
@@ -958,7 +963,7 @@
         function toast(msg, tipo = 'ok', opz = {}) {
             const box = E('toast-box');
             if (!box) return null;
-            const colori = { ok: '#10b981', err: '#ef4444', warn: '#f59e0b', info: '#06b6d4' };
+            const colori = { ok: '#10b981', err: '#ef4444', warn: '#f59e0b', info: '#3CD6C6' };
             const el = document.createElement('div');
             el.className = 'pointer-events-auto bg-slate-900 text-white rounded-xl shadow-2xl px-4 py-3 text-sm flex items-center gap-3 w-full max-w-md';
             el.style.borderLeft = '5px solid ' + (colori[tipo] || colori.ok);
@@ -1016,11 +1021,13 @@
             let on = false;
             try { on = localStorage.getItem('nauticovi_contrasto') === '1'; } catch (e) {}
             document.body.classList.toggle('contrasto', on);
+            document.getElementById('btn-contrasto')?.setAttribute('aria-pressed', String(on));
         }
         function toggleContrasto() {
             let on = false;
             try { on = localStorage.getItem('nauticovi_contrasto') !== '1'; localStorage.setItem('nauticovi_contrasto', on ? '1' : '0'); } catch (e) {}
             document.body.classList.toggle('contrasto', on);
+            document.getElementById('btn-contrasto')?.setAttribute('aria-pressed', String(on));
             toast(on ? 'Alto contrasto attivo' : 'Alto contrasto disattivato', 'info');
         }
 
@@ -1387,7 +1394,7 @@
             const box = E('hint-disponibilita');
             if (!box) return;
             const data = val('data_noleggio'), tipo = val('tipo_uscita');
-            if (!data || !tipo || !_supabase) { show('hint-disponibilita', false); return; }
+            if (!data || !tipo || !_supabase) { show('hint-disponibilita', false); [...(E('barca')?.options || [])].forEach(o => { if (o.dataset.nome) o.textContent = o.dataset.nome; }); return; }
             const mio = ++tokenDisponibilita;
             const { data: libere, error } = await _supabase.rpc('barche_libere', {
                 p_data: data, p_slot: tipo, p_escludi_barca: null, p_escludi_noleggio: val('noleggio_edit_id') || null
@@ -1396,6 +1403,14 @@
             if (error) { show('hint-disponibilita', false); return; }
 
             const elenco = libere ? String(libere).split(', ') : [];
+            // M8: nell'elenco delle barche si vede subito quali sono occupate
+            const sel = E('barca');
+            if (sel) [...sel.options].forEach(o => {
+                if (!o.value) return;
+                if (!o.dataset.nome) o.dataset.nome = o.textContent;
+                const x = barcaPerId(o.value);
+                o.textContent = o.dataset.nome + (x && !elenco.includes(x.titolo) ? ' (occupata)' : '');
+            });
             const b = barcaPerId(val('barca'));
             let stile = 'bg-emerald-50 border-emerald-300 text-emerald-800', testo, chips = '';
             if (!elenco.length) {
@@ -3429,7 +3444,7 @@
             const largo = eLargo();
 
             E('cal-vista-switch').innerHTML = [['mese', 'Mese'], ['programma', 'Elenco'], ['settimana', 'Settimana'], ['barche', 'Barche']].map(([k, l]) =>
-                `<button type="button" onclick="calImpostaVista('${k}')" class="px-2.5 sm:px-3 py-2.5 whitespace-nowrap ${calVista === k ? 'bg-slate-900 text-cyan-300' : 'bg-white text-slate-600 hover:bg-slate-50'}">${l}</button>`).join('');
+                `<button type="button" aria-pressed="${calVista === k}" onclick="calImpostaVista('${k}')" class="px-2.5 sm:px-3 py-2.5 whitespace-nowrap ${calVista === k ? 'bg-slate-900 text-cyan-300' : 'bg-white text-slate-600 hover:bg-slate-50'}">${l}</button>`).join('');
             setV('cal_vai', calData);
 
             // filtro barche (chip colorati, come i calendari di Google)
@@ -3526,7 +3541,7 @@
                         (g.fs ? `<span class="block text-xs text-slate-500 mt-0.5">⛔ ${g.fs} fuori servizio</span>` : '');
                 } else {
                     const dots = g.eventi.slice(0, 6).map(n => `<i class="inline-block w-2 h-2 rounded-full" style="background:${coloriBarca(barcaPerId(n.barca_id)).solid}"></i>`).join('') +
-                        (g.eventi.length > 6 ? '<span class="text-[8px] text-slate-500 font-bold leading-none">+</span>' : '') +
+                        (g.eventi.length > 6 ? '<span class="text-[12px] text-slate-700 font-black leading-none" aria-label="altre uscite">+</span>' : '') +
                         g.fsBarche.slice(0, 2).map(() => '<i class="inline-block w-2 h-2 rounded-full border border-slate-400 bg-white"></i>').join('');
                     corpo = `<div class="flex flex-wrap justify-center gap-0.5 mt-1">${dots}</div>`;
                 }
@@ -3542,7 +3557,7 @@
             const d = isoToDate(iso), g = statoGiorno(barche, idx, iso);
             const intesta = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-3 flex items-center justify-between gap-2">
                 <div><b class="text-slate-900 text-sm">${GIORNI_LUNGHI[d.getDay()]} ${d.getDate()} ${MESI_IT[d.getMonth()]}</b>
-                <p class="text-xs text-slate-500">${g.eventi.length} uscite · ${g.occ}/${g.disp} slot occupati${g.fs ? ' · ' + g.fs + ' fuori servizio' : ''}</p></div>
+                <p class="text-xs text-slate-600">${g.eventi.length} uscite · ${g.occ}/${g.disp} slot occupati${g.fs ? ' · ' + g.fs + ' fuori servizio' : ''}</p></div>
                 <button type="button" onclick="nuovoNoleggioDa('', '${iso}', null)" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow whitespace-nowrap"><i class="fa-solid fa-plus"></i> Nuovo</button></div>`;
 
             const cards = barche.map(b => {
@@ -3581,7 +3596,7 @@
                 conta += g.eventi.length;
                 const d = isoToDate(iso);
                 const etichetta = iso === oggi ? 'Oggi' : (iso === domani ? 'Domani' : GIORNI_LUNGHI[d.getDay()]);
-                html += `<div class="space-y-1.5"><div class="flex items-baseline justify-between px-1 pt-2"><b class="text-sm ${iso === oggi ? 'text-cyan-700' : 'text-slate-800'}">${etichetta} <span class="font-normal text-slate-500">${d.getDate()} ${MESI_IT[d.getMonth()].slice(0, 3)}</span></b><span class="text-xs text-slate-400">${g.occ}/${g.disp} slot</span></div>` +
+                html += `<div class="space-y-1.5"><div class="flex items-baseline justify-between px-1 pt-2"><b class="text-sm ${iso === oggi ? 'text-cyan-700' : 'text-slate-800'}">${etichetta} <span class="font-normal text-slate-600">${d.getDate()} ${MESI_IT[d.getMonth()].slice(0, 3)}</span></b><span class="text-xs text-slate-600">${g.occ}/${g.disp} slot</span></div>` +
                     g.eventi.map(n => {
                         const c = coloriBarca(barcaPerId(n.barca_id)), pag = (typeof statoPagamento === 'function') ? statoPagamento(n) : null;
                         const rientro = n.ora_rientro ? ' · rientro ' + String(n.ora_rientro).slice(0, 5) : '';
@@ -3616,7 +3631,7 @@
                 }).join('');
             });
             return `<div id="cal-scroll" class="cal-hscroll relative overflow-x-auto bg-white rounded-2xl shadow border border-slate-200"><div class="grid" style="min-width:820px;grid-template-columns:72px repeat(7,minmax(108px,1fr))">${html}</div></div>
-                <p class="text-xs text-slate-500 px-1">Tocca un giorno per aprirlo con le barche libere; tocca un'etichetta per il dettaglio del noleggio.</p>`;
+                <p class="text-xs text-slate-600 px-1">Tocca un giorno per aprirlo con le barche libere; tocca un'etichetta per il dettaglio del noleggio.</p>`;
         }
 
         // ---------- BARCHE (barche × giorni: dove posso mettere un cliente?) ----------
@@ -3641,7 +3656,7 @@
                 return `<tr><td class="sticky left-0 z-10 bg-white px-2 py-1 border-t border-slate-100 font-bold text-xs align-middle whitespace-nowrap" style="color:${c.text};border-left:5px solid ${c.solid}">${esc(b.titolo)}</td>${giorni.map(iso => `<td class="px-0.5 py-1 border-t border-slate-100 align-top">${cellaBarca(b, iso, statoCella(idx, b.id, iso), c)}</td>`).join('')}</tr>`;
             }).join('');
             return `<div id="cal-scroll" class="cal-hscroll relative overflow-x-auto bg-white rounded-2xl shadow border border-slate-200"><table class="w-full border-separate border-spacing-0"><thead><tr><th class="sticky left-0 z-10 bg-white text-left px-2 py-1 text-xs text-slate-500 uppercase">Barca</th>${th}</tr></thead><tbody>${righe}</tbody></table></div>
-                <p class="text-xs text-slate-500 px-1">Metà alta di ogni giorno = mattina, metà bassa = pomeriggio. Tocca "+" per prenotare quello slot.</p>`;
+                <p class="text-xs text-slate-600 px-1">Metà alta di ogni giorno = mattina, metà bassa = pomeriggio. Tocca "+" per prenotare quello slot.</p>`;
         }
 
         const vistaBarcheSettimana = (barche, idx, lun) => tabellaBarche(barche, idx, Array.from({ length: 7 }, (_, i) => aggiungiGiorni(lun, i)), 70);
@@ -4258,7 +4273,7 @@
                     </div>
                     <div style="display:flex;gap:10px;width:min(92vw,480px)">
                         <button data-no type="button" style="flex:1;padding:12px;border-radius:12px;font-weight:700;background:#334155;color:#fff">Annulla</button>
-                        <button data-ok type="button" style="flex:2;padding:12px;border-radius:12px;font-weight:700;background:#0891b2;color:#fff">Usa questa parte</button>
+                        <button data-ok type="button" style="flex:2;padding:12px;border-radius:12px;font-weight:700;background:#0A2430;color:#fff">Usa questa parte</button>
                     </div>`;
                 document.body.appendChild(ov);
                 const fr = ov.querySelector('[data-f]'), im = fr.querySelector('img');
@@ -4623,5 +4638,40 @@
         new MutationObserver(() => { clearTimeout(window._etichetteT); window._etichetteT = setTimeout(collegaEtichette, 300); }).observe(document.body, { childList: true, subtree: true });
     </script>
 
+    <script>
+        // X1: le finestre dell'admin si comportano da vere finestre (lettore vocale e tastiera)
+        (function () {
+            const IDS = ['dett-modal', 'semplice-modal', 'checkin-modal', 'rientro-modal', 'cerca-modal', 'orari-modal', 'programma-modal', 'dialogo-modal', 'annulla-modal'];
+            const SEL = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+            const visibile = el => el && el.style.display && el.style.display !== 'none';
+            const pila = [];
+            const focusabili = m => [...m.querySelectorAll(SEL)].filter(e => e.offsetParent !== null);
+            function aperta(m) {
+                const tit = m.querySelector('h2, h3, h4');
+                if (tit && !m.getAttribute('aria-labelledby')) { if (!tit.id) tit.id = m.id + '-titolo'; m.setAttribute('aria-labelledby', tit.id); }
+                pila.push({ m, prima: document.activeElement });
+                setTimeout(() => { if (m.contains(document.activeElement)) return; const f = m.querySelector('[autofocus]') || focusabili(m)[0]; (f || m).focus({ preventScroll: true }); }, 60);
+            }
+            function chiusa(m) {
+                const i = pila.findIndex(x => x.m === m); if (i < 0) return;
+                const { prima } = pila.splice(i, 1)[0];
+                if (prima && document.contains(prima) && prima.offsetParent !== null) prima.focus({ preventScroll: true });
+            }
+            IDS.forEach(id => {
+                const m = document.getElementById(id); if (!m) return;
+                let era = visibile(m);
+                new MutationObserver(() => { const ora = visibile(m); if (ora && !era) aperta(m); if (!ora && era) chiusa(m); era = ora; })
+                    .observe(m, { attributes: true, attributeFilter: ['style', 'class'] });
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key !== 'Tab' || !pila.length) return;
+                const m = pila[pila.length - 1].m; if (!visibile(m)) return;
+                const f = focusabili(m); if (!f.length) return;
+                const primo = f[0], ultimo = f[f.length - 1];
+                if (e.shiftKey && (document.activeElement === primo || !m.contains(document.activeElement))) { e.preventDefault(); ultimo.focus(); }
+                else if (!e.shiftKey && (document.activeElement === ultimo || !m.contains(document.activeElement))) { e.preventDefault(); primo.focus(); }
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -34,17 +34,18 @@
         .flag-btn.active {
             filter: grayscale(0%);
             transform: scale(1.15);
-            border-color: #06b6d4;
+            border-color: #3CD6C6;
         }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans pb-16">
+    <a href="#contenuto" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-slate-900 focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl" data-i18n="skip_link">Salta al contenuto</a>
 
     <!-- Header Brand con Logo e Selettore Lingua -->
     <header class="bg-slate-900 text-white py-4 px-4 shadow-xl border-b-4 border-cyan-500 sticky top-0 z-50">
         <div class="flex items-center justify-between max-w-md md:max-w-xl mx-auto w-full">
             <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1 bg-slate-800 px-2.5 py-3 rounded-lg border border-slate-700 min-h-[44px]">
-                <i class="fa-solid fa-house"></i> Home
+                <i class="fa-solid fa-house" aria-hidden="true"></i> <span data-i18n="nav_home">Home</span>
             </a>
             <div class="flex flex-col items-center justify-center">
                 <img src="logo.png" alt="Nauticovi Logo" class="h-10 w-auto object-contain">
@@ -65,7 +66,7 @@
         </div>
     </header>
 
-    <main class="max-w-md md:max-w-xl mx-auto p-4 md:py-8 space-y-5">
+    <main id="contenuto" class="max-w-md md:max-w-xl mx-auto p-4 md:py-8 space-y-5">
 
         <!-- Banner Benvenuto / Imbarco Prioritario -->
         <div id="checkin-hero" class="rounded-[2rem] p-6 pt-28 text-white shadow-xl overflow-hidden">
@@ -200,6 +201,8 @@
         // TRADUZIONI MULTILINGUA
         const translations = {
             it: {
+                skip_link: "Salta al contenuto",
+                nav_home: "Home",
                 no_id: "Questo link non contiene il codice del tuo noleggio. Usa il link che ti abbiamo mandato su WhatsApp, oppure chiedici di rinviarlo.", btn_wa_link: "Chiedi il link su WhatsApp",
                 ph_nome: "Es. Mario Rossi", ph_cf: "Es. RSSMRA80A01H501U", ph_tel: "Es. +39 333 1234567", ph_email: "Es. mario.rossi@email.it", ph_indirizzo: "Es. Via Roma 12", ph_cap: "Es. 87028", ph_citta: "Es. Praia a Mare", ph_doc: "Es. CA12345AA", err_salva: "Il check-in non è stato registrato. Riprova tra poco; se non funziona scrivici su WhatsApp.", link_non_valido: "Questo link non corrisponde a nessun noleggio: forse la prenotazione è stata cambiata. Chiedici il link nuovo su WhatsApp.", wa_link_msg: "Ciao! Mi serve il link per il check-in.", err_nome: "Scrivi nome e cognome.", err_tel: "Il numero sembra incompleto: servono almeno 8 cifre.", err_cap: "Il CAP italiano ha 5 cifre (es. 87028).", err_rete: "Connessione non riuscita. Controlla la rete e riprova tra poco.",
                 header_sub: "WEB CHECK-IN RAPIDO",
@@ -237,6 +240,8 @@
                 tip_home: "Il portale di bordo si attiva il giorno del noleggio. Salvalo nella schermata Home del telefono per ritrovarlo subito in mare."
             },
             en: {
+                skip_link: "Skip to content",
+                nav_home: "Home",
                 no_id: "This link doesn't include your rental code. Use the link we sent you on WhatsApp, or ask us to send it again.", btn_wa_link: "Ask for the link on WhatsApp",
                 ph_nome: "e.g. John Smith", ph_cf: "e.g. RSSMRA80A01H501U", ph_tel: "e.g. +44 7700 900123", ph_email: "e.g. john.smith@email.com", ph_indirizzo: "e.g. 10 High Street", ph_cap: "e.g. SW1A 1AA", ph_citta: "e.g. London", ph_doc: "e.g. 123456789", err_salva: "Your check-in was not saved. Try again shortly; if it still fails, message us on WhatsApp.", link_non_valido: "This link does not match any rental: your booking may have changed. Ask us for the new link on WhatsApp.", wa_link_msg: "Hi! I need the check-in link.", err_nome: "Enter your first and last name.", err_tel: "The number looks incomplete: at least 8 digits are needed.", err_cap: "Italian postcodes have 5 digits (e.g. 87028).", err_rete: "Connection failed. Check your network and try again shortly.",
                 header_sub: "FAST WEB CHECK-IN",
@@ -274,6 +279,8 @@
                 tip_home: "The on-board portal unlocks on your rental day. Add it to your phone Home Screen to find it quickly at sea."
             },
             es: {
+                skip_link: "Saltar al contenido",
+                nav_home: "Inicio",
                 no_id: "Este enlace no contiene el código de tu alquiler. Usa el enlace que te enviamos por WhatsApp o pídenos que te lo reenviemos.", btn_wa_link: "Pide el enlace por WhatsApp",
                 ph_nome: "Ej. Juan García", ph_cf: "Ej. RSSMRA80A01H501U", ph_tel: "Ej. +34 612 345 678", ph_email: "Ej. juan.garcia@email.es", ph_indirizzo: "Ej. Calle Mayor 10", ph_cap: "Ej. 28013", ph_citta: "Ej. Madrid", ph_doc: "Ej. 12345678Z", err_salva: "El check-in no se ha guardado. Inténtalo de nuevo en un momento; si sigue fallando, escríbenos por WhatsApp.", link_non_valido: "Este enlace no corresponde a ningún alquiler: quizá la reserva ha cambiado. Pídenos el enlace nuevo por WhatsApp.", wa_link_msg: "¡Hola! Necesito el enlace para el check-in.", err_nome: "Escribe nombre y apellidos.", err_tel: "El número parece incompleto: hacen falta al menos 8 cifras.", err_cap: "El código postal italiano tiene 5 cifras (ej. 87028).", err_rete: "Error de conexión. Revisa la red y vuelve a intentarlo en un momento.",
                 header_sub: "WEB CHECK-IN RÁPIDO",
