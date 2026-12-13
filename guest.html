@@ -264,9 +264,9 @@
         <!-- WIDGET METEO & MARE LIVE (OPEN-METEO) -->
         <div id="meteo-card" class="bg-slate-900 text-white rounded-[2rem] p-5 shadow-xl space-y-3 text-xs">
             <div class="flex justify-between items-center border-b pb-2">
-                <h3 class="font-extrabold text-slate-800 flex items-center gap-1.5 uppercase text-sm">
+                <h2 class="font-extrabold text-slate-800 flex items-center gap-1.5 uppercase text-sm">
                     <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Meteo e mare</span>
-                </h3>
+                </h2>
                 <span id="weather-status-badge" class="text-[13px] bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full uppercase">…</span>
             </div>
 
@@ -324,9 +324,9 @@
 
         <!-- SEZIONE 1: LISTA DESTINAZIONI SINGOLE DAL CMS -->
         <div id="sec-destinazioni" class="tab-content space-y-3">
-            <h3 class="font-black text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5 px-1">
+            <h2 class="font-black text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5 px-1">
                 <i class="fa-solid fa-map-pin text-cyan-600"></i> <span data-i18n="dest_section_title">Dove andare</span>
-            </h3>
+            </h2>
             <p class="text-[15px] text-slate-600 px-1" data-i18n="dest_section_desc">Scegli una meta per avviare il navigatore GPS.</p>
 
             <div id="punti-esatti-lista" class="space-y-3 pt-1">
@@ -336,9 +336,9 @@
 
         <!-- SEZIONE 2: LISTA ITINERARI & TOUR A TEMPO DAL CMS -->
         <div id="sec-itinerari" class="tab-content hidden space-y-3">
-            <h3 class="font-black text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5 px-1">
+            <h2 class="font-black text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5 px-1">
                 <i class="fa-solid fa-route text-purple-600"></i> <span data-i18n="itin_section_title">Itinerari consigliati in base al tempo</span>
-            </h3>
+            </h2>
             <p class="text-[15px] text-slate-600 px-1" data-i18n="itin_section_desc">Tour raggruppati che collegano 2 o più destinazioni per sfruttare al meglio il tuo tempo a bordo.</p>
 
             <div id="itinerari-lista" class="space-y-3 pt-1">
@@ -432,7 +432,7 @@
                     <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2 py-0.5 rounded-full uppercase" id="poi-cat" data-i18n="poi_cat_attraction">Attrazione</span>
                     <button onclick="chiudiPoiCard()" class="text-slate-500 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
                 </div>
-                <h4 class="font-extrabold text-slate-800 text-sm" id="poi-title">Nome Punto</h4>
+                <h3 class="font-extrabold text-slate-800 text-sm" id="poi-title">Nome Punto</h3>
                 <p class="text-slate-600 text-[13px] leading-relaxed" id="poi-desc">Descrizione del punto.</p>
                 
                 <button id="btn-avvia-card" class="w-full mt-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow text-sm flex justify-center items-center gap-1.5 min-h-[44px]">
@@ -445,9 +445,9 @@
         <!-- SEZIONE 4: TIPS GUIDA BARCA -->
         <div id="sec-tips" class="tab-content hidden space-y-3">
             <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
-                <h3 class="font-extrabold text-slate-800 flex items-center gap-2 border-b pb-2 text-sm uppercase">
+                <h2 class="font-extrabold text-slate-800 flex items-center gap-2 border-b pb-2 text-sm uppercase">
                     <i class="fa-solid fa-compass text-cyan-600"></i> <span data-i18n="tips_header">Consigli di bordo</span>
-                </h3>
+                </h2>
                 <div id="tips-container" class="space-y-3 text-[15px]"></div>
             </div>
         </div>
@@ -455,18 +455,18 @@
         <!-- SEZIONE 5: DIVIETI DA NON INFRANGERE -->
         <div id="sec-divieti" class="tab-content hidden space-y-3">
             <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
-                <h3 class="font-extrabold text-red-700 flex items-center gap-2 border-b pb-2 text-sm uppercase">
+                <h2 class="font-extrabold text-red-700 flex items-center gap-2 border-b pb-2 text-sm uppercase">
                     <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="rules_header">Regole di navigazione</span>
-                </h3>
+                </h2>
                 <div id="divieti-container" class="space-y-3 text-[15px]"></div>
             </div>
         </div>
 
         <!-- BOX SCATTA & CONDIVIDI -->
         <div class="bg-white p-5 rounded-[2rem] shadow-xl text-center space-y-2 text-xs">
-            <h3 class="text-slate-800 font-extrabold flex items-center justify-center gap-2 uppercase text-sm">
+            <h2 class="text-slate-800 font-extrabold flex items-center justify-center gap-2 uppercase text-sm">
                 <i class="fa-solid fa-camera-retro text-cyan-600"></i> <span data-i18n="share_title">Scatta e condividi i tuoi momenti</span>
-            </h3>
+            </h2>
             <p class="text-[14px] text-slate-500" data-i18n="share_desc">Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!</p>
             <div class="grid grid-cols-2 gap-2 pt-1">
                 <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 px-3 min-h-[48px] rounded-full flex items-center justify-center gap-1.5 text-[14px] transition">
@@ -488,7 +488,7 @@
                     <i id="hud-freccia" class="fa-solid fa-arrow-up text-slate-900 text-[40px] transition-transform duration-500" aria-hidden="true"></i>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <p id="hud-meta" class="text-onda font-bold text-[15px] truncate">—</p>
+                    <p id="hud-meta" class="text-onda font-bold text-[15px] leading-tight line-clamp-2">—</p>
                     <p id="hud-numeri" class="font-display font-black leading-none mt-1 whitespace-nowrap"><span id="hud-dist" class="text-[52px]">---</span><span id="hud-dist-u" class="text-2xl ml-1"></span><span class="text-slate-500 text-2xl mx-2">·</span><span id="hud-eta" class="text-4xl">--</span><span class="text-xl ml-1">min</span></p>
                     <p id="hud-msg" aria-live="polite" class="text-[15px] font-bold mt-1 text-slate-100">…</p>
                 </div>
@@ -655,8 +655,8 @@
                 tip3_h: "Tendalino parasole",
                 tip3_p: "Monta il tendalino solo a barca ferma o a velocità bassissima, per non rovinarlo.",
                 rules_title: "Regole tassative di bordo",
-                rule1_h: "Distanza dai bagnanti",
-                rule1_p: "Vietato avvicinarsi a meno di 200 metri dalle spiagge con bagnanti.",
+                rule1_h: "Distanza dalla costa",
+                rule1_p: "Resta ad almeno 200 metri dalle spiagge con bagnanti e ad almeno 150 metri dalla costa rocciosa.",
                 rule2_h: "Velocità nelle grotte",
                 rule2_p: "Vietato entrare veloci nelle grotte. Procedere solo a motore al minimo o a remi.",
                 rule3_h: "Protezione dei fondali",
@@ -743,8 +743,8 @@
                 tip3_h: "Sun Canopy",
                 tip3_p: "Secure the canopy only when stationary or moving very slowly to prevent structural damage.",
                 rules_title: "Strict Onboard Rules",
-                rule1_h: "Swimmer Distance",
-                rule1_p: "Do not go closer than 200 meters to beaches with swimmers.",
+                rule1_h: "Distance from the coast",
+                rule1_p: "Stay at least 200 metres from beaches with swimmers and at least 150 metres from the rocky coast.",
                 rule2_h: "Cave Speed",
                 rule2_p: "Do not enter caves at speed. Proceed only at idle speed or with oars.",
                 rule3_h: "Seabed Protection",
@@ -831,8 +831,8 @@
                 tip3_h: "Toldo Parasol",
                 tip3_p: "Fijar el toldo solo con el barco parado o navegando a muy baja velocidad para evitar daños.",
                 rules_title: "Reglas Estrictas de Bordo",
-                rule1_h: "Distancia a Bañistas",
-                rule1_p: "Prohibido acercarse a menos de 200 metros de las playas con bañistas.",
+                rule1_h: "Distancia a la costa",
+                rule1_p: "Mantente al menos a 200 metros de las playas con bañistas y a 150 metros de la costa rocosa.",
                 rule2_h: "Velocidad en Cuevas",
                 rule2_p: "Prohibido entrar rápido en las cuevas. Avanzar solo con motor al mínimo o a remos.",
                 rule3_h: "Protección de Fondos",
@@ -1045,7 +1045,7 @@
                     <div class="space-y-3">
                         <img src="${poi.immagine_url || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80'}" alt="${trCMS(poi, 'titolo')}" class="w-full h-auto min-h-[190px] max-h-[440px] object-cover arco-basso shadow-lg bg-slate-200" loading="lazy">
                         <div class="px-1 space-y-2">
-                            <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${trCMS(poi, 'titolo')}</h4>
+                            <h3 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${trCMS(poi, 'titolo')}</h3>
                             ${poi._km && poi._km < 900 ? `<p class="text-[15px] font-bold text-cyan-800"><i class="fa-solid fa-route" aria-hidden="true"></i> ${(translations[currentLang]?.km_banchina || translations.it.km_banchina).replace('{km}', poi._km.toLocaleString(currentLang === 'en' ? 'en-GB' : currentLang, { maximumFractionDigits: 1 }))}</p>` : ''}
                             <p class="text-[15px] text-slate-600 leading-relaxed">${descTradotta}</p>
                             <button onclick="chiediConfermaNavigazione('${poi.id}')" class="w-full bg-transparent border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 px-3 rounded-full text-base flex items-center justify-center gap-1.5 min-h-[48px] transition">
@@ -1080,7 +1080,7 @@
                             <div class="flex justify-between items-start">
                                 <span class="bg-onda text-slate-900 text-xs font-bold px-3 py-1 rounded-full">${trCMS(itin, 'sottotitolo') || 'Tour'}</span>
                             </div>
-                            <h4 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${trCMS(itin, 'titolo')}</h4>
+                            <h3 class="font-black uppercase text-slate-900 !text-[30px] leading-[0.95]">${trCMS(itin, 'titolo')}</h3>
                             <p class="text-[15px] text-slate-600 leading-relaxed">${trCMS(itin, 'descrizione')}</p>
                             <button onclick="avviaItinerarioCMS('${itin.id}')" class="w-full mt-3 bg-transparent border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 rounded-full transition flex justify-center items-center gap-2 text-base min-h-[48px]">
                                 <i class="fa-solid fa-route"></i> ${btnTourText}
@@ -2366,6 +2366,11 @@
             return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
+        // G7: "lunedì 14 dicembre" invece di 14/12/2026
+        function dataLungaStato(iso, lang) {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return iso || '';
+            return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(lang === 'en' ? 'en-GB' : (lang || 'it'), { weekday: 'long', day: 'numeric', month: 'long' });
+        }
         function formattaData(iso) {
             const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
             return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || '');
@@ -2405,7 +2410,7 @@
                 scad_t: 'Noleggio terminato', scad_p: 'L\'accesso al portale e al navigatore di questa barca era valido fino alle 22:00 del {data}.', scad_p22: 'Il noleggio di oggi ({data}) è terminato: le attività chiudono alle 22:00.', rec_t: 'Ti è piaciuta l\'uscita con Nauticovi?', rec_p: 'Lasciaci una recensione su Google: ci aiuta molto.', rec_btn: 'Scrivi una recensione su Google',
                 ciao: 'Ciao {nome}! ',
                 attesa_t: 'Il navigatore si attiva il {data}',
-                attesa_p: 'Il tuo Guest Portal (navigatore GPS, meteo e audioguide) si sblocca il giorno del noleggio{barca}. Salva questa pagina nella schermata Home del telefono per ritrovarla subito.',
+                attesa_p: 'Il tuo portale di bordo (navigatore GPS, meteo e audioguide) si apre il giorno del noleggio{barca}. Salva questa pagina nella schermata Home del telefono per ritrovarla subito.', checkin_btn: 'Fai il check-in adesso', checkin_nota: 'Con il check-in fatto, in banchina firmi e parti.',
                 rientro: 'Rientro in banchina entro le {rientro}',
                 nonvalido_t: 'Link non valido',
                 nonvalido_p: 'Questo link non corrisponde a nessun noleggio. Scrivici su WhatsApp e te ne mandiamo uno nuovo.',
@@ -2417,7 +2422,7 @@
                 scad_t: 'Rental ended', scad_p: 'Access to this boat\'s portal and navigator was valid until 22:00 on {data}.', scad_p22: 'Today\'s rental ({data}) has ended: we close at 22:00.', rec_t: 'Did you enjoy your day with Nauticovi?', rec_p: 'Leave us a Google review: it really helps.', rec_btn: 'Write a Google review',
                 ciao: 'Hi {nome}! ',
                 attesa_t: 'Your navigator unlocks on {data}',
-                attesa_p: 'Your Guest Portal (GPS navigator, weather and audio guides) unlocks on your rental day{barca}. Add this page to your phone Home Screen to find it quickly.',
+                attesa_p: 'Your on-board portal (GPS navigator, weather and audio guides) opens on your rental day{barca}. Add this page to your phone Home Screen to find it quickly.', checkin_btn: 'Check in now', checkin_nota: 'With check-in done, at the dock you just sign and go.',
                 rientro: 'Return to the dock by {rientro}',
                 nonvalido_t: 'Invalid link',
                 nonvalido_p: 'This link does not match any rental. Message us on WhatsApp and we will send you a new one.',
@@ -2429,7 +2434,7 @@
                 scad_t: 'Alquiler finalizado', scad_p: 'El acceso al portal y al navegador de este barco era válido hasta las 22:00 del {data}.', scad_p22: 'El alquiler de hoy ({data}) ha terminado: cerramos a las 22:00.', rec_t: '¿Te ha gustado la salida con Nauticovi?', rec_p: 'Déjanos una reseña en Google: nos ayuda mucho.', rec_btn: 'Escribe una reseña en Google',
                 ciao: '¡Hola {nome}! ',
                 attesa_t: 'El navegador se activa el {data}',
-                attesa_p: 'Tu Guest Portal (navegador GPS, tiempo y audioguías) se desbloquea el día del alquiler{barca}. Añade esta página a la pantalla de inicio del teléfono para encontrarla enseguida.',
+                attesa_p: 'Tu portal de a bordo (navegador GPS, tiempo y audioguías) se abre el día del alquiler{barca}. Añade esta página a la pantalla de inicio del teléfono para encontrarla enseguida.', checkin_btn: 'Haz el check-in ahora', checkin_nota: 'Con el check-in hecho, en el muelle solo firmas y sales.',
                 rientro: 'Regreso al muelle antes de las {rientro}',
                 nonvalido_t: 'Enlace no válido',
                 nonvalido_p: 'Este enlace no corresponde a ningún alquiler. Escríbenos por WhatsApp y te enviaremos uno nuevo.',
@@ -2449,7 +2454,7 @@
             const rientro = mR ? mR[1].padStart(2, '0') + ':' + mR[2] : '';
             const barcaTxt = datiNoleggio.barca ? ` (${datiNoleggio.barca})` : '';
             const riempi = s => escH(s)
-                .replace('{data}', escH(formattaData(datiNoleggio.date)))
+                .replace('{data}', escH(dataLungaStato(datiNoleggio.date, lang)))
                 .replace('{barca}', escH(barcaTxt))
                 .replace('{rientro}', escH(rientro));
 
@@ -2460,11 +2465,13 @@
                 titolo = riempi(T.attesa_t);
                 testo = (nome ? escH(T.ciao.replace('{nome}', nome)) : '') + riempi(T.attesa_p);
                 if (rientro) testo += `<br><br><b class="text-cyan-300">${riempi(T.rientro)}</b>`;
-                azioni = btnHome;
+                // G7: dal giorno prima si può già fare il check-in
+                const idN = new URLSearchParams(location.search).get('id');
+                azioni = (idN ? `<a href="checkin.html?id=${encodeURIComponent(idN)}" class="inline-flex items-center justify-center gap-2 w-full bg-onda text-slate-900 font-black py-3 rounded-xl text-[17px] min-h-[52px]"><i class="fa-solid fa-id-card" aria-hidden="true"></i> ${escH(T.checkin_btn)}</a><p class="text-[14px] text-slate-300">${escH(T.checkin_nota)}</p>` : '') + btnHome;
             } else if (tipo === 'non_trovato') {
                 icona = 'fa-link-slash'; colore = 'red';
                 titolo = escH(T.nonvalido_t); testo = escH(T.nonvalido_p);
-                azioni = `<a href="https://wa.me/393484364498?text=${encodeURIComponent('Ciao! Il mio link del Guest Portal non funziona.')}" target="_blank" class="inline-block w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl transition text-sm min-h-[44px]"><i class="fa-brands fa-whatsapp"></i> ${escH(T.wa)}</a>` + btnHome;
+                azioni = `<a href="https://wa.me/393484364498?text=${encodeURIComponent({ it: 'Ciao! Il link del mio portale di bordo non funziona.', en: 'Hi! My on-board portal link does not work.', es: '¡Hola! El enlace de mi portal de a bordo no funciona.' }[lang] || 'Ciao! Il link del mio portale di bordo non funziona.')}" target="_blank" class="inline-block w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl transition text-sm min-h-[44px]"><i class="fa-brands fa-whatsapp"></i> ${escH(T.wa)}</a>` + btnHome;
             } else {
                 icona = 'fa-wifi'; colore = 'red';
                 titolo = escH(T.errore_t); testo = escH(T.errore_p);
@@ -2596,7 +2603,7 @@
                 tab_mete: 'Mete', tab_mappa: 'Mappa', tab_regole: 'Regole',
                 lento: 'Parti piano: sto calcolando la direzione', dritto: 'Dritto così', destra: 'Gira a destra', sinistra: 'Gira a sinistra', arrivato: 'Sei arrivato!', vicino: 'Quasi arrivato: meno di 200 m',
                 attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', inverti: 'Inverti la rotta', lbl_rotta: 'ROTTA', lbl_nord: 'NORD', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua a navigare', si_termina: 'Termina navigazione', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
-                canale: 'Passaggio tra Dino e la costa chiuso: esci e gira all\'esterno dell\'isola.', fuori_zona: 'Sei fuori dalla zona Nauticovi (Porto di Maratea – Scalea): linea dritta fino alla zona, poi rotta sicura.', fascia: 'Sei entro {m} m dalla costa: procedi piano e allontanati.', sosta: 'Limite della zona protetta: non entrare con il motore.', virata_tra: 'virata tra',
+                canale: 'Passaggio tra Dino e la costa chiuso: esci e gira all\'esterno dell\'isola.', fuori_zona: 'Sei fuori dalla zona Nauticovi (Porto di Maratea – Scalea): linea dritta fino alla zona, poi rotta sicura.', fascia: 'Sei a meno di {m} m dalla costa rocciosa: procedi piano e allontanati (dalle spiagge con bagnanti servono 200 m).', sosta: 'Limite della zona protetta: non entrare con il motore.', virata_tra: 'virata tra',
                 zona: 'Sei in una zona di rispetto: vietato ancorare e navigare a motore. Allontanati verso il largo.',
                 pericolo: 'Attenzione: {nome} a {m} m. Rallenta e tieniti a distanza.',
                 rotta_vietata: 'La linea dritta passa in una zona vietata (rossa): tieniti al largo e aggirala.',
@@ -2610,7 +2617,7 @@
                 tab_mete: 'Places', tab_mappa: 'Map', tab_regole: 'Rules',
                 lento: 'Move off slowly: working out your heading', dritto: 'Keep straight', destra: 'Turn right', sinistra: 'Turn left', arrivato: 'You have arrived!', vicino: 'Almost there: under 200 m',
                 attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', inverti: 'Turn around', lbl_rotta: 'COURSE', lbl_nord: 'NORTH', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep navigating', si_termina: 'Stop navigation', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
-                canale: 'The passage between Dino and the coast is closed: go out and round the island on the outside.', fuori_zona: 'You are outside the Nauticovi area (Port of Maratea – Scalea): straight line to the area, then safe route.', fascia: 'You are within {m} m of the coast: go slowly and move away.', sosta: 'Edge of the protected zone: do not enter under motor.', virata_tra: 'turn in',
+                canale: 'The passage between Dino and the coast is closed: go out and round the island on the outside.', fuori_zona: 'You are outside the Nauticovi area (Port of Maratea – Scalea): straight line to the area, then safe route.', fascia: 'You are within {m} m of the rocky coast: go slowly and move away (keep 200 m from beaches with swimmers).', sosta: 'Edge of the protected zone: do not enter under motor.', virata_tra: 'turn in',
                 zona: 'You are in a protected zone: no anchoring and no motor. Head out to open sea.',
                 pericolo: 'Caution: {nome} {m} m away. Slow down and keep your distance.',
                 rotta_vietata: 'The straight line crosses a no-go zone (red): stay offshore and go around it.',
@@ -2624,7 +2631,7 @@
                 tab_mete: 'Destinos', tab_mappa: 'Mapa', tab_regole: 'Normas',
                 lento: 'Avanza despacio: calculando la dirección', dritto: 'Sigue recto', destra: 'Gira a la derecha', sinistra: 'Gira a la izquierda', arrivato: '¡Has llegado!', vicino: 'Casi has llegado: menos de 200 m',
                 attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', inverti: 'Da la vuelta', lbl_rotta: 'RUMBO', lbl_nord: 'NORTE', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir navegando', si_termina: 'Terminar navegación', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
-                canale: 'El paso entre Dino y la costa está cerrado: sal y rodea la isla por fuera.', fuori_zona: 'Estás fuera de la zona Nauticovi (Puerto de Maratea – Scalea): línea recta hasta la zona, luego ruta segura.', fascia: 'Estás a menos de {m} m de la costa: avanza despacio y aléjate.', sosta: 'Límite de la zona protegida: no entres a motor.', virata_tra: 'giro en',
+                canale: 'El paso entre Dino y la costa está cerrado: sal y rodea la isla por fuera.', fuori_zona: 'Estás fuera de la zona Nauticovi (Puerto de Maratea – Scalea): línea recta hasta la zona, luego ruta segura.', fascia: 'Estás a menos de {m} m de la costa rocosa: avanza despacio y aléjate (de las playas con bañistas, 200 m).', sosta: 'Límite de la zona protegida: no entres a motor.', virata_tra: 'giro en',
                 zona: 'Estás en una zona protegida: prohibido fondear y navegar a motor. Aléjate mar adentro.',
                 pericolo: 'Atención: {nome} a {m} m. Reduce la velocidad y mantén la distancia.',
                 rotta_vietata: 'La línea recta cruza una zona prohibida (roja): mantente mar adentro y rodéala.',
@@ -2714,7 +2721,7 @@
         function pericoliCoord() { return (pericoliList || []).map(p => parseSmartCoords(p.latitudine, p.longitudine, p.sottotitolo)).filter(c => c.lat != null && c.lng != null); }
 // ===== Rotta automatica sul mare =====
 // La terra si ricava dalle tessere vettoriali (livello "water") e diventa una griglia di celle da ~29 m.
-// Regole: mai sulla terra; fuori dai 200 m dalla costa (si entra solo per partire/arrivare); mai nel canale
+// Regole: mai sulla terra; fuori dalla fascia costiera (150 m roccia / 200 m spiagge) (si entra solo per partire/arrivare); mai nel canale
 // tra Dino e la costa (si gira all'esterno); pericoli del CMS evitati di 100 m; zone protette solo all'arrivo.
 // Zona Nauticovi: da poco oltre il Porto di Maratea (nord, porto a 39°59'N) a poco oltre la foce del Lao, limite di Scalea (sud), con il mare al largo
 const AREA = { nord: 40.00, sud: 39.755, ovest: 15.64, est: 15.84 }, ZG = 12;

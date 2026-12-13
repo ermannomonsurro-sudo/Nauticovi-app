@@ -383,7 +383,7 @@
                                     <a href="catalogo.html" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[52px] rounded-full transition text-center flex items-center justify-center gap-2">
                                         <i class="fa-solid fa-ship text-onda" aria-hidden="true"></i> <span data-i18n="btn_book_generic">Vedi barche e prezzi</span>
                                     </a>
-                                    <a href="https://wa.me/393484364498" data-wa="posto:${esc(item.titolo || '')}" target="_blank" rel="noopener" aria-label="Chiedi su WhatsApp per questa meta" data-i18n-attr="aria-label:a_wa_meta" class="w-[52px] min-h-[52px] rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
+                                    <a href="https://wa.me/393484364498" data-wa="posto:${esc(item.titolo || '')}" target="_blank" rel="noopener" aria-label="${esc(tt('a_wa_meta_posto').replace('{posto}', trCMS(item, 'titolo')))}" data-wa-titolo="${idx}" class="w-[52px] min-h-[52px] rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
                                         <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
                                     </a>
                                 </div>
@@ -402,7 +402,7 @@
 
         const translations = {
             it: {
-                footer_sub: "Noleggio barche e SUP senza patente", a_prev: "Foto precedente", a_next: "Foto successiva", a_wa_meta: "Chiedi su WhatsApp per questa meta",
+                footer_sub: "Noleggio barche e SUP senza patente", a_prev: "Foto precedente", a_next: "Foto successiva", a_wa_meta: "Chiedi su WhatsApp per questa meta", a_wa_meta_posto: "Chiedi su WhatsApp: {posto}", info_litri_giro: "circa {l} litri per il giro Dino + Arco Magno",
                 tagline: "Guida al mare di Praia a Mare e dintorni",
                 main_title: "Scopri le meraviglie della costa",
                 main_desc: "Cosa vedere, quanto ci vuole in barca e dove fermarsi per il bagno nei posti più belli della Riviera dei Cedri e della Costa Lucana.",
@@ -421,7 +421,7 @@
                 btn_fleet: "Scopri flotta e prezzi"
             },
             en: {
-                footer_sub: "Boat & SUP rental, no licence needed", a_prev: "Previous photo", a_next: "Next photo", a_wa_meta: "Ask on WhatsApp about this place",
+                footer_sub: "Boat & SUP rental, no licence needed", a_prev: "Previous photo", a_next: "Next photo", a_wa_meta: "Ask on WhatsApp about this place", a_wa_meta_posto: "Ask on WhatsApp: {posto}", info_litri_giro: "about {l} litres for the Dino + Arco Magno tour",
                 tagline: "Sea guide to Praia a Mare and around",
                 main_title: "Discover the wonders of the coast",
                 main_desc: "What to see, how long it takes by boat and where to stop for a swim along the coast.",
@@ -440,7 +440,7 @@
                 btn_fleet: "See boats and prices"
             },
             es: {
-                footer_sub: "Alquiler de barcos y SUP sin titulación", a_prev: "Foto anterior", a_next: "Foto siguiente", a_wa_meta: "Pregunta por WhatsApp sobre este lugar",
+                footer_sub: "Alquiler de barcos y SUP sin titulación", a_prev: "Foto anterior", a_next: "Foto siguiente", a_wa_meta: "Pregunta por WhatsApp sobre este lugar", a_wa_meta_posto: "Pregunta por WhatsApp: {posto}", info_litri_giro: "unos {l} litros para la ruta Dino + Arco Magno",
                 tagline: "Guía del mar de Praia a Mare y alrededores",
                 main_title: "Descubre las maravillas de la costa",
                 main_desc: "Qué ver, cuánto se tarda en barco y dónde parar a bañarse en las mejores calas de la costa.",
@@ -478,7 +478,7 @@
                 const [a, k] = p.split(':'); const v = translations[lang] && translations[lang][k]; if (v) el.setAttribute(a, v);
             }));
             aggiornaTestiGuida();
-            (guidaCache || []).forEach((item, idx) => { const el = document.getElementById('info-cms-' + idx); if (el) el.innerHTML = infoPosto(item); });
+            (guidaCache || []).forEach((item, idx) => { const el = document.getElementById('info-cms-' + idx); if (el) el.innerHTML = infoPosto(item); document.querySelectorAll(`[data-wa-titolo="${idx}"]`).forEach(a => a.setAttribute('aria-label', tt('a_wa_meta_posto').replace('{posto}', trCMS(item, 'titolo')))); });
             if (translations[lang] && translations[lang].page_title) document.title = translations[lang].page_title;
             if (window.Contatti) Contatti.aggiorna();
         }
@@ -486,7 +486,7 @@
         // Dati pratici per scegliere il giro: tempo da Praia, carburante stimato (come nel catalogo) e mezza o intera
         const INFO_POSTI = [
             { k: /dino/i, min: 5, litri: '4–7', durata: 'mezza', nota: 'nota_dino' },
-            { k: /arco|saracen|arcella/i, min: 12, litri: '10–15', durata: 'mezza', nota: 'nota_arco' },
+            { k: /arco|saracen|arcella/i, min: 12, litri: '10–15', giro: true, durata: 'mezza', nota: 'nota_arco' },
             { k: /maratea|sciabella|castrocucco/i, min: 20, litri: '15–20', durata: 'intera', nota: 'nota_maratea' }
         ];
         const tt = k => (translations[currentLang] && translations[currentLang][k]) || translations.it[k] || '';
@@ -494,7 +494,7 @@
             const p = INFO_POSTI.find(x => x.k.test(String(item.titolo || '') + ' ' + String(item.sottotitolo || '')));
             if (!p) return '';
             const chip = (ico, t) => `<li class="inline-flex items-center gap-1.5 bg-white rounded-full px-3 py-1.5 text-[15px] font-bold text-slate-800 shadow-sm"><i class="fa-solid ${ico} text-cyan-700" aria-hidden="true"></i>${t}</li>`;
-            return `<ul class="flex flex-wrap gap-2" aria-label="${tt('info_label')}">${chip('fa-clock', tt('info_min').replace('{n}', p.min))}${chip('fa-gas-pump', tt('info_litri').replace('{l}', p.litri))}${chip('fa-sun', tt(p.durata === 'intera' ? 'info_intera' : 'info_mezza'))}</ul>
+            return `<ul class="flex flex-wrap gap-2" aria-label="${tt('info_label')}">${chip('fa-clock', tt('info_min').replace('{n}', p.min))}${chip('fa-gas-pump', tt(p.giro ? 'info_litri_giro' : 'info_litri').replace('{l}', p.litri))}${chip('fa-sun', tt(p.durata === 'intera' ? 'info_intera' : 'info_mezza'))}</ul>
                 <p class="text-[15px] text-slate-700 mt-2"><i class="fa-solid fa-person-swimming text-cyan-700" aria-hidden="true"></i> ${tt(p.nota)}</p>`;
         }
 

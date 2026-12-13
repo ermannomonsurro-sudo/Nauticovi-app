@@ -159,3 +159,7 @@ body.trascina-attivo [data-drop-iso] { outline: 2px dashed #0E7490; outline-offs
 #oggi-resoconto > summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; }
 /* Programma del giorno: bottone nella testata scura di Oggi */
 #oggi-testata .btn-programma { background: rgba(255,255,255,.1) !important; color: #fff !important; border: 0 !important; border-radius: 9999px; width: 48px; height: 48px; }
+/* Login: testi leggibili (M1, M2) */
+#login-screen .text-xs { font-size: 14px; line-height: 1.35; }
+#login-screen .text-cyan-600 { color: #0e7490; }
+#login-screen a { min-height: 44px; display: inline-flex; align-items: center; }
