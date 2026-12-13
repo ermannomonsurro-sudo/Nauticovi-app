@@ -790,7 +790,7 @@
         function dAddIso(iso, n) { const [y, m, d] = String(iso).split('-').map(Number); return dataLocaleISO(new Date(y, m - 1, d + n)); }
 
         // M6: date brevi e uguali ovunque: oggi, ieri, domani, poi "sab 12 dic"
-        function dataBreve(iso) {
+        function dataCorta(iso) {
             const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return iso || '';
             const d = new Date(+m[1], +m[2] - 1, +m[3]), oggi = new Date(); oggi.setHours(0, 0, 0, 0);
             const diff = Math.round((d - oggi) / 86400000);
@@ -1867,7 +1867,7 @@
                 <div class="flex justify-between items-start gap-2">
                     <div class="min-w-0">
                         <b class="font-display uppercase font-black text-slate-900 text-[26px] leading-none ${ann ? 'line-through' : ''}">${esc(n.nome_cliente)}</b>
-                        <p class="text-[13px] text-slate-600 mt-1"><i class="fa-solid fa-ship text-cyan-600"></i> <b>${esc(n.barca)}</b> · <span class="whitespace-nowrap"><i class="fa-regular fa-calendar text-cyan-600"></i> ${esc(dataBreve(n.data_noleggio))}</span>${n.tipo_uscita ? ' · ' + esc(etichettaSlot(n.tipo_uscita)) : ''}${rientro ? ' · ↩ ' + esc(rientro) : ''}</p>
+                        <p class="text-[13px] text-slate-600 mt-1"><i class="fa-solid fa-ship text-cyan-600"></i> <b>${esc(n.barca)}</b> · <span class="whitespace-nowrap"><i class="fa-regular fa-calendar text-cyan-600"></i> ${esc(dataCorta(n.data_noleggio))}</span>${n.tipo_uscita ? ' · ' + esc(etichettaSlot(n.tipo_uscita)) : ''}${rientro ? ' · ↩ ' + esc(rientro) : ''}</p>
                     </div>
                     <div class="text-right flex-shrink-0">
                         <b class="font-display text-[28px] sm:text-3xl font-black text-slate-900 leading-none block">€${esc(n.importo)}</b>
@@ -3302,7 +3302,7 @@
             const n = checkinAperto.noleggio;
             return `<div class="flex justify-between items-start gap-2">
                 <div><h3 class="font-extrabold text-base text-slate-900">${titolo}</h3>
-                <p class="text-slate-500">${esc(n.nome_cliente)} · ${esc(dataBreve(n.data_noleggio))}</p></div>
+                <p class="text-slate-500">${esc(n.nome_cliente)} · ${esc(dataCorta(n.data_noleggio))}</p></div>
                 <button type="button" onclick="chiudiCheckinNoleggio()" class="text-slate-500 hover:text-slate-700 min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Chiudi"><i class="fa-solid fa-xmark"></i></button>
             </div>`;
         }
@@ -3718,15 +3718,15 @@
             gruppo('Check-in da fare oggi', ck, n => riga(n, `${esc(nomeBarcaDi(n))} · ${esc(oraUscitaDi(n) || etichettaSlot(n.tipo_uscita))}`,
                 btnA('bg-white border-2 border-amber-500 text-amber-900', `apriCheckinNoleggio('${idE(n)}')`, 'Check-in'), '#F59E0B'), 'checkin_mancante', '#F59E0B');
             const saldi = ok.filter(n => n.data_noleggio < oggi && !n.saldo_incassato_il).sort((a, b) => String(a.data_noleggio).localeCompare(String(b.data_noleggio)));
-            gruppo('Saldi arretrati', saldi, n => riga(n, `${esc(dataBreve(n.data_noleggio))} · ${esc(nomeBarcaDi(n))} · ${esc(euro(saldoDovuto(n, n.quota_carburante)))}`,
+            gruppo('Saldi arretrati', saldi, n => riga(n, `${esc(dataCorta(n.data_noleggio))} · ${esc(nomeBarcaDi(n))} · ${esc(euro(saldoDovuto(n, n.quota_carburante)))}`,
                 btnA('bg-slate-800 hover:bg-slate-900 text-white', `apriRientro('${idE(n)}')`, 'Saldo'), '#E11D48'), 'saldo_da_incassare', '#E11D48');
             const cap = ok.filter(n => n.data_noleggio >= oggi && n.data_noleggio <= fra7 && !n.caparra_ricevuta_il && !n.saldo_incassato_il && Number(n.caparra) > 0)
                 .sort((a, b) => String(a.data_noleggio).localeCompare(String(b.data_noleggio)));
-            gruppo('Caparre da ricevere (7 giorni)', cap, n => riga(n, `${esc(dataBreve(n.data_noleggio))} · ${esc(nomeBarcaDi(n))} · ${esc(euro(n.caparra))}`,
+            gruppo('Caparre da ricevere (7 giorni)', cap, n => riga(n, `${esc(dataCorta(n.data_noleggio))} · ${esc(nomeBarcaDi(n))} · ${esc(euro(n.caparra))}`,
                 btnA('bg-emerald-700 hover:bg-emerald-800 text-white', `confermaCaparra('${idE(n)}')`, 'Segna ricevuta'), '#0EA5E9'), 'caparra_da_ricevere', '#0EA5E9');
             if (!isCollab()) {
                 const fat = ok.filter(n => n.saldo_incassato_il && n.stato_fattura !== 'emessa').sort((a, b) => String(b.saldo_incassato_il).localeCompare(String(a.saldo_incassato_il)));
-                gruppo('Bozze di fattura da creare', fat, n => riga(n, `saldato ${esc(dataBreve(String(n.saldo_incassato_il).slice(0, 10)))} · ${esc(euro(n.saldo_incassato))}`,
+                gruppo('Bozze di fattura da creare', fat, n => riga(n, `saldato ${esc(dataCorta(String(n.saldo_incassato_il).slice(0, 10)))} · ${esc(euro(n.saldo_incassato))}`,
                     btnA('bg-onda hover:bg-onda-300 text-slate-900', `generaFatturaInCloud('${idE(n)}', this)`, 'Fattura'), '#10B981'), 'da_fatturare', '#10B981');
             }
             const corpo = gruppi.length ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">${gruppi.join('')}</div>`
