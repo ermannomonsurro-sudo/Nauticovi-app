@@ -2,14 +2,14 @@
 body { background: #EAF0F1; }
 
 /* Intestazione */
-#admin-panel > nav { background: #0A2430; border-bottom: 3px solid #3CD6C6; padding-top: .75rem; padding-bottom: .75rem; }
+#admin-panel > nav { background: var(--abisso); border-bottom: 3px solid var(--onda); padding-top: .75rem; padding-bottom: .75rem; }
 
 /* Titoli di sezione: carattere da insegna, maiuscolo, più grandi */
-#admin-panel h2 { font-family: "Big Shoulders Display", "Figtree", sans-serif; text-transform: uppercase; font-weight: 900; font-size: 1.6rem !important; line-height: 1; letter-spacing: .01em; color: #0A2430; }
+#admin-panel h2 { font-family: "Big Shoulders Display", "Figtree", sans-serif; text-transform: uppercase; font-weight: 900; font-size: 1.6rem !important; line-height: 1; letter-spacing: .01em; color: var(--abisso); }
 #admin-panel h2 i { font-size: 1.1rem; }
 /* Titoli su fondo scuro o colorato: restano bianchi (es. "Cerca cliente", testata del giorno nel calendario dei collaboratori) */
 #admin-panel h2.text-white, #admin-panel h3.text-white, #admin-panel .text-white > h2, #admin-panel .text-white > h3 { color: #fff; }
-#admin-panel section > h3, #admin-panel h3.uppercase { font-family: "Big Shoulders Display", "Figtree", sans-serif; font-size: 1.35rem !important; font-weight: 800; letter-spacing: .01em !important; text-transform: uppercase; color: #0A2430; }
+#admin-panel section > h3, #admin-panel h3.uppercase { font-family: "Big Shoulders Display", "Figtree", sans-serif; font-size: 1.35rem !important; font-weight: 800; letter-spacing: .01em !important; text-transform: uppercase; color: var(--abisso); }
 #oggi-titolo { font-size: 2.6rem !important; }
 
 /* Schede e riquadri: angoli morbidi, ombra leggera, niente bordo grigio */
@@ -18,7 +18,7 @@ body { background: #EAF0F1; }
 /* Pulsanti: tutti tondi */
 #admin-panel button.rounded-xl, #admin-panel a.rounded-xl, #admin-panel button.rounded-lg, #admin-panel a.rounded-lg,
 .fixed button.rounded-xl, .fixed a.rounded-xl { border-radius: 9999px; }
-#admin-panel .bg-cyan-600, .fixed .bg-cyan-600 { background-color: #0A2430; }
+#admin-panel .bg-cyan-600, .fixed .bg-cyan-600 { background-color: var(--abisso); }
 #admin-panel .bg-cyan-600:hover, .fixed .bg-cyan-600:hover { background-color: #1F3038; }
 
 /* Campi dei moduli */
@@ -27,7 +27,7 @@ body { background: #EAF0F1; }
     border-radius: 1rem; background: #fff; border: 1.5px solid #D6E0E2; min-height: 48px;
 }
 #admin-panel input:focus, #admin-panel select:focus, #admin-panel textarea:focus,
-.fixed input:focus, .fixed select:focus, .fixed textarea:focus { border-color: #0A2430; box-shadow: 0 0 0 3px #3CD6C6; outline: none; }
+.fixed input:focus, .fixed select:focus, .fixed textarea:focus { border-color: var(--abisso); box-shadow: 0 0 0 3px var(--onda); outline: none; }
 #admin-panel label { letter-spacing: .02em; }
 
 /* Finestre (dettaglio, rientro, check-in, dialoghi) */
@@ -35,22 +35,22 @@ body { background: #EAF0F1; }
 .fixed.inset-0 { background-color: rgba(5, 24, 32, .82) !important; backdrop-filter: blur(3px); }
 
 /* Barra in basso su telefono: galleggiante, voce attiva su pillola turchese */
-#tabs-mobile { left: .75rem !important; right: .75rem !important; bottom: .75rem !important; border-radius: 9999px; border: 0 !important; background: #0A2430 !important; box-shadow: 0 12px 30px -10px rgba(5, 24, 32, .6); padding: .35rem !important; margin-bottom: env(safe-area-inset-bottom, 0px); }
+#tabs-mobile { left: .75rem !important; right: .75rem !important; bottom: .75rem !important; border-radius: 9999px; border: 0 !important; background: var(--abisso) !important; box-shadow: 0 12px 30px -10px rgba(5, 24, 32, .6); padding: .35rem !important; margin-bottom: env(safe-area-inset-bottom, 0px); }
 #tabs-mobile button { border-radius: 9999px; padding-top: .45rem; padding-bottom: .45rem; }
-#tabs-mobile button.text-onda { background: #3CD6C6; color: #0A2430 !important; }
+#tabs-mobile button.text-onda { background: var(--onda); color: var(--abisso) !important; }
 #tabs-mobile button span.absolute { top: -2px; }
 
 /* Calendario: giorno scelto e oggi in turchese */
-#pane-calendario .ring-cyan-500, #pane-mese .ring-cyan-500 { --tw-ring-color: #0A2430; }
+#pane-calendario .ring-cyan-500, #pane-mese .ring-cyan-500 { --tw-ring-color: var(--abisso); }
 
 /* Login */
 #login-screen > div { border-radius: 2rem; border: 0; }
 
 /* ===== Oggi: testata scura con la data in grande ===== */
-#oggi-testata { background: #0A2430; color: #fff; border-radius: 2rem; padding: 1.25rem 1.25rem 1.4rem; box-shadow: 0 16px 40px -20px rgba(5,24,32,.7); }
+#oggi-testata { background: var(--abisso); color: #fff; border-radius: 2rem; padding: 1.25rem 1.25rem 1.4rem; box-shadow: 0 16px 40px -20px rgba(5,24,32,.7); }
 #oggi-testata #oggi-titolo { color: #fff; font-size: 2.6rem !important; }
 #oggi-testata #oggi-sottotitolo { color: #B4F0EA; font-size: .95rem; margin-top: .35rem; }
-#oggi-testata .bg-cyan-600 { background: #3CD6C6 !important; color: #0A2430 !important; min-height: 48px; padding-left: 1.1rem; padding-right: 1.1rem; font-size: .95rem; }
+#oggi-testata .bg-cyan-600 { background: var(--onda) !important; color: var(--abisso) !important; min-height: 48px; padding-left: 1.1rem; padding-right: 1.1rem; font-size: .95rem; }
 #oggi-testata .bg-white { background: rgba(255,255,255,.1) !important; color: #fff !important; border: 0 !important; border-radius: 9999px; width: 48px; height: 48px; }
 
 /* Schede di riepilogo e liste */
@@ -60,16 +60,16 @@ body { background: #EAF0F1; }
 
 /* ===== Computer: menu laterale scuro al posto delle linguette in alto ===== */
 @media (min-width: 1024px) {
-    #tabs-desktop { position: fixed; top: 0; left: 0; bottom: 0; width: 15.5rem; z-index: 40; flex-direction: column; gap: .35rem; padding: 6rem 1rem 1.5rem; background: #0A2430; border-right: 3px solid #3CD6C6; }
+    #tabs-desktop { position: fixed; top: 0; left: 0; bottom: 0; width: 15.5rem; z-index: 40; flex-direction: column; gap: .35rem; padding: 6rem 1rem 1.5rem; background: var(--abisso); border-right: 3px solid var(--onda); }
     #tabs-desktop .voce-menu { display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left; background: transparent !important; border: 0 !important; color: #B5C4C8 !important; font-size: 1rem; font-weight: 700; padding: .85rem 1rem; border-radius: 1rem !important; box-shadow: none !important; }
     #tabs-desktop .voce-menu:hover { background: rgba(255,255,255,.07) !important; color: #fff !important; }
-    #tabs-desktop .voce-menu.attiva { background: #3CD6C6 !important; color: #0A2430 !important; }
+    #tabs-desktop .voce-menu.attiva { background: var(--onda) !important; color: var(--abisso) !important; }
     #admin-contenuto { max-width: none; padding-left: 18rem !important; padding-right: 2.5rem !important; }
     #admin-panel > nav { position: sticky; z-index: 50; }
 }
 
 /* ===== Collaboratori: riepilogo e schede più leggibili ===== */
-#sem-riepilogo { border-radius: 2rem !important; background: #0A2430 !important; }
+#sem-riepilogo { border-radius: 2rem !important; background: var(--abisso) !important; }
 #sem-riepilogo p:first-child { font-family: "Big Shoulders Display", sans-serif; font-size: 2rem !important; text-transform: uppercase; line-height: 1; }
 #pane-uscite .rounded-2xl, #pane-mese .rounded-2xl, #pane-cerca .rounded-2xl { border-radius: 1.75rem; }
 #sem-griglia button { border-radius: 1rem !important; }
@@ -98,7 +98,7 @@ body { background: #EAF0F1; }
 /* Grigio chiaro troppo tenue su fondo chiaro: scurito per il contrasto */
 #admin-panel .bg-white .text-slate-400, #admin-panel .bg-slate-50 .text-slate-400, .fixed .bg-white .text-slate-400 { color: #5F737A; }
 /* Focus da tastiera visibile su fondo chiaro e scuro */
-#admin-panel :focus-visible, .fixed :focus-visible { outline: 3px solid #0A2430; outline-offset: 2px; box-shadow: 0 0 0 6px #3CD6C6; }
+#admin-panel :focus-visible, .fixed :focus-visible { outline: 3px solid var(--abisso); outline-offset: 2px; box-shadow: 0 0 0 6px var(--onda); }
 #admin-panel .bg-slate-900 .text-slate-400, .fixed .bg-slate-900 .text-slate-400 { color: #85999F; }
 #admin-panel .text-slate-400.italic { color: #5F737A; }
 /* Verde dei pulsanti WhatsApp/CSV: più scuro per leggere il testo bianco */
@@ -148,11 +148,11 @@ body.ruolo-collab .solo-gestore { display: none !important; }
 [data-drag-id] { cursor: grab; }
 .in-trascinamento { opacity: .45; }
 body.trascina-attivo [data-drop-iso] { outline: 2px dashed #0E7490; outline-offset: -2px; }
-.bersaglio-drop { background: #CCFBF1 !important; outline: 3px solid #0A2430 !important; }
+.bersaglio-drop { background: #CCFBF1 !important; outline: 3px solid var(--abisso) !important; }
 /* 13. Barra di avanzamento sulla scheda */
 .avanzamento { list-style: none; padding: 0; }
 /* 2. Litri rapidi: quello scelto resta evidenziato */
-.litri-rapidi[aria-pressed="true"] { background: #0A2430 !important; color: #3CD6C6 !important; }
+.litri-rapidi[aria-pressed="true"] { background: var(--abisso) !important; color: var(--onda) !important; }
 /* 11. Oggi come lista: righe compatte e riquadri dei filtri chiusi in fondo */
 #oggi-dafare .riga-dafare { border-radius: 1rem; }
 .oggi-riquadri > summary { min-height: 44px; display: flex; align-items: center; }
