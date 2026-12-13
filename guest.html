@@ -983,6 +983,7 @@
             try { if (window._ultimoHud && destinazioneAttiva) aggiornaHud(...window._ultimoHud); } catch (e) {}
             try { if (typeof aggiornaRientroUI === 'function') aggiornaRientroUI(); } catch (e) {}
             try { if (typeof aggiornaStatoRete === 'function') aggiornaStatoRete(); } catch (e) {}
+            try { const al = document.getElementById('allarme'); if (window._allarmeT && al && !al.classList.contains('hidden')) document.getElementById('allarme-testo').textContent = t2(window._allarmeT[0], window._allarmeT[1]); } catch (e) {}
         }
 
         // Altezza dell'intestazione fissa: le linguette si fermano subito sotto
@@ -3000,7 +3001,10 @@ function calcolaRotta(lat, lng, tLat, tLng) {
         }
 
         // ---- Avvisi
-        function mostraAllarme(testo, tipo) {
+        // L'avviso aperto si ridisegna al cambio lingua
+        function mostraAllarmeT(chiave, par, tipo) { window._allarmeT = [chiave, par]; mostraAllarme(t2(chiave, par), tipo, true); }
+        function mostraAllarme(testo, tipo, daChiave) {
+            if (!daChiave) window._allarmeT = null;
             const el = document.getElementById('allarme');
             document.getElementById('allarme-testo').textContent = testo;
             el.classList.remove('hidden', 'rosso', 'ambra'); el.classList.add(tipo === 'ambra' ? 'ambra' : 'rosso');
@@ -3097,8 +3101,8 @@ function calcolaRotta(lat, lng, tLat, tLng) {
             if (hud) { hud.textContent = testo; hud.classList.remove('hidden'); }
             const riferimento = partiEntro != null ? partiEntro : rientro - 20;
             const mancano = riferimento - oraMin;
-            [30, 15].forEach(n => { if (mancano <= n && mancano > n - 5 && !avvisiRientro.has(n)) { avvisiRientro.add(n); mostraAllarme(t2('avviso_rientro', { n }), 'ambra'); } });
-            if (mancano <= 0 && !avvisiRientro.has(0)) { avvisiRientro.add(0); mostraAllarme(t2('ora_rientrare'), 'ambra'); }
+            [30, 15].forEach(n => { if (mancano <= n && mancano > n - 5 && !avvisiRientro.has(n)) { avvisiRientro.add(n); mostraAllarmeT('avviso_rientro', { n }, 'ambra'); } });
+            if (mancano <= 0 && !avvisiRientro.has(0)) { avvisiRientro.add(0); mostraAllarmeT('ora_rientrare', undefined, 'ambra'); }
         }
         setInterval(aggiornaRientroUI, 60000);
         window.addEventListener('load', () => setTimeout(aggiornaRientroUI, 1500));
