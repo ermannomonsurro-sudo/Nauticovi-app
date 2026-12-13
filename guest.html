@@ -54,8 +54,9 @@
         /* Pieno sole: più contrasto e testi più grandi */
         html.pieno-sole body { background: #fff !important; }
         html.pieno-sole .text-slate-400, html.pieno-sole .text-slate-500, html.pieno-sole .text-slate-600 { color: #0A2430 !important; }
-        html.pieno-sole #meteo-card .text-slate-500, html.pieno-sole .bg-slate-900 .text-slate-400 { color: #fff !important; }
+        html.pieno-sole :is(#guest-hero, .bg-slate-900, .bg-slate-800, #nav-hud, #tabs-bar) :is(.text-slate-300, .text-slate-400, .text-slate-500, .text-slate-600) { color: #fff !important; }
         html.pieno-sole main { font-size: 1.06em; }
+        .in-ritardo { background: #B91C1C !important; color: #fff !important; border-radius: 12px; padding: .5rem .75rem; }
         html.pieno-sole #btn-sole { background: #3CD6C6; color: #0A2430; }
         #guest-hero { background: linear-gradient(to top, rgba(5,24,32,.97) 0%, rgba(5,24,32,.75) 45%, rgba(5,24,32,.25) 100%), url('https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg') center 60%/cover; }
         #meteo-card h3 { color: #fff !important; }
@@ -221,6 +222,7 @@
         </div>
     </header>
 
+    <p id="avviso-offline" role="status" class="hidden fixed left-3 right-3 top-[76px] z-[85] max-w-md mx-auto bg-amber-100 text-slate-900 border-2 border-amber-500 rounded-2xl px-4 py-2 text-[15px] font-bold text-center shadow-lg"></p>
     <main class="max-w-md md:max-w-2xl mx-auto p-4 md:py-6 space-y-5">
 
         <!-- Banner Benvenuto Personalizzato, Tasto Rientro Banchina & Promemoria -->
@@ -240,7 +242,7 @@
             </div>
             <!-- TASTO ROTTA RIENTRO BANCHINA DI PARTENZA -->
             <button onclick="rottaRientroBanchina()" class="w-full bg-cyan-500 hover:bg-cyan-600 text-slate-900 font-extrabold px-4 rounded-xl shadow flex items-center justify-center gap-2 text-base transition active:scale-95 min-h-[48px]">
-                <i class="fa-solid fa-anchor"></i> <span data-i18n="btn_return_base">Torna in banchina</span>
+                <i class="fa-solid fa-anchor"></i> <span data-i18n="btn_return_base">Rientro in banchina</span>
             </button>
             <!-- SOS con posizione GPS, sempre a portata di mano -->
             <button onclick="apriSOS()" class="w-full bg-transparent hover:bg-red-600/20 text-white font-extrabold px-4 rounded-xl border-2 border-red-500 flex items-center justify-center gap-2 text-base transition active:scale-95 min-h-[48px]">
@@ -498,8 +500,8 @@
             <i class="fa-solid fa-crosshairs" aria-hidden="true"></i> <span data-t2="ricentra">Segui la barca</span>
         </button>
         <div id="hud-vista" class="fixed right-4 z-[70] flex-col gap-3" style="top: 50%; transform: translateY(-50%);">
-            <button type="button" id="b-orient" onclick="cambiaOrientamento()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl flex flex-col items-center justify-center" aria-label="Orientamento mappa" data-i18n-attr="aria-label:a_orient"><i class="fa-solid fa-location-arrow"></i><small class="block text-[13px] leading-none mt-0.5 font-extrabold">ROTTA</small></button>
-            <button type="button" id="b-3d" onclick="cambia3D()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl font-display font-extrabold text-lg" aria-label="Vista inclinata" data-i18n-attr="aria-label:a_3d">3D</button>
+            <button type="button" id="b-orient" aria-pressed="true" onclick="cambiaOrientamento()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl flex flex-col items-center justify-center" aria-label="Orientamento mappa" data-i18n-attr="aria-label:a_orient"><i class="fa-solid fa-location-arrow"></i><small class="block text-[13px] leading-none mt-0.5 font-extrabold">ROTTA</small></button>
+            <button type="button" id="b-3d" aria-pressed="true" onclick="cambia3D()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl font-display font-extrabold text-lg" aria-label="Vista inclinata" data-i18n-attr="aria-label:a_3d">3D</button>
         </div>
         <button type="button" id="hud-audio" onclick="riproduciAudioguida()" class="hidden fixed left-4 z-[70] bg-onda text-slate-900 font-bold rounded-full shadow-2xl px-4 min-h-[48px] flex items-center gap-2" style="bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));">
             <i class="fa-solid fa-headphones" aria-hidden="true"></i> <span data-t2="ascolta">Audioguida</span>
@@ -545,6 +547,9 @@
             </div>
             <button type="button" onclick="inviaSOSPosizioneGPS()" class="w-full min-h-[56px] rounded-full bg-emerald-700 text-white font-bold text-[17px] flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> <span data-t2="sos_wa">Invia la posizione su WhatsApp</span></button>
             <a href="tel:+393484364498" class="w-full min-h-[56px] rounded-full bg-slate-900 text-white font-bold text-[17px] flex items-center justify-center gap-2"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-t2="sos_chiama">Chiama Nauticovi</span></a>
+            <a id="sos-sms" href="sms:+393484364498" class="w-full min-h-[56px] rounded-full border-2 border-slate-900 text-slate-900 font-bold text-[17px] flex items-center justify-center gap-2"><i class="fa-solid fa-comment-sms" aria-hidden="true"></i> <span data-t2="sos_sms">Invia la posizione con SMS</span></a>
+            <a href="tel:1530" class="w-full min-h-[56px] rounded-full bg-red-700 text-white font-bold text-[17px] flex items-center justify-center gap-2"><i class="fa-solid fa-life-ring" aria-hidden="true"></i> <span data-t2="sos_gc">Guardia Costiera 1530</span></a>
+            <p id="sos-offline" class="hidden text-[14px] text-slate-700 bg-amber-50 border border-amber-300 rounded-xl p-3" data-t2="sos_offline">Senza internet WhatsApp non parte: usa l'SMS o chiama. L'SMS e le chiamate funzionano anche con poco segnale.</p>
         </div>
     </div>
 
@@ -593,7 +598,7 @@
                 welcome_title: "Benvenuto a bordo!",
                 boat_label: "Barca:",
                 btn_call: "Chiama",
-                btn_return_base: "Torna in banchina",
+                btn_return_base: "Rientro in banchina",
                 return_notice: "Rientro obbligatorio in banchina alle:",
                 weather_title: "Meteo e mare",
                 weather_status: "Favorevole",
@@ -681,7 +686,7 @@
                 welcome_title: "Welcome Aboard!",
                 boat_label: "Boat:",
                 btn_call: "Call",
-                btn_return_base: "Return to Base",
+                btn_return_base: "Return to the dock",
                 return_notice: "Mandatory return to base by:",
                 weather_title: "Weather & sea",
                 weather_status: "Favorable",
@@ -769,7 +774,7 @@
                 welcome_title: "¡Bienvenido a Bordo!",
                 boat_label: "Barco:",
                 btn_call: "Llamar",
-                btn_return_base: "Volver a la Base",
+                btn_return_base: "Volver al muelle",
                 return_notice: "Regreso obligatorio a la base a las:",
                 weather_title: "Tiempo y mar",
                 weather_status: "Favorable",
@@ -969,6 +974,11 @@
             });
             document.querySelectorAll('.pin-base-etichetta').forEach(el => { el.textContent = typeof t2 === 'function' ? t2('banchina_pin') : el.textContent; });
             try { if (map && mappaPronta) nomiMappaLingua(); } catch (e) {}
+            // Pannelli che cambiano col GPS: ridisegnati subito nella nuova lingua (G11)
+            try { if (typeof disegnaOrientamento === 'function') disegnaOrientamento(); } catch (e) {}
+            try { if (window._ultimoHud && destinazioneAttiva) aggiornaHud(...window._ultimoHud); } catch (e) {}
+            try { if (typeof aggiornaRientroUI === 'function') aggiornaRientroUI(); } catch (e) {}
+            try { if (typeof aggiornaStatoRete === 'function') aggiornaStatoRete(); } catch (e) {}
         }
 
         // Altezza dell'intestazione fissa: le linguette si fermano subito sotto
@@ -1803,14 +1813,22 @@
             map.easeTo({ center: [posBarca[1], posBarca[0]], bearing: nav && rottaInAlto ? currentMovementHeading : 0, pitch: nav && inclinata ? 50 : 0,
                 zoom: Math.max(map.getZoom(), 14.5), offset: [0, nav ? h * 0.18 : 0], duration: 800 });
         }
+        function disegnaOrientamento() {
+            const b = document.getElementById('b-orient'); if (!b) return;
+            b.classList.toggle('attivo', rottaInAlto);
+            b.setAttribute('aria-pressed', String(rottaInAlto));
+            b.innerHTML = rottaInAlto
+                ? `<i class="fa-solid fa-location-arrow" aria-hidden="true"></i><small class="block text-[13px] leading-none mt-0.5 font-extrabold">${t2('lbl_rotta')}</small>`
+                : `<b class="text-lg" aria-hidden="true">N</b><small class="block text-[13px] leading-none mt-0.5 font-extrabold">${t2('lbl_nord')}</small>`;
+        }
         function cambiaOrientamento() {
             rottaInAlto = !rottaInAlto;
-            const b = document.getElementById('b-orient'); if (b) { b.classList.toggle('attivo', rottaInAlto); b.innerHTML = rottaInAlto ? '<i class="fa-solid fa-location-arrow"></i><small class="block text-[13px] leading-none mt-0.5 font-extrabold">ROTTA</small>' : '<b class="text-lg">N</b><small class="block text-[13px] leading-none mt-0.5 font-extrabold">NORD</small>'; }
+            disegnaOrientamento();
             if (seguire) inquadraBarca(); else if (map && !rottaInAlto) map.easeTo({ bearing: 0 });
         }
         function cambia3D() {
             inclinata = !inclinata;
-            document.getElementById('b-3d')?.classList.toggle('attivo', inclinata);
+            const b = document.getElementById('b-3d'); if (b) { b.classList.toggle('attivo', inclinata); b.setAttribute('aria-pressed', String(inclinata)); }
             if (seguire) inquadraBarca(); else if (map) map.easeTo({ pitch: inclinata ? 50 : 0 });
         }
         function cerchioGeo(lat, lng, r) {
@@ -2577,43 +2595,43 @@
                 banchina_pin: 'Banchina Nauticovi', sosta_via: 'Fermati al limite della zona protetta', mappa_scarico: 'Scarico la mappa per il mare: {p}%', mappa_pronta: 'Mappa pronta anche senza campo ✓',
                 tab_mete: 'Mete', tab_mappa: 'Mappa', tab_regole: 'Regole',
                 lento: 'Parti piano: sto calcolando la direzione', dritto: 'Dritto così', destra: 'Gira a destra', sinistra: 'Gira a sinistra', arrivato: 'Sei arrivato!', vicino: 'Quasi arrivato: meno di 200 m',
-                attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua a navigare', si_termina: 'Termina navigazione', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
+                attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', inverti: 'Inverti la rotta', lbl_rotta: 'ROTTA', lbl_nord: 'NORD', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua a navigare', si_termina: 'Termina navigazione', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
                 canale: 'Passaggio tra Dino e la costa chiuso: esci e gira all\'esterno dell\'isola.', fuori_zona: 'Sei fuori dalla zona Nauticovi (Porto di Maratea – Scalea): linea dritta fino alla zona, poi rotta sicura.', fascia: 'Sei entro {m} m dalla costa: procedi piano e allontanati.', sosta: 'Limite della zona protetta: non entrare con il motore.', virata_tra: 'virata tra',
                 zona: 'Sei in una zona di rispetto: vietato ancorare e navigare a motore. Allontanati verso il largo.',
                 pericolo: 'Attenzione: {nome} a {m} m. Rallenta e tieniti a distanza.',
                 rotta_vietata: 'La linea dritta passa in una zona vietata (rossa): tieniti al largo e aggirala.',
-                rientro_tra: 'Rientro alle {ora}, tra {t}', parti_entro: 'Per essere puntuale parti entro le {ora}',
+                rientro_tra: 'Rientro alle {ora}, tra {t}', parti_entro: 'Per essere puntuale parti entro le {ora}', in_ritardo: 'Sei in ritardo di {t}: il rientro era alle {ora}. Torna in banchina adesso.', parti_ora: 'Parti adesso per essere puntuale',
                 ora_rientrare: 'È ora di rientrare: tocca "Rientro" per la rotta verso la banchina.', avviso_rientro: 'Tra {n} minuti devi partire per rientrare in tempo.',
                 sos_titolo: 'Emergenza', sos_coord: 'La tua posizione, da leggere al telefono:', sos_attesa: 'Posizione in acquisizione…',
-                sos_wa: 'Invia la posizione su WhatsApp', sos_chiama: 'Chiama Nauticovi', sos_gc: 'Guardia Costiera 1530', nodi: 'nodi'
+                sos_wa: 'Invia la posizione su WhatsApp', sos_chiama: 'Chiama Nauticovi', sos_gc: 'Guardia Costiera 1530', sos_sms: 'Invia la posizione con SMS', sos_offline: "Senza internet WhatsApp non parte: usa l'SMS o chiama. SMS e chiamate funzionano anche con poco segnale.", offline: 'Senza internet: mappa e GPS funzionano, meteo e WhatsApp no.', nodi: 'nodi'
             },
             en: {
                 banchina_pin: 'Nauticovi pier', sosta_via: 'Stop at the edge of the protected zone', mappa_scarico: 'Downloading the sea map: {p}%', mappa_pronta: 'Map ready, even without signal ✓',
                 tab_mete: 'Places', tab_mappa: 'Map', tab_regole: 'Rules',
                 lento: 'Move off slowly: working out your heading', dritto: 'Keep straight', destra: 'Turn right', sinistra: 'Turn left', arrivato: 'You have arrived!', vicino: 'Almost there: under 200 m',
-                attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep navigating', si_termina: 'Stop navigation', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
+                attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', inverti: 'Turn around', lbl_rotta: 'COURSE', lbl_nord: 'NORTH', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep navigating', si_termina: 'Stop navigation', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
                 canale: 'The passage between Dino and the coast is closed: go out and round the island on the outside.', fuori_zona: 'You are outside the Nauticovi area (Port of Maratea – Scalea): straight line to the area, then safe route.', fascia: 'You are within {m} m of the coast: go slowly and move away.', sosta: 'Edge of the protected zone: do not enter under motor.', virata_tra: 'turn in',
                 zona: 'You are in a protected zone: no anchoring and no motor. Head out to open sea.',
                 pericolo: 'Caution: {nome} {m} m away. Slow down and keep your distance.',
                 rotta_vietata: 'The straight line crosses a no-go zone (red): stay offshore and go around it.',
-                rientro_tra: 'Back at {ora}, in {t}', parti_entro: 'To be on time, head back by {ora}',
+                rientro_tra: 'Back at {ora}, in {t}', parti_entro: 'To be on time, head back by {ora}', in_ritardo: 'You are {t} late: return time was {ora}. Head back to the dock now.', parti_ora: 'Head back now to be on time',
                 ora_rientrare: 'Time to head back: tap "Return" for the route to the dock.', avviso_rientro: 'In {n} minutes you need to head back to be on time.',
                 sos_titolo: 'Emergency', sos_coord: 'Your position, to read out on the phone:', sos_attesa: 'Getting your position…',
-                sos_wa: 'Send my position on WhatsApp', sos_chiama: 'Call Nauticovi', sos_gc: 'Coast Guard 1530', nodi: 'kn'
+                sos_wa: 'Send my position on WhatsApp', sos_chiama: 'Call Nauticovi', sos_gc: 'Coast Guard 1530', sos_sms: 'Send my position by text (SMS)', sos_offline: 'Without internet WhatsApp will not send: use SMS or call. Texts and calls work even with weak signal.', offline: 'No internet: map and GPS work, weather and WhatsApp do not.', nodi: 'kn'
             },
             es: {
                 banchina_pin: 'Muelle Nauticovi', sosta_via: 'Detente en el límite de la zona protegida', mappa_scarico: 'Descargando el mapa del mar: {p}%', mappa_pronta: 'Mapa listo, incluso sin cobertura ✓',
                 tab_mete: 'Destinos', tab_mappa: 'Mapa', tab_regole: 'Normas',
                 lento: 'Avanza despacio: calculando la dirección', dritto: 'Sigue recto', destra: 'Gira a la derecha', sinistra: 'Gira a la izquierda', arrivato: '¡Has llegado!', vicino: 'Casi has llegado: menos de 200 m',
-                attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir navegando', si_termina: 'Terminar navegación', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
+                attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', inverti: 'Da la vuelta', lbl_rotta: 'RUMBO', lbl_nord: 'NORTE', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir navegando', si_termina: 'Terminar navegación', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
                 canale: 'El paso entre Dino y la costa está cerrado: sal y rodea la isla por fuera.', fuori_zona: 'Estás fuera de la zona Nauticovi (Puerto de Maratea – Scalea): línea recta hasta la zona, luego ruta segura.', fascia: 'Estás a menos de {m} m de la costa: avanza despacio y aléjate.', sosta: 'Límite de la zona protegida: no entres a motor.', virata_tra: 'giro en',
                 zona: 'Estás en una zona protegida: prohibido fondear y navegar a motor. Aléjate mar adentro.',
                 pericolo: 'Atención: {nome} a {m} m. Reduce la velocidad y mantén la distancia.',
                 rotta_vietata: 'La línea recta cruza una zona prohibida (roja): mantente mar adentro y rodéala.',
-                rientro_tra: 'Regreso a las {ora}, dentro de {t}', parti_entro: 'Para llegar a tiempo sal antes de las {ora}',
+                rientro_tra: 'Regreso a las {ora}, dentro de {t}', parti_entro: 'Para llegar a tiempo sal antes de las {ora}', in_ritardo: 'Llevas {t} de retraso: el regreso era a las {ora}. Vuelve al muelle ahora.', parti_ora: 'Sal ahora para llegar a tiempo',
                 ora_rientrare: 'Es hora de volver: toca "Volver" para la ruta al muelle.', avviso_rientro: 'En {n} minutos debes salir para volver a tiempo.',
                 sos_titolo: 'Emergencia', sos_coord: 'Tu posición, para leer por teléfono:', sos_attesa: 'Obteniendo tu posición…',
-                sos_wa: 'Enviar mi posición por WhatsApp', sos_chiama: 'Llamar a Nauticovi', sos_gc: 'Guardia Costera 1530', nodi: 'nudos'
+                sos_wa: 'Enviar mi posición por WhatsApp', sos_chiama: 'Llamar a Nauticovi', sos_gc: 'Guardia Costera 1530', sos_sms: 'Enviar mi posición por SMS', sos_offline: 'Sin internet WhatsApp no se envía: usa el SMS o llama. Los SMS y las llamadas funcionan incluso con poca señal.', offline: 'Sin internet: el mapa y el GPS funcionan, el tiempo y WhatsApp no.', nodi: 'nudos'
             }
         };
         function t2(k, vars) {
@@ -2969,8 +2987,13 @@ function calcolaRotta(lat, lng, tLat, tLng) {
             const el = document.getElementById('allarme');
             document.getElementById('allarme-testo').textContent = testo;
             el.classList.remove('hidden', 'rosso', 'ambra'); el.classList.add(tipo === 'ambra' ? 'ambra' : 'rosso');
-            const sopra = document.body.classList.contains('nav-on') ? document.querySelector('#nav-hud > div') : document.querySelector('header');
+            // Sotto il pannello di guida e sotto la riga del rientro, così non li copre (G5, X7)
+            const hr = document.getElementById('hud-rientro');
+            const sopra = document.body.classList.contains('nav-on') ? (hr && !hr.classList.contains('hidden') ? hr : document.querySelector('#nav-hud > div')) : document.querySelector('header');
             el.style.top = ((sopra ? sopra.getBoundingClientRect().bottom : 0) + 8) + 'px';
+            // Gli avvisi gialli si chiudono da soli dopo 12 secondi; i rossi (pericolo) restano finché non li chiudi
+            clearTimeout(window._timerAllarme);
+            if (tipo === 'ambra') window._timerAllarme = setTimeout(chiudiAllarme, 12000);
             if (navigator.vibrate) navigator.vibrate(tipo === 'ambra' ? [200, 100, 200] : [400, 150, 400, 150, 400]);
             suona();
         }
@@ -3042,14 +3065,17 @@ function calcolaRotta(lat, lng, tLat, tLng) {
             const oggi = `${ora.getFullYear()}-${String(ora.getMonth() + 1).padStart(2, '0')}-${String(ora.getDate()).padStart(2, '0')}`;
             const dataN = ((datiNoleggio && datiNoleggio.date) || '').slice(0, 10);
             if (dataN && dataN !== oggi) { box?.classList.add('hidden'); hud?.classList.add('hidden'); return; }
-            let testo = t2('rientro_tra', { ora: hhmm(rientro), t: durata(rientro - oraMin) });
+            const ritardo = oraMin - rientro;
+            let testo = ritardo > 0 ? t2('in_ritardo', { t: durata(ritardo), ora: hhmm(rientro) }) : t2('rientro_tra', { ora: hhmm(rientro), t: durata(rientro - oraMin) });
             let partiEntro = null;
-            if (posRientro && BANCHINA_PARTENZA && BANCHINA_PARTENZA.latitudine) {
+            if (ritardo <= 0 && posRientro && BANCHINA_PARTENZA && BANCHINA_PARTENZA.latitudine) {
                 const d = calculateDistanceMeters(posRientro.lat, posRientro.lng, BANCHINA_PARTENZA.latitudine, BANCHINA_PARTENZA.longitudine);
                 const vel = Math.max(posRientro.v || 0, 3.5); // almeno ~7 nodi
                 partiEntro = rientro - (d / vel) / 60 - 5;     // 5 minuti di margine per l'attracco
-                testo += ' · ' + t2('parti_entro', { ora: hhmm(partiEntro) });
+                testo += ' · ' + (partiEntro > oraMin ? t2('parti_entro', { ora: hhmm(partiEntro) }) : t2('parti_ora'));
             }
+            // In ritardo: rosso pieno, ben visibile (G1)
+            [box, hud].forEach(el => { if (!el) return; el.classList.toggle('in-ritardo', ritardo > 0); el.classList.toggle('text-onda', ritardo <= 0); });
             if (box) { box.textContent = testo; box.classList.remove('hidden'); document.getElementById('return-box')?.classList.add('hidden'); }
             if (hud) { hud.textContent = testo; hud.classList.remove('hidden'); }
             const riferimento = partiEntro != null ? partiEntro : rientro - 20;
@@ -3143,6 +3169,8 @@ function calcolaRotta(lat, lng, tLat, tLng) {
             setTimeout(() => { if (map) { map.resize(); map.easeTo({ bearing: 0, pitch: 0 }); } }, 250);
         }
         function aggiornaHud(dist, eta, angolo, v, via) {
+            window._ultimoHud = [dist, eta, angolo, v, via];
+            document.getElementById('hud-numeri')?.setAttribute('aria-label', (dist > 1000 ? formattaDecimale((dist / 1000).toFixed(1)) + ' km' : Math.round(dist) + ' m') + ', ' + eta + ' min');
             const meta = document.getElementById('hud-meta');
             if (meta && destinazioneAttiva) meta.textContent = (trCMS(destinazioneAttiva, 'titolo') || destinazioneAttiva.nome || '') + (via ? ` · ${t2('via')} ${via}` : '') + (notaRotta ? ` · ${notaRotta}` : '');
             const d = document.getElementById('hud-dist'), u = document.getElementById('hud-dist-u');
@@ -3154,9 +3182,9 @@ function calcolaRotta(lat, lng, tLat, tLng) {
             if (dist < 40) { msg = sostaAttiva ? t2('sosta') : t2('arrivato'); if (f) { f.className = 'fa-solid fa-flag-checkered text-slate-900 text-[40px]'; f.style.transform = ''; } }
             else {
                 if (f) { f.className = 'fa-solid fa-arrow-up text-slate-900 text-[40px] transition-transform duration-500'; f.style.transform = `rotate(${(v || 0) < 0.8 ? 0 : angolo}deg)`; }
-                msg = dist <= 200 ? t2('vicino') : ((v || 0) < 0.8 ? t2('lento') : (Math.abs(angolo) <= 25 ? t2('dritto') : (angolo > 0 ? t2('destra') : t2('sinistra'))));
+                msg = dist <= 200 ? t2('vicino') : ((v || 0) < 0.8 ? t2('lento') : (Math.abs(angolo) <= 25 ? t2('dritto') : (Math.abs(angolo) >= 150 ? t2('inverti') : (angolo > 0 ? t2('destra') : t2('sinistra')))));
             }
-            if (m && m.textContent !== msg) m.textContent = msg + ((v || 0) >= 0.8 ? ` · ${formattaDecimale((v * 1.94384).toFixed(1))} ${t2('nodi')}` : '');
+            if (m) m.textContent = msg + ((v || 0) >= 0.8 ? ` · ${formattaDecimale((v * 1.94384).toFixed(1))} ${t2('nodi')}` : '');
             document.getElementById('hud-freccia-box')?.setAttribute('aria-label', t2('freccia') + ': ' + msg);
         }
 
@@ -3172,13 +3200,34 @@ function calcolaRotta(lat, lng, tLat, tLng) {
             primoTocco();
             const c = document.getElementById('sos-coord');
             if (c) c.textContent = (lastLat != null) ? testoCoordinate(lastLat, lastLng) : t2('sos_attesa');
+            aggiornaSmsSOS();
+            document.getElementById('sos-offline')?.classList.toggle('hidden', navigator.onLine);
             apriFinestra('sos-modal');
             if (lastLat == null && 'geolocation' in navigator) navigator.geolocation.getCurrentPosition(pos => {
                 lastLat = pos.coords.latitude; lastLng = pos.coords.longitude;
                 if (c) c.textContent = testoCoordinate(lastLat, lastLng);
+                aggiornaSmsSOS();
             }, () => {}, { enableHighAccuracy: true, timeout: 10000 });
         }
         function chiudiSOS() { chiudiFinestra('sos-modal'); }
+        // SMS con la posizione: funziona anche senza internet (X6)
+        function aggiornaSmsSOS() {
+            const a = document.getElementById('sos-sms'); if (!a) return;
+            const barca = (datiNoleggio && datiNoleggio.barca) || 'Nauticovi';
+            let msg = `SOS ${barca}`;
+            if (lastLat != null) msg += ` - ${testoCoordinate(lastLat, lastLng).replace(/\n/g, ' ')} - https://maps.google.com/?q=${lastLat.toFixed(5)},${lastLng.toFixed(5)}`;
+            a.href = 'sms:+393484364498?&body=' + encodeURIComponent(msg);
+        }
+        // Striscia "senza internet" (X6)
+        function aggiornaStatoRete() {
+            const b = document.getElementById('avviso-offline'); if (!b) return;
+            b.textContent = t2('offline');
+            b.classList.toggle('hidden', navigator.onLine);
+            document.getElementById('sos-offline')?.classList.toggle('hidden', navigator.onLine);
+        }
+        window.addEventListener('online', aggiornaStatoRete);
+        window.addEventListener('offline', aggiornaStatoRete);
+        window.addEventListener('load', aggiornaStatoRete);
 
         // ---- Mete: posti singoli o giri completi
         window.modoMete = 'posti';
