@@ -40,7 +40,7 @@
         #sel-posti[aria-pressed="false"], #sel-giri[aria-pressed="false"] { color: #33444A; }
         .riga-barca:has(#welcome-barca:empty) { display: none; }
         html.pieno-sole #meteo-card { background: #fff !important; color: #0A2430 !important; border: 3px solid #0A2430; }
-        html.pieno-sole #meteo-card h3, html.pieno-sole #meteo-card b.text-slate-800 { color: #0A2430 !important; }
+        html.pieno-sole #meteo-card :is(h2, h3), html.pieno-sole #meteo-card b.text-slate-800 { color: #0A2430 !important; }
         html.pieno-sole #meteo-card .bg-slate-50 { background: #EAF0F1 !important; border-color: #B5C4C8 !important; }
         html.pieno-sole #meteo-card .text-slate-500 { color: #0A2430 !important; }
         html.pieno-sole #guest-hero { background: #0A2430 !important; }
@@ -54,12 +54,12 @@
         /* Pieno sole: più contrasto e testi più grandi */
         html.pieno-sole body { background: #fff !important; }
         html.pieno-sole .text-slate-400, html.pieno-sole .text-slate-500, html.pieno-sole .text-slate-600 { color: #0A2430 !important; }
-        html.pieno-sole :is(#guest-hero, .bg-slate-900, .bg-slate-800, #nav-hud, #tabs-bar) :is(.text-slate-300, .text-slate-400, .text-slate-500, .text-slate-600) { color: #fff !important; }
+        html.pieno-sole :is(#guest-hero, .bg-slate-900:not(#meteo-card), .bg-slate-800, #nav-hud, #tabs-bar) :is(.text-slate-300, .text-slate-400, .text-slate-500, .text-slate-600) { color: #fff !important; }
         html.pieno-sole main { font-size: 1.06em; }
         .in-ritardo { background: #B91C1C !important; color: #fff !important; border-radius: 12px; padding: .5rem .75rem; }
         html.pieno-sole #btn-sole { background: #3CD6C6; color: #0A2430; }
         #guest-hero { background: linear-gradient(to top, rgba(5,24,32,.97) 0%, rgba(5,24,32,.75) 45%, rgba(5,24,32,.25) 100%), url('https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg') center 60%/cover; }
-        #meteo-card h3 { color: #fff !important; }
+        #meteo-card :is(h2, h3) { color: #fff !important; }
         #meteo-card .bg-slate-50 { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.1) !important; }
         #meteo-card .text-slate-500 { color: #B5C4C8 !important; }
         #meteo-card b.text-slate-800 { color: #fff !important; font-family: "Big Shoulders Display", sans-serif; font-size: 1.2rem; font-weight: 800; white-space: nowrap; }
