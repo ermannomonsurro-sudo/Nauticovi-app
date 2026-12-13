@@ -163,3 +163,5 @@ body.trascina-attivo [data-drop-iso] { outline: 2px dashed #0E7490; outline-offs
 #login-screen .text-xs { font-size: 14px; line-height: 1.35; }
 #login-screen .text-cyan-600 { color: #0e7490; }
 #login-screen a { min-height: 44px; display: inline-flex; align-items: center; }
+#login-screen input { min-height: 48px; font-size: 16px; }
+#login-screen #btn-login { min-height: 48px; font-size: 15px; }
