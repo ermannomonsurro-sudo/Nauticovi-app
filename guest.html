@@ -262,6 +262,16 @@
             <p class="text-[13px] text-slate-300 flex items-start gap-2"><i class="fa-solid fa-mobile-screen mt-0.5 text-onda" aria-hidden="true"></i> <span data-t2="tieni_aperto">Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.</span></p>
         </div>
 
+        <!-- Diario di bordo: compare quando c'è qualcosa da vedere; al rientro diventa il pulsante principale (diario.js) -->
+        <button type="button" id="btn-diario" onclick="Diario.apri()" class="hidden w-full rounded-[1.5rem] bg-white text-slate-900 shadow p-4 min-h-[64px] flex items-center gap-4 text-left">
+            <span id="btn-diario-icona" class="w-12 h-12 shrink-0 rounded-full flex items-center justify-center text-[20px]" style="background:#0A2430;color:#3CD6C6"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
+            <span class="flex-1 min-w-0">
+                <span id="btn-diario-txt" class="block font-display font-black text-[24px] leading-none">Il tuo diario di bordo</span>
+                <span id="btn-diario-sub" class="block text-[15px] text-slate-600 mt-1"></span>
+            </span>
+            <i class="fa-solid fa-chevron-right text-slate-500" aria-hidden="true"></i>
+        </button>
+
         <!-- WIDGET METEO & MARE LIVE (OPEN-METEO) -->
         <div id="meteo-card" class="bg-slate-900 text-white rounded-[2rem] p-5 shadow-xl space-y-3 text-xs">
             <div class="flex justify-between items-center border-b pb-2">
@@ -473,13 +483,10 @@
                 <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 px-3 min-h-[48px] rounded-full flex items-center justify-center gap-1.5 text-[14px] transition">
                     <i class="fa-brands fa-instagram text-sm"></i> @noleggio_barche_praia
                 </a>
-                <a id="btn-recensione" href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="bg-slate-900 text-white font-bold py-3 px-3 min-h-[48px] rounded-full shadow flex items-center justify-center gap-1.5 text-[14px]">
+                <a id="btn-recensione" href="https://search.google.com/local/writereview?placeid=ChIJy7s6Rb4fPxMR6PBVQGBxJyw" target="_blank" class="bg-slate-900 text-white font-bold py-3 px-3 min-h-[48px] rounded-full shadow flex items-center justify-center gap-1.5 text-[14px]">
                     <i class="fa-brands fa-google text-red-400 text-sm"></i> <span data-i18n="btn_review">Recensione</span>
                 </a>
             </div>
-            <button type="button" id="btn-diario" onclick="Diario.apri()" class="hidden w-full bg-onda text-slate-900 font-black rounded-full min-h-[52px] text-[17px] flex items-center justify-center gap-2 mt-2">
-                <i class="fa-solid fa-book-open" aria-hidden="true"></i> <span id="btn-diario-txt">Il tuo diario di bordo</span>
-            </button>
         </div>
 
     </main>
@@ -2583,7 +2590,7 @@
                         <div class="p-3 bg-slate-900/80 rounded-2xl border border-slate-700 text-xs text-slate-300 space-y-2">
                             <p class="font-bold text-cyan-400">${escH(T.rec_t)}</p>
                             <p class="text-[13px] text-slate-300">${escH(T.rec_p)}</p>
-                            <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-gradient-to-r from-cyan-600 to-emerald-600 px-4 py-3 rounded-xl shadow-md hover:opacity-90 transition mt-1 min-h-[44px]">
+                            <a href="https://search.google.com/local/writereview?placeid=ChIJy7s6Rb4fPxMR6PBVQGBxJyw" target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-gradient-to-r from-cyan-600 to-emerald-600 px-4 py-3 rounded-xl shadow-md hover:opacity-90 transition mt-1 min-h-[44px]">
                                 <i class="fa-brands fa-google" aria-hidden="true"></i> ${escH(T.rec_btn)}
                             </a>
                         </div>

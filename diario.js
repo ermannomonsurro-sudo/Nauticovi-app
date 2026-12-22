@@ -5,7 +5,7 @@
 (function () {
     'use strict';
     const HANDLE = '@noleggio_barche_praia';
-    const LINK_RECENSIONE = 'https://share.google/x81whRHwldPZQKUrw';
+    const LINK_RECENSIONE = 'https://search.google.com/local/writereview?placeid=ChIJy7s6Rb4fPxMR6PBVQGBxJyw'; // apre direttamente il modulo della recensione
     const MAX_FOTO = 30, LATO_FOTO = 1400, GIORNI = 10;
     const OGNI_S = 30, OGNI_M = 50, RAGGIO_POSTO = 500, LONTANO_M = 500, VICINO_BANCHINA = 150;
 
@@ -23,7 +23,7 @@
             condividi: 'Condividi nelle storie', preparo: 'Preparo la storia…', scaricata: 'Storia salvata: aprila dalla galleria e pubblicala su Instagram.',
             grazie: 'Grazie, {nome}!', grazie_anon: 'Grazie!', grazie_p: 'Speriamo che la giornata in mare ti sia piaciuta. Ti va di raccontarla?',
             recensione: 'Scrivi una recensione', due_min: 'Bastano due minuti e ci aiuti tantissimo.',
-            privacy: 'Il diario resta solo su questo telefono e si cancella da solo dopo 10 giorni.', apri: 'Il tuo diario di bordo',
+            sub_vuoto: 'Il percorso si sta registrando', sub: '{p} su {tot}', sub_posti: '{n} posti', sub_posto: '1 posto', sub_foto: '{n} foto', sub_fine: 'Rivivi la giornata e condividila', privacy: 'Il diario resta solo su questo telefono e si cancella da solo dopo 10 giorni.', apri: 'Il tuo diario di bordo',
             storia_titolo: 'La mia giornata\nin mare', banchina: 'Banchina', h: 'h', min: 'min'
         },
         en: {
@@ -39,7 +39,7 @@
             condividi: 'Share to stories', preparo: 'Preparing your story…', scaricata: 'Story saved: open it from your gallery and post it on Instagram.',
             grazie: 'Thank you, {nome}!', grazie_anon: 'Thank you!', grazie_p: 'We hope you enjoyed your day at sea. Would you tell others about it?',
             recensione: 'Write a review', due_min: 'It takes two minutes and helps us a lot.',
-            privacy: 'Your logbook stays on this phone only and deletes itself after 10 days.', apri: 'Your logbook',
+            sub_vuoto: 'Recording your route', sub: '{p} su {tot}', sub_posti: '{n} places', sub_posto: '1 place', sub_foto: '{n} photos', sub_fine: 'Relive your day and share it', privacy: 'Your logbook stays on this phone only and deletes itself after 10 days.', apri: 'Your logbook',
             storia_titolo: 'My day\nat sea', banchina: 'Dock', h: 'h', min: 'min'
         },
         es: {
@@ -55,7 +55,7 @@
             condividi: 'Compartir en historias', preparo: 'Preparando la historia…', scaricata: 'Historia guardada: ábrela desde la galería y publícala en Instagram.',
             grazie: '¡Gracias, {nome}!', grazie_anon: '¡Gracias!', grazie_p: 'Esperamos que hayas disfrutado del día en el mar. ¿Nos lo cuentas?',
             recensione: 'Escribir una reseña', due_min: 'Son dos minutos y nos ayudas mucho.',
-            privacy: 'El diario se queda solo en este teléfono y se borra solo a los 10 días.', apri: 'Tu diario de a bordo',
+            sub_vuoto: 'Grabando tu recorrido', sub: '{p} su {tot}', sub_posti: '{n} lugares', sub_posto: '1 lugar', sub_foto: '{n} fotos', sub_fine: 'Revive tu día y compártelo', privacy: 'El diario se queda solo en este teléfono y se borra solo a los 10 días.', apri: 'Tu diario de a bordo',
             storia_titolo: 'Mi día\nen el mar', banchina: 'Muelle', h: 'h', min: 'min'
         }
     };
@@ -169,10 +169,23 @@
         const b = document.getElementById('hud-scatta'); if (!b) return;
         b.classList.toggle('hidden', (v || 0) >= 0.8);
     }
+    // Pulsante sotto il benvenuto: durante l'uscita è secondario (bianco) e dice cosa contiene;
+    // al rientro in banchina, o dopo l'orario di rientro, diventa turchese e invita a rivivere la giornata.
     function aggiornaPulsante() {
         const b = document.getElementById('btn-diario'); if (!b) return;
-        const c = carica(); contaFoto().then(n => b.classList.toggle('hidden', !(c.punti.length >= 2 || n > 0)));
+        const c = carica();
+        contaFoto().then(n => {
+            const np = Object.keys(c.posti).length;
+            b.classList.toggle('hidden', !(c.punti.length >= 2 || n > 0));
+            let fine = !!c.arrivo;
+            try { const m = /^([01]?\d|2[0-3]):([0-5]\d)/.exec((datiNoleggio.rientro || '').trim()), d = new Date(); if (m && d.getHours() * 60 + d.getMinutes() >= (+m[1]) * 60 + (+m[2])) fine = true; } catch (e) {}
+            const parti = []; if (np) parti.push(np === 1 ? T('sub_posto') : T('sub_posti').replace('{n}', np)); if (n) parti.push(T('sub_foto').replace('{n}', n));
+            const sub = document.getElementById('btn-diario-sub'); if (sub) sub.textContent = fine ? T('sub_fine') : (parti.length ? parti.join(lingua() === 'en' ? ' and ' : (lingua() === 'es' ? ' y ' : ' e ')) : T('sub_vuoto'));
+            b.style.background = fine ? '#3CD6C6' : '#FFFFFF';
+            if (sub) sub.style.color = fine ? '#0A2430' : '';
+        });
     }
+    setInterval(aggiornaPulsante, 60000);
 
     // ---- Foto (IndexedDB, solo sul telefono)
     let dbP = null;
@@ -533,7 +546,7 @@
 
     // ---- Pulsanti e lingua
     function lingua_() {
-        const b = document.getElementById('btn-diario-txt'); if (b) b.textContent = T('apri');
+        const b = document.getElementById('btn-diario-txt'); if (b) b.textContent = T('apri'); aggiornaPulsante();
         const s = document.getElementById('hud-scatta-txt'); if (s) s.textContent = T('scatta'); document.getElementById('hud-scatta')?.setAttribute('aria-label', T('scatta_a'));
         if (document.getElementById('diario')) apri();
     }
