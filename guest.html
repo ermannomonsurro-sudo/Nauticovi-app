@@ -272,6 +272,12 @@
             <i class="fa-solid fa-chevron-right text-slate-500" aria-hidden="true"></i>
         </button>
 
+        <!-- Video guida (solo in italiano finché non ci sono le altre lingue) -->
+        <details data-video-it class="bg-white rounded-[1.5rem] shadow overflow-hidden">
+            <summary class="list-none cursor-pointer min-h-[56px] px-4 flex items-center gap-3 font-bold text-[16px] text-slate-900"><span class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center" style="background:#0A2430;color:#3CD6C6"><i class="fa-solid fa-play" aria-hidden="true"></i></span> Guarda come si usa il portale (38 secondi)</summary>
+            <div class="px-4 pb-4"><video id="video-portale" controls playsinline preload="none" poster="video/portale-it.jpg" class="w-full max-h-[70vh] mx-auto rounded-2xl bg-slate-900" style="aspect-ratio:9/16;object-fit:contain"><source src="video/portale-it.mp4" type="video/mp4"></video></div>
+        </details>
+
         <!-- WIDGET METEO & MARE LIVE (OPEN-METEO) -->
         <div id="meteo-card" class="bg-slate-900 text-white rounded-[2rem] p-5 shadow-xl space-y-3 text-xs">
             <div class="flex justify-between items-center border-b pb-2">
@@ -947,6 +953,7 @@
         }
 
         function setLanguage(lang) {
+            document.querySelectorAll('[data-video-it]').forEach(e => e.classList.toggle('hidden', lang !== 'it'));
             currentLang = lang;
             localStorage.setItem('nauticovi_lang', lang);
             document.documentElement.lang = lang;

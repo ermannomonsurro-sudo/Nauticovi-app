@@ -461,7 +461,10 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Messaggi WhatsApp: tre testi fissi, si modificano qui (renderPannelloMessaggi) -->
+                <div id="cms-messaggi" class="hidden space-y-4"></div>
+
+                <div id="cms-griglia" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <!-- FORM DINAMICO -->
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                         <h3 class="text-xs font-extrabold uppercase text-slate-700 flex flex-wrap items-center justify-between gap-2">
@@ -715,6 +718,16 @@
                 <button type="button" id="dialogo-annulla" onclick="chiudiDialogo(false)" class="p-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl"></button>
                 <button type="button" id="dialogo-ok" onclick="chiudiDialogo(true)" class="p-3 bg-cyan-600 text-white rounded-xl"></button>
             </div>
+        </div>
+    </div>
+
+    <!-- MESSAGGI WHATSAPP DEL NOLEGGIO -->
+    <div id="messaggi-modal" role="dialog" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[95] items-center justify-center p-4" onclick="if (event.target === this) chiudiMessaggi()">
+        <div class="bg-white rounded-2xl p-5 w-full max-w-md space-y-3 shadow-2xl text-sm max-h-[90vh] overflow-y-auto">
+            <h3 id="messaggi-titolo" class="font-extrabold text-base text-slate-800">Messaggi WhatsApp</h3>
+            <p class="text-slate-600">Scegli il messaggio e la lingua: si apre WhatsApp con il testo pronto, tu premi Invia. I testi si cambiano da Contenuti › Messaggi WhatsApp.</p>
+            <div id="messaggi-lista" class="space-y-2"></div>
+            <button type="button" onclick="chiudiMessaggi()" class="w-full min-h-[44px] bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold">Chiudi</button>
         </div>
     </div>
 
@@ -1039,6 +1052,7 @@
             try {
                 const lavori = [];
                 if (typeof caricaNoleggi === 'function') lavori.push(caricaNoleggi());
+                if (!window._msgWA) { window._msgWA = 1; lavori.push(caricaMessaggiWA()); }
                 lavori.push(ricaricaFlotta());
                 await Promise.all(lavori);
                 if (manuale) toast('Dati aggiornati', 'info', { durata: 1800 });
@@ -1109,6 +1123,7 @@
         }
 
         function apriPannelloConRuolo() {
+            if (typeof caricaMessaggiWA === 'function' && !window._msgWA) { window._msgWA = 1; caricaMessaggiWA(); }
             document.getElementById('login-screen').style.display = 'none';
             document.getElementById('admin-panel').style.display = 'block';
             if (!pannelloVisibile) {
@@ -1747,24 +1762,82 @@
         function linkGuest(n) { return `${window.location.origin}/guest.html?id=${n.id}`; }
         function linkCheckin(n) { return `${window.location.origin}/checkin.html?id=${n.id}`; }
 
-        // 1° messaggio (alla prenotazione): conferma + Web Check-in + Guest Portal
-        function messaggioPrenotazione(n) {
-            const rientro = n.ora_rientro ? `\nRientro in banchina entro le ${String(n.ora_rientro).slice(0, 5)}.` : '';
-            return `Ciao ${n.nome_cliente}! Confermiamo il noleggio della barca ${n.barca} del ${formattaDataIT(n.data_noleggio)}. Importo: €${n.importo} (Caparra 50%: €${n.caparra}).${rientro}
-
-⚡ *Velocizza il tuo imbarco!* Compila il check-in online qui: ${linkCheckin(n)}
-
-🧭 *Il tuo portale di bordo con navigatore GPS* (si attiva il giorno del noleggio): ${linkGuest(n)}`;
+        // ---------- Messaggi WhatsApp: testi modificabili dal CMS (categoria "messaggi") ----------
+        // Tre messaggi: conferma (alla prenotazione), giorno (mattina dell'uscita), grazie (dopo il rientro).
+        // Il testo si scrive nel CMS con i segnaposto tra graffe; se manca, vale quello predefinito qui sotto.
+        // Una riga che contiene un segnaposto vuoto (es. {video_portale} quando il video non c'è) non viene inviata.
+        const MSG_TIPI = {
+            conferma: { nome: 'Conferma della prenotazione', quando: 'Si manda quando crei il noleggio (pulsante "Invia link").' },
+            giorno:   { nome: "Mattina dell'uscita", quando: 'Si manda il giorno del noleggio (pulsante "Link di oggi").' },
+            grazie:   { nome: 'Grazie dopo il rientro', quando: 'Si manda dopo il rientro e il saldo (pulsante "Invia il grazie").' }
+        };
+        const MSG_SEGNAPOSTO = ['nome', 'nome_completo', 'barca', 'data', 'ora_uscita', 'ora_rientro', 'riga_rientro', 'importo', 'caparra', 'link_checkin', 'link_portale', 'video_checkin', 'video_portale', 'video_grazie'];
+        const MSG_DEFAULT = {
+            conferma: {
+                it: 'Ciao {nome_completo}! Confermiamo il noleggio della barca {barca} del {data}. Importo: €{importo} (Caparra 50%: €{caparra}).\n{riga_rientro}\n\n⚡ *Velocizza il tuo imbarco!* Compila il check-in online qui: {link_checkin}\n🎬 Come si compila, in 20 secondi: {video_checkin}\n\n🧭 *Il tuo portale di bordo con navigatore GPS* (si attiva il giorno del noleggio): {link_portale}',
+                en: 'Hi {nome_completo}! Your rental of the {barca} on {data} is confirmed. Total: €{importo} (50% deposit: €{caparra}).\n{riga_rientro}\n\n⚡ *Speed up boarding!* Complete the online check-in here: {link_checkin}\n\n🧭 *Your on-board portal with GPS navigator* (it opens on the rental day): {link_portale}',
+                es: '¡Hola {nome_completo}! Confirmamos el alquiler del barco {barca} el {data}. Importe: €{importo} (Señal 50%: €{caparra}).\n{riga_rientro}\n\n⚡ *¡Agiliza el embarque!* Haz el check-in online aquí: {link_checkin}\n\n🧭 *Tu portal de a bordo con navegador GPS* (se abre el día del alquiler): {link_portale}'
+            },
+            giorno: {
+                it: 'Buongiorno {nome}! Oggi si salpa ⚓ Ecco il tuo portale di bordo con navigatore GPS, meteo e audioguide: {link_portale}\n🎬 Come si usa, in 30 secondi: {video_portale}\n\n{riga_rientro}\n\n💡 Aprilo ora e aggiungilo alla schermata Home del telefono: lo ritroverai subito anche in mare.',
+                en: 'Good morning {nome}! Today you set sail ⚓ Here is your on-board portal with GPS navigator, weather and audio guides: {link_portale}\n\n{riga_rientro}\n\n💡 Open it now and add it to your phone Home screen: you will find it straight away at sea.',
+                es: '¡Buenos días {nome}! Hoy se zarpa ⚓ Aquí tienes tu portal de a bordo con navegador GPS, tiempo y audioguías: {link_portale}\n\n{riga_rientro}\n\n💡 Ábrelo ahora y añádelo a la pantalla de inicio: lo encontrarás enseguida en el mar.'
+            },
+            grazie: {
+                it: 'Grazie per aver navigato con noi, {nome}! 🌊\nNel tuo portale di bordo trovi il *diario della giornata*, con la storia pronta da condividere: {link_portale}\n🎬 Come si fa, in 30 secondi: {video_grazie}\n\n📸 Se la pubblichi su Instagram e tagghi @noleggio_barche_praia, ti mandiamo il 10% di sconto sul prossimo noleggio, valido per tutta la stagione.\n\n⭐ E se ti va, lasciaci una recensione: ci aiuta tanto. La trovi nel diario.',
+                en: 'Thank you for sailing with us, {nome}! 🌊\nIn your on-board portal you will find your *logbook of the day*, with a story ready to share: {link_portale}\n\n📸 Post it on Instagram and tag @noleggio_barche_praia: we will send you 10% off your next rental, valid all season.\n\n⭐ And if you like, leave us a review: it helps us a lot. You will find it in the logbook.',
+                es: '¡Gracias por navegar con nosotros, {nome}! 🌊\nEn tu portal de a bordo tienes el *diario del día*, con la historia lista para compartir: {link_portale}\n\n📸 Publícala en Instagram y etiqueta a @noleggio_barche_praia: te enviamos un 10% de descuento en el próximo alquiler, válido toda la temporada.\n\n⭐ Y si te apetece, déjanos una reseña: nos ayuda mucho. La encontrarás en el diario.'
+            }
+        };
+        const RIGA_RIENTRO = { it: '⏰ Rientro in banchina entro le {ora}.', en: '⏰ Back at the dock by {ora}.', es: '⏰ Regreso al muelle antes de las {ora}.' };
+        let messaggiCMS = {}, videoPresenti = {};
+        async function caricaMessaggiWA() {
+            try { const { data } = await _supabase.from('cms_contenuti').select('id,sottotitolo,descrizione,traduzioni').eq('categoria', 'messaggi'); messaggiCMS = {}; (data || []).forEach(r => { if (MSG_TIPI[r.sottotitolo]) messaggiCMS[r.sottotitolo] = r; }); } catch (e) {}
+            for (const v of ['checkin', 'portale', 'grazie']) { try { const r = await fetch(`video/${v}-it.mp4`, { method: 'HEAD', cache: 'no-store' }); videoPresenti[v] = r.ok; } catch (e) { videoPresenti[v] = false; } }
         }
-
-        // 2° messaggio (giorno del noleggio): solo il link al Guest Portal
-        function messaggioGiornoNoleggio(n) {
-            const primo = String(n.nome_cliente || '').trim().split(' ')[0];
-            const rientro = n.ora_rientro ? `\n\n⏰ Rientro in banchina entro le ${String(n.ora_rientro).slice(0, 5)}.` : '';
-            return `Buongiorno ${primo}! Oggi si salpa ⚓ Ecco il tuo portale di bordo con navigatore GPS, meteo e audioguide: ${linkGuest(n)}${rientro}
-
-💡 Aprilo ora e aggiungilo alla schermata Home del telefono: lo ritroverai subito anche in mare.`;
+        function testoModello(tipo, lang) {
+            const r = messaggiCMS[tipo];
+            const t = r ? (lang === 'it' ? r.descrizione : (r.traduzioni && r.traduzioni[lang] && r.traduzioni[lang].descrizione)) : '';
+            return (t && String(t).trim()) ? String(t) : MSG_DEFAULT[tipo][lang] || MSG_DEFAULT[tipo].it;
         }
+        function riempiMessaggio(modello, n, lang = 'it') {
+            const nomeC = String(n.nome_cliente || '').trim(), primo = nomeC.split(' ')[0] || '';
+            const ore = v => (v ? String(v).slice(0, 5) : '');
+            const base = window.location.origin + '/video/';
+            const val = {
+                nome: primo, nome_completo: nomeC, barca: n.barca || '', data: formattaDataIT(n.data_noleggio),
+                ora_uscita: ore(n.ora_uscita), ora_rientro: ore(n.ora_rientro),
+                riga_rientro: n.ora_rientro ? (RIGA_RIENTRO[lang] || RIGA_RIENTRO.it).replace('{ora}', ore(n.ora_rientro)) : '',
+                importo: n.importo != null ? String(n.importo) : '', caparra: n.caparra != null ? String(n.caparra) : '',
+                link_checkin: n.id ? linkCheckin(n) : '', link_portale: n.id ? linkGuest(n) : '',
+                video_checkin: videoPresenti.checkin ? base + 'checkin-it.mp4' : '', video_portale: videoPresenti.portale ? base + 'portale-it.mp4' : '', video_grazie: videoPresenti.grazie ? base + 'grazie-it.mp4' : ''
+            };
+            return modello.split('\n').filter(riga => !(riga.match(/\{(\w+)\}/g) || []).some(k => k.slice(1, -1) in val && !val[k.slice(1, -1)]))
+                .map(riga => riga.replace(/\{(\w+)\}/g, (m, k) => (k in val ? val[k] : m))).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+        }
+        function messaggioWA(tipo, n, lang = 'it') { return riempiMessaggio(testoModello(tipo, lang), n, lang); }
+        function linkWA(tipo, n, lang = 'it') { return `https://wa.me/${String(n.telefono || '').replace(/\D/g, '')}?text=${encodeURIComponent(messaggioWA(tipo, n, lang))}`; }
+        // Compatibilità con i punti che già li usano
+        function messaggioPrenotazione(n) { return messaggioWA('conferma', n); }
+        function messaggioGiornoNoleggio(n) { return messaggioWA('giorno', n); }
+        // Quale messaggio serve adesso: prima del noleggio la conferma, il giorno stesso il portale, dopo il saldo o nei giorni dopo il grazie
+        function tipoMessaggioAdesso(n) { const oggi = dataLocaleISO(); return n.data_noleggio > oggi ? 'conferma' : (n.data_noleggio === oggi && !n.saldo_incassato_il ? 'giorno' : 'grazie'); }
+
+        // Finestra "Messaggi WhatsApp" del noleggio: i tre messaggi, in italiano, inglese o spagnolo
+        function apriMessaggiNoleggio(id) {
+            const n = trovaNoleggio(id); if (!n) return;
+            const consigliato = tipoMessaggioAdesso(n);
+            const righe = Object.entries(MSG_TIPI).map(([k, m]) => `
+                <div class="border ${k === consigliato ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200'} rounded-xl p-3 space-y-2">
+                    <p class="font-extrabold text-slate-800 text-sm">${esc(m.nome)}${k === consigliato ? ' <span class="text-xs font-bold text-emerald-800">· quello di adesso</span>' : ''}</p>
+                    <div class="grid grid-cols-3 gap-2">${['it', 'en', 'es'].map(l => `<a href="${esc(linkWA(k, n, l))}" target="_blank" rel="noopener" class="min-h-[44px] rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ${l.toUpperCase()}</a>`).join('')}</div>
+                </div>`).join('');
+            setTxt('messaggi-titolo', 'Messaggi WhatsApp · ' + (n.nome_cliente || ''));
+            E('messaggi-lista').innerHTML = righe;
+            E('messaggi-modal').style.display = 'flex';
+        }
+        function chiudiMessaggi() { E('messaggi-modal').style.display = 'none'; }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && E('messaggi-modal') && E('messaggi-modal').style.display === 'flex') chiudiMessaggi(); });
 
         async function copiaLinkGuest(id, btn) {
             const n = listaNoleggi.find(x => String(x.id) === String(id));
@@ -1799,8 +1872,7 @@
         function azioniNoleggio(n, oggi) {
             const id = esc(n.id), tel = String(n.telefono || '').replace(/\D/g, '');
             const saldato = !!n.saldo_incassato_il, emessa = n.stato_fattura === 'emessa';
-            const href1 = `https://wa.me/${tel}?text=${encodeURIComponent(messaggioPrenotazione(n))}`;
-            const href2 = `https://wa.me/${tel}?text=${encodeURIComponent(messaggioGiornoNoleggio(n))}`;
+            const href1 = linkWA('conferma', n), href2 = linkWA('giorno', n), href3 = linkWA('grazie', n);
             const A = {
                 caparra: { ok: !n.caparra_ricevuta_il && !saldato && Number(n.caparra) > 0,
                     g: () => btnG('bg-emerald-600 hover:bg-emerald-700 text-white', `confermaCaparra('${id}')`, 'fa-hand-holding-dollar', 'Caparra ricevuta'),
@@ -1811,6 +1883,11 @@
                 oggi: { ok: n.data_noleggio === oggi,
                     g: () => linkG('bg-cyan-600 hover:bg-cyan-700 text-white', href2, 'fa-solid fa-sun', 'Link di oggi'),
                     p: () => linkP('bg-cyan-600 hover:bg-cyan-700 text-white', href2, 'fa-solid fa-sun', 'Link di oggi', 'Secondo messaggio: link al portale di bordo per oggi') },
+                grazie: { ok: saldato || n.data_noleggio < oggi,
+                    g: () => linkG('bg-emerald-600 hover:bg-emerald-700 text-white', href3, 'fa-brands fa-whatsapp', 'Invia il grazie'),
+                    p: () => linkP('bg-emerald-600 hover:bg-emerald-700 text-white', href3, 'fa-brands fa-whatsapp', 'Invia il grazie', 'Terzo messaggio: grazie, diario di bordo, storia da condividere e recensione') },
+                messaggi: { ok: true, g: () => '',
+                    p: () => btnN('bg-white border border-emerald-500 text-emerald-800 hover:bg-emerald-50', `apriMessaggiNoleggio('${id}')`, 'fa-comments', 'Messaggi in altre lingue', 'I tre messaggi WhatsApp in italiano, inglese o spagnolo') },
                 copia: { ok: true, g: () => '',
                     p: () => btnN('bg-slate-200 hover:bg-slate-300 text-slate-700', `copiaLinkGuest('${id}', this)`, 'fa-link', 'Copia link', 'Copia il link personale del portale di bordo') },
                 rientro: { ok: true,
@@ -1832,9 +1909,9 @@
             let primarie;
             const senzaCheckin = n.stato_checkin !== 'completato';
             if (n.data_noleggio > oggi) primarie = A.caparra.ok ? ['invia', 'caparra'] : ['invia'];
-            else if (n.data_noleggio === oggi) primarie = !saldato ? (senzaCheckin ? ['checkin', 'oggi', 'rientro'] : ['oggi', 'rientro']) : (!emessa ? ['fic'] : []);
-            else primarie = !saldato ? ['rientro'] : (!emessa ? ['fic'] : []);
-            const ordineMenu = ['invia', 'oggi', 'copia', 'checkin', 'caparra', 'rientro', 'fic', 'orari', 'ripeti', 'annulla', 'elimina'];
+            else if (n.data_noleggio === oggi) primarie = !saldato ? (senzaCheckin ? ['checkin', 'oggi', 'rientro'] : ['oggi', 'rientro']) : (!emessa && !isCollab() ? ['grazie', 'fic'] : ['grazie']);
+            else primarie = !saldato ? ['rientro', 'grazie'] : (!emessa && !isCollab() ? ['grazie', 'fic'] : ['grazie']);
+            const ordineMenu = ['invia', 'oggi', 'grazie', 'messaggi', 'copia', 'checkin', 'caparra', 'rientro', 'fic', 'orari', 'ripeti', 'annulla', 'elimina'];
             const listaP = primarie.filter(k => A[k].ok).map(k => A[k].g());
             return {
                 listaP,
@@ -2915,6 +2992,7 @@
             // Dopo il saldo la fattura è il passo successivo: si crea da qui senza cercare la scheda (solo gestori)
             const agg = trovaNoleggio(id);
             if (conIncasso && !isCollab() && agg && agg.stato_fattura !== 'emessa') azioni.unshift({ label: 'Crea bozza fattura', fn: () => generaFatturaInCloud(id, null) });
+            if (conIncasso && agg && agg.telefono) azioni.unshift({ label: 'Invia il grazie', fn: () => window.open(linkWA('grazie', agg), '_blank') });
             toast(conIncasso ? `Saldo di ${euro(d.saldo_incassato)} incassato` : 'Carburante registrato (incasso da fare)', 'ok', { azioni, durata: conIncasso ? 15000 : 8000 });
         }
 
@@ -3422,7 +3500,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 font-bold text-xs">
                     <a href="tel:${esc(tel)}" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-center"><i class="fa-solid fa-phone"></i> Chiama</a>
-                    <a href="https://wa.me/${telWa}?text=${encodeURIComponent(n.data_noleggio === dataLocaleISO() ? messaggioGiornoNoleggio(n) : messaggioPrenotazione(n))}" target="_blank" class="p-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-center"><i class="fa-brands fa-whatsapp"></i> ${n.data_noleggio === dataLocaleISO() ? 'Link di oggi' : 'Invia link'}</a>
+                    <a href="${esc(linkWA(tipoMessaggioAdesso(n), n))}" target="_blank" class="p-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-center"><i class="fa-brands fa-whatsapp"></i> ${n.data_noleggio === dataLocaleISO() ? 'Link di oggi' : 'Invia link'}</a>
                     <button type="button" onclick="chiudiDettaglio(); modificaNoleggio('${esc(n.id)}')" class="p-2.5 bg-white border border-cyan-300 text-cyan-700 hover:bg-cyan-50 rounded-xl"><i class="fa-solid fa-pen"></i> Modifica</button>
                     <button type="button" onclick="chiudiDettaglio(); apriAnnulla('${esc(n.id)}')" class="p-2.5 bg-white border border-amber-300 text-amber-700 hover:bg-amber-50 rounded-xl"><i class="fa-solid fa-ban"></i> Disdici noleggio</button>
                     ${(typeof bottoniDettaglioPagamento === 'function') ? bottoniDettaglioPagamento(n) : ''}
@@ -4166,6 +4244,7 @@
             flotta:       { ico: '🚤', nome: 'Imbarcazione', dove: 'pagina Barche e prezzi', tit: 'Nome imbarcazione', sub: 'Specifiche tecniche (es. Gommone • Max 6 persone)', desc: 'Descrizione', foto: 1, galleria: 1, prezzi: 1, tipoBarca: 1 },
             index_slot:   { ico: '⭐', nome: 'Slot vetrina', dove: 'home › mete in evidenza (3 riquadri)', tit: 'Titolo dello slot', sub: 'Sottotitolo promozionale', desc: 'Breve descrizione', foto: 1, slot: 1 },
             index_faq:    { ico: '❓', nome: 'FAQ', dove: 'home › domande frequenti', tit: 'Domanda', desc: 'Risposta' },
+            messaggi:     { ico: '💬', nome: 'Messaggio WhatsApp', dove: 'messaggi WhatsApp ai clienti (admin)', tit: 'Nome del messaggio', desc: 'Testo' },
             guida_destinazione: { ico: '📸', nome: 'Scheda destinazione', dove: 'pagina Destinazioni', tit: 'Titolo della destinazione', sub: 'Comune (es. Praia a Mare)', desc: 'Descrizione estesa', foto: 1, galleria: 1, ordine: 1 }
         };
         const ORDINATI = ['index_slot', 'guida_destinazione'];
@@ -4174,7 +4253,8 @@
             guest:        { label: 'Portale di bordo', ico: 'fa-compass', color: 'text-cyan-600', tipi: ['destinazioni', 'base', 'pericoli', 'itinerari', 'tips', 'divieti'], hint: 'Il portale che il cliente usa in barca: punti GPS, base, pericoli, itinerari, consigli e divieti. Non compaiono nel sito pubblico.' },
             catalogo:     { label: 'Catalogo', ico: 'fa-ship', color: 'text-cyan-600', tipi: ['flotta'], hint: 'Pagina Flotta e prezzi — le barche mostrate sopra a quelle fisse della pagina, con foto, specifiche e tariffe.' },
             home:         { label: 'Home', ico: 'fa-house', color: 'text-cyan-600', tipi: ['index_slot', 'index_faq'], hint: 'Home del sito — i 3 slot "Le meraviglie da esplorare" (foto, titolo, breve descrizione) e le FAQ (aggiungi, modifica, elimina).' },
-            destinazioni: { label: 'Destinazioni', ico: 'fa-map-location-dot', color: 'text-cyan-600', tipi: ['guida_destinazione'], hint: 'Pagina Destinazioni — guida pubblica con galleria fino a 3 foto. Aggiungi quante destinazioni vuoi: le schede si dispongono da sole nella pagina.' }
+            destinazioni: { label: 'Destinazioni', ico: 'fa-map-location-dot', color: 'text-cyan-600', tipi: ['guida_destinazione'], hint: 'Pagina Destinazioni — guida pubblica con galleria fino a 3 foto. Aggiungi quante destinazioni vuoi: le schede si dispongono da sole nella pagina.' },
+            messaggi:     { label: 'Messaggi WhatsApp', ico: 'fa-comments', color: 'text-emerald-700', tipi: ['messaggi'], hint: 'I tre messaggi che mandi ai clienti dall\'admin: conferma della prenotazione, mattina dell\'uscita e grazie dopo il rientro. Scrivi il testo con i segnaposto tra graffe: al momento dell\'invio diventano nome, barca, link e video del cliente.' },
         };
 
         let currentMacroTab = 'guest', filtroTipo = '', listaCMSCache = [], cmsCaricato = false;
@@ -4197,11 +4277,68 @@
             setTxt('col-categoria-attiva', m.label);
             E('cms_categoria').innerHTML = m.tipi.map(t => `<option value="${t}">${TIPI[t].ico} ${TIPI[t].nome}</option>`).join('');
             renderMacroTabs();
+            show('cms-messaggi', k === 'messaggi'); show('cms-griglia', k !== 'messaggi');
+            if (k === 'messaggi') { renderPannelloMessaggi(); if (!cmsCaricato) caricaContenutiCMS(); return; }
             resetFormCMS();
             if (cmsCaricato) renderListaCMS(); else caricaContenutiCMS();
         }
 
         function filtraTipoCMS(t) { filtroTipo = t; renderListaCMS(); }
+
+        // ---------- Pannello "Messaggi WhatsApp" ----------
+        const ESEMPIO_MSG = () => ({ id: 'esempio', nome_cliente: 'Marco Rossi', barca: 'Marlin 1', data_noleggio: dataLocaleISO(), ora_uscita: '09:00', ora_rientro: '18:00', importo: 240, caparra: 120, telefono: '' });
+        let msgCampoAttivo = null;
+        async function renderPannelloMessaggi() {
+            if (typeof caricaMessaggiWA === 'function') await caricaMessaggiWA();
+            const area = (id, v, etichetta, righe) => `<label for="${id}" class="block font-bold text-slate-700 text-sm">${etichetta}</label><textarea id="${id}" rows="${righe}" data-msg-campo class="w-full p-3 border border-slate-300 rounded-xl text-[15px] leading-relaxed bg-white">${esc(v)}</textarea>`;
+            E('cms-messaggi').innerHTML = `
+                <p class="text-sm text-slate-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3">Tocca un segnaposto per inserirlo dove stai scrivendo. Una riga con un segnaposto vuoto non viene inviata (per esempio la riga del video, finché il video non c'è). Gli asterischi *così* diventano grassetto su WhatsApp.</p>
+                <div class="flex flex-wrap gap-1.5">${MSG_SEGNAPOSTO.map(k => `<button type="button" onclick="inserisciSegnaposto('${k}')" class="min-h-[36px] px-2.5 rounded-full border border-slate-300 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50">{${k}}</button>`).join('')}</div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">${Object.entries(MSG_TIPI).map(([k, m]) => `
+                    <section class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2" aria-labelledby="msg-tit-${k}">
+                        <h3 id="msg-tit-${k}" class="font-extrabold text-slate-900 text-base">${esc(m.nome)}</h3>
+                        <p class="text-xs text-slate-600">${esc(m.quando)}${messaggiCMS[k] ? '' : ' Ora vale il testo predefinito.'}</p>
+                        ${area('msg-it-' + k, testoModello(k, 'it'), 'Italiano', 10)}
+                        <details class="text-sm"><summary class="cursor-pointer font-bold text-slate-700 min-h-[44px] flex items-center">Inglese e spagnolo</summary>
+                            <div class="space-y-2 pt-1">${area('msg-en-' + k, testoModello(k, 'en'), 'Inglese', 8)}${area('msg-es-' + k, testoModello(k, 'es'), 'Spagnolo', 8)}</div>
+                        </details>
+                        <p class="font-bold text-slate-700 text-sm pt-1">Anteprima (cliente di esempio)</p>
+                        <pre id="msg-prev-${k}" class="whitespace-pre-wrap font-sans text-[14px] leading-relaxed bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-slate-800"></pre>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="ripristinaMessaggio('${k}')" class="min-h-[44px] rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm">Testo predefinito</button>
+                            <button type="button" onclick="salvaMessaggio('${k}', this)" class="min-h-[44px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">Salva</button>
+                        </div>
+                    </section>`).join('')}</div>`;
+            E('cms-messaggi').querySelectorAll('[data-msg-campo]').forEach(t => {
+                t.addEventListener('focus', () => { msgCampoAttivo = t; });
+                t.addEventListener('input', () => anteprimaMessaggio(t.id.split('-')[2]));
+            });
+            Object.keys(MSG_TIPI).forEach(anteprimaMessaggio);
+        }
+        function anteprimaMessaggio(k) { const p = E('msg-prev-' + k), t = E('msg-it-' + k); if (p && t) p.textContent = riempiMessaggio(t.value, ESEMPIO_MSG(), 'it'); }
+        function inserisciSegnaposto(k) {
+            const t = msgCampoAttivo || E('msg-it-conferma'); if (!t) return;
+            const a = t.selectionStart ?? t.value.length, b = t.selectionEnd ?? a, ins = '{' + k + '}';
+            t.value = t.value.slice(0, a) + ins + t.value.slice(b); t.focus(); t.selectionStart = t.selectionEnd = a + ins.length;
+            anteprimaMessaggio(t.id.split('-')[2]);
+        }
+        function ripristinaMessaggio(k) {
+            ['it', 'en', 'es'].forEach(l => { const t = E(`msg-${l}-${k}`); if (t) t.value = MSG_DEFAULT[k][l]; });
+            anteprimaMessaggio(k); toast('Testo predefinito rimesso: tocca Salva per usarlo', 'info');
+        }
+        async function salvaMessaggio(k, btn) {
+            const it = E('msg-it-' + k).value.trim();
+            if (!it) { toast('Il testo in italiano non può essere vuoto', 'err'); return; }
+            const tr = {}; ['en', 'es'].forEach(l => { const v = E(`msg-${l}-${k}`).value.trim(); if (v) tr[l] = { descrizione: v }; });
+            const d = { categoria: 'messaggi', titolo: MSG_TIPI[k].nome, sottotitolo: k, descrizione: it, traduzioni: tr };
+            if (btn) btn.disabled = true;
+            const r = messaggiCMS[k];
+            const { error } = r ? await _supabase.from('cms_contenuti').update(d).eq('id', r.id) : await _supabase.from('cms_contenuti').insert([d]);
+            if (btn) btn.disabled = false;
+            if (error) { toast('Messaggio non salvato: ' + traduciErrore(error.message), 'err'); return; }
+            await caricaMessaggiWA(); toast(`Salvato: «${MSG_TIPI[k].nome}»`, 'ok');
+            cmsCaricato = false; caricaContenutiCMS().then(() => { if (currentMacroTab === 'messaggi') { show('cms-griglia', false); renderMacroTabs(); } });
+        }
 
         function toggleCampiCMS() {
             const T = TIPI[val('cms_categoria')];
@@ -4641,7 +4778,7 @@
     <script>
         // X1: le finestre dell'admin si comportano da vere finestre (lettore vocale e tastiera)
         (function () {
-            const IDS = ['dett-modal', 'semplice-modal', 'checkin-modal', 'rientro-modal', 'cerca-modal', 'orari-modal', 'programma-modal', 'dialogo-modal', 'annulla-modal'];
+            const IDS = ['dett-modal', 'semplice-modal', 'checkin-modal', 'rientro-modal', 'cerca-modal', 'orari-modal', 'programma-modal', 'dialogo-modal', 'annulla-modal', 'messaggi-modal'];
             const SEL = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
             const visibile = el => el && el.style.display && el.style.display !== 'none';
             const pila = [];

@@ -28,6 +28,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.pathname.startsWith('/video/')) return; // i video non si salvano sul telefono: sono pesanti e arrivano a pezzi
 
   // Tessere della mappa: copia salvata subito, aggiornata in sottofondo
   if (HOST_MAPPA.some(h => url.hostname.endsWith(h))) {
