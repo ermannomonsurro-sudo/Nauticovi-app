@@ -17,7 +17,7 @@
             passato: 'Sei passato da', sosta: 'sosta {d}', nessun_posto: 'Nessuna meta raggiunta, per ora.',
             foto_t: 'Le tue foto', foto_p: 'Ogni foto finisce nel diario, nel punto in cui l\'hai scattata. Restano solo sul tuo telefono.',
             foto_vuoto: 'Nessuna foto: tocca «Foto» nel navigatore quando sei fermo.', aggiungi: 'Aggiungi foto dalla galleria', in_storia: 'Metti nella storia', anteprima: 'Anteprima della storia da condividere', max_storia: 'Nella storia ci stanno 4 foto: togline una.', elimina: 'Elimina foto', elimina_chiedi: 'Eliminare questa foto dal diario?', aggiunte: '{n} foto aggiunte al diario', mappa_a: 'Mappa del percorso della giornata',
-            foto_max: 'Hai raggiunto 30 foto: eliminane una per aggiungerne altre.', foto_err: 'Non sono riuscito a salvare la foto. Riprova.',
+            foto_max: 'Hai raggiunto 30 foto: eliminane una per aggiungerne altre.', foto_err: 'Non sono riuscito a salvare la foto. Riprova.', saltate: '{n} foto non aggiunte: il telefono non è riuscito ad aprirle.',
             scatta: 'FOTO', scatta_a: 'Scatta una foto', giro: 'Il tuo giro', partenza: 'Partenza dalla banchina', rientro_b: 'Rientro in banchina', foto_ora: 'Foto delle {t}', scatta_fermo: 'Per scattare fermati: guida sempre con gli occhi sul mare.',
             storia_t: 'Condividi: -10%', storia_p: 'Pubblica la storia e tagga ' + HANDLE + ': ti mandiamo il 10% di sconto sul prossimo noleggio, entro la stagione.',
             condividi: 'Condividi nelle storie', preparo: 'Preparo la storia…', scaricata: 'Storia salvata: aprila dalla galleria e pubblicala su Instagram.',
@@ -33,7 +33,7 @@
             passato: 'You passed by', sosta: 'stop {d}', nessun_posto: 'No destination reached yet.',
             foto_t: 'Your photos', foto_p: 'Each photo goes in the logbook, where you took it. They stay on your phone only.',
             foto_vuoto: 'No photos yet: tap “Photo” in the navigator when you are stopped.', aggiungi: 'Add photos from your gallery', in_storia: 'Put in the story', anteprima: 'Preview of the story to share', max_storia: 'The story holds 4 photos: remove one first.', elimina: 'Delete photo', elimina_chiedi: 'Delete this photo from your logbook?', aggiunte: '{n} photos added to your logbook', mappa_a: 'Map of your route today',
-            foto_max: 'You have 30 photos: delete one to add more.', foto_err: 'The photo could not be saved. Try again.',
+            foto_max: 'You have 30 photos: delete one to add more.', foto_err: 'The photo could not be saved. Try again.', saltate: '{n} photos not added: your phone could not open them.',
             scatta: 'PHOTO', scatta_a: 'Take a photo', giro: 'Your trip', partenza: 'Left the dock', rientro_b: 'Back at the dock', foto_ora: 'Photo at {t}', scatta_fermo: 'Stop before taking a photo: keep your eyes on the sea.',
             storia_t: 'Share: 10% off', storia_p: 'Post the story and tag ' + HANDLE + ': we will send you 10% off your next rental, this season.',
             condividi: 'Share to stories', preparo: 'Preparing your story…', scaricata: 'Story saved: open it from your gallery and post it on Instagram.',
@@ -49,7 +49,7 @@
             passato: 'Pasaste por', sosta: 'parada {d}', nessun_posto: 'Aún no has llegado a ningún destino.',
             foto_t: 'Tus fotos', foto_p: 'Cada foto va al diario, en el punto donde la hiciste. Se quedan solo en tu teléfono.',
             foto_vuoto: 'Sin fotos: toca «Foto» en el navegador cuando estés parado.', aggiungi: 'Añadir fotos de la galería', in_storia: 'Poner en la historia', anteprima: 'Vista previa de la historia', max_storia: 'En la historia caben 4 fotos: quita una.', elimina: 'Borrar foto', elimina_chiedi: '¿Borrar esta foto del diario?', aggiunte: '{n} fotos añadidas al diario', mappa_a: 'Mapa de tu recorrido de hoy',
-            foto_max: 'Tienes 30 fotos: borra una para añadir más.', foto_err: 'No se pudo guardar la foto. Inténtalo de nuevo.',
+            foto_max: 'Tienes 30 fotos: borra una para añadir más.', foto_err: 'No se pudo guardar la foto. Inténtalo de nuevo.', saltate: '{n} fotos no añadidas: el teléfono no pudo abrirlas.',
             scatta: 'FOTO', scatta_a: 'Hacer una foto', giro: 'Tu recorrido', partenza: 'Salida del muelle', rientro_b: 'Regreso al muelle', foto_ora: 'Foto de las {t}', scatta_fermo: 'Detente para hacer fotos: mira siempre el mar.',
             storia_t: 'Comparte: -10%', storia_p: 'Publica la historia y etiqueta a ' + HANDLE + ': te enviamos un 10% de descuento en el próximo alquiler, esta temporada.',
             condividi: 'Compartir en historias', preparo: 'Preparando la historia…', scaricata: 'Historia guardada: ábrela desde la galería y publícala en Instagram.',
@@ -229,18 +229,43 @@
     async function eliminaFotoDi(chiave) {
         try { const d = await db(); const t = d.transaction('foto', 'readwrite'); const q = t.objectStore('foto').index('chiave').getAllKeys(chiave); q.onsuccess = () => (q.result || []).forEach(k => t.objectStore('foto').delete(k)); } catch (e) {}
     }
-    function riduci(file) {
+    // Foto HEIF/HEIC (iPhone, Samsung con "alta efficienza"): Chrome su Android non le apre, le convertiamo in JPEG.
+    async function eHeic(file) {
+        if (/hei[cf]/i.test(file.type || '') || /\.hei[cf]$/i.test(file.name || '')) return true;
+        try { const h = new Uint8Array(await file.slice(4, 12).arrayBuffer()); const s = String.fromCharCode(...h); return s.slice(0, 4) === 'ftyp' && /hei[cxsm]|hev[cx]|mif1|msf1/.test(s.slice(4)); } catch (e) { return false; }
+    }
+    let heicPronto = null;
+    function caricaHeic() {
+        if (window.heic2any) return Promise.resolve();
+        return heicPronto || (heicPronto = new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js'; sc.onload = ok; sc.onerror = () => { heicPronto = null; ko(new Error('heic2any')); }; document.head.appendChild(sc); }));
+    }
+    async function inJpeg(file) { await caricaHeic(); const out = await window.heic2any({ blob: file, toType: 'image/jpeg', quality: 0.85 }); return Array.isArray(out) ? out[0] : out; }
+    function suTela(src, w, h) {
+        const s = Math.min(1, LATO_FOTO / Math.max(w, h));
+        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+        c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+        return new Promise((ok, ko) => c.toBlob(b => b ? ok(b) : ko(new Error('blob')), 'image/jpeg', 0.82));
+    }
+    function conImg(file) {
         return new Promise((ok, ko) => {
             const url = URL.createObjectURL(file), img = new Image();
-            img.onload = () => {
-                const s = Math.min(1, LATO_FOTO / Math.max(img.naturalWidth, img.naturalHeight));
-                const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
-                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-                c.toBlob(b => b ? ok(b) : ko(new Error('blob')), 'image/jpeg', 0.82);
-            };
+            img.onload = () => { suTela(img, img.naturalWidth, img.naturalHeight).then(ok, ko).finally(() => URL.revokeObjectURL(url)); };
             img.onerror = () => { URL.revokeObjectURL(url); ko(new Error('img')); };
             img.src = url;
         });
+    }
+    // Foto grandi (50-200 MP): le apriamo già ridotte, per non riempire la memoria del telefono
+    async function conBitmap(file) {
+        if (!window.createImageBitmap) throw new Error('bitmap');
+        const bm = await createImageBitmap(file, { resizeWidth: LATO_FOTO, resizeQuality: 'high', imageOrientation: 'from-image' });
+        try { return await suTela(bm, bm.width, bm.height); } finally { try { bm.close(); } catch (e) {} }
+    }
+    async function riduci(file) {
+        let src = file;
+        if (await eHeic(file)) src = await inJpeg(file);
+        const piccola = src.size < 4 * 1024 * 1024;
+        try { return piccola ? await conImg(src) : await conBitmap(src); }
+        catch (e) { return piccola ? await conBitmap(src) : await conImg(src); }
     }
     // Data e posizione dall'EXIF dei JPEG (foto scattate fuori dall'app). Se mancano: ora attuale, nessuna posizione.
     async function leggiExif(file) {
@@ -289,7 +314,7 @@
             if (camera) el.setAttribute('capture', 'environment'); else el.multiple = true;
             el.addEventListener('change', async () => {
                 const files = Array.from(el.files || []); el.value = ''; if (!files.length) return;
-                let n = await contaFoto(), aggiunte = 0;
+                let n = await contaFoto(), aggiunte = 0, saltate = 0;
                 for (const f of files) {
                     if (n >= MAX_FOTO) { avviso(T('foto_max')); break; }
                     try {
@@ -299,9 +324,10 @@
                         if (lat == null && camera) { try { if (posBarca) { lat = posBarca[0]; lng = posBarca[1]; } } catch (e) {} }
                         if (lat == null) { const q = posizioneVicina(t); if (q) { lat = q.lat; lng = q.lng; } }
                         await salvaFoto({ chiave: CHIAVE, blob, lat, lng, t, storia: false }); n++; aggiunte++;
-                    } catch (e) { avviso(T('foto_err')); }
+                    } catch (e) { console.warn('[diario] foto', f.type, f.size, e); saltate++; }
                 }
-                if (aggiunte) { avviso(T('aggiunte').replace('{n}', aggiunte)); aggiornaPulsante(); if (document.getElementById('diario')) { disegnaFoto(); anteprima(); } }
+                if (saltate) avviso(files.length === 1 ? T('foto_err') : T('saltate').replace('{n}', saltate));
+                if (aggiunte) { setTimeout(() => avviso(T('aggiunte').replace('{n}', aggiunte)), saltate ? 2600 : 0); aggiornaPulsante(); if (document.getElementById('diario')) { disegnaFoto(); anteprima(); } }
             });
             document.body.appendChild(el); input[k] = el;
         }
