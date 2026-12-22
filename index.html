@@ -264,6 +264,16 @@
             </div>
             <!-- Elfsight Google Reviews Widget -->
             <script src="https://elfsightcdn.com/platform.js" async></script>
+            <script>
+                // Il pulsante "Scrivi una recensione" del widget Elfsight apre solo la scheda di Google:
+                // lo intercettiamo e apriamo direttamente il modulo per scrivere la recensione.
+                document.addEventListener('click', e => {
+                    const b = e.composedPath().find(n => n && n.tagName === 'BUTTON');
+                    if (!b || !e.composedPath().some(n => n && n.id === 'recensioni-widget') || !/recensi|review|reseña/i.test(b.innerText || '')) return;
+                    e.preventDefault(); e.stopImmediatePropagation();
+                    window.open('https://search.google.com/local/writereview?placeid=ChIJy7s6Rb4fPxMR6PBVQGBxJyw', '_blank', 'noopener');
+                }, true);
+            </script>
             <div class="relative">
                 <div id="recensioni-attesa" class="absolute inset-x-0 top-0 flex flex-col items-center gap-2 py-8 text-slate-600" aria-live="polite">
                     <i class="fa-brands fa-google text-3xl text-red-500" aria-hidden="true"></i>
