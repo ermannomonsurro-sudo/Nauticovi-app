@@ -2287,7 +2287,6 @@
                 inMare = (!dataN || dataN === oggi) && minuti < (+m[1]) * 60 + (+m[2]);
             }
             btn.classList.toggle('hidden', inMare);
-            btn.parentElement.classList.toggle('grid-cols-2', !inMare);
             const t = translations[currentLang] || translations.it;
             if (desc) desc.innerHTML = inMare ? t.meteo_share_desc_live : t.share_desc;
         }

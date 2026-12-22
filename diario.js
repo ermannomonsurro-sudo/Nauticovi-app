@@ -583,6 +583,14 @@
         // Sfondo: foto della meta con la sosta più lunga (scelta e curata da Nauticovi nel CMS)
         let sfondo = null;
         if (conFotoPosti) for (const q of posti.filter(q => q.img).sort((a, b) => b.sec - a.sec)) { sfondo = await caricaImg(q.img, true); if (sfondo) break; }
+        // Nessuna sosta registrata (es. prova da terra): la meta del CMS più vicina alle foto, altrimenti alla banchina
+        if (!sfondo && conFotoPosti) {
+            try {
+                const g = foto.filter(o => o.lat != null && o.lng != null), rif = g.length ? { lat: g.reduce((s, o) => s + o.lat, 0) / g.length, lng: g.reduce((s, o) => s + o.lng, 0) / g.length } : B;
+                const mete = (poiList || []).map(o => ({ o, c: coordsPosto(o) })).filter(m => m.o.immagine_url && m.c).sort((a, b) => metri(a.c.lat, a.c.lng, rif.lat, rif.lng) - metri(b.c.lat, b.c.lng, rif.lat, rif.lng));
+                for (const m of mete.slice(0, 3)) { sfondo = await caricaImg(m.o.immagine_url, true); if (sfondo) break; }
+            } catch (e) {}
+        }
         const polaroid = imgs.slice(0, 4), n = polaroid.length;
         if (sfondo) {
             copri(ctx, sfondo, 0, 0, W, H, .45);
