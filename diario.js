@@ -438,9 +438,10 @@
     const caricaImg = (src, cross) => new Promise(ok => { const i = new Image(); if (cross) i.crossOrigin = 'anonymous'; const t = setTimeout(() => ok(null), 5000); i.onload = () => { clearTimeout(t); ok(i); }; i.onerror = () => { clearTimeout(t); ok(null); }; i.src = src; });
     function tondo(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
     function copri(ctx, img, x, y, w, h, fy) { const s = Math.max(w / img.width, h / img.height), sw = w / s, sh = h / s; ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) * (fy == null ? .5 : fy), sw, sh, x, y, w, h); }
-    // Due impaginazioni, sempre 1080x1920 (formato delle storie), testi lontani dai bordi coperti da Instagram:
-    //  - senza foto: "Rotta", la linea della giornata è la protagonista, su una carta con il reticolo nautico;
-    //  - con 1-4 foto: "Album", le foto in mosaico in alto e sotto la scheda con titolo, rotta e numeri.
+    // Storia 1080x1920, testi lontani dai bordi coperti da Instagram (in alto ~220 px, in basso ~300 px).
+    //  - "Traccia": la prima foto a tutto schermo con sopra la rotta della giornata (stile Strava/Relive),
+    //    le altre foto (fino a 3) come polaroid inclinate con lo scotch, numeri in adesivi trasparenti;
+    //  - senza foto: la rotta su una carta con il reticolo nautico.
     async function disegnaStoria(conFotoPosti) {
         const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
         const ctx = c.getContext('2d'), F = '"Big Shoulders Display", "Figtree", sans-serif', FB = 'Figtree, system-ui, sans-serif';
@@ -448,84 +449,129 @@
         const ABISSO = '#0A2430', ONDA = '#3CD6C6', SCHIUMA = '#B4F0EA', CARTA = '#0F3442';
         ctx.fillStyle = ABISSO; ctx.fillRect(0, 0, W, H);
         const foto = await fotoStoria(), imgs = [];
-        for (const o of foto) { const u = URL.createObjectURL(o.blob), im = await caricaImg(u); URL.revokeObjectURL(u); if (im) imgs.push(im); }
-        const x = numeri(), posti = postiInOrdine(), B = banchina();
+        for (const o of foto) { const u = URL.createObjectURL(o.blob), im = await caricaImg(u); URL.revokeObjectURL(u); if (im) imgs.push({ im, o }); }
+        const x = numeri(), posti = postiInOrdine(), B = banchina(), logo = await caricaImg('logo.png');
         let data = ''; try { data = dataLungaStato(datiNoleggio.date, lingua()) || ''; } catch (e) {}
-        const nomiPosti = posti.map(p => titoloPosto({ titolo: p.titolo, traduzioni: p.tr }).replace(/\s*\(.*\)\s*/, '').replace(/\s*&.*$/, ''));
+        const corto = q => titoloPosto({ titolo: q.titolo, traduzioni: q.tr }).replace(/\s*\(.*\)\s*/, '').replace(/\s*&.*$/, '');
         const adatta = (testo, max, fs, peso, font) => { do { ctx.font = peso + ' ' + fs + 'px ' + font; } while (fs-- > 20 && ctx.measureText(testo).width > max); return fs + 1; };
-        const riga = (t, max) => { let r = t; while (r && ctx.measureText(r).width > max) r = r.slice(0, -2).trim() + '…'; return r; };
         const titolo = T('storia_titolo').toUpperCase().split('\n');
+        const ruota = (cx, cy, gradi, f) => { ctx.save(); ctx.translate(cx, cy); ctx.rotate(gradi * Math.PI / 180); f(); ctx.restore(); };
 
-        // Rotta in un riquadro: reticolo, linea, banchina, posti
-        async function rotta(bx, by, bw, bh, spessore, rPosto, reticolo) {
-            ctx.save(); tondo(ctx, bx, by, bw, bh, 36); ctx.fillStyle = CARTA; ctx.fill(); ctx.clip();
+        // ---- La rotta: proiezione nel riquadro, linea morbida con alone, partenza, posti con etichetta
+        function proiezione(bx, by, bw, bh, pad) {
             const p = rec.punti, pts = p.map(q => [q[0], q[1]]).concat(posti.map(q => [q.lat, q.lng])).concat([[B.lat, B.lng]]);
             const k = Math.cos(B.lat * Math.PI / 180);
             let a = Infinity, b = -Infinity, cc = Infinity, d = -Infinity;
             pts.forEach(([la, ln]) => { a = Math.min(a, la); b = Math.max(b, la); cc = Math.min(cc, ln * k); d = Math.max(d, ln * k); });
-            const pad = Math.max(rPosto + 24, 40), s = Math.min((bw - 2 * pad) / Math.max(d - cc, 1e-5), (bh - 2 * pad) / Math.max(b - a, 1e-5));
-            const ox = bx + (bw - (d - cc) * s) / 2, oy = by + (bh - (b - a) * s) / 2, P = (la, ln) => [ox + (ln * k - cc) * s, oy + (b - la) * s];
-            if (reticolo) { // reticolo nautico ogni minuto di grado, appena visibile
-                ctx.strokeStyle = 'rgba(180,240,234,.10)'; ctx.lineWidth = 2;
-                const passo = 1 / 60, la0 = Math.floor((a - 1) / passo) * passo;
-                for (let la = la0; la < b + 1; la += passo) { const [, Y] = P(la, cc / k); ctx.beginPath(); ctx.moveTo(bx, Y); ctx.lineTo(bx + bw, Y); ctx.stroke(); }
-                for (let ln = Math.floor((cc / k - 1) / passo) * passo; ln < d / k + 1; ln += passo) { const [X] = P(a, ln); ctx.beginPath(); ctx.moveTo(X, by); ctx.lineTo(X, by + bh); ctx.stroke(); }
-            }
-            if (p.length >= 2) {
-                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-                ctx.strokeStyle = 'rgba(60,214,198,.25)'; ctx.lineWidth = spessore * 2.6; ctx.beginPath(); p.forEach((q, i) => { const [X, Y] = P(q[0], q[1]); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.stroke();
-                ctx.strokeStyle = ONDA; ctx.lineWidth = spessore; ctx.stroke();
-            }
-            const [bX, bY] = P(B.lat, B.lng); ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(bX, bY, spessore * 1.3, 0, 7); ctx.fill();
-            ctx.strokeStyle = ABISSO; ctx.lineWidth = spessore * .5; ctx.stroke();
-            for (const q of posti.slice(0, 6)) {
-                const [X, Y] = P(q.lat, q.lng), im = conFotoPosti && q.img && rPosto > 24 ? await caricaImg(q.img, true) : null;
-                ctx.save(); ctx.beginPath(); ctx.arc(X, Y, rPosto, 0, 7); ctx.closePath();
-                if (im) { ctx.clip(); copri(ctx, im, X - rPosto, Y - rPosto, 2 * rPosto, 2 * rPosto); } else { ctx.fillStyle = ONDA; ctx.fill(); }
-                ctx.restore(); ctx.strokeStyle = im ? ONDA : ABISSO; ctx.lineWidth = Math.max(5, rPosto * .14); ctx.beginPath(); ctx.arc(X, Y, rPosto, 0, 7); ctx.stroke();
-            }
-            ctx.restore();
+            const s = Math.min((bw - 2 * pad) / Math.max(d - cc, 1e-5), (bh - 2 * pad) / Math.max(b - a, 1e-5));
+            const ox = bx + (bw - (d - cc) * s) / 2, oy = by + (bh - (b - a) * s) / 2;
+            const P = (la, ln) => [ox + (ln * k - cc) * s, oy + (b - la) * s];
+            P.lim = { a, b, cc: cc / k, d: d / k };
+            return P;
         }
-        function testata(chiara) { // logo e tag in alto
-            ctx.save(); ctx.shadowColor = chiara ? 'rgba(0,0,0,.35)' : 'transparent'; ctx.shadowBlur = 16;
-            if (logo) ctx.drawImage(logo, 64, 96, 128, 128);
-            ctx.restore();
+        function linea(P, spessore, suFoto) {
+            // punti a distanza minima di qualche pixel, poi curva morbida passando per i punti medi
+            const q = []; rec.punti.forEach(r => { const pt = P(r[0], r[1]), u = q[q.length - 1]; if (!u || Math.hypot(pt[0] - u[0], pt[1] - u[1]) > spessore * 1.2) q.push(pt); });
+            if (q.length < 2) return;
+            const traccia = () => { ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (let i = 1; i < q.length - 1; i++) ctx.quadraticCurveTo(q[i][0], q[i][1], (q[i][0] + q[i + 1][0]) / 2, (q[i][1] + q[i + 1][1]) / 2); ctx.lineTo(q[q.length - 1][0], q[q.length - 1][1]); };
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            if (suFoto) { traccia(); ctx.strokeStyle = 'rgba(10,36,48,.55)'; ctx.lineWidth = spessore * 2.2; ctx.stroke(); }
+            ctx.save(); ctx.shadowColor = ONDA; ctx.shadowBlur = spessore * 2.2; traccia(); ctx.strokeStyle = 'rgba(60,214,198,.55)'; ctx.lineWidth = spessore * 1.6; ctx.stroke(); ctx.restore();
+            const g = ctx.createLinearGradient(q[0][0], q[0][1], q[q.length - 1][0], q[q.length - 1][1]); g.addColorStop(0, '#FFFFFF'); g.addColorStop(.25, SCHIUMA); g.addColorStop(1, ONDA);
+            traccia(); ctx.strokeStyle = g; ctx.lineWidth = spessore; ctx.stroke();
+            // freccette che dicono il verso del giro
+            let fatto = 0; const passo = 260;
+            for (let i = 1; i < q.length; i++) {
+                const dx = q[i][0] - q[i - 1][0], dy = q[i][1] - q[i - 1][1], L = Math.hypot(dx, dy); fatto += L;
+                if (fatto > passo && i < q.length - 2) { fatto = 0; ruota(q[i][0], q[i][1], Math.atan2(dy, dx) * 180 / Math.PI, () => { ctx.beginPath(); ctx.moveTo(-spessore * .9, -spessore * .9); ctx.lineTo(spessore * .5, 0); ctx.lineTo(-spessore * .9, spessore * .9); ctx.strokeStyle = ABISSO; ctx.lineWidth = spessore * .42; ctx.stroke(); }); }
+            }
+        }
+        const occupati = [];
+        function pillola(testo, X, Y, fs, chiara, sopraY) {
+            ctx.font = '800 ' + fs + 'px ' + FB; const w = ctx.measureText(testo).width + fs * 1.1, h = fs * 1.75;
+            // etichette che non si coprono: sotto il punto, altrimenti sopra, altrimenti a destra o a sinistra
+            const prove = [[X - w / 2, Y], [X - w / 2, (sopraY != null ? sopraY : Y) - h - 2 * (Y - (sopraY != null ? sopraY : Y)) - h], [X + 20, Y - h], [X - w - 20, Y - h]];
+            let x0, y0;
+            for (const [px, py] of prove) { const cx = Math.max(24, Math.min(W - 24 - w, px)); if (!occupati.some(r => cx < r[0] + r[2] + 8 && cx + w + 8 > r[0] && py < r[1] + r[3] + 6 && py + h + 6 > r[1])) { x0 = cx; y0 = py; break; } }
+            if (x0 == null) { x0 = Math.max(24, Math.min(W - 24 - w, X - w / 2)); y0 = Y; }
+            occupati.push([x0, y0, w, h]); Y = y0;
+            ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 12; ctx.fillStyle = chiara ? '#FFFFFF' : ABISSO; tondo(ctx, x0, Y, w, h, h / 2); ctx.fill(); ctx.restore();
+            ctx.fillStyle = chiara ? ABISSO : '#FFFFFF'; ctx.textBaseline = 'middle'; ctx.fillText(testo, x0 + fs * .55, Y + h / 2 + 1); ctx.textBaseline = 'alphabetic';
+        }
+        async function segni(P, r, conFoto) {
+            const [bX, bY] = P(B.lat, B.lng);
+            ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(bX, bY, r * .55, 0, 7); ctx.fill(); ctx.strokeStyle = ABISSO; ctx.lineWidth = r * .22; ctx.stroke();
+            for (const q of posti.slice(0, 5)) {
+                const [X, Y] = P(q.lat, q.lng), im = conFoto && conFotoPosti && q.img ? await caricaImg(q.img, true) : null;
+                if (im) { ctx.save(); ctx.beginPath(); ctx.arc(X, Y, r, 0, 7); ctx.clip(); copri(ctx, im, X - r, Y - r, 2 * r, 2 * r); ctx.restore(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = r * .12; ctx.beginPath(); ctx.arc(X, Y, r, 0, 7); ctx.stroke(); }
+                else { ctx.fillStyle = ONDA; ctx.beginPath(); ctx.arc(X, Y, r * .45, 0, 7); ctx.fill(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = r * .16; ctx.stroke(); }
+                pillola(corto(q), X, Y + (im ? r + 10 : r * .6), 30, true, Y);
+            }
+        }
+        function testata() {
+            if (logo) { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 18; ctx.drawImage(logo, 64, 96, 128, 128); ctx.restore(); }
             ctx.font = '800 38px ' + FB; const tw = ctx.measureText(HANDLE).width;
-            ctx.fillStyle = ONDA; tondo(ctx, W - 64 - tw - 56, 124, tw + 56, 72, 36); ctx.fill();
-            ctx.fillStyle = ABISSO; ctx.textBaseline = 'middle'; ctx.fillText(HANDLE, W - 64 - tw - 28, 161); ctx.textBaseline = 'alphabetic';
+            ruota(W - 64 - (tw + 56) / 2, 160, 3, () => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 14; ctx.fillStyle = ONDA; tondo(ctx, -(tw + 56) / 2, -36, tw + 56, 72, 36); ctx.fill(); ctx.restore(); ctx.fillStyle = ABISSO; ctx.textBaseline = 'middle'; ctx.fillText(HANDLE, -tw / 2, 1); ctx.textBaseline = 'alphabetic'; });
         }
-        const logo = await caricaImg('logo.png');
-        const voci = [[num(x.miglia, 1), T('miglia')], [x.sec ? durata(x.sec) : '–', T('in_mare')], [String(x.posti), T('posti')]];
+        function adesivi(y) { // numeri in adesivi trasparenti
+            const voci = [[num(x.miglia, 1), T('miglia')], [x.sec ? durata(x.sec) : '–', T('in_mare')], [String(x.posti), T('posti')]];
+            let px = 72;
+            voci.forEach(([v, l]) => {
+                ctx.font = '900 76px ' + F; const wv = ctx.measureText(v).width; ctx.font = '700 30px ' + FB; const w = Math.max(wv, ctx.measureText(l).width) + 56;
+                ctx.fillStyle = 'rgba(255,255,255,.14)'; tondo(ctx, px, y, w, 150, 34); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3; ctx.stroke();
+                ctx.fillStyle = '#FFFFFF'; ctx.font = '900 76px ' + F; ctx.fillText(v, px + 28, y + 82); ctx.fillStyle = SCHIUMA; ctx.font = '700 30px ' + FB; ctx.fillText(l, px + 28, y + 124);
+                px += w + 20;
+            });
+        }
+        function titoloA(y, max, fs0) {
+            ctx.fillStyle = '#FFFFFF'; const fs = Math.min(...titolo.map(t => adatta(t, max, fs0, '900', F)));
+            ctx.font = '900 ' + fs + 'px ' + F; titolo.forEach((t, i) => ctx.fillText(t, 72, y + fs * .93 * (i + 1))); return y + fs * .93 * titolo.length;
+        }
+        function didascalia(o) {
+            const vicino = posti.find(q => o.t >= q.t0 - 300 && o.t <= q.ult + 300);
+            return (vicino ? corto(vicino) + ', ' : '') + oraDa(o.t);
+        }
 
         if (!imgs.length) {
-            // ---- Rotta
-            testata(false);
+            // ---- Carta: la rotta protagonista
+            testata();
             ctx.fillStyle = SCHIUMA; ctx.font = '700 38px ' + FB; ctx.fillText(data, 72, 330);
-            ctx.fillStyle = '#FFFFFF'; const fs = Math.min(...titolo.map(t => adatta(t, W - 144, 160, '900', F)));
-            ctx.font = '900 ' + fs + 'px ' + F; titolo.forEach((t, i) => ctx.fillText(t, 72, 330 + fs * .95 * (i + 1)));
-            const yR = 330 + fs * .95 * titolo.length + 50;
-            await rotta(72, yR, W - 144, 1420 - yR, 16, 60, true);
-            ctx.fillStyle = SCHIUMA; ctx.font = '700 38px ' + FB; ctx.fillText(riga(nomiPosti.join(', '), W - 144), 72, 1490);
-            let px = 72; voci.forEach(([v, l]) => { ctx.fillStyle = '#FFFFFF'; ctx.font = '900 108px ' + F; ctx.fillText(v, px, 1610); const w = ctx.measureText(v).width; ctx.fillStyle = SCHIUMA; ctx.font = '700 34px ' + FB; ctx.fillText(l, px, 1656); px += Math.max(w, ctx.measureText(l).width) + 64; });
+            const yT = titoloA(330, W - 144, 160);
+            const by = yT + 50, bh = 1440 - by;
+            ctx.save(); tondo(ctx, 72, by, W - 144, bh, 40); ctx.fillStyle = CARTA; ctx.fill(); ctx.clip();
+            const P = proiezione(72, by, W - 144, bh, 110);
+            ctx.strokeStyle = 'rgba(180,240,234,.10)'; ctx.lineWidth = 2; const passo = 1 / 60, L = P.lim;
+            for (let la = Math.floor((L.a - .05) / passo) * passo; la < L.b + .05; la += passo) { const [, Y] = P(la, L.cc); ctx.beginPath(); ctx.moveTo(72, Y); ctx.lineTo(W - 72, Y); ctx.stroke(); }
+            for (let ln = Math.floor((L.cc - .05) / passo) * passo; ln < L.d + .05; ln += passo) { const [X] = P(L.a, ln); ctx.beginPath(); ctx.moveTo(X, by); ctx.lineTo(X, by + bh); ctx.stroke(); }
+            linea(P, 16, false); await segni(P, 58, true);
+            ctx.restore();
+            adesivi(1480);
         } else {
-            // ---- Album: mosaico di 1-4 foto
-            const HM = 1100, g = 10, n = imgs.length;
-            const caselle = n === 1 ? [[0, 0, W, HM]] : n === 2 ? [[0, 0, (W - g) / 2, HM], [(W + g) / 2, 0, (W - g) / 2, HM]]
-                : n === 3 ? [[0, 0, 650, HM], [660, 0, W - 660, (HM - g) / 2], [660, (HM + g) / 2, W - 660, (HM - g) / 2]]
-                : [[0, 0, (W - g) / 2, (HM - g) / 2], [(W + g) / 2, 0, (W - g) / 2, (HM - g) / 2], [0, (HM + g) / 2, (W - g) / 2, (HM - g) / 2], [(W + g) / 2, (HM + g) / 2, (W - g) / 2, (HM - g) / 2]];
-            caselle.forEach(([cx, cy, cw, ch], i) => copri(ctx, imgs[i], cx, cy, cw, ch, 0.38));
-            const sf = ctx.createLinearGradient(0, 0, 0, 340); sf.addColorStop(0, 'rgba(10,36,48,.7)'); sf.addColorStop(1, 'rgba(10,36,48,0)');
-            ctx.fillStyle = sf; ctx.fillRect(0, 0, W, 340); // solo per leggere logo e tag sopra le foto
-            testata(true);
-            ctx.fillStyle = ONDA; ctx.fillRect(0, HM, W, 10); // il bordo turchese delle intestazioni Nauticovi
-            ctx.fillStyle = SCHIUMA; ctx.font = '700 36px ' + FB; ctx.fillText(data, 72, HM + 90);
-            ctx.fillStyle = '#FFFFFF'; const fs = Math.min(...titolo.map(t => adatta(t, W - 144, 118, '900', F)));
-            ctx.font = '900 ' + fs + 'px ' + F; titolo.forEach((t, i) => ctx.fillText(t, 72, HM + 90 + fs * .95 * (i + 1)));
-            let y = HM + 90 + fs * .95 * titolo.length + 56;
-            ctx.fillStyle = SCHIUMA; ctx.font = '700 36px ' + FB; ctx.fillText(riga(nomiPosti.join(', '), W - 144), 72, y); y += 40;
-            const hR = Math.min(250, 1720 - y);
-            await rotta(72, y, 440, hR, 9, 0, false);
-            voci.forEach(([v, l], i) => { const yy = y + 62 + i * (hR - 20) / 3; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 72px ' + F; ctx.fillText(v, 560, yy); const w = ctx.measureText(v).width; ctx.fillStyle = SCHIUMA; ctx.font = '700 32px ' + FB; ctx.fillText(l, 560 + w + 18, yy); });
+            // ---- Traccia sulla foto
+            copri(ctx, imgs[0].im, 0, 0, W, H, .4);
+            let g = ctx.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, 'rgba(10,36,48,.65)'); g.addColorStop(1, 'rgba(10,36,48,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 420);
+            g = ctx.createLinearGradient(0, 1000, 0, 1560); g.addColorStop(0, 'rgba(10,36,48,0)'); g.addColorStop(1, 'rgba(10,36,48,.94)'); ctx.fillStyle = g; ctx.fillRect(0, 1000, W, 560); ctx.fillStyle = 'rgba(10,36,48,.94)'; ctx.fillRect(0, 1560, W, H - 1560);
+            const altre = imgs.slice(1, 4), rY = 290, rH = altre.length ? 590 : 820;
+            const P = proiezione(90, rY, W - 180, rH, 70);
+            linea(P, 13, true); await segni(P, 26, false);
+            // polaroid inclinate con lo scotch
+            const pos = [[290, 1185, -6], [785, 1150, 5], [545, 1215, -2]], lato = altre.length === 1 ? 360 : 270;
+            altre.forEach((f, i) => {
+                const [cx, cy, gr] = altre.length === 1 ? [760, 1160, 5] : pos[i];
+                ruota(cx, cy, gr, () => {
+                    const w = lato + 36, h = lato + 100;
+                    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14; ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.restore();
+                    copri(ctx, f.im, -w / 2 + 18, -h / 2 + 18, lato, lato, .4);
+                    ctx.fillStyle = ABISSO; ctx.font = '900 34px ' + F; let t = didascalia(f.o).toUpperCase(); while (ctx.measureText(t).width > lato && t.length > 4) t = t.slice(0, -2).trim() + '…';
+                    ctx.fillText(t, -w / 2 + 18, h / 2 - 32);
+                    ctx.fillStyle = 'rgba(60,214,198,.78)'; ctx.fillRect(-70, -h / 2 - 22, 140, 44);
+                });
+            });
+            const yTit = altre.length ? 1450 : 1300;
+            ctx.fillStyle = SCHIUMA; ctx.font = '700 36px ' + FB; ctx.fillText(data, 72, yTit);
+            const yE = titoloA(yTit, W - 144, altre.length ? 104 : 130);
+            if (!altre.length) adesivi(yE + 40); else { ctx.fillStyle = SCHIUMA; ctx.font = '700 34px ' + FB; ctx.fillText([num(x.miglia, 1) + ' ' + T('miglia'), (x.sec ? durata(x.sec) : '–') + ' ' + T('in_mare'), x.posti + ' ' + T('posti')].join(', '), 72, yE + 56); }
+            testata();
         }
         return new Promise((ok, ko) => { try { c.toBlob(bl => bl ? ok(bl) : ko(new Error('blob')), 'image/jpeg', 0.9); } catch (e) { ko(e); } });
     }
