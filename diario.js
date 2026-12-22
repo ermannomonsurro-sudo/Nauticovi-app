@@ -136,9 +136,20 @@
     function postiInOrdine() { return Object.values(carica().posti).filter(p => (p.min == null ? 0 : p.min) <= 250 || p.sec >= 180).sort((a, b) => a.t0 - b.t0); }
 
     // ---- Ogni nuova posizione (chiamata da dopoPosizione in guest.html)
+    // Si registra solo l'uscita in barca: dentro la zona Nauticovi e non sulla terraferma
+    // (chi apre il portale in albergo o in auto non deve trovarsi il tragitto a terra nel diario).
+    function inMare(lat, lng) {
+        try { if (lat > AREA.nord || lat < AREA.sud || lng < AREA.ovest || lng > AREA.est) return false; } catch (e) {}
+        const B = banchina(); if (metri(B.lat, B.lng, lat, lng) < 300) return true; // la banchina è sulla riva
+        try {
+            if (typeof G !== 'undefined' && G) { const x = Math.floor(lng2px(lng) - G.x0), y = Math.floor(lat2px(lat) - G.y0); if (x >= 0 && y >= 0 && x < G.w && y < G.h) return !G.terra[y * G.w + x]; }
+        } catch (e) {}
+        return true; // griglia del mare non ancora pronta: si tiene il punto
+    }
     function punto(lat, lng, v) {
         if (!isFinite(lat) || !isFinite(lng)) return;
         carica();
+        if (!inMare(lat, lng)) { aggiornaScatta(v); return; }
         const ora = Math.round(Date.now() / 1000), p = rec.punti, u = p[p.length - 1];
         const d = u ? metri(u[0], u[1], lat, lng) : Infinity;
         if (u && d > 2000 && ora - u[2] < 60) return; // salto del GPS
