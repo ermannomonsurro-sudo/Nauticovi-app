@@ -16,7 +16,7 @@
             vuoto: 'Il percorso compare qui mentre navighi con il portale aperto.',
             passato: 'Sei passato da', sosta: 'sosta {d}', nessun_posto: 'Nessuna meta raggiunta, per ora.',
             foto_t: 'Le tue foto', foto_p: 'Ogni foto finisce nel diario, nel punto in cui l\'hai scattata. Restano solo sul tuo telefono.',
-            foto_vuoto: 'Nessuna foto: tocca «Foto» nel navigatore quando sei fermo.', aggiungi: 'Aggiungi foto dalla galleria', in_storia: 'Metti nella storia', anteprima: 'Anteprima della storia da condividere', max_storia: 'Nella storia ci stanno 4 foto: togline una.', elimina: 'Elimina foto',
+            foto_vuoto: 'Nessuna foto: tocca «Foto» nel navigatore quando sei fermo.', aggiungi: 'Aggiungi foto dalla galleria', in_storia: 'Metti nella storia', anteprima: 'Anteprima della storia da condividere', max_storia: 'Nella storia ci stanno 4 foto: togline una.', elimina: 'Elimina foto', elimina_chiedi: 'Eliminare questa foto dal diario?', aggiunte: '{n} foto aggiunte al diario', mappa_a: 'Mappa del percorso della giornata',
             foto_max: 'Hai raggiunto 30 foto: eliminane una per aggiungerne altre.', foto_err: 'Non sono riuscito a salvare la foto. Riprova.',
             scatta: 'FOTO', scatta_a: 'Scatta una foto', giro: 'Il tuo giro', partenza: 'Partenza dalla banchina', rientro_b: 'Rientro in banchina', foto_ora: 'Foto delle {t}', scatta_fermo: 'Per scattare fermati: guida sempre con gli occhi sul mare.',
             storia_t: 'Condividi: -10%', storia_p: 'Pubblica la storia e tagga ' + HANDLE + ': ti mandiamo il 10% di sconto sul prossimo noleggio, entro la stagione.',
@@ -32,7 +32,7 @@
             vuoto: 'Your route appears here while you sail with the portal open.',
             passato: 'You passed by', sosta: 'stop {d}', nessun_posto: 'No destination reached yet.',
             foto_t: 'Your photos', foto_p: 'Each photo goes in the logbook, where you took it. They stay on your phone only.',
-            foto_vuoto: 'No photos yet: tap “Photo” in the navigator when you are stopped.', aggiungi: 'Add photos from your gallery', in_storia: 'Put in the story', anteprima: 'Preview of the story to share', max_storia: 'The story holds 4 photos: remove one first.', elimina: 'Delete photo',
+            foto_vuoto: 'No photos yet: tap “Photo” in the navigator when you are stopped.', aggiungi: 'Add photos from your gallery', in_storia: 'Put in the story', anteprima: 'Preview of the story to share', max_storia: 'The story holds 4 photos: remove one first.', elimina: 'Delete photo', elimina_chiedi: 'Delete this photo from your logbook?', aggiunte: '{n} photos added to your logbook', mappa_a: 'Map of your route today',
             foto_max: 'You have 30 photos: delete one to add more.', foto_err: 'The photo could not be saved. Try again.',
             scatta: 'PHOTO', scatta_a: 'Take a photo', giro: 'Your trip', partenza: 'Left the dock', rientro_b: 'Back at the dock', foto_ora: 'Photo at {t}', scatta_fermo: 'Stop before taking a photo: keep your eyes on the sea.',
             storia_t: 'Share: 10% off', storia_p: 'Post the story and tag ' + HANDLE + ': we will send you 10% off your next rental, this season.',
@@ -48,7 +48,7 @@
             vuoto: 'Tu ruta aparece aquí mientras navegas con el portal abierto.',
             passato: 'Pasaste por', sosta: 'parada {d}', nessun_posto: 'Aún no has llegado a ningún destino.',
             foto_t: 'Tus fotos', foto_p: 'Cada foto va al diario, en el punto donde la hiciste. Se quedan solo en tu teléfono.',
-            foto_vuoto: 'Sin fotos: toca «Foto» en el navegador cuando estés parado.', aggiungi: 'Añadir fotos de la galería', in_storia: 'Poner en la historia', anteprima: 'Vista previa de la historia', max_storia: 'En la historia caben 4 fotos: quita una.', elimina: 'Borrar foto',
+            foto_vuoto: 'Sin fotos: toca «Foto» en el navegador cuando estés parado.', aggiungi: 'Añadir fotos de la galería', in_storia: 'Poner en la historia', anteprima: 'Vista previa de la historia', max_storia: 'En la historia caben 4 fotos: quita una.', elimina: 'Borrar foto', elimina_chiedi: '¿Borrar esta foto del diario?', aggiunte: '{n} fotos añadidas al diario', mappa_a: 'Mapa de tu recorrido de hoy',
             foto_max: 'Tienes 30 fotos: borra una para añadir más.', foto_err: 'No se pudo guardar la foto. Inténtalo de nuevo.',
             scatta: 'FOTO', scatta_a: 'Hacer una foto', giro: 'Tu recorrido', partenza: 'Salida del muelle', rientro_b: 'Regreso al muelle', foto_ora: 'Foto de las {t}', scatta_fermo: 'Detente para hacer fotos: mira siempre el mar.',
             storia_t: 'Comparte: -10%', storia_p: 'Publica la historia y etiqueta a ' + HANDLE + ': te enviamos un 10% de descuento en el próximo alquiler, esta temporada.',
@@ -130,9 +130,10 @@
             const mR = /^([01]?\d|2[0-3]):([0-5]\d)/.exec((datiNoleggio.rientro || '').trim());
             if (mR && rec.arrivo) { const a = new Date(rec.arrivo * 1000); puntuale = a.getHours() * 60 + a.getMinutes() <= (+mR[1]) * 60 + (+mR[2]) + 5; }
         } catch (e) {}
-        return { miglia: m / 1852, sec: primo != null ? ultimo - primo : 0, posti: Object.keys(rec.posti).length, puntuale, partenza: primo };
+        return { miglia: m / 1852, sec: primo != null ? ultimo - primo : 0, posti: postiInOrdine().length, puntuale, partenza: primo };
     }
-    function postiInOrdine() { return Object.values(carica().posti).sort((a, b) => a.t0 - b.t0); }
+    // Un posto conta se ci sei passato a meno di 250 m o ti sei fermato lì vicino almeno 3 minuti (non basta passarci a 500 m)
+    function postiInOrdine() { return Object.values(carica().posti).filter(p => (p.min == null ? 0 : p.min) <= 250 || p.sec >= 180).sort((a, b) => a.t0 - b.t0); }
 
     // ---- Ogni nuova posizione (chiamata da dopoPosizione in guest.html)
     function punto(lat, lng, v) {
@@ -148,8 +149,9 @@
             (poiList || []).forEach(o => {
                 const c = coordsPosto(o); if (!c || metri(c.lat, c.lng, lat, lng) > RAGGIO_POSTO) return;
                 const id = String(o.id), x = rec.posti[id];
-                if (!x) rec.posti[id] = { id, titolo: o.titolo || '', tr: o.traduzioni || null, img: o.immagine_url || '', lat: c.lat, lng: c.lng, t0: ora, ult: ora, sec: 0 };
-                else { x.sec += Math.min(ora - x.ult, 120); x.ult = ora; }
+                const dd = metri(c.lat, c.lng, lat, lng);
+                if (!x) rec.posti[id] = { id, titolo: o.titolo || '', tr: o.traduzioni || null, img: o.immagine_url || '', lat: c.lat, lng: c.lng, t0: ora, ult: ora, sec: 0, min: dd };
+                else { x.sec += Math.min(ora - x.ult, 120); x.ult = ora; x.min = Math.min(x.min == null ? dd : x.min, dd); }
                 salva();
             });
         } catch (e) {}
@@ -157,9 +159,13 @@
         // Rientro in banchina: il diario si apre da solo una volta
         const B = banchina(), dB = metri(B.lat, B.lng, lat, lng);
         if (dB > LONTANO_M && !rec.lontano) { rec.lontano = true; salva(); }
-        if (rec.lontano && dB < VICINO_BANCHINA && (v || 0) < 1.5 && !rec.arrivo) {
-            rec.arrivo = ora; salva(true);
-            setTimeout(() => { if (!document.getElementById('diario')) apri(); }, 1500);
+        if (rec.lontano && dB < VICINO_BANCHINA && (v || 0) < 1.5) {
+            // ogni rientro aggiorna l'orario; dopo, se si riparte, il prossimo rientro lo sostituisce
+            rec.arrivo = ora; rec.lontano = false; salva(true);
+            let finale = true;
+            try { const m = /^([01]?\d|2[0-3]):([0-5]\d)/.exec((datiNoleggio.rientro || '').trim()), d = new Date(); if (m) finale = d.getHours() * 60 + d.getMinutes() >= (+m[1]) * 60 + (+m[2]) - 60; } catch (e) {}
+            const emergenza = ['sos-modal', 'conferma-fine'].some(id => { const e = document.getElementById(id); return e && !e.classList.contains('hidden'); });
+            if (finale && !emergenza && !rec.apertoAlRientro) { rec.apertoAlRientro = true; salva(true); setTimeout(() => { if (!document.getElementById('diario')) apri(); }, 1500); }
         }
         aggiornaScatta(v);
         aggiornaPulsante();
@@ -175,7 +181,7 @@
         const b = document.getElementById('btn-diario'); if (!b) return;
         const c = carica();
         contaFoto().then(n => {
-            const np = Object.keys(c.posti).length;
+            const np = postiInOrdine().length;
             b.classList.toggle('hidden', !(c.punti.length >= 2 || n > 0));
             let fine = !!c.arrivo;
             try { const m = /^([01]?\d|2[0-3]):([0-5]\d)/.exec((datiNoleggio.rientro || '').trim()), d = new Date(); if (m && d.getHours() * 60 + d.getMinutes() >= (+m[1]) * 60 + (+m[2])) fine = true; } catch (e) {}
@@ -283,7 +289,7 @@
                         await salvaFoto({ chiave: CHIAVE, blob, lat, lng, t, storia: false }); n++; aggiunte++;
                     } catch (e) { avviso(T('foto_err')); }
                 }
-                if (aggiunte) { avviso('✓ ' + aggiunte); aggiornaPulsante(); if (document.getElementById('diario')) { disegnaFoto(); anteprima(); } }
+                if (aggiunte) { avviso(T('aggiunte').replace('{n}', aggiunte)); aggiornaPulsante(); if (document.getElementById('diario')) { disegnaFoto(); anteprima(); } }
             });
             document.body.appendChild(el); input[k] = el;
         }
@@ -322,7 +328,7 @@
                     <button type="button" data-azione="chiudi" class="min-h-[44px] px-4 rounded-full bg-white/10 text-white font-bold flex items-center gap-2"><i class="fa-solid fa-xmark" aria-hidden="true"></i> ${esc(T('chiudi'))}</button>
                 </header>
                 <div class="relative" style="height:300px;background:#A9E3E8">
-                    <div id="diario-mappa" class="absolute inset-0"></div>
+                    <div role="img" aria-label="${esc(T('mappa_a'))}" class="absolute inset-0"><div id="diario-mappa" class="absolute inset-0" aria-hidden="true"></div></div>
                     ${rec.punti.length < 2 ? `<p class="absolute inset-x-4 bottom-4 bg-white rounded-2xl p-3 text-[15px] text-slate-700 shadow">${esc(T('vuoto'))}</p>` : ''}
                 </div>
                 <main class="px-5 pt-5 pb-10 space-y-8">
@@ -357,10 +363,11 @@
             const b = e.target.closest('[data-azione]'); if (!b) return;
             const a = b.dataset.azione;
             if (a === 'chiudi') chiudi(); else if (a === 'galleria') chiediFoto(false); else if (a === 'storia') storia(b);
-            else if (a === 'elimina') eliminaFoto(+b.dataset.id).then(() => { disegnaFoto(); aggiornaPulsante(); anteprima(); });
+            else if (a === 'elimina' && confirm(T('elimina_chiedi'))) eliminaFoto(+b.dataset.id).then(() => { disegnaFoto(); aggiornaPulsante(); anteprima(); });
             else if (a === 'stella') stella(+b.dataset.id);
         });
         el.addEventListener('keydown', e => { if (e.key === 'Escape') chiudi(); });
+        Array.from(document.body.children).forEach(c => { if (c !== el && !c.inert && c.id !== 'diario-avviso' && c.tagName !== 'INPUT' && c.tagName !== 'SCRIPT') { c.inert = true; c.dataset.diarioInerte = '1'; } });
         document.body.appendChild(el);
         document.documentElement.style.overflow = 'hidden';
         el.querySelector('[data-azione="chiudi"]').focus();
@@ -379,7 +386,7 @@
         if (!voci.length) { box.innerHTML = `<li class="text-[15px] text-slate-600">${esc(T('foto_vuoto'))}</li>`; return; }
         const punto = (pieno) => `<span class="absolute left-[54px] top-1.5 w-4 h-4 rounded-full border-[3px] ${pieno ? '' : 'bg-white'}" style="border-color:#0A2430;${pieno ? 'background:#3CD6C6' : ''}" aria-hidden="true"></span>`;
         box.innerHTML = `<span class="absolute left-[60px] top-3 bottom-3 w-[4px] rounded-full" style="background:#3CD6C6" aria-hidden="true"></span>` + voci.map(v => {
-            const ora = `<time class="absolute left-0 top-0 w-[46px] text-right font-display font-black text-[20px] leading-none text-slate-900">${oraDa(v.t)}</time>`;
+            const ora = `<time datetime="${new Date(v.t * 1000).toISOString()}" class="absolute left-0 top-0 w-[46px] text-right font-display font-black text-[20px] leading-none text-slate-900">${oraDa(v.t)}</time>`;
             let corpo = '';
             if (v.tipo === 'banchina') corpo = `<p class="text-[17px] font-bold text-slate-900 leading-tight">${esc(v.testo)}</p>${v.puntuale ? `<p class="mt-1 inline-flex items-center gap-1.5 text-[15px] font-bold" style="color:#065F46"><i class="fa-solid fa-check" aria-hidden="true"></i> ${esc(T('puntuale'))}</p>` : ''}`;
             else if (v.tipo === 'posto') { const p = v.p; corpo = `<h3 class="font-display font-black uppercase text-[26px] leading-[.95] text-slate-900">${esc(titoloPosto({ titolo: p.titolo, traduzioni: p.tr }))}</h3>${p.sec >= 300 ? `<p class="text-[15px] text-slate-600 mt-1">${esc(T('sosta').replace('{d}', durata(p.sec)))}</p>` : ''}${p.img ? `<img src="${esc(p.img)}" alt="" class="mt-3 w-full aspect-[16/9] object-cover rounded-2xl" loading="lazy" onerror="this.remove()">` : ''}`; }
@@ -392,6 +399,7 @@
         try { if (mappaDiario) mappaDiario.remove(); } catch (e) {} mappaDiario = null;
         urlFoto.forEach(u => URL.revokeObjectURL(u)); urlFoto = [];
         el.remove(); document.documentElement.style.overflow = '';
+        document.querySelectorAll('[data-diario-inerte]').forEach(c => { c.inert = false; delete c.dataset.diarioInerte; });
         if (!silenzioso) document.getElementById('btn-diario')?.focus();
     }
     function disegnaMappa() {
