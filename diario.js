@@ -439,9 +439,9 @@
     function tondo(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
     function copri(ctx, img, x, y, w, h, fy) { const s = Math.max(w / img.width, h / img.height), sw = w / s, sh = h / s; ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) * (fy == null ? .5 : fy), sw, sh, x, y, w, h); }
     // Storia 1080x1920, testi lontani dai bordi coperti da Instagram (in alto ~220 px, in basso ~300 px).
-    //  - "Traccia": la prima foto a tutto schermo con sopra la rotta della giornata (stile Strava/Relive),
-    //    le altre foto (fino a 3) come polaroid inclinate con lo scotch, numeri in adesivi trasparenti;
-    //  - senza foto: la rotta su una carta con il reticolo nautico.
+    //  - sfondo scelto da Nauticovi: la foto (dal CMS) della meta dove il cliente si è fermato di più,
+    //    con sopra la rotta della giornata; se manca, la carta con il reticolo nautico;
+    //  - le foto del cliente (fino a 4) sono polaroid inclinate con lo scotch: anche una foto venuta male sta bene.
     async function disegnaStoria(conFotoPosti) {
         const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
         const ctx = c.getContext('2d'), F = '"Big Shoulders Display", "Figtree", sans-serif', FB = 'Figtree, system-ui, sans-serif';
@@ -532,47 +532,53 @@
             return (vicino ? corto(vicino) + ', ' : '') + oraDa(o.t);
         }
 
-        if (!imgs.length) {
-            // ---- Carta: la rotta protagonista
-            testata();
+        // Sfondo: foto della meta con la sosta più lunga (scelta e curata da Nauticovi nel CMS)
+        let sfondo = null;
+        if (conFotoPosti) for (const q of posti.filter(q => q.img).sort((a, b) => b.sec - a.sec)) { sfondo = await caricaImg(q.img, true); if (sfondo) break; }
+        const polaroid = imgs.slice(0, 4), n = polaroid.length;
+        if (sfondo) {
+            copri(ctx, sfondo, 0, 0, W, H, .45);
+            let g = ctx.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, 'rgba(10,36,48,.65)'); g.addColorStop(1, 'rgba(10,36,48,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 420);
+            g = ctx.createLinearGradient(0, 1000, 0, 1560); g.addColorStop(0, 'rgba(10,36,48,0)'); g.addColorStop(1, 'rgba(10,36,48,.94)'); ctx.fillStyle = g; ctx.fillRect(0, 1000, W, 560); ctx.fillStyle = 'rgba(10,36,48,.94)'; ctx.fillRect(0, 1560, W, H - 1560);
+            const rY = 290, rH = n ? (n === 4 ? 540 : 590) : 820;
+            const P = proiezione(90, rY, W - 180, rH, 70);
+            linea(P, 13, true); await segni(P, 26, false);
+        } else {
+            // carta nautica con il reticolo
             ctx.fillStyle = SCHIUMA; ctx.font = '700 38px ' + FB; ctx.fillText(data, 72, 330);
-            const yT = titoloA(330, W - 144, 160);
-            const by = yT + 50, bh = 1440 - by;
+            const yT = titoloA(330, W - 144, n ? 120 : 160);
+            const by = yT + 40, bh = (n ? (n === 4 ? 860 : 900) : 1440) - by;
             ctx.save(); tondo(ctx, 72, by, W - 144, bh, 40); ctx.fillStyle = CARTA; ctx.fill(); ctx.clip();
-            const P = proiezione(72, by, W - 144, bh, 110);
+            const P = proiezione(72, by, W - 144, bh, n ? 70 : 110);
             ctx.strokeStyle = 'rgba(180,240,234,.10)'; ctx.lineWidth = 2; const passo = 1 / 60, L = P.lim;
             for (let la = Math.floor((L.a - .05) / passo) * passo; la < L.b + .05; la += passo) { const [, Y] = P(la, L.cc); ctx.beginPath(); ctx.moveTo(72, Y); ctx.lineTo(W - 72, Y); ctx.stroke(); }
             for (let ln = Math.floor((L.cc - .05) / passo) * passo; ln < L.d + .05; ln += passo) { const [X] = P(L.a, ln); ctx.beginPath(); ctx.moveTo(X, by); ctx.lineTo(X, by + bh); ctx.stroke(); }
-            linea(P, 16, false); await segni(P, 58, true);
+            linea(P, n ? 12 : 16, false); await segni(P, n ? 26 : 58, !n);
             ctx.restore();
-            adesivi(1480);
-        } else {
-            // ---- Traccia sulla foto
-            copri(ctx, imgs[0].im, 0, 0, W, H, .4);
-            let g = ctx.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, 'rgba(10,36,48,.65)'); g.addColorStop(1, 'rgba(10,36,48,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 420);
-            g = ctx.createLinearGradient(0, 1000, 0, 1560); g.addColorStop(0, 'rgba(10,36,48,0)'); g.addColorStop(1, 'rgba(10,36,48,.94)'); ctx.fillStyle = g; ctx.fillRect(0, 1000, W, 560); ctx.fillStyle = 'rgba(10,36,48,.94)'; ctx.fillRect(0, 1560, W, H - 1560);
-            const altre = imgs.slice(1, 4), rY = 290, rH = altre.length ? 590 : 820;
-            const P = proiezione(90, rY, W - 180, rH, 70);
-            linea(P, 13, true); await segni(P, 26, false);
-            // polaroid inclinate con lo scotch
-            const pos = [[290, 1185, -6], [785, 1150, 5], [545, 1215, -2]], lato = altre.length === 1 ? 360 : 270;
-            altre.forEach((f, i) => {
-                const [cx, cy, gr] = altre.length === 1 ? [760, 1160, 5] : pos[i];
-                ruota(cx, cy, gr, () => {
-                    const w = lato + 36, h = lato + 100;
-                    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14; ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.restore();
-                    copri(ctx, f.im, -w / 2 + 18, -h / 2 + 18, lato, lato, .4);
-                    ctx.fillStyle = ABISSO; ctx.font = '900 34px ' + F; let t = didascalia(f.o).toUpperCase(); while (ctx.measureText(t).width > lato && t.length > 4) t = t.slice(0, -2).trim() + '…';
-                    ctx.fillText(t, -w / 2 + 18, h / 2 - 32);
-                    ctx.fillStyle = 'rgba(60,214,198,.78)'; ctx.fillRect(-70, -h / 2 - 22, 140, 44);
-                });
-            });
-            const yTit = altre.length ? 1450 : 1300;
-            ctx.fillStyle = SCHIUMA; ctx.font = '700 36px ' + FB; ctx.fillText(data, 72, yTit);
-            const yE = titoloA(yTit, W - 144, altre.length ? 104 : 130);
-            if (!altre.length) adesivi(yE + 40); else { ctx.fillStyle = SCHIUMA; ctx.font = '700 34px ' + FB; ctx.fillText([num(x.miglia, 1) + ' ' + T('miglia'), (x.sec ? durata(x.sec) : '–') + ' ' + T('in_mare'), x.posti + ' ' + T('posti')].join(', '), 72, yE + 56); }
-            testata();
         }
+        // Polaroid inclinate con lo scotch
+        const POS = { 1: [[760, 1160, 5]], 2: [[290, 1185, -6], [785, 1150, 5]], 3: [[290, 1185, -6], [785, 1150, 5], [545, 1215, -2]], 4: [[265, 1020, -6], [790, 1000, 5], [330, 1225, 4], [770, 1235, -4]] };
+        const LATO = { 1: 360, 2: 300, 3: 270, 4: 230 };
+        polaroid.forEach((f, i) => {
+            const [cx, cy, gr] = POS[n][i], lato = LATO[n];
+            ruota(cx, cy, gr, () => {
+                const w = lato + 36, h = lato + 100;
+                ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14; ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.restore();
+                copri(ctx, f.im, -w / 2 + 18, -h / 2 + 18, lato, lato, .4);
+                ctx.fillStyle = ABISSO; ctx.font = '900 ' + Math.round(lato / 8.5) + 'px ' + F; let t = didascalia(f.o).toUpperCase(); while (ctx.measureText(t).width > lato && t.length > 4) t = t.slice(0, -2).trim() + '…';
+                ctx.fillText(t, -w / 2 + 18, h / 2 - 32);
+                ctx.fillStyle = 'rgba(60,214,198,.78)'; ctx.fillRect(-lato * .22, -h / 2 - 22, lato * .44, 44);
+            });
+        });
+        // Titolo e numeri in basso
+        if (sfondo) {
+            const yTit = n ? 1460 : 1300;
+            ctx.fillStyle = SCHIUMA; ctx.font = '700 36px ' + FB; ctx.fillText(data, 72, yTit);
+            const yE = titoloA(yTit, W - 144, n ? 100 : 130);
+            if (!n) adesivi(yE + 40); else { ctx.fillStyle = SCHIUMA; ctx.font = '700 34px ' + FB; ctx.fillText([num(x.miglia, 1) + ' ' + T('miglia'), (x.sec ? durata(x.sec) : '–') + ' ' + T('in_mare'), x.posti + ' ' + T('posti')].join(', '), 72, yE + 56); }
+        } else if (!n) adesivi(1480);
+        else { ctx.fillStyle = SCHIUMA; ctx.font = '700 34px ' + FB; ctx.fillText([num(x.miglia, 1) + ' ' + T('miglia'), (x.sec ? durata(x.sec) : '–') + ' ' + T('in_mare'), x.posti + ' ' + T('posti')].join(', '), 72, 1520); }
+        testata();
         return new Promise((ok, ko) => { try { c.toBlob(bl => bl ? ok(bl) : ko(new Error('blob')), 'image/jpeg', 0.9); } catch (e) { ko(e); } });
     }
     async function storia(btn) {
