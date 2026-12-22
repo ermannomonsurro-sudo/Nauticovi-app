@@ -1774,12 +1774,12 @@
         const MSG_SEGNAPOSTO = ['nome', 'nome_completo', 'barca', 'data', 'ora_uscita', 'ora_rientro', 'riga_rientro', 'importo', 'caparra', 'link_checkin', 'link_portale', 'video_checkin', 'video_portale', 'video_grazie'];
         const MSG_DEFAULT = {
             conferma: {
-                it: 'Ciao {nome_completo}! Confermiamo il noleggio della barca {barca} del {data}. Importo: €{importo} (Caparra 50%: €{caparra}).\n{riga_rientro}\n\n⚡ *Velocizza il tuo imbarco!* Compila il check-in online qui: {link_checkin}\n🎬 Come si compila, in 20 secondi: {video_checkin}\n\n🧭 *Il tuo portale di bordo con navigatore GPS* (si attiva il giorno del noleggio): {link_portale}',
+                it: 'Ciao {nome_completo}! Confermiamo il noleggio della barca {barca} del {data}. Importo: €{importo} (Caparra 50%: €{caparra}).\n{riga_rientro}\n\n⚡ *Velocizza il tuo imbarco!* Compila il check-in online qui: {link_checkin}\n🎬 Come si compila, in meno di 30 secondi: {video_checkin}\n\n🧭 *Il tuo portale di bordo con navigatore GPS* (si attiva il giorno del noleggio): {link_portale}',
                 en: 'Hi {nome_completo}! Your rental of the {barca} on {data} is confirmed. Total: €{importo} (50% deposit: €{caparra}).\n{riga_rientro}\n\n⚡ *Speed up boarding!* Complete the online check-in here: {link_checkin}\n\n🧭 *Your on-board portal with GPS navigator* (it opens on the rental day): {link_portale}',
                 es: '¡Hola {nome_completo}! Confirmamos el alquiler del barco {barca} el {data}. Importe: €{importo} (Señal 50%: €{caparra}).\n{riga_rientro}\n\n⚡ *¡Agiliza el embarque!* Haz el check-in online aquí: {link_checkin}\n\n🧭 *Tu portal de a bordo con navegador GPS* (se abre el día del alquiler): {link_portale}'
             },
             giorno: {
-                it: 'Buongiorno {nome}! Oggi si salpa ⚓ Ecco il tuo portale di bordo con navigatore GPS, meteo e audioguide: {link_portale}\n🎬 Come si usa, in 30 secondi: {video_portale}\n\n{riga_rientro}\n\n💡 Aprilo ora e aggiungilo alla schermata Home del telefono: lo ritroverai subito anche in mare.',
+                it: 'Buongiorno {nome}! Oggi si salpa ⚓ Ecco il tuo portale di bordo con navigatore GPS, meteo e audioguide: {link_portale}\n🎬 Come si usa, in 40 secondi: {video_portale}\n\n{riga_rientro}\n\n💡 Aprilo ora e aggiungilo alla schermata Home del telefono: lo ritroverai subito anche in mare.',
                 en: 'Good morning {nome}! Today you set sail ⚓ Here is your on-board portal with GPS navigator, weather and audio guides: {link_portale}\n\n{riga_rientro}\n\n💡 Open it now and add it to your phone Home screen: you will find it straight away at sea.',
                 es: '¡Buenos días {nome}! Hoy se zarpa ⚓ Aquí tienes tu portal de a bordo con navegador GPS, tiempo y audioguías: {link_portale}\n\n{riga_rientro}\n\n💡 Ábrelo ahora y añádelo a la pantalla de inicio: lo encontrarás enseguida en el mar.'
             },
@@ -4293,12 +4293,12 @@
             const area = (id, v, etichetta, righe) => `<label for="${id}" class="block font-bold text-slate-700 text-sm">${etichetta}</label><textarea id="${id}" rows="${righe}" data-msg-campo class="w-full p-3 border border-slate-300 rounded-xl text-[15px] leading-relaxed bg-white">${esc(v)}</textarea>`;
             E('cms-messaggi').innerHTML = `
                 <p class="text-sm text-slate-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3">Tocca un segnaposto per inserirlo dove stai scrivendo. Una riga con un segnaposto vuoto non viene inviata (per esempio la riga del video, finché il video non c'è). Gli asterischi *così* diventano grassetto su WhatsApp.</p>
-                <div class="flex flex-wrap gap-1.5">${MSG_SEGNAPOSTO.map(k => `<button type="button" onclick="inserisciSegnaposto('${k}')" class="min-h-[36px] px-2.5 rounded-full border border-slate-300 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50">{${k}}</button>`).join('')}</div>
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">${Object.entries(MSG_TIPI).map(([k, m]) => `
                     <section class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2" aria-labelledby="msg-tit-${k}">
                         <h3 id="msg-tit-${k}" class="font-extrabold text-slate-900 text-base">${esc(m.nome)}</h3>
                         <p class="text-xs text-slate-600">${esc(m.quando)}${messaggiCMS[k] ? '' : ' Ora vale il testo predefinito.'}</p>
                         ${area('msg-it-' + k, testoModello(k, 'it'), 'Italiano', 10)}
+                        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Segnaposto da inserire">${MSG_SEGNAPOSTO.map(s => `<button type="button" onmousedown="event.preventDefault()" onclick="inserisciSegnaposto('${s}', '${k}')" class="min-h-[36px] px-2.5 rounded-full border border-slate-300 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50">{${s}}</button>`).join('')}</div>
                         <details class="text-sm"><summary class="cursor-pointer font-bold text-slate-700 min-h-[44px] flex items-center">Inglese e spagnolo</summary>
                             <div class="space-y-2 pt-1">${area('msg-en-' + k, testoModello(k, 'en'), 'Inglese', 8)}${area('msg-es-' + k, testoModello(k, 'es'), 'Spagnolo', 8)}</div>
                         </details>
@@ -4316,8 +4316,8 @@
             Object.keys(MSG_TIPI).forEach(anteprimaMessaggio);
         }
         function anteprimaMessaggio(k) { const p = E('msg-prev-' + k), t = E('msg-it-' + k); if (p && t) p.textContent = riempiMessaggio(t.value, ESEMPIO_MSG(), 'it'); }
-        function inserisciSegnaposto(k) {
-            const t = msgCampoAttivo || E('msg-it-conferma'); if (!t) return;
+        function inserisciSegnaposto(k, tipo) {
+            const t = (msgCampoAttivo && msgCampoAttivo.id.endsWith('-' + tipo)) ? msgCampoAttivo : E('msg-it-' + tipo); if (!t) return;
             const a = t.selectionStart ?? t.value.length, b = t.selectionEnd ?? a, ins = '{' + k + '}';
             t.value = t.value.slice(0, a) + ins + t.value.slice(b); t.focus(); t.selectionStart = t.selectionEnd = a + ins.length;
             anteprimaMessaggio(t.id.split('-')[2]);
