@@ -627,12 +627,13 @@
             });
         });
         // Titolo e numeri in basso
+        const senzaGiro = !(x.miglia >= 0.1) && !x.posti && !x.sec; // nessun tratto in mare (es. prova da terra): niente numeri a zero
         if (sfondo) {
             const yTit = n ? 1460 : 1300;
             ctx.fillStyle = SCHIUMA; ctx.font = '700 36px ' + FB; ctx.fillText(data, 72, yTit);
             const yE = titoloA(yTit, W - 144, n ? 100 : 130);
-            if (!n) adesivi(yE + 40); else { ctx.fillStyle = SCHIUMA; ctx.font = '700 34px ' + FB; ctx.fillText([num(x.miglia, 1) + ' ' + T('miglia'), (x.sec ? durata(x.sec) : '–') + ' ' + T('in_mare'), x.posti + ' ' + T('posti')].join(', '), 72, yE + 56); }
-        } else if (!n) adesivi(1480);
+            if (senzaGiro) {} else if (!n) adesivi(yE + 40); else { ctx.fillStyle = SCHIUMA; ctx.font = '700 34px ' + FB; ctx.fillText([num(x.miglia, 1) + ' ' + T('miglia'), (x.sec ? durata(x.sec) : '–') + ' ' + T('in_mare'), x.posti + ' ' + T('posti')].join(', '), 72, yE + 56); }
+        } else if (senzaGiro) {} else if (!n) adesivi(1480);
         else { ctx.fillStyle = SCHIUMA; ctx.font = '700 34px ' + FB; ctx.fillText([num(x.miglia, 1) + ' ' + T('miglia'), (x.sec ? durata(x.sec) : '–') + ' ' + T('in_mare'), x.posti + ' ' + T('posti')].join(', '), 72, 1520); }
         testata();
         return new Promise((ok, ko) => { try { c.toBlob(bl => bl ? ok(bl) : ko(new Error('blob')), 'image/jpeg', 0.9); } catch (e) { ko(e); } });
