@@ -477,6 +477,9 @@
                     <i class="fa-brands fa-google text-red-400 text-sm"></i> <span data-i18n="btn_review">Recensione</span>
                 </a>
             </div>
+            <button type="button" id="btn-diario" onclick="Diario.apri()" class="hidden w-full bg-onda text-slate-900 font-black rounded-full min-h-[52px] text-[17px] flex items-center justify-center gap-2 mt-2">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i> <span id="btn-diario-txt">Il tuo diario di bordo</span>
+            </button>
         </div>
 
     </main>
@@ -504,6 +507,10 @@
             <button type="button" id="b-orient" aria-pressed="true" onclick="cambiaOrientamento()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl flex flex-col items-center justify-center" aria-label="Orientamento mappa" data-i18n-attr="aria-label:a_orient"><i class="fa-solid fa-location-arrow"></i><small class="block text-[13px] leading-none mt-0.5 font-extrabold">ROTTA</small></button>
             <button type="button" id="b-3d" aria-pressed="true" onclick="cambia3D()" class="attivo w-14 h-14 rounded-full bg-white text-slate-900 shadow-2xl font-display font-extrabold text-lg" aria-label="Vista inclinata" data-i18n-attr="aria-label:a_3d">3D</button>
         </div>
+        <!-- Diario di bordo: foto dall'app, solo a barca ferma (diario.js) -->
+        <button type="button" id="hud-scatta" onclick="Diario.scatta()" class="hidden fixed left-4 z-[70] bg-white text-slate-900 font-bold rounded-full shadow-2xl px-4 min-h-[48px] flex items-center gap-2" style="bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px));">
+            <i class="fa-solid fa-camera" aria-hidden="true"></i> <span id="hud-scatta-txt">Scatta</span>
+        </button>
         <button type="button" id="hud-audio" onclick="riproduciAudioguida()" class="hidden fixed left-4 z-[70] bg-onda text-slate-900 font-bold rounded-full shadow-2xl px-4 min-h-[48px] flex items-center gap-2" style="bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));">
             <i class="fa-solid fa-headphones" aria-hidden="true"></i> <span data-t2="ascolta">Audioguida</span>
         </button>
@@ -967,6 +974,7 @@
 
             aggiornaMeteoUI();
             aggiornaRecensione();
+            if (window.Diario) Diario.lingua();
             renderPoiCards();
             renderItinerariCards();
             renderTipsAndDivieti();
@@ -2581,6 +2589,7 @@
                                 <i class="fa-brands fa-google" aria-hidden="true"></i> ${escH(T.rec_btn)}
                             </a>
                         </div>
+                        <div id="diario-terminato"></div>
                         <div class="pt-1">
                             <a href="index.html" class="inline-block w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-xl transition text-sm min-h-[44px]" >
                                 ${escH(T.home)}
@@ -2589,6 +2598,7 @@
                     </div>
                 </div>
             `;
+            if (window.Diario) Diario.pulsanteTerminato(document.getElementById('diario-terminato'));
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
@@ -3109,6 +3119,7 @@ function calcolaRotta(lat, lng, tLat, tLng) {
         // ---- Ogni nuova posizione
         function dopoPosizione(lat, lng, v) {
             posRientro = { lat, lng, v };
+            if (window.Diario) Diario.punto(lat, lng, v);
             controllaSicurezza(lat, lng);
             if (document.body.classList.contains('nav-on') && seguire && map) inquadraBarca();
             if (!destinazioneAttiva && document.body.classList.contains('nav-on')) {
@@ -3278,5 +3289,6 @@ function calcolaRotta(lat, lng, tLat, tLng) {
         applicaT2();
     </script>
 
+    <script src="diario.js"></script>
 </body>
 </html>
