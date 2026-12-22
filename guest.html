@@ -275,44 +275,8 @@
         <!-- Video guida (solo in italiano finché non ci sono le altre lingue) -->
         <p data-video-it class="text-center"><a href="video/portale-it.mp4" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-[44px] px-2 text-[15px] font-bold text-slate-700 underline underline-offset-4"><i class="fa-solid fa-circle-play text-[20px]" style="color:#0A2430" aria-hidden="true"></i>Guarda come si usa il portale (38 secondi)</a></p>
 
-        <!-- WIDGET METEO & MARE LIVE (OPEN-METEO) -->
-        <div id="meteo-card" class="bg-slate-900 text-white rounded-[2rem] p-5 shadow-xl space-y-3 text-xs">
-            <div class="flex justify-between items-center border-b pb-2">
-                <h2 class="font-extrabold text-slate-800 flex items-center gap-1.5 uppercase text-sm">
-                    <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Meteo e mare</span>
-                </h2>
-                <span id="weather-status-badge" class="text-[13px] bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full uppercase">…</span>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-1.5 text-center pt-1">
-                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_sea">Stato Mare</span>
-                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-sea">
-                        🌊 <span id="live-sea-val">--</span>
-                    </b>
-                </div>
-                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_wind">Vento</span>
-                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-wind">
-                        💨 <span id="live-wind-val">--</span>
-                    </b>
-                </div>
-                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_air">Temp. Aria</span>
-                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-air">
-                        ☀️ <span id="live-air-val">--°C</span>
-                    </b>
-                </div>
-                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_water">Temp. Acqua</span>
-                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-water">
-                        🌡️ <span id="live-water-val">--°C</span>
-                    </b>
-                </div>
-            </div>
-
-            <p id="weather-tip" class="text-[13px] p-2 rounded-lg border font-medium hidden"></p>
-        </div>
+        <!-- Meteo in alto solo se c'è un avviso (mare o vento in aumento); il riquadro completo è in fondo alla pagina -->
+        <p id="weather-alert-top" role="status" class="hidden text-[15px] p-3 rounded-2xl border-2 font-bold"></p>
 
         <!-- TAB NAVIGAZIONE INTERNA (5 TAB COMPLETI), fissi sotto l'intestazione durante lo scorrimento -->
         <div id="tabs-anchor"></div>
@@ -476,13 +440,52 @@
             </div>
         </div>
 
+        <!-- WIDGET METEO & MARE LIVE (OPEN-METEO): in fondo, prima di Instagram e recensione -->
+        <div id="meteo-card" class="bg-slate-900 text-white rounded-[2rem] p-5 shadow-xl space-y-3 text-xs">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h2 class="font-extrabold text-slate-800 flex items-center gap-1.5 uppercase text-sm">
+                    <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Meteo e mare</span>
+                </h2>
+                <span id="weather-status-badge" class="text-[13px] bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full uppercase">…</span>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-1.5 text-center pt-1">
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_sea">Stato Mare</span>
+                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-sea">
+                        🌊 <span id="live-sea-val">--</span>
+                    </b>
+                </div>
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_wind">Vento</span>
+                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-wind">
+                        💨 <span id="live-wind-val">--</span>
+                    </b>
+                </div>
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_air">Temp. Aria</span>
+                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-air">
+                        ☀️ <span id="live-air-val">--°C</span>
+                    </b>
+                </div>
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_water">Temp. Acqua</span>
+                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-water">
+                        🌡️ <span id="live-water-val">--°C</span>
+                    </b>
+                </div>
+            </div>
+
+            <p id="weather-tip" class="text-[13px] p-2 rounded-lg border font-medium hidden"></p>
+        </div>
+
         <!-- BOX SCATTA & CONDIVIDI -->
         <div class="bg-white p-5 rounded-[2rem] shadow-xl text-center space-y-2 text-xs">
             <h2 class="text-slate-800 font-extrabold flex items-center justify-center gap-2 uppercase text-sm">
                 <i class="fa-solid fa-camera-retro text-cyan-600"></i> <span data-i18n="share_title">Scatta e condividi i tuoi momenti</span>
             </h2>
             <p class="text-[14px] text-slate-500" data-i18n="share_desc">Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!</p>
-            <div class="grid grid-cols-2 gap-2 pt-1">
+            <div class="grid grid-cols-1 gap-2 pt-1">
                 <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 px-3 min-h-[48px] rounded-full flex items-center justify-center gap-1.5 text-[14px] transition">
                     <i class="fa-brands fa-instagram text-sm"></i> @noleggio_barche_praia
                 </a>
@@ -2262,6 +2265,11 @@
                 tip.className = 'text-[13px] p-2 rounded-lg border font-medium ' + stili[1];
                 tip.innerHTML = t['meteo_tip_' + livello];
             }
+            const top = document.getElementById('weather-alert-top');
+            if (top) {
+                top.className = 'text-[15px] p-3 rounded-2xl border-2 font-bold ' + (livello === 'ok' ? 'hidden' : stili[1]);
+                top.innerHTML = livello === 'ok' ? '' : t['meteo_tip_' + livello];
+            }
         }
 
         // Recensione Google: durante il noleggio resta nascosta, compare dopo l'orario di rientro
@@ -2279,7 +2287,6 @@
                 inMare = (!dataN || dataN === oggi) && minuti < (+m[1]) * 60 + (+m[2]);
             }
             btn.classList.toggle('hidden', inMare);
-            btn.parentElement.classList.toggle('grid-cols-2', !inMare);
             const t = translations[currentLang] || translations.it;
             if (desc) desc.innerHTML = inMare ? t.meteo_share_desc_live : t.share_desc;
         }
