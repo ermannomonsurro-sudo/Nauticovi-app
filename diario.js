@@ -188,6 +188,7 @@
             const parti = []; if (np) parti.push(np === 1 ? T('sub_posto') : T('sub_posti').replace('{n}', np)); if (n) parti.push(T('sub_foto').replace('{n}', n));
             const sub = document.getElementById('btn-diario-sub'); if (sub) sub.textContent = fine ? T('sub_fine') : (parti.length ? parti.join(lingua() === 'en' ? ' and ' : (lingua() === 'es' ? ' y ' : ' e ')) : T('sub_vuoto'));
             b.style.background = fine ? '#3CD6C6' : '#FFFFFF';
+            const fr = b.querySelector('.fa-chevron-right'); if (fr) fr.style.color = fine ? '#0A2430' : '';
             if (sub) sub.style.color = fine ? '#0A2430' : '';
         });
     }
@@ -328,7 +329,7 @@
                     <button type="button" data-azione="chiudi" class="min-h-[44px] px-4 rounded-full bg-white/10 text-white font-bold flex items-center gap-2"><i class="fa-solid fa-xmark" aria-hidden="true"></i> ${esc(T('chiudi'))}</button>
                 </header>
                 <div class="relative" style="height:300px;background:#A9E3E8">
-                    <div role="img" aria-label="${esc(T('mappa_a'))}" class="absolute inset-0"><div id="diario-mappa" class="absolute inset-0" aria-hidden="true"></div></div>
+                    <div id="diario-mappa" class="absolute inset-0"></div>
                     ${rec.punti.length < 2 ? `<p class="absolute inset-x-4 bottom-4 bg-white rounded-2xl p-3 text-[15px] text-slate-700 shadow">${esc(T('vuoto'))}</p>` : ''}
                 </div>
                 <main class="px-5 pt-5 pb-10 space-y-8">
@@ -390,7 +391,7 @@
             let corpo = '';
             if (v.tipo === 'banchina') corpo = `<p class="text-[17px] font-bold text-slate-900 leading-tight">${esc(v.testo)}</p>${v.puntuale ? `<p class="mt-1 inline-flex items-center gap-1.5 text-[15px] font-bold" style="color:#065F46"><i class="fa-solid fa-check" aria-hidden="true"></i> ${esc(T('puntuale'))}</p>` : ''}`;
             else if (v.tipo === 'posto') { const p = v.p; corpo = `<h3 class="font-display font-black uppercase text-[26px] leading-[.95] text-slate-900">${esc(titoloPosto({ titolo: p.titolo, traduzioni: p.tr }))}</h3>${p.sec >= 300 ? `<p class="text-[15px] text-slate-600 mt-1">${esc(T('sosta').replace('{d}', durata(p.sec)))}</p>` : ''}${p.img ? `<img src="${esc(p.img)}" alt="" class="mt-3 w-full aspect-[16/9] object-cover rounded-2xl" loading="lazy" onerror="this.remove()">` : ''}`; }
-            else { const u = URL.createObjectURL(v.o.blob); urlFoto.push(u); corpo = `<div class="relative"><img src="${u}" alt="${esc(T('foto_ora').replace('{t}', oraDa(v.t)))}" class="w-full rounded-2xl object-cover" style="max-height:420px"><button type="button" data-azione="stella" data-id="${v.o.id}" aria-pressed="${v.o.storia ? 'true' : 'false'}" aria-label="${esc(T('in_storia'))}" class="absolute top-1 left-1 w-11 h-11 flex items-center justify-center"><span class="w-8 h-8 rounded-full flex items-center justify-center text-[14px]" style="${v.o.storia ? 'background:#3CD6C6;color:#0A2430' : 'background:rgba(10,36,48,.8);color:#fff'}"><i class="fa-${v.o.storia ? 'solid' : 'regular'} fa-star" aria-hidden="true"></i></span></button><button type="button" data-azione="elimina" data-id="${v.o.id}" aria-label="${esc(T('elimina'))}" class="absolute top-1 right-1 w-11 h-11 flex items-center justify-center"><span class="w-8 h-8 rounded-full bg-slate-900/80 text-white flex items-center justify-center text-[14px]"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></span></button></div>`; }
+            else { const u = URL.createObjectURL(v.o.blob); urlFoto.push(u); corpo = `<div class="relative"><img src="${u}" alt="${esc(T('foto_ora').replace('{t}', oraDa(v.t)))}" class="w-full rounded-2xl object-cover" style="max-height:280px"><button type="button" data-azione="stella" data-id="${v.o.id}" aria-pressed="${v.o.storia ? 'true' : 'false'}" aria-label="${esc(T('in_storia'))}" class="absolute top-1 left-1 w-11 h-11 flex items-center justify-center"><span class="w-8 h-8 rounded-full flex items-center justify-center text-[14px]" style="${v.o.storia ? 'background:#3CD6C6;color:#0A2430' : 'background:rgba(10,36,48,.8);color:#fff'}"><i class="fa-${v.o.storia ? 'solid' : 'regular'} fa-star" aria-hidden="true"></i></span></button><button type="button" data-azione="elimina" data-id="${v.o.id}" aria-label="${esc(T('elimina'))}" class="absolute top-1 right-1 w-11 h-11 flex items-center justify-center"><span class="w-8 h-8 rounded-full bg-slate-900/80 text-white flex items-center justify-center text-[14px]"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></span></button></div>`; }
             return `<li class="relative pl-[84px] pb-7">${ora}${punto(v.tipo !== 'foto')}${corpo}</li>`;
         }).join('');
     }
@@ -407,7 +408,9 @@
         const p = rec.punti, B = banchina(), posti = postiInOrdine();
         const tutti = p.map(x => [x[1], x[0]]).concat(posti.map(x => [x.lng, x.lat])).concat([[B.lng, B.lat]]);
         try {
-            mappaDiario = new maplibregl.Map({ container: box, style: 'https://tiles.openfreemap.org/styles/positron', center: [B.lng, B.lat], zoom: 12.5, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
+            // mappa ferma: dentro una finestra che scorre, una mappa trascinabile ruberebbe lo scorrimento col dito
+            mappaDiario = new maplibregl.Map({ container: box, style: 'https://tiles.openfreemap.org/styles/positron', center: [B.lng, B.lat], zoom: 12.5, attributionControl: { compact: true }, interactive: false });
+            const tela = mappaDiario.getCanvas(); tela.setAttribute('role', 'img'); tela.setAttribute('aria-label', T('mappa_a')); tela.removeAttribute('tabindex');
             mappaDiario.on('load', () => {
                 if (p.length >= 2) {
                     mappaDiario.addSource('giro', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: p.map(x => [x[1], x[0]]) } } });
@@ -415,7 +418,7 @@
                     mappaDiario.addLayer({ id: 'giro', type: 'line', source: 'giro', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#3CD6C6', 'line-width': 5 } });
                 }
                 const bb = tutti.reduce((b, c) => b.extend(c), new maplibregl.LngLatBounds(tutti[0], tutti[0]));
-                mappaDiario.fitBounds(bb, { padding: 48, maxZoom: 14.5, duration: 0 });
+                mappaDiario.fitBounds(bb, { padding: { top: 56, bottom: 64, left: 48, right: 48 }, maxZoom: 14.5, duration: 0 });
             });
             const pin = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
             new maplibregl.Marker({ element: pin(`<div class="flex flex-col items-center"><span class="w-4 h-4 rounded-full border-[3px] border-white" style="background:#0A2430"></span><span class="mt-1 text-[12px] font-bold text-white px-2 rounded-full" style="background:#0A2430">${esc(T('banchina'))}</span></div>`), anchor: 'top' }).setLngLat([B.lng, B.lat]).addTo(mappaDiario);
@@ -565,8 +568,8 @@
             ctx.restore();
         }
         // Polaroid inclinate con lo scotch
-        const POS = { 1: [[760, 1160, 5]], 2: [[290, 1185, -6], [785, 1150, 5]], 3: [[290, 1185, -6], [785, 1150, 5], [545, 1215, -2]], 4: [[265, 1020, -6], [790, 1000, 5], [330, 1225, 4], [770, 1235, -4]] };
-        const LATO = { 1: 360, 2: 300, 3: 270, 4: 230 };
+        const POS = { 1: [[760, 1160, 5]], 2: [[290, 1185, -6], [785, 1150, 5]], 3: [[250, 1185, -6], [830, 1150, 5], [540, 1215, -2]], 4: [[265, 1020, -6], [790, 1000, 5], [330, 1225, 4], [770, 1235, -4]] };
+        const LATO = { 1: 360, 2: 300, 3: 250, 4: 230 };
         polaroid.forEach((f, i) => {
             const [cx, cy, gr] = POS[n][i], lato = LATO[n];
             ruota(cx, cy, gr, () => {
