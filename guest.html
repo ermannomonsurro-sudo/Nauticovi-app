@@ -3093,6 +3093,7 @@ function calcolaRotta(lat, lng, tLat, tLng) {
         function hhmm(min) { min = ((Math.round(min) % 1440) + 1440) % 1440; return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); }
         function durata(min) { min = Math.max(0, Math.round(min)); const h = Math.floor(min / 60), m = min % 60; return h ? `${h} h ${String(m).padStart(2, '0')} min` : `${m} min`; }
         function aggiornaRientroUI() {
+            if (!document.getElementById('allarme')) return; // schermata "Noleggio terminato" o d'attesa: il portale non c'è più
             const rientro = minutiA(datiNoleggio && datiNoleggio.rientro);
             const box = document.getElementById('rientro-consiglio'), hud = document.getElementById('hud-rientro');
             if (rientro == null) { box?.classList.add('hidden'); hud?.classList.add('hidden'); return; }
