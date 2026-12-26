@@ -101,6 +101,7 @@
         return 2 * R * Math.asin(Math.sqrt(h));
     }
     function banchina() {
+        try { if (!poiList.length && carica().banchina) return rec.banchina; } catch (e) {} // schermata delle 22:00: il CMS non e' caricato
         try { return { lat: +BANCHINA_PARTENZA.latitudine, lng: +BANCHINA_PARTENZA.longitudine }; } catch (e) { return { lat: 39.882, lng: 15.776 }; }
     }
     function coordsPosto(p) {
@@ -117,6 +118,47 @@
     function oraDa(t) { if (!t) return ''; const d = new Date(t * 1000); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
     function nome() {
         try { const n = (datiNoleggio.cliente || '').trim().split(' ')[0]; return n ? n.charAt(0).toUpperCase() + n.slice(1).toLowerCase() : ''; } catch (e) { return ''; }
+    }
+    const APERTO = Math.round(Date.now() / 1000), giornoDi = t => { const d = new Date(t * 1000); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    // Prima apertura del portale nel giorno del noleggio, e posizione della banchina per la sera
+    function segnaApertura() {
+        carica(); let c = false;
+        try { if (!rec.apertura && datiNoleggio.date === giornoDi(APERTO)) { rec.apertura = APERTO; c = true; } } catch (e) {}
+        try { if (poiList.length) { const B = banchina(); if (!rec.banchina || rec.banchina.lat !== B.lat || rec.banchina.lng !== B.lng) { rec.banchina = B; c = true; } } } catch (e) {}
+        if (c) salva();
+    }
+    // Destinazione impostata nel navigatore: da sola non vale come tappa, ma e' gia' selezionata in "Dove sei stato?"
+    function meta(o) { if (!o || o.id == null) return; carica(); rec.mete = rec.mete || {}; const id = String(o.id); if (!rec.mete[id]) { rec.mete[id] = Math.round(Date.now() / 1000); salva(true); } }
+    function stimaOre(primo) {
+        const p = rec.punti; if (!rec.apertura) return 0;
+        try {
+            const alle = s => { const m = /^([01]?\d|2[0-3]):([0-5]\d)/.exec((s || '').trim()), g = (datiNoleggio.date || '').split('-'); return m && g.length === 3 ? new Date(+g[0], g[1] - 1, +g[2], +m[1], +m[2]).getTime() / 1000 : 0; };
+            const B = banchina(), da = primo && metri(B.lat, B.lng, p[0][0], p[0][1]) <= 500 ? primo : Math.max(rec.apertura, alle(datiNoleggio.uscita)), a = rec.arrivo || Math.min(alle(datiNoleggio.rientro), Date.now() / 1000);
+            return a - da >= 300 ? a - da : 0;
+        } catch (e) { return 0; }
+    }
+    // Distanze in mare tra banchina e destinazioni, calcolate una alla volta appena il navigatore e' pronto e tenute sul telefono:
+    // servono la sera, quando la griglia del mare non c'e' piu'
+    const luogoRotta = () => { const B = banchina(); return [['B', B]].concat((poiList || []).map(o => [String(o.id), coordsPosto(o)]).filter(x => x[1]).slice(0, 8)); };
+    let inCorso = false;
+    function preparaTratte() {
+        try {
+            if (inCorso || !G || !poiList.length) return; carica(); rec.tratte = rec.tratte || {};
+            const L = luogoRotta(), da = []; L.forEach((a, i) => L.slice(i + 1).forEach(b => { const k = [a[0], b[0]].sort().join('>'); if (!(k in rec.tratte)) da.push([k, a[1], b[1]]); }));
+            if (!da.length) return; inCorso = true;
+            const passo = () => {
+                const x = da.shift(); if (!x) { inCorso = false; salva(true); return; }
+                let m = 0; try { const r = rottaAuto(x[1].lat, x[1].lng, x[2].lat, x[2].lng); if (r && r.punti) for (let i = 1; i < r.punti.length; i++) m += metri(...r.punti[i - 1], ...r.punti[i]); } catch (e) {}
+                rec.tratte[x[0]] = Math.round(m); setTimeout(passo, 800);
+            };
+            passo();
+        } catch (e) { inCorso = false; }
+    }
+    function stimaMiglia() {
+        const t = rec.tratte, q = postiInOrdine(); if (!t || !q.length) return 0;
+        const giro = ['B'].concat(q.map(p => p.id), 'B'); let m = 0;
+        for (let i = 1; i < giro.length; i++) { const d = t[[giro[i - 1], giro[i]].sort().join('>')]; if (!d) return 0; m += d; }
+        return m / 1852;
     }
     // Portale chiuso: il GPS si ferma e nel percorso resta un buco. Li' non si inventano ne' linea ne' miglia.
     function buco(a, b) { return b[2] - a[2] > 180 && metri(a[0], a[1], b[0], b[1]) > 500; }
@@ -138,12 +180,15 @@
             const mR = /^([01]?\d|2[0-3]):([0-5]\d)/.exec((datiNoleggio.rientro || '').trim());
             if (mR && rec.arrivo) { const a = new Date(rec.arrivo * 1000); puntuale = a.getHours() * 60 + a.getMinutes() <= (+mR[1]) * 60 + (+mR[2]) + 5; }
         } catch (e) {}
-        return { miglia: b.si ? 0 : m / 1852, buchi: b.si, sec: primo != null && !b.si ? ultimo - primo : 0, posti: postiInOrdine().length, puntuale, partenza: primo };
+        // GPS incompleto: miglia dalla rotta in mare fra le tappe confermate, ore dall'apertura del portale (non prima dell'uscita) al rientro
+        const st = b.si, ms = st ? stimaMiglia() : m / 1852, ss = st ? stimaOre(primo) : primo != null ? ultimo - primo : 0;
+        return { miglia: ms, stima: st, buchi: st, sec: ss, posti: postiInOrdine().length, puntuale, partenza: primo };
     }
     // Una tappa conta se la barca e' andata piano (sotto 3 nodi) almeno 1 minuto entro 250 m o 3 minuti entro 500 m:
     // passare e basta non conta. Contano anche una foto scattata li' (daFoto) e la risposta a "Dove sei stato?" (mano).
     function gps(p) { return p.lento == null ? p.sec > 0 && ((p.min == null ? 0 : p.min) <= 250 || p.sec >= 180) : p.vicino >= 60 || p.lento >= 180; }
-    function postiInOrdine() { return Object.values(carica().posti).filter(p => gps(p) || p.daFoto || p.mano).map(p => gps(p) ? p : Object.assign({}, p, { t0: p.daFoto || null, sec: 0 })).sort((a, b) => (a.t0 || Infinity) - (b.t0 || Infinity) || 0); }
+    function postiInOrdine() { return Object.values(carica().posti).filter(p => gps(p) || p.daFoto || p.mano).map(p => gps(p) ? p : Object.assign({}, p, { t0: p.daFoto || null, sec: 0 })).sort((a, b) => ordine(a) - ordine(b) || 0); }
+    const ordine = p => p.t0 || (rec.mete || {})[p.id] || Infinity; // senza orario: l'ordine in cui le ha impostate nel navigatore
     const nuovoPosto = (o, c) => ({ id: String(o.id), titolo: o.titolo || '', tr: o.traduzioni || null, img: o.immagine_url || '', lat: c.lat, lng: c.lng, t0: null, ult: 0, sec: 0, min: null, lento: 0, vicino: 0 });
     // Tappe riconosciute dalle foto: scattate il giorno del noleggio entro 400 m da una destinazione
     async function postiDaFoto() {
@@ -219,13 +264,14 @@
     // Pulsante sotto il benvenuto: durante l'uscita è secondario (bianco) e dice cosa contiene;
     // al rientro in banchina, o dopo l'orario di rientro, diventa turchese e invita a rivivere la giornata.
     function aggiornaPulsante() {
+        segnaApertura(); preparaTratte();
         const b = document.getElementById('btn-diario'); if (!b) return;
         const c = carica();
         contaFoto().then(n => {
             const np = postiInOrdine().length;
-            b.classList.toggle('hidden', !(c.punti.length >= 2 || n > 0));
             let fine = !!c.arrivo;
             try { const m = /^([01]?\d|2[0-3]):([0-5]\d)/.exec((datiNoleggio.rientro || '').trim()), d = new Date(); if (m && d.getHours() * 60 + d.getMinutes() >= (+m[1]) * 60 + (+m[2])) fine = true; } catch (e) {}
+            b.classList.toggle('hidden', !(c.punti.length >= 2 || n > 0 || (fine && c.apertura))); // al rientro c'e' anche per chi non ha usato il navigatore
             const parti = []; if (np) parti.push(np === 1 ? T('sub_posto') : T('sub_posti').replace('{n}', np)); if (n) parti.push(T('sub_foto').replace('{n}', n));
             const sub = document.getElementById('btn-diario-sub'); if (sub) sub.textContent = fine ? T('sub_fine') : (parti.length ? parti.join(lingua() === 'en' ? ' and ' : (lingua() === 'es' ? ' y ' : ' e ')) : T('sub_vuoto'));
             b.style.background = fine ? '#3CD6C6' : '#FFFFFF';
@@ -383,6 +429,11 @@
     // Impaginazione: mappa a tutta larghezza, poi la giornata come una sola linea turchese (orari a sinistra,
     // tappe e foto a destra, nell'ordine in cui sono successe), poi storia da condividere e ringraziamento.
     let mappaDiario = null, urlFoto = [];
+    // miglia, ore, posti; ~ = stima (GPS incompleto)
+    function numeriHtml(x) {
+        const voce = (v, l) => `<div class="min-w-0"><p class="font-display font-black text-[36px] leading-none text-slate-900 whitespace-nowrap">${esc(v)}</p><p class="text-[14px] font-bold text-slate-600 mt-1">${esc(l)}</p></div>`;
+        return `${voce(x.stima ? (x.miglia ? '~' + num(x.miglia, 1) : '–') : num(x.miglia, 1), T('miglia'))}${voce(x.sec ? (x.stima ? '~' : '') + durata(x.sec) : '–', T('in_mare'))}${voce(String(x.posti), T('posti'))}`;
+    }
     const H2 = 'font-display font-black text-[30px] leading-none text-slate-900';
     function apri() {
         carica(); rec.aperto = true; salva(true);
@@ -391,7 +442,6 @@
         const el = document.createElement('div');
         el.id = 'diario'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'diario-titolo');
         el.className = 'fixed inset-0 z-[110] overflow-y-auto'; el.style.background = '#EAF0F1';
-        const voce = (v, l) => `<div class="min-w-0"><p class="font-display font-black text-[36px] leading-none text-slate-900 whitespace-nowrap">${esc(v)}</p><p class="text-[14px] font-bold text-slate-600 mt-1">${esc(l)}</p></div>`;
         let data = ''; try { data = dataLungaStato(datiNoleggio.date, lingua()) || ''; } catch (e) {}
         const barca = (() => { try { return datiNoleggio.barca || ''; } catch (e) { return ''; } })();
         el.innerHTML = `
@@ -410,7 +460,7 @@
                             <p class="text-[15px] font-bold" style="color:#0C6779">${esc([data, barca].filter(Boolean).join(', '))}</p>
                             <h2 id="diario-titolo" class="font-display font-black text-[44px] leading-[.95] text-slate-900 mt-1">${esc(n ? T('giornata_nome').replace('{nome}', n) : T('giornata'))}</h2>
                         </div>
-                        <div class="grid grid-cols-3 gap-4 pt-4 border-t-2 border-slate-900/10">${voce(x.buchi ? '–' : num(x.miglia, 1), T('miglia'))}${voce(x.sec ? durata(x.sec) : '–', T('in_mare'))}${voce(String(x.posti), T('posti')).replace('<p ', '<p id="diario-n-posti" ')}</div>
+                        <div id="diario-numeri" class="grid grid-cols-3 gap-4 pt-4 border-t-2 border-slate-900/10">${numeriHtml(x)}</div>
                     </div>
                     <section aria-labelledby="diario-giro-t">
                         <h2 id="diario-giro-t" class="${H2} mb-4">${esc(T('giro'))}</h2>
@@ -444,13 +494,13 @@
         document.body.appendChild(el);
         document.documentElement.style.overflow = 'hidden';
         el.querySelector('[data-azione="chiudi"]').focus();
-        disegnaMappa(); postiDaFoto().then(() => { const n = document.getElementById('diario-n-posti'); if (n) n.textContent = postiInOrdine().length; disegnaFoto(); anteprima(); });
+        disegnaMappa(); postiDaFoto().then(() => { disegnaFoto(); anteprima(); });
     }
     // La giornata in ordine: partenza, posti e foto mescolati per orario, rientro.
     async function disegnaFoto() {
         const box = document.getElementById('diario-giro'); if (!box) return;
         urlFoto.forEach(u => URL.revokeObjectURL(u)); urlFoto = [];
-        const x = numeri(), foto = await listaFoto(), voci = [];
+        const x = numeri(), foto = await listaFoto(), voci = [], nu = document.getElementById('diario-numeri'); if (nu) nu.innerHTML = numeriHtml(x);
         if (x.partenza) voci.push({ t: x.partenza, tipo: 'banchina', testo: T('partenza') });
         postiInOrdine().forEach(p => voci.push({ t: p.t0, tipo: 'posto', p }));
         foto.forEach(o => voci.push({ t: o.senzaOra ? null : o.t, tipo: 'foto', o }));
@@ -544,7 +594,7 @@
             const rif = foto.filter(f => f.lat).concat([B]); let m = Infinity;
             try { (poiList || []).forEach(p => { const c = coordsPosto(p); if (!c || !p.immagine_url) return; const d = Math.min(...rif.map(r => metri(r.lat, r.lng, c.lat, c.lng))); if (d < m) { m = d; vicino = { id: String(p.id), titolo: p.titolo || '', nome: corto(titoloPosto(p)), lat: c.lat, lng: c.lng, img: p.immagine_url }; } }); } catch (e) {}
         }
-        return { lingua: lingua(), nome: nome(), giorno: x.partenza || (() => { try { return Date.parse(datiNoleggio.date + 'T12:00') / 1000; } catch (e) { return 0; } })() || Math.round(Date.now() / 1000), luoghi, vicino, rotta: rec.punti, banchina: B, miglia: x.miglia, durata: x.sec >= 300 ? durata(x.sec) : '', foto };
+        return { lingua: lingua(), nome: nome(), giorno: x.partenza || (() => { try { return Date.parse(datiNoleggio.date + 'T12:00') / 1000; } catch (e) { return 0; } })() || Math.round(Date.now() / 1000), luoghi, vicino, rotta: rec.punti, banchina: B, miglia: x.miglia, stima: x.stima, durata: x.sec >= 300 ? durata(x.sec) : '', foto };
     }
     function sceltaStoria(tipi) { const s = Object.assign({ tipo: 'sopra', pal: 'nv', frase: 0 }, carica().storia); if (!tipi.includes(s.tipo)) s.tipo = tipi[0]; return s; }
     // Nel diario: una miniatura per ogni storia, un tocco apre la scelta
@@ -568,7 +618,7 @@
     function mancaDove() { let n = 0; try { n = (poiList || []).filter(coordsPosto).length; } catch (e) {} return n > 0 && (buchi().si || !postiInOrdine().length || Object.values(carica().posti).some(p => p.mano)); }
     function chiediDove(poi) {
         document.getElementById('diario-dove')?.remove();
-        const gia = new Set(postiInOrdine().filter(p => gps(p) || p.daFoto).map(p => p.id)), scelti = new Set(Object.values(rec.posti).filter(p => p.mano).map(p => p.id)), dia = document.getElementById('diario');
+        const gia = new Set(postiInOrdine().filter(p => gps(p) || p.daFoto).map(p => p.id)), scelti = new Set(rec.dove ? Object.values(rec.posti).filter(p => p.mano).map(p => p.id) : Object.keys(rec.mete || {}).filter(i => !gia.has(i))), dia = document.getElementById('diario');
         const el = document.createElement('div'); el.id = 'diario-dove'; el.className = 'fixed inset-0 z-[116] flex flex-col'; el.style.cssText = 'background:#EAF0F1;height:100dvh'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'dove-t');
         el.innerHTML = `<div class="flex-1 min-h-0 overflow-y-auto"><div class="max-w-md mx-auto px-5 pb-5 space-y-4" style="padding-top:calc(1.5rem + env(safe-area-inset-top,0px))"><h2 id="dove-t" class="font-display font-black text-[44px] leading-none text-slate-900">${esc(T('dove_t'))}</h2><p class="text-[17px] leading-relaxed text-slate-700">${esc(T('dove_p'))}</p><div class="space-y-2">${poiList.filter(coordsPosto).map(o => { const id = String(o.id), g = gia.has(id); return `<button type="button" data-id="${esc(id)}" ${g ? 'disabled' : ''} aria-pressed="${g || scelti.has(id)}" class="w-full min-h-[72px] p-2 rounded-2xl bg-white border-2 flex items-center gap-3 text-left text-slate-900">${o.immagine_url ? `<img src="${esc(o.immagine_url)}" alt="" class="w-14 h-14 rounded-xl object-cover shrink-0" onerror="this.remove()">` : ''}<span class="flex-1 min-w-0"><span class="block text-[17px] font-bold leading-tight">${esc(titoloPosto(o))}</span>${g ? `<span class="block text-[14px] text-slate-600">${esc(T('dove_gia'))}</span>` : ''}</span><span data-segno class="w-8 h-8 mr-1 rounded-full border-2 border-slate-900 flex items-center justify-center shrink-0"><i class="fa-solid fa-check" aria-hidden="true"></i></span></button>`; }).join('')}</div></div></div>
             <div class="shrink-0 max-w-md w-full mx-auto px-5 pt-3" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))"><button type="button" data-ok class="w-full min-h-[52px] rounded-full font-extrabold text-[17px]" style="background:#3CD6C6;color:#0A2430">${esc(T('dove_ok'))}</button></div>`;
@@ -834,13 +884,14 @@
     function pulsanteTerminato(box) {
         carica(); if (!box) return;
         contaFoto().then(n => {
-            if (rec.punti.length < 2 && !n) return;
+            if (rec.punti.length < 2 && !n && !rec.apertura) return;
+            try { if (!poiList.length) poiList = (JSON.parse(localStorage.getItem('nauticovi_guest_cms') || '[]') || []).filter(i => String(i.categoria).toLowerCase() === 'destinazioni'); } catch (e) {} // destinazioni dall'ultima copia sul telefono
             box.innerHTML = `<button type="button" class="w-full min-h-[52px] rounded-xl font-black text-[17px] flex items-center justify-center gap-2" style="background:#3CD6C6;color:#0A2430"><i class="fa-solid fa-book-open" aria-hidden="true"></i> ${esc(T('apri'))}</button>`;
             box.firstElementChild.addEventListener('click', apri);
         });
     }
 
     pulisciVecchi();
-    window.Diario = { punto, apri, chiudi, scatta, lingua: lingua_, aggiornaPulsante, pulsanteTerminato };
+    window.Diario = { punto, meta, apri, chiudi, scatta, lingua: lingua_, aggiornaPulsante, pulsanteTerminato };
     window.addEventListener('load', () => { lingua_(); aggiornaPulsante(); });
 })();

@@ -47,7 +47,8 @@
     const ombra = (c, x, y, b, col) => { const s = c._s; c.shadowOffsetX = x * s; c.shadowOffsetY = y * s; c.shadowBlur = b * s; c.shadowColor = col; };
     const via = c => { c.shadowColor = 'transparent'; c.shadowBlur = c.shadowOffsetX = c.shadowOffsetY = 0; };
     function gira(c, cx, cy, gradi, fn) { c.save(); c.translate(cx, cy); c.rotate(gradi * Math.PI / 180); fn(); c.restore(); }
-    function copri(c, i, x, y, w, h, px, py) { const s = Math.max(w / i.width, h / i.height), a = w / s, b = h / s; c.drawImage(i, (i.width - a) * (px == null ? .5 : px), (i.height - b) * (py == null ? .5 : py), a, b, x, y, w, h); }
+    const vert = i => i.height > i.width * 1.05; // foto verticale: il soggetto di solito sta un po' sopra il centro
+    function copri(c, i, x, y, w, h, px, py) { if (vert(i) && h < w * 1.2) py = .4; const s = Math.max(w / i.width, h / i.height), a = w / s, b = h / s; c.drawImage(i, (i.width - a) * (px == null ? .5 : px), (i.height - b) * (py == null ? .5 : py), a, b, x, y, w, h); }
     // y = linea di base. f = peso Figtree, altrimenti il carattere dei titoli (altezza maiuscole = 0.80 del corpo)
     function scrivi(c, t, x, y, fs, col, al, f) { c.font = f ? f + ' ' + fs + 'px ' + FB : '900 ' + fs + 'px ' + FT; c.textAlign = al || 'left'; c.textBaseline = 'alphabetic'; c.fillStyle = col; c.fillText(t, x, y); }
     function tondo(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
@@ -161,12 +162,12 @@
         for (const x of senzaFoto(d)) if (ph.length < 4) ph.push({ im: await fotoPosto(x), t: x.nome, a: pro(x.lat, x.lng) });
         const lati = { 1: [430, 380, 330, 280], 2: [320, 280, 240], 3: [270, 236, 200], 4: [236, 208, 180] }[ph.length] || [], giri = [-7, 6, 4, 7], fatte = [];
         ph.forEach((p, i) => {
-            let best = null; lati.forEach((s, g) => { const w = s + 40, h = s + 88, a = p.a || [330, 1000]; for (let x = 22; x + w <= 1062; x += 20) for (let y = 480; y + h <= 1640; y += 20) { const v = costo(x, y, w, h, 12) + Math.hypot(x + w / 2 - a[0], y + h / 2 - a[1]) * .02 + g * 5; if (!best || v < best.v) best = { x: x + 6, y: y + 10, s, v, w, h }; } });
+            let best = null; lati.forEach((s, g) => { const w = s + 40, h = s * (vert(p.im) ? 1.25 : 1) + 88, a = p.a || [330, 1000]; for (let x = 22; x + w <= 1062; x += 20) for (let y = 480; y + h <= 1640; y += 20) { const v = costo(x, y, w, h, 12) + Math.hypot(x + w / 2 - a[0], y + h / 2 - a[1]) * .02 + g * 5; if (!best || v < best.v) best = { x: x + 6, y: y + 10, s, v, w, h }; } });
             occ.push([best.x - 6, best.y - 10, best.w, best.h, 5]); fatte.push(Object.assign(best, p, { r: giri[i] }));
         });
-        fatte.forEach(p => gira(c, p.x + p.s / 2 + 14, p.y + p.s / 2 + 36, p.r, () => {
-            const w = p.s + 28, fs = Math.max(27, Math.round(p.s / 8.4)), h = p.s + 28 + fs + 20, x = -w / 2, y = -h / 2; ombra(c, 0, 20, 36, 'rgba(4,20,30,.5)'); c.fillStyle = '#fff'; c.fillRect(x, y, w, h); via(c);
-            copri(c, p.im, x + 14, y + 14, p.s, p.s, .5, .5); const t = su(p.t); scrivi(c, t, x + 14, y + p.s + 28 + fs * .92, corpo(t, p.s, fs), '#0A2430');
+        fatte.forEach(p => gira(c, p.x + p.s / 2 + 14, p.y + p.s * (vert(p.im) ? 1.25 : 1) / 2 + 36, p.r, () => {
+            const sh = p.s * (vert(p.im) ? 1.25 : 1), w = p.s + 28, fs = Math.max(27, Math.round(p.s / 8.4)), h = sh + 28 + fs + 20, x = -w / 2, y = -h / 2; ombra(c, 0, 20, 36, 'rgba(4,20,30,.5)'); c.fillStyle = '#fff'; c.fillRect(x, y, w, h); via(c);
+            copri(c, p.im, x + 14, y + 14, p.s, sh, .5, .5); const t = su(p.t); scrivi(c, t, x + 14, y + sh + 28 + fs * .92, corpo(t, p.s, fs), '#0A2430');
             c.save(); c.translate(0, y - 1); c.rotate(-.052); c.globalAlpha = .88; c.fillStyle = q.acc; c.fillRect(-56, -19, 112, 38); c.restore();
         }));
         c.save(); ombra(c, 0, 1, 10, 'rgba(255,255,255,.7)'); scrivi(c, l.banchina, eb.x, eb.y + 27, 32 * (lon ? .85 : 1), q.ink, 'left', 800); c.restore();
@@ -201,7 +202,7 @@
     function riassunto(d, l) {
         const n = d.luoghi.length, conta = new Map(); let tutti = true; d.luoghi.forEach(x => { const t = TIPI.find(y => y[0].test(x.titolo || '')); if (t) conta.set(t, (conta.get(t) || 0) + 1); else tutti = false; });
         const p = !n ? [] : tutti && conta.size < 4 ? [...conta].map(([t, k]) => k + ' ' + t[1][d.lingua][k > 1 ? 1 : 0]) : [n + ' ' + l.posto[n > 1 ? 1 : 0]];
-        if (d.miglia >= .1) p.push(numero(d.miglia, d.lingua) + ' ' + l.miglia); return p.join(', ') || 'Praia a Mare';
+        if (d.miglia >= .1) p.push((d.stima ? '~' : '') + numero(d.miglia, d.lingua) + ' ' + l.miglia); return p.join(', ') || 'Praia a Mare';
     }
     async function francobolli(c, d, q, k, frase, l) {
         c.drawImage(await pronta('busta-' + k), 0, 0, W, H);
@@ -271,6 +272,6 @@
     }
     window.Storie = {
         disegna, PAL, frasi: x => (L[x] || L.it).frasi,
-        tipi: d => ['sopra', 'mappa', 'francobolli', 'capitano'].filter(t => t !== 'mappa' || (d.rotta.length > 5 && d.miglia >= .2)) // senza percorso niente mappa
+        tipi: d => ['sopra', 'mappa', 'francobolli', 'capitano'].filter(t => t !== 'mappa' || (!d.stima && d.rotta.length > 5 && d.miglia >= .2)) // senza percorso niente mappa
     };
 })();
