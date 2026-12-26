@@ -429,6 +429,11 @@
     // Impaginazione: mappa a tutta larghezza, poi la giornata come una sola linea turchese (orari a sinistra,
     // tappe e foto a destra, nell'ordine in cui sono successe), poi storia da condividere e ringraziamento.
     let mappaDiario = null, urlFoto = [];
+    // miglia, ore, posti; ~ = stima (GPS incompleto)
+    function numeriHtml(x) {
+        const voce = (v, l) => `<div class="min-w-0"><p class="font-display font-black text-[36px] leading-none text-slate-900 whitespace-nowrap">${esc(v)}</p><p class="text-[14px] font-bold text-slate-600 mt-1">${esc(l)}</p></div>`;
+        return `${voce(x.stima ? (x.miglia ? '~' + num(x.miglia, 1) : '–') : num(x.miglia, 1), T('miglia'))}${voce(x.sec ? (x.stima ? '~' : '') + durata(x.sec) : '–', T('in_mare'))}${voce(String(x.posti), T('posti'))}`;
+    }
     const H2 = 'font-display font-black text-[30px] leading-none text-slate-900';
     function apri() {
         carica(); rec.aperto = true; salva(true);
@@ -437,7 +442,6 @@
         const el = document.createElement('div');
         el.id = 'diario'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'diario-titolo');
         el.className = 'fixed inset-0 z-[110] overflow-y-auto'; el.style.background = '#EAF0F1';
-        const voce = (v, l) => `<div class="min-w-0"><p class="font-display font-black text-[36px] leading-none text-slate-900 whitespace-nowrap">${esc(v)}</p><p class="text-[14px] font-bold text-slate-600 mt-1">${esc(l)}</p></div>`;
         let data = ''; try { data = dataLungaStato(datiNoleggio.date, lingua()) || ''; } catch (e) {}
         const barca = (() => { try { return datiNoleggio.barca || ''; } catch (e) { return ''; } })();
         el.innerHTML = `
@@ -456,7 +460,7 @@
                             <p class="text-[15px] font-bold" style="color:#0C6779">${esc([data, barca].filter(Boolean).join(', '))}</p>
                             <h2 id="diario-titolo" class="font-display font-black text-[44px] leading-[.95] text-slate-900 mt-1">${esc(n ? T('giornata_nome').replace('{nome}', n) : T('giornata'))}</h2>
                         </div>
-                        <div class="grid grid-cols-3 gap-4 pt-4 border-t-2 border-slate-900/10">${voce(x.stima ? (x.miglia ? '~' + num(x.miglia, 1) : '–') : num(x.miglia, 1), T('miglia'))}${voce(x.sec ? (x.stima ? '~' : '') + durata(x.sec) : '–', T('in_mare'))}${voce(String(x.posti), T('posti')).replace('<p ', '<p id="diario-n-posti" ')}</div>
+                        <div id="diario-numeri" class="grid grid-cols-3 gap-4 pt-4 border-t-2 border-slate-900/10">${numeriHtml(x)}</div>
                     </div>
                     <section aria-labelledby="diario-giro-t">
                         <h2 id="diario-giro-t" class="${H2} mb-4">${esc(T('giro'))}</h2>
@@ -490,13 +494,13 @@
         document.body.appendChild(el);
         document.documentElement.style.overflow = 'hidden';
         el.querySelector('[data-azione="chiudi"]').focus();
-        disegnaMappa(); postiDaFoto().then(() => { const n = document.getElementById('diario-n-posti'); if (n) n.textContent = postiInOrdine().length; disegnaFoto(); anteprima(); });
+        disegnaMappa(); postiDaFoto().then(() => { disegnaFoto(); anteprima(); });
     }
     // La giornata in ordine: partenza, posti e foto mescolati per orario, rientro.
     async function disegnaFoto() {
         const box = document.getElementById('diario-giro'); if (!box) return;
         urlFoto.forEach(u => URL.revokeObjectURL(u)); urlFoto = [];
-        const x = numeri(), foto = await listaFoto(), voci = [];
+        const x = numeri(), foto = await listaFoto(), voci = [], nu = document.getElementById('diario-numeri'); if (nu) nu.innerHTML = numeriHtml(x);
         if (x.partenza) voci.push({ t: x.partenza, tipo: 'banchina', testo: T('partenza') });
         postiInOrdine().forEach(p => voci.push({ t: p.t0, tipo: 'posto', p }));
         foto.forEach(o => voci.push({ t: o.senzaOra ? null : o.t, tipo: 'foto', o }));
