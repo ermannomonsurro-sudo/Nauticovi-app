@@ -158,7 +158,7 @@
 
             <div class="p-4 space-y-3 text-base leading-relaxed text-slate-600">
                 <div class="flex items-center gap-3 text-[13px] font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <div><i class="fa-solid fa-clock text-cyan-600"></i> 5 min da Praia</div>
+                    <div><i class="fa-solid fa-clock text-cyan-600"></i> 5 min alla Grotta del Leone</div>
                     <div>•</div>
                     <div><i class="fa-solid fa-water text-emerald-600"></i> 6 grotte principali</div>
                 </div>
@@ -419,7 +419,7 @@
                 closing_title: "Hai scelto dove andare?",
                 closing_desc: "Le barche sono senza patente e partono da Praia a Mare.",
                 page_title: "Nauticovi · Guida ai posti da vedere in barca", a_foto: "foto {i} di {n}", info_label: "Informazioni pratiche",
-                info_min: "{n} min da Praia", info_litri: "circa {l} litri", info_mezza: "Basta la mezza giornata", info_intera: "Meglio la giornata intera",
+                info_min: "{n} min da Praia", info_min_leone: "{n} min alla Grotta del Leone", info_litri: "circa {l} litri", info_mezza: "Basta la mezza giornata", info_intera: "Meglio la giornata intera",
                 nota_dino: "Ideale per snorkeling e tuffi: la barca resta fuori dalle grotte, si entra a nuoto.", nota_arco: "Scorcio fotografico unico: la barca si ferma fuori e alla caletta si arriva a nuoto.", nota_maratea: "Relax e acque incontaminate: porta il pranzo e fermati in una caletta.",
                 btn_fleet: "Scopri flotta e prezzi"
             },
@@ -440,7 +440,7 @@
                 closing_title: "Picked your spot?",
                 closing_desc: "Our boats need no licence and leave from Praia a Mare.",
                 page_title: "Nauticovi · Guide to the places to see by boat", a_foto: "photo {i} of {n}", info_label: "Practical information",
-                info_min: "{n} min from Praia", info_litri: "about {l} litres", info_mezza: "A half day is enough", info_intera: "Better a full day",
+                info_min: "{n} min from Praia", info_min_leone: "{n} min to the Lion's Cave", info_litri: "about {l} litres", info_mezza: "A half day is enough", info_intera: "Better a full day",
                 nota_dino: "Great for snorkelling and jumping in: the boat stays outside the caves, you swim in.", nota_arco: "A unique photo spot: the boat stops outside and you swim to the cove.", nota_maratea: "Relaxing, unspoilt water: bring lunch and stop in a cove.",
                 btn_fleet: "See boats and prices"
             },
@@ -461,7 +461,7 @@
                 closing_title: "¿Ya sabes adónde ir?",
                 closing_desc: "Los barcos no necesitan licencia y salen de Praia a Mare.",
                 page_title: "Nauticovi · Guía de los lugares para ver en barco", a_foto: "foto {i} de {n}", info_label: "Información práctica",
-                info_min: "{n} min desde Praia", info_litri: "unos {l} litros", info_mezza: "Basta con medio día", info_intera: "Mejor el día completo",
+                info_min: "{n} min desde Praia", info_min_leone: "{n} min a la Gruta del León", info_litri: "unos {l} litros", info_mezza: "Basta con medio día", info_intera: "Mejor el día completo",
                 nota_dino: "Ideal para snorkel y saltos: el barco se queda fuera de las cuevas y se entra a nado.", nota_arco: "Un rincón único para fotos: el barco se detiene fuera y a la cala se llega a nado.", nota_maratea: "Relax y aguas vírgenes: lleva la comida y para en una cala.",
                 btn_fleet: "Ver barcos y precios"
             }
@@ -494,14 +494,14 @@
         const INFO_POSTI = [
             { k: /dino/i, min: 5, litri: '4–7', durata: 'mezza', nota: 'nota_dino' },
             { k: /arco|saracen|arcella/i, min: 12, litri: '10–15', giro: true, durata: 'mezza', nota: 'nota_arco' },
-            { k: /maratea|sciabella|castrocucco/i, min: 20, litri: '15–20', durata: 'intera', nota: 'nota_maratea' }
+            { k: /maratea|sciabella|castrocucco/i, min: 30, litri: '15–20', durata: 'intera', nota: 'nota_maratea' }
         ];
         const tt = k => (translations[currentLang] && translations[currentLang][k]) || translations.it[k] || '';
         function infoPosto(item) {
             const p = INFO_POSTI.find(x => x.k.test(String(item.titolo || '') + ' ' + String(item.sottotitolo || '')));
             if (!p) return '';
             const chip = (ico, t) => `<li class="inline-flex items-center gap-1.5 bg-white rounded-full px-3 py-1.5 text-[15px] font-bold text-slate-800 shadow-sm"><i class="fa-solid ${ico} text-cyan-700" aria-hidden="true"></i>${t}</li>`;
-            return `<ul class="flex flex-wrap gap-2" aria-label="${tt('info_label')}">${chip('fa-clock', tt('info_min').replace('{n}', p.min))}${chip('fa-gas-pump', tt(p.giro ? 'info_litri_giro' : 'info_litri').replace('{l}', p.litri))}${chip('fa-sun', tt(p.durata === 'intera' ? 'info_intera' : 'info_mezza'))}</ul>
+            return `<ul class="flex flex-wrap gap-2" aria-label="${tt('info_label')}">${chip('fa-clock', tt(p.min === 5 ? 'info_min_leone' : 'info_min').replace('{n}', p.min))}${chip('fa-gas-pump', tt(p.giro ? 'info_litri_giro' : 'info_litri').replace('{l}', p.litri))}${chip('fa-sun', tt(p.durata === 'intera' ? 'info_intera' : 'info_mezza'))}</ul>
                 <p class="text-[15px] text-slate-700 mt-2"><i class="fa-solid fa-person-swimming text-cyan-700" aria-hidden="true"></i> ${tt(p.nota)}</p>`;
         }
 
