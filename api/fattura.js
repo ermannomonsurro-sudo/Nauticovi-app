@@ -57,6 +57,17 @@ export default async function handler(req, res) {
     // Dal browser si possono creare solo BOZZE di fattura
     const body = { data: { ...documento, type: 'invoice', is_draft: true } };
 
+    // Cliente estero: il nome del paese si prende dall'elenco di Fatture in Cloud, partendo dal codice ISO
+    const cliente = body.data.entity;
+    if (cliente && cliente.country_iso && cliente.country_iso !== 'IT') {
+      try {
+        const r = await fetch('https://api-v2.fattureincloud.it/info/detailed_countries', { headers: { Authorization: `Bearer ${FIC_TOKEN}` } });
+        const elenco = r.ok ? (await r.json()).data || [] : [];
+        const trovato = elenco.find(p => p.iso === cliente.country_iso);
+        if (trovato && trovato.name) body.data.entity = { ...cliente, country: trovato.name };
+      } catch (e) { /* resta il nome inviato dall'admin */ }
+    }
+
     // 3. Chiamata a Fatture in Cloud con il token tenuto solo sul server
     const response = await fetch(
       `https://api-v2.fattureincloud.it/c/${FIC_COMPANY_ID}/issued_documents`,

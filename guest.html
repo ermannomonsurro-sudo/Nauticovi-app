@@ -626,6 +626,7 @@
                 weather_air: "Temp. Aria",
                 weather_water: "Temp. Acqua",
                 weather_tip: "💡 <b>Consiglio di bordo:</b> Condizioni ideali per la navigazione costiera tra Isola di Dino ed Arco Magno.",
+                meteo_lvl_na: "Non disponibile", meteo_tip_na: "ℹ️ <b>Meteo non disponibile:</b> guarda il mare e chiedi a noi prima di allontanarti.",
                 meteo_lvl_ok: "Favorevole",
                 meteo_lvl_warn: "Attenzione",
                 meteo_lvl_bad: "Sconsigliato",
@@ -715,6 +716,7 @@
                 weather_air: "Air Temp.",
                 weather_water: "Water Temp.",
                 weather_tip: "💡 <b>Onboard Tip:</b> Ideal conditions for coastal navigation between Dino Island and Arco Magno.",
+                meteo_lvl_na: "Not available", meteo_tip_na: "ℹ️ <b>Weather not available:</b> check the sea and ask us before heading out.",
                 meteo_lvl_ok: "Favorable",
                 meteo_lvl_warn: "Caution",
                 meteo_lvl_bad: "Not advised",
@@ -804,6 +806,7 @@
                 weather_air: "Temp. Aire",
                 weather_water: "Temp. Agua",
                 weather_tip: "💡 <b>Consejo de Bordo:</b> Condiciones ideales para la navegación costera entre Isla de Dino y Arco Magno.",
+                meteo_lvl_na: "No disponible", meteo_tip_na: "ℹ️ <b>Tiempo no disponible:</b> observa el mar y pregúntanos antes de alejarte.",
                 meteo_lvl_ok: "Favorable",
                 meteo_lvl_warn: "Atención",
                 meteo_lvl_bad: "Desaconsejado",
@@ -956,6 +959,8 @@
             document.querySelectorAll('[data-video-it]').forEach(e => e.classList.toggle('hidden', lang !== 'it'));
             currentLang = lang;
             localStorage.setItem('nauticovi_lang', lang);
+            // Se il link indica una lingua e il cliente la cambia, vale la sua scelta anche ricaricando
+            try { const u = new URL(location.href); if (u.searchParams.has('lang') && u.searchParams.get('lang') !== lang) { u.searchParams.set('lang', lang); history.replaceState(history.state, '', u); } } catch (e) {}
             document.documentElement.lang = lang;
 
             document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
@@ -2244,18 +2249,24 @@
         function aggiornaMeteoUI() {
             if (!meteoAttuale) return;
             const t = translations[currentLang] || translations.it;
-            const { onde, vento } = meteoAttuale;
+            const { onde, aria, acqua } = meteoAttuale, vento = meteoAttuale.vento == null ? null : Math.round(meteoAttuale.vento);
+            const gradi = v => v == null ? '--' : Math.round(v) + '°C';
+            const elA = document.getElementById('live-air-val'), elW = document.getElementById('live-water-val');
+            if (elA) elA.innerText = gradi(aria);
+            if (elW) elW.innerText = gradi(acqua);
             const statoMare = onde <= 0.5 ? t.meteo_sea_calm : (onde <= 1.25 ? t.meteo_sea_slight : t.meteo_sea_rough);
-            const livello = (onde <= 0.5 && vento <= 10) ? 'ok' : ((onde <= 1.25 && vento <= 15) ? 'warn' : 'bad');
+            const noto = onde != null && vento != null, brutto = onde > 1.25 || vento > 15; // un solo dato basta per sconsigliare, non per dare il via libera
+            const livello = brutto ? 'bad' : !noto ? 'na' : (onde <= 0.5 && vento <= 10) ? 'ok' : 'warn';
             const stili = {
                 ok:   ['bg-emerald-100 text-emerald-800', 'text-cyan-800 bg-cyan-50 border-cyan-100'],
                 warn: ['bg-amber-100 text-amber-900',     'text-amber-900 bg-amber-50 border-amber-200'],
-                bad:  ['bg-red-100 text-red-800',         'text-red-800 bg-red-50 border-red-200']
+                bad:  ['bg-red-100 text-red-800',         'text-red-800 bg-red-50 border-red-200'],
+                na:   ['bg-slate-200 text-slate-800',     'text-slate-800 bg-slate-100 border-slate-300']
             }[livello];
             const seaValEl = document.getElementById('live-sea-val');
             const windValEl = document.getElementById('live-wind-val');
-            if (seaValEl) seaValEl.innerText = `${statoMare} (${formattaDecimale(onde.toFixed(1))} m)`;
-            if (windValEl) windValEl.innerText = `${vento} ${t.unit_kn || 'nodi'}`;
+            if (seaValEl) seaValEl.innerText = onde == null ? '--' : `${statoMare} (${formattaDecimale(onde.toFixed(1))} m)`;
+            if (windValEl) windValEl.innerText = vento == null ? '--' : `${vento} ${t.unit_kn || 'nodi'}`;
             const badge = document.getElementById('weather-status-badge');
             if (badge) {
                 badge.className = 'text-[13px] font-bold px-2 py-0.5 rounded-full uppercase ' + stili[0];
@@ -2268,8 +2279,8 @@
             }
             const top = document.getElementById('weather-alert-top');
             if (top) {
-                top.className = 'text-[15px] p-3 rounded-2xl border-2 font-bold ' + (livello === 'ok' ? 'hidden' : stili[1]);
-                top.innerHTML = livello === 'ok' ? '' : t['meteo_tip_' + livello];
+                top.className = 'text-[15px] p-3 rounded-2xl border-2 font-bold ' + (livello === 'ok' || livello === 'na' ? 'hidden' : stili[1]);
+                top.innerHTML = livello === 'ok' || livello === 'na' ? '' : t['meteo_tip_' + livello];
             }
         }
 
@@ -2292,42 +2303,24 @@
             if (desc) desc.innerHTML = inMare ? t.meteo_share_desc_live : t.share_desc;
         }
 
+        // Solo dati veri: se un valore manca si vede "--" e il giudizio sul mare non viene dato
         async function caricaMeteoRealeOpenMeteo() {
             const LAT = 39.8981;
             const LON = 15.7772;
-
-            try {
-                const resMeteo = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,wind_speed_10m&wind_speed_unit=kn`);
-                const dataMeteo = await resMeteo.json();
-
-                const resMarine = await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${LAT}&longitude=${LON}&current=wave_height`);
-                const dataMarine = await resMarine.json();
-
-                const tempAria = Math.round(dataMeteo.current?.temperature_2m ?? 26);
-                const ventoNodi = Math.round(dataMeteo.current?.wind_speed_10m ?? 6);
-                const altezzaOnde = (dataMarine.current && dataMarine.current.wave_height !== undefined) ? dataMarine.current.wave_height.toFixed(1) : "0.2";
-
-                const mese = new Date().getMonth();
-                let tempMareEstima = 22;
-                if (mese >= 5 && mese <= 8) tempMareEstima = 25;
-                else if (mese === 9) tempMareEstima = 21;
-                else if (mese >= 10 || mese <= 4) tempMareEstima = 16;
-
-                meteoAttuale = { onde: parseFloat(altezzaOnde), vento: ventoNodi };
-
-                const seaValEl = document.getElementById('live-sea-val');
-                const windValEl = document.getElementById('live-wind-val');
-                const airValEl = document.getElementById('live-air-val');
-                const waterValEl = document.getElementById('live-water-val');
-
-                aggiornaMeteoUI();
-                if (airValEl) airValEl.innerText = `${tempAria}°C`;
-                if (waterValEl) waterValEl.innerText = `${tempMareEstima}°C`;
-
-            } catch (err) {
-                console.error("Errore caricamento Open-Meteo:", err);
-            }
+            const leggi = u => fetch(u).then(r => r.ok ? r.json() : null).then(d => (d && d.current) || {}).catch(() => ({}));
+            const [aria, mare] = await Promise.all([
+                leggi(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,wind_speed_10m&wind_speed_unit=kn`),
+                leggi(`https://marine-api.open-meteo.com/v1/marine?latitude=${LAT}&longitude=${LON}&current=wave_height,sea_surface_temperature`)
+            ]);
+            const n = v => (v == null || isNaN(v)) ? null : Number(v);
+            const nuovo = { onde: n(mare.wave_height), vento: n(aria.wind_speed_10m), aria: n(aria.temperature_2m), acqua: n(mare.sea_surface_temperature), t: Date.now() };
+            // Senza rete resta l'ultimo dato, ma solo se ha meno di un'ora
+            const vuoto = [nuovo.onde, nuovo.vento, nuovo.aria, nuovo.acqua].every(v => v == null);
+            if (vuoto && meteoAttuale && Date.now() - meteoAttuale.t < 3600000) return;
+            meteoAttuale = nuovo;
+            aggiornaMeteoUI();
         }
+        setInterval(() => { if (meteoAttuale) caricaMeteoRealeOpenMeteo(); }, 1800000); // ogni mezz'ora: il mare cambia durante l'uscita
 
         let baseCMS = null;
 
@@ -2619,6 +2612,8 @@
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
+            // Lingua: quella del link nel messaggio (?lang=), poi quella scelta l'ultima volta
+            try { const lk = new URLSearchParams(location.search).get('lang'); if (['it', 'en', 'es'].includes(lk)) localStorage.setItem('nauticovi_lang', lk); } catch (e) {}
             const statoAccesso = await risolviDatiNoleggio();
             if (statoAccesso !== 'ok') { mostraSchermataStato(statoAccesso); return; }
             if(!verificaScadenzaAccesso()) return;

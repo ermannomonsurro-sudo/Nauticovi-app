@@ -13,6 +13,7 @@
     <link rel="apple-touch-icon" href="app-icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tema.js"></script>
+    <script src="paesi.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
@@ -1510,7 +1511,7 @@
             else if (r.data) {
                 const nuovo = r.data;
                 segnaSalvato(`Nuovo noleggio: ${nuovo.nome_cliente}` + (nuovo.caparra_ricevuta_il ? ' (caparra ricevuta)' : ''));
-                toast(`Noleggio salvato: ${nuovo.nome_cliente}`, 'ok', { durata: 14000, azione: { label: 'Invia WhatsApp', fn: () => window.open('https://wa.me/' + String(nuovo.telefono || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(messaggioPrenotazione(nuovo)), '_blank') } });
+                toast(`Noleggio salvato: ${nuovo.nome_cliente}`, 'ok', { durata: 14000, azione: { label: 'Invia WhatsApp', fn: () => window.open('https://wa.me/' + numeroWA(nuovo.telefono) + '?text=' + encodeURIComponent(messaggioPrenotazione(nuovo)), '_blank') } });
             }
         }
 
@@ -1759,9 +1760,16 @@
 
         // ---------- Messaggi WhatsApp e link personali ----------
         // Link personale del cliente: contiene solo l'ID, dati e orari sono letti dal database
-        function linkGuest(n) { return `${window.location.origin}/guest.html?id=${n.id}`; }
+        function linkGuest(n, lang) { return `${window.location.origin}/guest.html?id=${n.id}${lang && lang !== 'it' ? '&lang=' + lang : ''}`; }
         function linkDiario(n, lang) { return `${window.location.origin}/diario.html?id=${n.id}${lang && lang !== 'it' ? '&lang=' + lang : ''}`; }
-        function linkCheckin(n) { return `${window.location.origin}/checkin.html?id=${n.id}`; }
+        function linkCheckin(n, lang) { return `${window.location.origin}/checkin.html?id=${n.id}${lang && lang !== 'it' ? '&lang=' + lang : ''}`; }
+        // Numero per wa.me, sempre con prefisso internazionale. Senza "+" o "00" un numero di 9-10 cifre che inizia per 3 (o un fisso con lo 0) è italiano.
+        function numeroWA(tel) {
+            const t = String(tel || '').replace(/\(0\)/g, '').trim(), c = t.replace(/\D/g, '');
+            if (t.startsWith('+')) return c;
+            if (c.startsWith('00')) return c.slice(2);
+            return (/^3\d{8,9}$/.test(c) || /^0\d{5,10}$/.test(c)) ? '39' + c : c;
+        }
 
         // ---------- Messaggi WhatsApp: testi modificabili dal CMS (categoria "messaggi") ----------
         // Tre messaggi: conferma (alla prenotazione), giorno (mattina dell'uscita), grazie (dopo il rientro).
@@ -1810,14 +1818,14 @@
                 ora_uscita: ore(n.ora_uscita), ora_rientro: ore(n.ora_rientro),
                 riga_rientro: n.ora_rientro ? (RIGA_RIENTRO[lang] || RIGA_RIENTRO.it).replace('{ora}', ore(n.ora_rientro)) : '',
                 importo: n.importo != null ? String(n.importo) : '', caparra: n.caparra != null ? String(n.caparra) : '',
-                link_checkin: n.id ? linkCheckin(n) : '', link_portale: n.id ? linkGuest(n) : '', link_diario: n.id ? linkDiario(n, lang) : '',
+                link_checkin: n.id ? linkCheckin(n, lang) : '', link_portale: n.id ? linkGuest(n, lang) : '', link_diario: n.id ? linkDiario(n, lang) : '',
                 video_checkin: videoPresenti.checkin ? base + 'checkin-it.mp4' : '', video_portale: videoPresenti.portale ? base + 'portale-it.mp4' : '', video_grazie: videoPresenti.grazie ? base + 'grazie-it.mp4' : ''
             };
             return modello.split('\n').filter(riga => !(riga.match(/\{(\w+)\}/g) || []).some(k => k.slice(1, -1) in val && !val[k.slice(1, -1)]))
                 .map(riga => riga.replace(/\{(\w+)\}/g, (m, k) => (k in val ? val[k] : m))).join('\n').replace(/\n{3,}/g, '\n\n').trim();
         }
         function messaggioWA(tipo, n, lang = 'it') { return riempiMessaggio(testoModello(tipo, lang), n, lang); }
-        function linkWA(tipo, n, lang = 'it') { return `https://wa.me/${String(n.telefono || '').replace(/\D/g, '')}?text=${encodeURIComponent(messaggioWA(tipo, n, lang))}`; }
+        function linkWA(tipo, n, lang = 'it') { return `https://wa.me/${numeroWA(n.telefono)}?text=${encodeURIComponent(messaggioWA(tipo, n, lang))}`; }
         // Compatibilità con i punti che già li usano
         function messaggioPrenotazione(n) { return messaggioWA('conferma', n); }
         function messaggioGiornoNoleggio(n) { return messaggioWA('giorno', n); }
@@ -2093,12 +2101,20 @@
                 return;
             }
 
-            const conferma = await chiedi({ titolo: 'Creare la bozza di fattura?', testo: `Vuoi generare la BOZZA di fattura per ${clienteData.nome_cognome} (€${importoTotale}) su Fatture in Cloud?`, ok: 'Crea bozza' });
+            const paese = clienteData.paese || 'IT', nomePaese = Paesi.nome(paese);
+            // Check-in fatto da straniero prima che esistesse il campo: il paese va chiesto, non dato per italiano
+            if (clienteData.noleggio_id && !clienteData.paese && !String(clienteData.cf_piva || '').trim()) {
+                toast('Manca il paese del cliente straniero: aggiungilo in "Dati check-in", poi crea la bozza.', 'warn', { durata: 10000 });
+                return;
+            }
+
+            const conferma = await chiedi({ titolo: 'Creare la bozza di fattura?', testo: `Vuoi generare la BOZZA di fattura per ${clienteData.nome_cognome} (€${importoTotale})${paese !== 'IT' ? ', residente in: ' + nomePaese + ',' : ''} su Fatture in Cloud?`, ok: 'Crea bozza' });
             if (!conferma) return;
 
             const entityData = {
                 name: (clienteData.nome_cognome || noleggio.nome_cliente).trim(),
-                country: "Italia"
+                country: paese === 'IT' ? "Italia" : nomePaese,
+                ...(paese !== 'IT' ? { country_iso: paese } : {})
             };
 
             if (clienteData.indirizzo && String(clienteData.indirizzo).trim() !== "") entityData.address_street = String(clienteData.indirizzo).trim();
@@ -2779,7 +2795,7 @@
                 const onde = mar.current && mar.current.wave_height != null ? Number(mar.current.wave_height) : NaN;
                 if (isNaN(vento) && isNaN(onde)) { box.innerHTML = ''; return; }
                 const mosso = onde > 1.25 || vento >= 20, pocoMosso = onde > 0.5 || vento >= 15;
-                const stato = mosso ? ['Mare mosso', 'bg-red-100 text-red-800'] : (pocoMosso ? ['Poco mosso', 'bg-amber-100 text-amber-800'] : ['Condizioni buone', 'bg-emerald-100 text-emerald-800']);
+                const stato = mosso ? ['Mare mosso', 'bg-red-100 text-red-800'] : (isNaN(vento) || isNaN(onde)) ? ['Dato incompleto', 'bg-slate-200 text-slate-800'] : (pocoMosso ? ['Poco mosso', 'bg-amber-100 text-amber-800'] : ['Condizioni buone', 'bg-emerald-100 text-emerald-800']);
                 const html = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"><b class="text-slate-700"><i class="fa-solid fa-water text-cyan-600"></i> Mare adesso</b><span>🌊 ${isNaN(onde) ? '—' : onde.toFixed(1).replace('.', ',') + ' m'}</span><span>💨 ${isNaN(vento) ? '—' : vento + ' nodi'}</span><span>🌡️ ${isNaN(temp) ? '—' : temp + '°C'}</span><span class="${stato[1]} text-xs font-bold px-2 py-0.5 rounded-full">${stato[0]}</span>${mosso ? '<span class="text-xs text-red-700 font-semibold">Valuta le uscite di oggi (annullamento per meteo).</span>' : ''}</div>`;
                 _meteoCache = { t: Date.now(), html };
                 box.innerHTML = html;
@@ -3407,6 +3423,7 @@
             const firma = String(c.firma_digitale || '');
             E('checkin-body').innerHTML = `${intestazioneCheckin('Dati check-in')}
                 <div>${CAMPI_CHECKIN.map(([k, l]) => riga(l, c[k])).join('')}
+                ${c.paese ? riga('Paese', Paesi.nome(c.paese)) : ''}
                 ${riga('Compilato il', c.created_at ? new Date(c.created_at).toLocaleString('it-IT') : '')}</div>
                 ${firma.startsWith('data:image') ? `<div><p class="text-slate-500 mb-1">Firma</p><img src="${esc(firma)}" alt="Firma del cliente" class="w-full max-h-28 object-contain border border-slate-200 rounded-xl bg-white"></div>`
                     : `<p class="text-slate-600 italic">${firma === 'contratto_cartaceo' ? 'Firma sul contratto cartaceo (dati inseriti a mano).' : 'Firma non presente (dati inseriti a mano).'}</p>`}
@@ -3423,11 +3440,13 @@
                 ${prec ? `<p class="text-sm text-cyan-900 bg-cyan-50 border border-cyan-200 rounded-xl p-2.5 font-semibold">Cliente già venuto il ${esc(formattaDataIT(prec._data || ''))}: ho ripreso i dati di allora. Controllali con il documento.</p>` : ''}
                 <form id="checkin-form" class="grid grid-cols-2 gap-x-2 gap-y-1.5" novalidate>
                     <label class="col-span-2 flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
-                        <input type="checkbox" name="straniero" ${straniero ? 'checked' : ''} onchange="E('ck-wrap-cf_piva').classList.toggle('hidden', this.checked)" class="w-5 h-5 flex-shrink-0">
+                        <input type="checkbox" name="straniero" ${straniero ? 'checked' : ''} onchange="E('ck-wrap-cf_piva').classList.toggle('hidden', this.checked); E('ck-wrap-paese').classList.toggle('hidden', !this.checked)" class="w-5 h-5 flex-shrink-0">
                         <span class="text-sm font-bold text-slate-700">Cliente straniero (senza codice fiscale italiano)</span>
                     </label>
                     ${CAMPI_CHECKIN.map(([k, l, t, obbl, mezza]) => `<label id="ck-wrap-${k}" class="block ${mezza ? '' : 'col-span-2'} ${k === 'cf_piva' && straniero ? 'hidden' : ''}"><span class="f-lbl text-xs">${l}${obbl ? ' *' : ''}</span>
                         <input type="${t}" name="${k}" value="${esc(v(k))}" class="f-in text-sm" ${CK_ATTR[k] || ''}></label>`).join('')}
+                    <label id="ck-wrap-paese" class="block col-span-2 ${straniero ? '' : 'hidden'}"><span class="f-lbl text-xs">Paese di residenza *</span>
+                        <select name="paese" class="f-in text-sm">${Paesi.opzioni('it', v('paese'), 'Scegli il paese')}</select></label>
                     <p id="checkin-err" class="col-span-2 text-xs text-red-600 font-bold hidden"></p>
                     <div class="col-span-2 grid grid-cols-2 gap-2 font-bold pt-1">
                         <button type="button" onclick="${checkinAperto.dati ? 'mostraCheckinLettura()' : 'chiudiCheckinNoleggio()'}" class="p-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl">Annulla</button>
@@ -3457,9 +3476,11 @@
             const straniero = !!f.get('straniero');
             d.cf_piva = straniero ? '' : d.cf_piva.toUpperCase().replace(/\s+/g, '');
             d.numero_documento = d.numero_documento.toUpperCase();
+            d.paese = straniero ? String(f.get('paese') || '') : '';
             if (!d.nome_cognome) return errore('Scrivi nome e cognome.', 'nome_cognome');
             if (!straniero && !d.cf_piva) return errore('Scrivi il codice fiscale, oppure spunta "Cliente straniero".', 'cf_piva');
             if (straniero && !d.numero_documento) return errore('Per un cliente straniero scrivi il numero del documento (passaporto).', 'numero_documento');
+            if (straniero && !d.paese) return errore('Scegli il paese di residenza: serve per la fattura.', 'paese');
             if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return errore('Email non valida: controlla il campo Email.', 'email');
             // La correzione mantiene la firma già data dal cliente
             d.firma_digitale = (checkinAperto.dati && checkinAperto.dati.firma_digitale) || 'contratto_cartaceo'; // colonna NOT NULL: stesso valore usato da checkin.html
@@ -3482,7 +3503,7 @@
             if (!n) return;
             const b = barcaPerId(n.barca_id), c = coloriBarca(b);
             const rientro = n.ora_rientro ? String(n.ora_rientro).slice(0, 5) : '';
-            const tel = String(n.telefono || ''), telWa = tel.replace(/\D/g, '');
+            const tel = String(n.telefono || ''), telWa = numeroWA(tel);
             const riga = (k, v) => `<div class="flex justify-between gap-3 border-b border-slate-100 py-1"><span class="text-slate-500">${k}</span><b class="text-slate-800 text-right">${v}</b></div>`;
             E('dett-body').style.borderTop = '6px solid ' + c.solid;
             E('dett-body').innerHTML = `

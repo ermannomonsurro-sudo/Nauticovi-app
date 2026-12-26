@@ -6,6 +6,7 @@
     <title>Nauticovi · Check-in online</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tema.js"></script>
+    <script src="paesi.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
@@ -119,6 +120,10 @@
                 <input type="checkbox" id="checkin-straniero" onchange="statoStraniero()" class="w-6 h-6 shrink-0 rounded-md accent-[#0A2430] cursor-pointer">
                 <span data-i18n="chk_straniero">Non ho un codice fiscale italiano (residente all'estero)</span>
             </label>
+            <div id="box-paese" class="hidden">
+                <label for="checkin-paese" class="block font-bold text-slate-700 uppercase" data-i18n="label_paese">Paese di residenza *</label>
+                <select id="checkin-paese" autocomplete="country" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base min-h-[46px]"></select>
+            </div>
 
             <h2 class="font-extrabold text-slate-800 text-sm uppercase tracking-wider border-b pb-2 flex items-center gap-2 pt-3">
                 <i class="fa-solid fa-envelope text-cyan-600"></i> <span data-i18n="grp_contatti">Contatti</span>
@@ -230,7 +235,7 @@
                 label_indirizzo: "Indirizzo di residenza *",
                 label_cap: "CAP *",
                 label_citta: "Città *",
-                label_doc: "Numero di carta d'identità o patente *", label_doc_estero: "Numero del passaporto o della carta d'identità *",
+                label_paese: "Paese di residenza *", scegli_paese: "Scegli il paese", err_paese: "Scegli il paese in cui vivi.", label_doc: "Numero di carta d'identità o patente *", label_doc_estero: "Numero del passaporto o della carta d'identità *",
                 pren_label: "La tua prenotazione", pren_testo: "{data} · {barca}", gia_fatto: "Hai già fatto il check-in da questo telefono il {data}. Per cambiare qualcosa rifallo da capo: per la tua privacy i dati non restano sul telefono.", btn_correggi_dati: "Rifai il check-in", privacy_link: "Leggi l'informativa", err_vuoto: "Compila questo campo.",
                 btn_submit: "Conferma il check-in",
                 privacy_note: "I tuoi dati servono solo per il contratto di noleggio e la fattura, e li tratta Nauticovi.",
@@ -269,7 +274,7 @@
                 label_indirizzo: "Home address *",
                 label_cap: "ZIP / Postal Code *",
                 label_citta: "City *",
-                label_doc: "ID card or driving licence number *", label_doc_estero: "Passport or ID card number *",
+                label_paese: "Country of residence *", scegli_paese: "Choose your country", err_paese: "Choose the country you live in.", label_doc: "ID card or driving licence number *", label_doc_estero: "Passport or ID card number *",
                 pren_label: "Your booking", pren_testo: "{data} · {barca}", gia_fatto: "You already checked in from this phone on {data}. To change something, check in again from the start: for your privacy your details are not kept on the phone.", btn_correggi_dati: "Check in again", privacy_link: "Read the privacy notice", err_vuoto: "Please fill in this field.",
                 btn_submit: "Confirm Check-in",
                 privacy_note: "Your details are used only for the rental contract and the invoice, and are handled by Nauticovi.",
@@ -308,7 +313,7 @@
                 label_indirizzo: "Dirección de residencia *",
                 label_cap: "Código Postal *",
                 label_citta: "Ciudad *",
-                label_doc: "Nº de DNI, pasaporte o carné *", label_doc_estero: "Nº de pasaporte o documento de identidad *",
+                label_paese: "País de residencia *", scegli_paese: "Elige tu país", err_paese: "Elige el país en el que vives.", label_doc: "Nº de DNI, pasaporte o carné *", label_doc_estero: "Nº de pasaporte o documento de identidad *",
                 pren_label: "Tu reserva", pren_testo: "{data} · {barca}", gia_fatto: "Ya hiciste el check-in desde este teléfono el {data}. Para cambiar algo, repítelo desde el principio: por tu privacidad los datos no se guardan en el teléfono.", btn_correggi_dati: "Repetir el check-in", privacy_link: "Leer la información de privacidad", err_vuoto: "Rellena este campo.",
                 btn_submit: "Confirmar check-in",
                 privacy_note: "Tus datos se usan solo para el contrato de alquiler y la factura, y los trata Nauticovi.",
@@ -382,9 +387,11 @@
             inp.disabled = on;
             inp.classList.toggle('opacity-50', on);
             document.getElementById('checkin-cap').inputMode = on ? 'text' : 'numeric';
+            document.getElementById('box-paese').classList.toggle('hidden', !on);
             mostraErrore('err-cf', 'checkin-cf', '');
             aggiornaEtichettaDoc();
         }
+        function disegnaPaesi() { const s = document.getElementById('checkin-paese'), v = s.value; s.innerHTML = Paesi.opzioni(currentLang, v, t('scegli_paese')); }
         function aggiornaEtichettaDoc() {
             const l = document.querySelector('label[for="checkin-doc"]');
             if (l) l.textContent = t(document.getElementById('checkin-straniero').checked ? 'label_doc_estero' : 'label_doc');
@@ -432,14 +439,15 @@
         function validaTutto() {
             // Campi obbligatori vuoti: stesso stile d'errore degli altri, sotto il campo
             let primoVuoto = null;
-            ['checkin-nome', 'checkin-tel', 'checkin-indirizzo', 'checkin-cap', 'checkin-citta', 'checkin-doc'].forEach(id => {
+            ['checkin-nome', 'checkin-paese', 'checkin-tel', 'checkin-indirizzo', 'checkin-cap', 'checkin-citta', 'checkin-doc'].forEach(id => {
                 const inp = document.getElementById(id); if (!inp) return;
                 let p = document.getElementById('err-' + id);
                 if (!p) { p = document.createElement('p'); p.id = 'err-' + id; p.setAttribute('aria-live', 'polite'); p.className = 'hidden text-[13px] text-red-600 font-semibold mt-1'; inp.insertAdjacentElement('afterend', p); inp.setAttribute('aria-describedby', p.id); inp.addEventListener('input', () => { if (inp.value.trim()) { p.classList.add('hidden'); inp.classList.remove('ring-2', 'ring-red-500'); inp.removeAttribute('aria-invalid'); } }); }
                 const v = inp.value.trim(), straniero = document.getElementById('checkin-straniero')?.checked;
                 // K2: oltre ai campi vuoti, controlli semplici su nome, telefono e CAP
                 let chiave = '';
-                if (!v) chiave = 'err_vuoto';
+                if (id === 'checkin-paese') chiave = straniero && !v ? 'err_paese' : '';
+                else if (!v) chiave = 'err_vuoto';
                 else if (id === 'checkin-nome' && v.split(/\s+/).filter(Boolean).length < 2) chiave = 'err_nome';
                 else if (id === 'checkin-tel' && v.replace(/\D/g, '').length < 8) chiave = 'err_tel';
                 else if (id === 'checkin-cap' && !straniero && !/^\d{5}$/.test(v)) chiave = 'err_cap';
@@ -461,6 +469,9 @@
             document.querySelectorAll('[data-video-it]').forEach(e => e.classList.toggle('hidden', lang !== 'it'));
             currentLang = lang;
             localStorage.setItem('nauticovi_lang', lang);
+            // Se il link indica una lingua e il cliente la cambia, vale la sua scelta anche ricaricando
+            try { const u = new URL(location.href); if (u.searchParams.has('lang') && u.searchParams.get('lang') !== lang) { u.searchParams.set('lang', lang); history.replaceState(history.state, '', u); } } catch (e) {}
+            disegnaPaesi();
             document.documentElement.lang = lang;
             
             document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
@@ -570,6 +581,7 @@
         cap: document.getElementById('checkin-cap').value.trim(),
         citta: document.getElementById('checkin-citta').value.trim(),
         numero_documento: document.getElementById('checkin-doc').value.trim().toUpperCase(),
+        paese: document.getElementById('checkin-straniero').checked ? document.getElementById('checkin-paese').value : '',
         firma_digitale: 'contratto_cartaceo' // Firma olografa apposta in banchina sul contratto cartaceo
     };
 
@@ -608,6 +620,8 @@
 }
 
         window.addEventListener('DOMContentLoaded', () => {
+            // Lingua: quella del link nel messaggio (?lang=), poi quella scelta l'ultima volta
+            try { const lk = new URLSearchParams(location.search).get('lang'); if (['it', 'en', 'es'].includes(lk)) localStorage.setItem('nauticovi_lang', lk); } catch (e) {}
             const savedLang = localStorage.getItem('nauticovi_lang') || 'it';
             setLanguage(savedLang);
             const idUrl = new URLSearchParams(location.search).get('id');
