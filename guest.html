@@ -180,6 +180,7 @@
         body[data-vista="naviga"]:not(.nav-on) .vista-naviga { display: block !important; } body[data-vista="giri"] .vista-giri, body[data-vista="info"] .vista-info { display: block !important; }
         #map .maplibregl-ctrl-bottom-right, #map .maplibregl-ctrl-bottom-left { bottom: var(--plancia); }
         body.nav-on #map .maplibregl-ctrl-bottom-right { bottom: 5.75rem; }
+        #map.mappa-assente { display: flex; align-items: flex-start; justify-content: center; padding: 7rem 2rem 0; text-align: center; font-weight: 700; font-size: 17px; line-height: 1.4; color: var(--abisso); }
         .tondo { width: 48px; height: 48px; flex: none; border-radius: 9999px; background: var(--abisso); color: var(--onda); font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(5,24,32,.3); }
         #sec-giri :focus-visible, #sec-info :focus-visible { scroll-margin-top: 1rem; }
 
@@ -188,9 +189,9 @@
         body.nav-on #testa, body.nav-on #tabs-bar { display: none; }
         body:not([data-vista="naviga"]) #testa { position: absolute; } body:not([data-vista="naviga"]) #testa-dati { visibility: hidden; }
         .testa-riga { display: flex; gap: .5rem; align-items: flex-start; }
-        #testa-dati { flex: 1; min-width: 0; min-height: 48px; text-align: left; padding: .5rem 1rem; border-radius: 1.5rem; background: var(--abisso); color: #fff; font-size: 14px; line-height: 1.3; box-shadow: 0 6px 16px rgba(5,24,32,.3); }
+        #testa-dati { flex: 1; min-width: 0; min-height: 48px; text-align: left; padding: .5rem .9rem; border-radius: 1.5rem; background: var(--abisso); color: #fff; font-size: 14px; line-height: 1.3; box-shadow: 0 6px 16px rgba(5,24,32,.3); }
         #testa-dati:not(:has(> :not(.hidden))) { visibility: hidden; }
-        #testa-dati > :not(.hidden) { display: block; } #testa-dati > b i { color: var(--onda); margin-right: .5rem; } #testa-dati #rientro-consiglio { font-weight: 700; } #testa-dati .in-ritardo { padding: .3rem .6rem; margin-top: .25rem; }
+        #testa-dati > :not(.hidden) { display: block; } #testa-dati > b i { color: var(--onda); margin-right: .4rem; } @media (max-width: 420px) { #testa-dati > b i { display: none; } } #testa-dati #rientro-consiglio { font-weight: 700; } #testa-dati .in-ritardo { padding: .3rem .6rem; margin-top: .25rem; }
         #lingua-attiva { display: block; } #btn-lingua { border: 2px solid var(--onda); }
         #lingue:not(.hidden) { display: flex; gap: .25rem; width: max-content; margin: .5rem 0 0 auto; padding: .35rem; border-radius: 9999px; background: var(--abisso); box-shadow: 0 6px 16px rgba(5,24,32,.3); } #lingue .flag-btn { width: 48px; height: 48px; transform: none; }
         #mappa-offline:not(.hidden), #avviso-offline:not(.hidden) { width: fit-content; max-width: 100%; margin-top: .5rem; padding: .45rem 1rem; border-radius: 1.25rem; background: #fff; color: var(--abisso); font-weight: 700; font-size: 14px; box-shadow: 0 6px 16px rgba(5,24,32,.2); } #avviso-offline:not(.hidden) { background: #FEF3C7; }
@@ -821,7 +822,7 @@
             const v = o && o.traduzioni && o.traduzioni[currentLang] && o.traduzioni[currentLang][k];
             return (v != null && String(v).trim() !== '') ? v : (o ? (o[k] != null ? o[k] : '') : '');
         }
-        let poiList = [];
+        let poiList = [], cmsLetto = false; // finche' il CMS non risponde si legge "Caricamento", non "non disponibili"
         let pericoliList = [];
         let itinerariList = [];
         let tipsList = [];
@@ -951,7 +952,7 @@
             document.querySelectorAll('.tab-btn').forEach(b => { if (b.id === 'tab-' + (vista === 'info' ? 'info' : 'naviga')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
             window.scrollTo(0, 0);
             if (vista !== prima && vista !== 'naviga') document.querySelector('.vista-' + vista + ' h1')?.focus({ preventScroll: true });
-            if (vista === 'naviga' && !map) { try { initMapNav(); } catch (e) { console.warn('[mappa] non disponibile', e); } }
+            if (vista === 'naviga' && !map) { try { initMapNav(); } catch (e) { console.warn('[mappa] non disponibile', e); map = null; const b = document.getElementById('map'); b.className = 'mappa-assente'; b.textContent = t2('mappa_no'); } }
         }
         function apriMeteo() { switchTab('info'); const m = document.getElementById('meteo-card'); m.scrollIntoView(); m.focus({ preventScroll: true }); }
         function apriLingue(si) {
@@ -969,7 +970,7 @@
             if (!container) return;
 
             if (!poiList || poiList.length === 0) {
-                container.innerHTML = `<p class="text-[15px] text-slate-600 italic text-center py-4">${translations[currentLang]?.no_dest_cms || 'Le mete non sono disponibili in questo momento.'}</p>`;
+                container.innerHTML = `<p class="text-[15px] text-slate-600 italic text-center py-4">${translations[currentLang]?.[cmsLetto ? 'no_dest_cms' : 'loading_dest'] || 'Caricamento…'}</p>`;
                 return;
             }
 
@@ -1641,6 +1642,7 @@
                     map.addSource('rotta-fine', { type: 'geojson', data: vuotoGeo() });
                     map.addLayer({ id: 'rotta-fine', type: 'line', source: 'rotta-fine', paint: { 'line-color': '#0A2430', 'line-width': 3, 'line-dasharray': [1, 2] } });
                     mappaPronta = true;
+                    setTimeout(() => { const f = mapContainer.querySelector('.maplibregl-ctrl-attrib'); if (f) { f.classList.remove('maplibregl-compact-show'); f.removeAttribute('open'); } }, 5000); // fonti della mappa: si leggono all'apertura, poi restano nella (i)
                     if (destinazioneAttiva) tracciaRottaSullaMappa();
                     if (!document.body.classList.contains('nav-on')) inquadraZona(true);
                     costruisciGriglia().then(() => { if (postoAperto) { scriviPosto(); if (!document.body.classList.contains('nav-on')) anteprimaRotta(); } setTimeout(scaricaMappaOffline, 3000); });
@@ -2480,6 +2482,7 @@
             setLanguage(savedLang);
             caricaMeteoRealeOpenMeteo();
             await caricaCMSGuestDinamico();
+            cmsLetto = true;
             setLanguage(currentLang);
             switchTab('naviga'); // la mappa si apre subito, con mete e banchina
         });
@@ -2489,7 +2492,7 @@
         const T2 = {
             it: {
                 banchina_pin: 'Banchina Nauticovi', sosta_via: 'Fermati al limite della zona protetta', mappa_scarico: 'Scarico la mappa per il mare: {p}%', mappa_pronta: 'Mappa pronta anche senza campo ✓',
-                tab_naviga: 'Naviga', tab_diario: 'Diario', tab_info: 'Info',
+                mappa_no: "La mappa non si è aperta. Controlla la connessione e ricarica la pagina, o chiamaci da Info.", tab_naviga: 'Naviga', tab_diario: 'Diario', tab_info: 'Info',
                 lento: 'Parti piano: sto calcolando la direzione', dritto: 'Dritto così', destra: 'Gira a destra', sinistra: 'Gira a sinistra', arrivato: 'Sei arrivato!', vicino: 'Quasi arrivato: meno di 200 m',
                 attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', inverti: 'Inverti la rotta', lbl_rotta: 'ROTTA', lbl_nord: 'NORD', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua a navigare', si_termina: 'Termina navigazione', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
                 canale: 'Passaggio tra Dino e la costa chiuso: esci e gira all\'esterno dell\'isola.', fuori_zona: 'Sei fuori dalla zona Nauticovi (Porto di Maratea – Scalea): linea dritta fino alla zona, poi rotta sicura.', fascia: 'Sei a meno di {m} m dalla costa rocciosa: procedi piano e allontanati (dalle spiagge con bagnanti servono 200 m).', sosta: 'Limite della zona protetta: non entrare con il motore.', virata_tra: 'virata tra',
@@ -2503,7 +2506,7 @@
             },
             en: {
                 banchina_pin: 'Nauticovi pier', sosta_via: 'Stop at the edge of the protected zone', mappa_scarico: 'Downloading the sea map: {p}%', mappa_pronta: 'Map ready, even without signal ✓',
-                tab_naviga: 'Navigate', tab_diario: 'Logbook', tab_info: 'Info',
+                mappa_no: "The map did not open. Check your connection and reload the page, or call us from Info.", tab_naviga: 'Navigate', tab_diario: 'Logbook', tab_info: 'Info',
                 lento: 'Move off slowly: working out your heading', dritto: 'Keep straight', destra: 'Turn right', sinistra: 'Turn left', arrivato: 'You have arrived!', vicino: 'Almost there: under 200 m',
                 attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', inverti: 'Turn around', lbl_rotta: 'COURSE', lbl_nord: 'NORTH', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep navigating', si_termina: 'Stop navigation', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
                 canale: 'The passage between Dino and the coast is closed: go out and round the island on the outside.', fuori_zona: 'You are outside the Nauticovi area (Port of Maratea – Scalea): straight line to the area, then safe route.', fascia: 'You are within {m} m of the rocky coast: go slowly and move away (keep 200 m from beaches with swimmers).', sosta: 'Edge of the protected zone: do not enter under motor.', virata_tra: 'turn in',
@@ -2517,7 +2520,7 @@
             },
             es: {
                 banchina_pin: 'Muelle Nauticovi', sosta_via: 'Detente en el límite de la zona protegida', mappa_scarico: 'Descargando el mapa del mar: {p}%', mappa_pronta: 'Mapa listo, incluso sin cobertura ✓',
-                tab_naviga: 'Navegar', tab_diario: 'Diario', tab_info: 'Info',
+                mappa_no: "El mapa no se abrió. Comprueba la conexión y recarga la página, o llámanos desde Info.", tab_naviga: 'Navegar', tab_diario: 'Diario', tab_info: 'Info',
                 lento: 'Avanza despacio: calculando la dirección', dritto: 'Sigue recto', destra: 'Gira a la derecha', sinistra: 'Gira a la izquierda', arrivato: '¡Has llegado!', vicino: 'Casi has llegado: menos de 200 m',
                 attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', inverti: 'Da la vuelta', lbl_rotta: 'RUMBO', lbl_nord: 'NORTE', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir navegando', si_termina: 'Terminar navegación', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
                 canale: 'El paso entre Dino y la costa está cerrado: sal y rodea la isla por fuera.', fuori_zona: 'Estás fuera de la zona Nauticovi (Puerto de Maratea – Scalea): línea recta hasta la zona, luego ruta segura.', fascia: 'Estás a menos de {m} m de la costa rocosa: avanza despacio y aléjate (de las playas con bañistas, 200 m).', sosta: 'Límite de la zona protegida: no entres a motor.', virata_tra: 'giro en',
