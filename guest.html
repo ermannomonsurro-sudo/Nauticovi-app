@@ -2151,6 +2151,7 @@
         function confermaAvvioNavigazione() {
             chiudiModale();
             destinazioneAttiva = destinazioneSelezionata;
+            if (window.Diario) Diario.meta(destinazioneAttiva);
             bannerMostratoPerPoi = false;
             nascondiBannerProssimita();
             switchTab('navigatore');
