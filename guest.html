@@ -90,13 +90,6 @@
         /* Un posto solo */
         #punti-esatti-lista { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1rem; padding: 4px 1rem 1.25rem; scroll-padding-inline: 1rem; scrollbar-width: none; } #punti-esatti-lista::-webkit-scrollbar { display: none; }
         .posto { position: relative; flex: 0 0 84%; max-width: 21rem; scroll-snap-align: start; background: #fff; border-radius: 2rem; overflow: hidden; box-shadow: 0 14px 30px rgba(5,24,32,.18); } .posto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #D6E0E2; }
-        /* Pronti a partire? */
-        body.da-preparare .solo-portale { display: none !important; } #sec-pronti:empty { display: none; }
-        .pronti li { display: grid; grid-template-columns: 44px 1fr; gap: .9rem; padding: 1.1rem 0; border-top: 2px solid #B5C4C8; } .pronti li > i { width: 44px; height: 44px; border-radius: 9999px; background: var(--abisso); color: var(--onda); display: flex; align-items: center; justify-content: center; font-size: 18px; }
-        .pronti [data-ok] { margin-top: .7rem; min-height: 48px; padding: 0 1.1rem 0 .45rem; border-radius: 9999px; border: 2px solid var(--abisso); color: var(--abisso); font-weight: 800; font-size: 16px; display: inline-flex; align-items: center; gap: .6rem; background: #fff; }
-        .pronti .tacca { width: 32px; height: 32px; border-radius: 9999px; border: 2px solid #5E747C; display: flex; align-items: center; justify-content: center; color: transparent; font-size: 15px; }
-        .pronti [aria-pressed="true"] { background: var(--abisso); color: #fff; } .pronti [aria-pressed="true"] .tacca { background: var(--onda); border-color: var(--onda); color: var(--abisso); }
-        #pronti-vai[aria-disabled="true"] { background: #D6E0E2; color: #33444A; }
         .icona-btn { width: 100%; display: flex; align-items: center; gap: 1rem; text-align: left; padding: .75rem; border-radius: 1.5rem; background: #fff; color: var(--abisso); } .icona-btn img { border-radius: .9rem; flex: none; } .icona-btn b { display: block; font-size: 16px; } .icona-btn small { display: block; font-size: 15px; color: #46595F; margin-top: 2px; }
         /* Prossima tappa nel navigatore */
         #hud-prossima { left: 50%; transform: translateX(-50%); bottom: calc(10.25rem + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 7.5rem); min-height: 52px; padding: .4rem 1.3rem; border-radius: 9999px; background: #fff; color: var(--abisso); font-weight: 800; font-size: 16px; line-height: 1.15; box-shadow: 0 10px 30px rgba(5,24,32,.4); }
@@ -271,8 +264,6 @@
     <p id="avviso-offline" role="status" class="hidden fixed left-3 right-3 top-[72px] z-[85] max-w-md mx-auto bg-amber-100 text-slate-900 border-2 border-amber-500 rounded-2xl px-4 py-2 text-[15px] font-bold text-center shadow-lg"></p>
     <main id="contenuto" class="max-w-md md:max-w-2xl mx-auto p-4 md:py-6 space-y-5">
 
-        <!-- Prima apertura: quattro cose da sapere, poi si apre il portale (portale.js) -->
-        <section id="sec-pronti" aria-live="off"></section>
 
         <!-- Apertura: dove andiamo oggi, meteo e rientro -->
         <section id="guest-hero" class="solo-portale tab-content text-white">
@@ -2508,9 +2499,9 @@
                         <div class="pt-1 space-y-2">${azioni}</div>
                     </div>
                 </div>
-                ${tipo === 'attesa' ? '<div class="bg-slate-100"><div class="max-w-md mx-auto p-5 pb-12"><div id="pronti-prima"></div><div id="icona-portale" class="mt-6"></div></div></div>' : ''}
+                ${tipo === 'attesa' ? '<div class="bg-slate-100"><div class="max-w-md mx-auto p-5 pb-12"><div id="icona-portale"></div></div></div>' : ''}
             `;
-            if (tipo === 'attesa') { document.body.style.paddingBottom = '0'; Portale.prepiPrima(document.getElementById('pronti-prima')); Portale.icona(document.getElementById('icona-portale')); }
+            if (tipo === 'attesa') { document.body.style.paddingBottom = '0'; Portale.icona(document.getElementById('icona-portale')); }
         }
 
         function verificaScadenzaAccesso() {
@@ -2610,7 +2601,6 @@
             const statoAccesso = await risolviDatiNoleggio();
             if (statoAccesso !== 'ok') { mostraSchermataStato(statoAccesso); return; }
             if(!verificaScadenzaAccesso()) return;
-            Portale.prepara();
             const savedLang = localStorage.getItem('nauticovi_lang') || 'it';
             
             // Avvia la geolocalizzazione GPS subito in background all'apertura della pagina

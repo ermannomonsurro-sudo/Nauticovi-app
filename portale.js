@@ -1,8 +1,8 @@
-// Portale di bordo: apertura "Dove andiamo oggi?" con i giri sulla carta illustrata, lista "Pronti a partire?", icona sul telefono.
-// Usa da guest.html: poiList, itinerariList, trCMS, currentLang, datiNoleggio, BANCHINA_PARTENZA, confermaAvvioNavigazione, apriSOS. Da storie.js: Storie.carta e Storie.rottaStimata.
+// Portale di bordo: apertura "Dove andiamo oggi?" con i giri sulla carta illustrata, icona sul telefono.
+// Usa da guest.html: poiList, itinerariList, trCMS, currentLang, datiNoleggio, BANCHINA_PARTENZA, confermaAvvioNavigazione. Da storie.js: Storie.carta e Storie.rottaStimata.
 (function () {
     'use strict';
-    const $ = id => document.getElementById(id), idNol = (new URLSearchParams(location.search).get('id') || '').trim();
+    const $ = id => document.getElementById(id);
     const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const LING = () => { try { const l = document.documentElement.lang; return TESTI[l] ? l : 'it'; } catch (e) { return 'it'; } };
     const T = (k, v) => { let s = TESTI[LING()][k] || TESTI.it[k] || ''; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
@@ -11,24 +11,18 @@
             dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', indicativa: 'Rotta indicativa: in mare segui il navigatore.', carta: 'Carta: {g}, partenza e ritorno in banchina. Tappe: {t}.',
             meteo: '{m}, vento {v} nodi', meteo_a: '{m}, vento {v} nodi, acqua {a}°', meteo_na: 'Meteo non disponibile',
             tappa: 'Tappa {i} di {n}', salta: 'Vai alla tappa {i}', prossima: 'Prossima tappa: {p}', fine_giro: 'Giro finito: rientra in banchina', salta_fine: 'Salta e rientra',
-            pr_t: 'Pronti a partire?', pr_p: 'Quattro cose da sapere, un minuto. In banchina te le facciamo vedere dal vivo.', pr_vai: 'Siamo pronti, apri il portale', pr_mancano: 'Tocca “Ho capito” su ogni punto: ne mancano {n}.', pr_manca: 'Tocca “Ho capito” anche sull’ultimo punto.', pr_ok: 'Ho capito', pr_salta: 'Sono già in mare: apri subito', pr_sos: 'SOS', pr_letto: 'Sei pronto: il giorno dell’uscita si apre subito il portale.', pr_leggi: 'Intanto, preparati',
-            m1: 'Motore', m1p: 'Leva in folle (N) e stacco di sicurezza agganciato. Solo dopo giri la chiave.', m2: 'Ancora', m2p: 'Calala dove vedi sabbia chiara. Mai su rocce o posidonia.', m3: 'Grotte e distanze', m3p: 'Nelle grotte e all’Arco Magno la barca non entra mai: ancora fuori, a distanza di sicurezza, e vai a nuoto. Resta a 200 metri dalle spiagge con bagnanti e a 150 dalla costa rocciosa.', m4: 'Rientro e carburante', m4p: 'Torna in banchina entro le {o}. Il carburante si paga lì, in base al consumo.', m4p0: 'Torna in banchina all’ora concordata. Il carburante si paga lì, in base al consumo.',
             ic_b: 'Salva il portale sul telefono', ic_p: 'Lo ritrovi con un tocco, senza cercare il messaggio.', ic_ios: 'Tocca Condividi, poi “Aggiungi alla schermata Home”.', ic_altro: 'Apri il menu del browser e tocca “Aggiungi a schermata Home”.', ic_ok: 'Salvato: cerca l’icona Nauticovi sul telefono.'
         },
         en: {
             dove: 'Where to today, {n}?', dove0: 'Where to today?', scegli: 'Choose your trip', parti: 'Start this trip', indicativa: 'Approximate route: at sea, follow the navigator.', carta: 'Chart: {g}, starting and ending at the dock. Stops: {t}.',
             meteo: '{m}, wind {v} knots', meteo_a: '{m}, wind {v} knots, water {a}°', meteo_na: 'Weather not available',
             tappa: 'Stop {i} of {n}', salta: 'Go to stop {i}', prossima: 'Next stop: {p}', fine_giro: 'Trip complete: back to the dock', salta_fine: 'Skip and head back',
-            pr_t: 'Ready to go?', pr_p: 'Four things to know, one minute. We will show you everything at the dock too.', pr_vai: 'We are ready, open the portal', pr_mancano: 'Tap “Got it” on each point: {n} left.', pr_manca: 'Tap “Got it” on the last point too.', pr_ok: 'Got it', pr_salta: 'Already at sea: open now', pr_sos: 'SOS', pr_letto: 'You are ready: on the day, the portal opens straight away.', pr_leggi: 'Meanwhile, get ready',
-            m1: 'Engine', m1p: 'Lever in neutral (N) and safety cord attached. Only then turn the key.', m2: 'Anchor', m2p: 'Drop it where you see light sand. Never on rocks or posidonia.', m3: 'Caves and distances', m3p: 'Boats never go into the caves or Arco Magno: anchor outside at a safe distance and swim. Stay 200 metres from beaches with swimmers and 150 from the rocky coast.', m4: 'Return and fuel', m4p: 'Be back at the dock by {o}. Fuel is paid there, based on what you used.', m4p0: 'Be back at the dock at the agreed time. Fuel is paid there, based on what you used.',
             ic_b: 'Save the portal on your phone', ic_p: 'Find it in one tap, without looking for the message.', ic_ios: 'Tap Share, then “Add to Home Screen”.', ic_altro: 'Open the browser menu and tap “Add to Home screen”.', ic_ok: 'Saved: look for the Nauticovi icon on your phone.'
         },
         es: {
             dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', indicativa: 'Ruta aproximada: en el mar sigue el navegador.', carta: 'Carta: {g}, con salida y regreso al muelle. Paradas: {t}.',
             meteo: '{m}, viento {v} nudos', meteo_a: '{m}, viento {v} nudos, agua {a}°', meteo_na: 'Tiempo no disponible',
             tappa: 'Parada {i} de {n}', salta: 'Ir a la parada {i}', prossima: 'Próxima parada: {p}', fine_giro: 'Ruta terminada: vuelve al muelle', salta_fine: 'Saltar y volver',
-            pr_t: '¿Listos para zarpar?', pr_p: 'Cuatro cosas que saber, un minuto. En el muelle también te las enseñamos.', pr_vai: 'Estamos listos, abrir el portal', pr_mancano: 'Toca «Entendido» en cada punto: faltan {n}.', pr_manca: 'Toca «Entendido» también en el último punto.', pr_ok: 'Entendido', pr_salta: 'Ya estoy en el mar: abrir ahora', pr_sos: 'SOS', pr_letto: 'Todo listo: el día de la salida el portal se abre directamente.', pr_leggi: 'Mientras tanto, prepárate',
-            m1: 'Motor', m1p: 'Palanca en punto muerto (N) y cordón de seguridad enganchado. Solo entonces gira la llave.', m2: 'Ancla', m2p: 'Échala donde veas arena clara. Nunca sobre rocas o posidonia.', m3: 'Cuevas y distancias', m3p: 'El barco nunca entra en las cuevas ni en el Arco Magno: ancla fuera, a distancia de seguridad, y ve a nado. Mantente a 200 metros de las playas con bañistas y a 150 de la costa rocosa.', m4: 'Regreso y combustible', m4p: 'Vuelve al muelle antes de las {o}. El combustible se paga allí, según el consumo.', m4p0: 'Vuelve al muelle a la hora acordada. El combustible se paga allí, según el consumo.',
             ic_b: 'Guarda el portal en tu teléfono', ic_p: 'Lo encuentras con un toque, sin buscar el mensaje.', ic_ios: 'Toca Compartir y luego «Añadir a pantalla de inicio».', ic_altro: 'Abre el menú del navegador y toca «Añadir a pantalla de inicio».', ic_ok: 'Guardado: busca el icono de Nauticovi en tu teléfono.'
         }
     };
@@ -111,39 +105,6 @@
         $('hud-prossima-txt').textContent = ultima ? T(vicino ? 'fine_giro' : 'salta_fine') : vicino ? T('prossima', { p: breve(giro.tappe[giro.i + 1]) }) : T('salta', { i: giro.i + 2 });
     }
 
-    // ================= PRONTI A PARTIRE?
-    const CH = 'nauticovi_pronti_' + (idNol || 'prova'), ICO = ['fa-key', 'fa-anchor', 'fa-person-swimming', 'fa-gas-pump'];
-    let capiti = [false, false, false, false], quando = null;
-    const fatto = () => { try { return !!localStorage.getItem(CH); } catch (e) { return false; } };
-    const segna = () => { try { localStorage.setItem(CH, String(Date.now())); } catch (e) {} };
-    // dove: elemento che ospita la lista. prima = true il giorno prima dell'uscita (il portale è ancora chiuso)
-    function lista(dove, prima) {
-        const o = ((typeof datiNoleggio !== 'undefined' && datiNoleggio.rientro) || '').trim(), n = capiti.filter(x => !x).length;
-        dove.innerHTML = `<div class="pronti">
-            <${prima ? 'h2' : 'h1'} class="font-display font-black uppercase text-[44px] leading-[0.9] text-slate-900" id="pronti-t" tabindex="-1">${esc(prima ? T('pr_leggi') : T('pr_t'))}</${prima ? 'h2' : 'h1'}>
-            <p class="text-[16px] text-slate-700 leading-relaxed mt-3">${esc(T('pr_p'))}</p>
-            <ul class="mt-5">${[1, 2, 3, 4].map((k, i) => `<li class="${capiti[i] ? 'fatto' : ''}">
-                <i class="fa-solid ${ICO[i]}" aria-hidden="true"></i>
-                <div><${prima ? 'h3' : 'h2'} class="font-display font-black text-[26px] leading-none text-slate-900" id="pr-${k}">${esc(T('m' + k))}</${prima ? 'h3' : 'h2'}><p class="text-[16px] text-slate-700 leading-snug mt-1.5">${esc(k === 4 ? (o ? T('m4p', { o }) : T('m4p0')) : T('m' + k + 'p'))}</p>
-                <button type="button" data-ok="${i}" aria-pressed="${capiti[i]}" aria-describedby="pr-${k}"><span class="tacca" aria-hidden="true"><i class="fa-solid fa-check"></i></span>${esc(T('pr_ok'))}</button></div></li>`).join('')}</ul>
-            <p id="pronti-stato" role="status" class="text-[15px] font-bold text-slate-700 text-center mt-5">${n ? esc(n === 1 ? T('pr_manca') : T('pr_mancano', { n })) : (prima ? esc(T('pr_letto')) : '')}</p>
-            ${prima ? '' : `<button type="button" id="pronti-vai" class="mt-3 w-full min-h-[56px] rounded-full bg-onda text-slate-900 font-extrabold text-[18px]" aria-disabled="${n > 0}">${esc(T('pr_vai'))}</button>
-            <div class="mt-3 flex gap-2"><button type="button" id="pronti-salta" class="flex-1 min-h-[48px] rounded-full border-2 border-slate-900 text-slate-900 font-bold text-[15px] px-3">${esc(T('pr_salta'))}</button><button type="button" onclick="apriSOS()" class="min-h-[48px] min-w-[76px] rounded-full bg-red-700 text-white font-black text-[16px]">${esc(T('pr_sos'))}</button></div>`}
-        </div>`;
-        dove.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => { const i = +b.dataset.ok; capiti[i] = !capiti[i]; if (capiti.every(Boolean)) segna(); lista(dove, prima); dove.querySelector(`[data-ok="${i}"]`).focus({ preventScroll: true }); });
-        const vai = $('pronti-vai'); if (vai) vai.onclick = () => { if (capiti.every(Boolean)) { segna(); chiudi(); } else dove.querySelector('[data-ok][aria-pressed="false"]').focus(); };
-        const salta = $('pronti-salta'); if (salta) salta.onclick = () => { segna(); chiudi(); };
-        quando = () => lista(dove, prima);
-    }
-    function chiudi() { quando = null; $('sec-pronti').innerHTML = ''; document.body.classList.remove('da-preparare'); window.scrollTo(0, 0); $('welcome-nome')?.focus({ preventScroll: true }); }
-    // Prima apertura nel giorno dell'uscita: la lista viene prima del portale (?pronti=1 la rimostra, per provarla)
-    function prepara() {
-        const rifai = new URLSearchParams(location.search).get('pronti') === '1';
-        if (fatto() && !rifai) return;
-        document.body.classList.add('da-preparare'); lista($('sec-pronti'), false);
-    }
-    function prepiPrima(dove) { if (dove) { if (fatto()) capiti = [true, true, true, true]; lista(dove, true); } }
-
     // ================= ICONA SUL TELEFONO: apre il portale di questo noleggio, non la home del sito
     let invito = null;
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); invito = e; });
@@ -165,7 +126,7 @@
         r.querySelector('span').textContent = livello === 'na' || m.vento == null || m.onde == null ? T('meteo_na') : T(m.acqua == null ? 'meteo' : 'meteo_a', { m: mare, v: Math.round(m.vento), a: Math.round(m.acqua || 0) });
         r.classList.remove('hidden');
     }
-    function lingua() { disegna(); aggiornaProssima(); if (quando) quando(); icona($('icona-portale')); }
+    function lingua() { disegna(); aggiornaProssima(); icona($('icona-portale')); }
     document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-giro]'); if (b) { scelto = b.dataset.giro; disegna(); } });
-    window.Portale = { disegna, parti, avanti, ferma, hud, prepara, prepiPrima, icona, saluto, meteo, lingua };
+    window.Portale = { disegna, parti, avanti, ferma, hud, icona, saluto, meteo, lingua };
 })();
