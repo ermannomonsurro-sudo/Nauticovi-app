@@ -134,17 +134,31 @@
         try {
             const alle = s => { const m = /^([01]?\d|2[0-3]):([0-5]\d)/.exec((s || '').trim()), g = (datiNoleggio.date || '').split('-'); return m && g.length === 3 ? new Date(+g[0], g[1] - 1, +g[2], +m[1], +m[2]).getTime() / 1000 : 0; };
             const B = banchina(), da = primo && metri(B.lat, B.lng, p[0][0], p[0][1]) <= 500 ? primo : Math.max(rec.apertura, alle(datiNoleggio.uscita)), a = rec.arrivo || Math.min(alle(datiNoleggio.rientro), Date.now() / 1000);
-            return a > da ? a - da : 0;
+            return a - da >= 300 ? a - da : 0;
         } catch (e) { return 0; }
     }
-    function stimaMiglia() {
-        const q = postiInOrdine(), k = q.map(p => p.id).join(); if (!q.length) return 0;
-        if (rec.stima && rec.stima.k === k) return rec.stima.m;
+    // Distanze in mare tra banchina e destinazioni, calcolate una alla volta appena il navigatore e' pronto e tenute sul telefono:
+    // servono la sera, quando la griglia del mare non c'e' piu'
+    const luogoRotta = () => { const B = banchina(); return [['B', B]].concat((poiList || []).map(o => [String(o.id), coordsPosto(o)]).filter(x => x[1]).slice(0, 8)); };
+    let inCorso = false;
+    function preparaTratte() {
         try {
-            if (!G) return 0; const B = banchina(); let da = [B.lat, B.lng], m = 0;
-            for (const p of q.concat([B])) { const r = calcolaRotta(da[0], da[1], p.lat, p.lng); if (!r || !r.auto || !r.punti || r.punti.length < 2) return 0; for (let i = 1; i < r.punti.length; i++) m += metri(...r.punti[i - 1], ...r.punti[i]); da = r.punti[r.punti.length - 1]; }
-            rec.stima = { k, m: m / 1852 }; salva(); return rec.stima.m;
-        } catch (e) { return 0; }
+            if (inCorso || !G || !poiList.length) return; carica(); rec.tratte = rec.tratte || {};
+            const L = luogoRotta(), da = []; L.forEach((a, i) => L.slice(i + 1).forEach(b => { const k = [a[0], b[0]].sort().join('>'); if (!(k in rec.tratte)) da.push([k, a[1], b[1]]); }));
+            if (!da.length) return; inCorso = true;
+            const passo = () => {
+                const x = da.shift(); if (!x) { inCorso = false; salva(true); return; }
+                let m = 0; try { const r = rottaAuto(x[1].lat, x[1].lng, x[2].lat, x[2].lng); if (r && r.punti) for (let i = 1; i < r.punti.length; i++) m += metri(...r.punti[i - 1], ...r.punti[i]); } catch (e) {}
+                rec.tratte[x[0]] = Math.round(m); setTimeout(passo, 800);
+            };
+            passo();
+        } catch (e) { inCorso = false; }
+    }
+    function stimaMiglia() {
+        const t = rec.tratte, q = postiInOrdine(); if (!t || !q.length) return 0;
+        const giro = ['B'].concat(q.map(p => p.id), 'B'); let m = 0;
+        for (let i = 1; i < giro.length; i++) { const d = t[[giro[i - 1], giro[i]].sort().join('>')]; if (!d) return 0; m += d; }
+        return m / 1852;
     }
     // Portale chiuso: il GPS si ferma e nel percorso resta un buco. Li' non si inventano ne' linea ne' miglia.
     function buco(a, b) { return b[2] - a[2] > 180 && metri(a[0], a[1], b[0], b[1]) > 500; }
@@ -250,7 +264,7 @@
     // Pulsante sotto il benvenuto: durante l'uscita è secondario (bianco) e dice cosa contiene;
     // al rientro in banchina, o dopo l'orario di rientro, diventa turchese e invita a rivivere la giornata.
     function aggiornaPulsante() {
-        segnaApertura();
+        segnaApertura(); preparaTratte();
         const b = document.getElementById('btn-diario'); if (!b) return;
         const c = carica();
         contaFoto().then(n => {
