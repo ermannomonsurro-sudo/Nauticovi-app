@@ -60,13 +60,13 @@
         .in-ritardo { background: #B91C1C !important; color: #fff !important; border-radius: 12px; padding: .5rem .75rem; }
         html.pieno-sole #btn-sole { background: #3CD6C6; color: #0A2430; }
         /* Apertura: il blu dell'intestazione scende fino a metà della carta */
-        #guest-hero { position: relative; margin-top: 0 !important; } #sec-giri { margin-top: .75rem !important; } #guest-hero > div:not(:has(> button:not(.hidden))) { display: none; }
-        #guest-hero::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: -4rem; bottom: -15rem; background: var(--abisso); }
+        #guest-hero { position: relative; margin-top: 0 !important; } #sec-destinazioni { margin-top: 1rem !important; } #sec-giri { margin-top: 2.75rem !important; } #guest-hero > div:not(:has(> button:not(.hidden))) { display: none; }
+        #guest-hero::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: -4rem; bottom: -10rem; background: var(--abisso); }
         body.nav-on #map { background: #CFE6EA; }
-        .giro-btn { min-height: 52px; padding: .35rem .5rem; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,.55); color: #fff; font-weight: 700; font-size: 15px; line-height: 1.15; }
-        .giro-btn[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--abisso); }
+        .giro-btn { min-height: 52px; padding: .35rem .5rem; border-radius: 1.1rem; border: 2px solid var(--abisso); color: var(--abisso); background: #fff; font-weight: 700; font-size: 15px; line-height: 1.15; }
+        .giro-btn[aria-pressed="true"] { background: var(--abisso); color: #fff; }
         .giri-molti { display: flex; overflow-x: auto; margin-inline: -1rem; padding: 4px 1rem; } .giri-molti .giro-btn { flex: 0 0 auto; max-width: 9.5rem; }
-        #sec-giri .giro-btn:focus-visible, #giro-parti:focus-visible, #guest-hero a:focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px var(--onda); }
+        #guest-hero a:focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px var(--onda); }
         #giro-carta { aspect-ratio: 9 / 8; border-radius: 2rem; overflow: hidden; background: #0C6779; box-shadow: 0 18px 40px rgba(5,24,32,.35); }
         #giro-carta.senza-carta { aspect-ratio: auto; height: 5rem; }
         #giro-carta svg { width: 100%; height: 100%; display: block; }
@@ -80,7 +80,6 @@
         #giro-parti { position: absolute; left: .9rem; bottom: .9rem; }
         #giro-tappe { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; } #giro-tappe li { display: inline-flex; align-items: center; gap: .5rem; }
         #giro-tappe span { width: 1.6rem; height: 1.6rem; border-radius: 9999px; background: var(--abisso); color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 900 1rem "Big Shoulders Display", sans-serif; }
-        .punto-meteo { width: 12px; height: 12px; border-radius: 9999px; background: #B5C4C8; flex: none; } [data-livello="ok"] .punto-meteo { background: var(--onda); } [data-livello="warn"] .punto-meteo { background: #FBBF24; } [data-livello="bad"] .punto-meteo { background: #F87171; }
         /* Barra dei comandi in basso */
         #tabs-bar { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--abisso); border-top: 3px solid var(--onda); margin: 0; }
         @media (min-width: 768px) { #tabs-bar { padding-inline: calc(50vw - 21rem); } }
@@ -89,7 +88,8 @@
         #tabs-bar button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: none; }
         body { overflow-x: clip; padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); }
         /* Un posto solo */
-        .posto { display: grid; grid-template-columns: 112px 1fr; gap: 1rem; align-items: start; } .posto img { width: 112px; height: 132px; object-fit: cover; border-radius: 1.25rem; background: #D6E0E2; }
+        #punti-esatti-lista { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1rem; padding: 4px 1rem 1.25rem; scroll-padding-inline: 1rem; scrollbar-width: none; } #punti-esatti-lista::-webkit-scrollbar { display: none; }
+        .posto { position: relative; flex: 0 0 84%; max-width: 21rem; scroll-snap-align: start; background: #fff; border-radius: 2rem; overflow: hidden; box-shadow: 0 14px 30px rgba(5,24,32,.18); } .posto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #D6E0E2; }
         /* Pronti a partire? */
         body.da-preparare .solo-portale { display: none !important; } #sec-pronti:empty { display: none; }
         .pronti li { display: grid; grid-template-columns: 44px 1fr; gap: .9rem; padding: 1.1rem 0; border-top: 2px solid #B5C4C8; } .pronti li > i { width: 44px; height: 44px; border-radius: 9999px; background: var(--abisso); color: var(--onda); display: flex; align-items: center; justify-content: center; font-size: 18px; }
@@ -103,7 +103,7 @@
         #hud-prossima small { display: block; font-size: 13px; font-weight: 700; } #hud-prossima.arrivo { background: var(--onda); }
         body.scheda-aperta #hud-prossima { display: none; }
         @media (prefers-reduced-motion: reduce) { #giro-carta .viva .rotta { animation: none; stroke-dashoffset: 0; } #giro-carta .viva .scia { transition: none; } }
-        @media (min-width: 768px) { #guest-hero::before { bottom: -5.25rem; } #sec-giri > .relative { margin-top: 1.75rem; } #sec-giri { display: grid; grid-template-columns: 1.7fr 1fr; column-gap: 1.75rem; align-content: start; grid-template-rows: auto auto auto auto auto 1fr; } #giri-scelta { grid-column: 1 / -1; } #sec-giri > .relative { grid-row: 2 / span 6; } #sec-giri > :not(.relative):not(#giri-scelta) { grid-column: 2; padding-top: 0; } #giro-tappe { margin-top: 1.75rem; flex-direction: column; } }
+        @media (min-width: 768px) { #sec-giri { display: grid; grid-template-columns: 1.7fr 1fr; column-gap: 1.75rem; align-content: start; grid-template-rows: repeat(7, auto) 1fr; } .giri-testa, #giri-scelta { grid-column: 1 / -1; } #sec-giri > .relative { grid-row: 3 / span 6; } #sec-giri > :not(.relative):not(#giri-scelta):not(.giri-testa) { grid-column: 2; } #giro-tappe { flex-direction: column; } }
         #meteo-card :is(h2, h3) { color: #fff !important; }
         #meteo-card .bg-slate-50 { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.1) !important; }
         #meteo-card .text-slate-500 { color: #B5C4C8 !important; }
@@ -117,7 +117,6 @@
         /* Stile nuovo: foto ad arco basso, linguetta attiva turchese, pulsanti tondi nel riquadro di benvenuto */
         .arco-basso { border-radius: 1.75rem; }
         #tabs-bar .tab-btn[aria-pressed="true"] { background: #3CD6C6; color: #0A2430; }
-        #punti-esatti-lista { display: grid; gap: 1.75rem; }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
         .sel-vuoto { display: none !important; }
         :focus-visible { outline: 3px solid #0A2430; outline-offset: 2px; box-shadow: 0 0 0 6px #3CD6C6; }
@@ -278,10 +277,9 @@
         <!-- Apertura: dove andiamo oggi, meteo e rientro -->
         <section id="guest-hero" class="solo-portale tab-content text-white">
             <h1 class="font-display font-black uppercase text-[40px] md:text-[56px] leading-[0.9]" id="welcome-nome" tabindex="-1">Dove andiamo oggi?</h1>
-            <a href="#meteo-card" id="meteo-riga" class="hidden mt-1 min-h-[44px] inline-flex items-center gap-2.5 text-[15px] font-bold text-white underline decoration-white/40 underline-offset-4"><i class="punto-meteo" aria-hidden="true"></i><span></span></a>
+            <a href="#meteo-card" id="meteo-riga" class="hidden mt-1 min-h-[44px] inline-flex items-center gap-2.5 text-[15px] font-bold text-white underline decoration-white/40 underline-offset-4"><i class="fa-solid fa-water text-onda" aria-hidden="true"></i><span></span></a>
             <p id="rientro-consiglio" class="hidden text-[15px] font-bold text-onda" aria-live="polite"></p>
             <p id="return-box" class="hidden text-[15px] text-slate-200"><span data-i18n="return_notice">Rientro obbligatorio in banchina alle:</span> <b id="return-time-val" class="text-white">--:--</b></p>
-            <p id="weather-alert-top" role="status" class="hidden text-[15px] p-3 rounded-2xl border-2 font-bold mt-2"></p>
             <div class="mt-3">
         <!-- Diario di bordo: compare quando c'è qualcosa da vedere; al rientro diventa il pulsante principale (diario.js) -->
         <button type="button" id="btn-diario" onclick="Diario.apri()" class="hidden w-full rounded-[1.5rem] bg-white text-slate-900 shadow p-4 min-h-[64px] flex items-center gap-4 text-left">
@@ -295,8 +293,25 @@
             </div>
         </section>
 
+        <!-- Comandi sempre a portata di pollice: SOS e rientro non si cercano mai -->
+        <nav id="tabs-bar" class="solo-portale" aria-label="Portale di bordo">
+            <button type="button" onclick="switchTab('destinazioni')" id="tab-destinazioni" class="tab-btn"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span data-t2="tab_mete">Mete</span></button>
+            <button type="button" onclick="apriMappa()" id="tab-navigatore" class="tab-btn"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span data-t2="tab_mappa">Mappa</span></button>
+            <button type="button" onclick="chiediRientro()" class="tab-azione"><i class="fa-solid fa-anchor" aria-hidden="true"></i><span data-t2="banchina">Rientro</span></button>
+            <button type="button" onclick="switchTab('tips')" id="tab-tips" class="tab-btn"><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span data-t2="tab_regole">Regole</span></button>
+            <button type="button" onclick="apriSOS()" class="tab-sos">SOS</button>
+        </nav>
+
+        <!-- SEZIONE 1: I POSTI DAL CMS, da scorrere col dito, e la mappa per andare liberi -->
+        <section id="sec-destinazioni" class="solo-portale tab-content">
+            <div id="punti-esatti-lista" role="group" aria-label="Posti" data-i18n-attr="aria-label:tab_dest_aria"><p class="text-[15px] text-white py-4" data-i18n="loading_dest">Caricamento destinazioni…</p></div>
+            <button type="button" onclick="apriMappa()" class="mt-4 w-full min-h-[56px] rounded-full border-2 border-slate-900 text-slate-900 font-extrabold text-[17px] flex items-center justify-center gap-2.5 px-4"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span data-i18n="mappa_libera">Vai dove vuoi: apri la mappa</span></button>
+        </section>
+
         <!-- Giri sulla carta illustrata: la rotta si disegna quando si sceglie (portale.js) -->
         <section id="sec-giri" class="solo-portale tab-content">
+            <div class="giri-testa"><h2 class="font-display font-black text-[32px] leading-none text-slate-900" data-i18n="giri_t">Cerchi un'idea?</h2>
+            <p class="text-[16px] text-slate-700 leading-relaxed mt-2 mb-4" data-i18n="giri_p">Tre giri che consigliamo, solo se ti va di seguirne uno.</p></div>
             <div id="giri-scelta" role="group" class="grid gap-1.5"></div>
             <div class="relative mt-3">
                 <div id="giro-carta" role="img" aria-label=""></div>
@@ -308,24 +323,6 @@
             <p class="riga-barca text-[15px] text-slate-700 mt-3"><span data-i18n="boat_label">Barca:</span> <b class="text-slate-900" id="welcome-barca"></b></p>
             <p id="giro-nota" class="text-[14px] text-slate-600 mt-1"></p>
         </section>
-
-        <!-- Comandi sempre a portata di pollice: SOS e rientro non si cercano mai -->
-        <nav id="tabs-bar" class="solo-portale" aria-label="Portale di bordo">
-            <button type="button" onclick="switchTab('destinazioni')" id="tab-destinazioni" class="tab-btn"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span data-t2="tab_mete">Mete</span></button>
-            <button type="button" onclick="apriMappa()" id="tab-navigatore" class="tab-btn"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span data-t2="tab_mappa">Mappa</span></button>
-            <button type="button" onclick="rottaRientroBanchina()" class="tab-azione"><i class="fa-solid fa-anchor" aria-hidden="true"></i><span data-t2="banchina">Rientro</span></button>
-            <button type="button" onclick="switchTab('tips')" id="tab-tips" class="tab-btn"><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span data-t2="tab_regole">Regole</span></button>
-            <button type="button" onclick="apriSOS()" class="tab-sos">SOS</button>
-        </nav>
-
-        <!-- SEZIONE 1: LISTA DESTINAZIONI SINGOLE DAL CMS -->
-        <div id="sec-destinazioni" class="solo-portale tab-content space-y-3 pt-4">
-            <h2 class="font-display font-black text-[32px] leading-none text-slate-900" data-i18n="dest_section_title">Oppure un posto solo</h2>
-
-            <div id="punti-esatti-lista" class="space-y-3 pt-1">
-                <p class="text-[15px] text-slate-600 italic text-center py-4" data-i18n="loading_dest">Caricamento destinazioni…</p>
-            </div>
-        </div>
 
         <!-- SEZIONE 3: NAVIGATORE GPS SMART CON ASSISTENTE GUIDA & AUDIOGUIDA -->
         <div id="sec-navigatore" class="tab-content hidden space-y-3">
@@ -546,7 +543,7 @@
         <div class="fixed bottom-0 inset-x-0 z-[70] px-3" style="padding-bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));">
             <div class="max-w-xl mx-auto grid grid-cols-3 gap-2 bg-slate-900/95 p-2 rounded-full shadow-2xl backdrop-blur">
                 <button type="button" onclick="chiediFine()" class="min-h-[56px] rounded-full bg-white/10 text-white font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-xmark" aria-hidden="true"></i> <span id="hud-fine-txt" data-t2="termina">Fine</span></button>
-                <button type="button" onclick="rottaRientroBanchina()" class="min-h-[56px] rounded-full bg-cyan-700 text-white font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-anchor" aria-hidden="true"></i> <span data-t2="banchina">Rientro</span></button>
+                <button type="button" onclick="chiediRientro()" class="min-h-[56px] rounded-full bg-cyan-700 text-white font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-anchor" aria-hidden="true"></i> <span data-t2="banchina">Rientro</span></button>
                 <button type="button" onclick="apriSOS()" class="min-h-[56px] rounded-full bg-red-600 text-white font-black flex items-center justify-center gap-2">SOS</button>
             </div>
         </div>
@@ -596,8 +593,8 @@
                 <i class="fa-solid fa-location-arrow"></i>
             </div>
             <div>
-                <h3 id="modal-titolo" class="font-display font-black uppercase text-[26px] leading-none text-slate-900" data-i18n="modal_title">Avviare il navigatore GPS?</h3>
-                <p class="text-[15px] text-slate-600 mt-1" data-i18n="modal_sub">Il navigatore ti guida in tempo reale fino a:</p>
+                <h3 id="modal-titolo" class="font-display font-black uppercase text-[26px] leading-none text-slate-900" >Avviare il navigatore GPS?</h3>
+                <p id="modal-sub" class="text-[15px] text-slate-600 mt-1">Il navigatore ti guida in tempo reale fino a:</p>
                 <b class="text-cyan-700 text-sm block mt-1" id="modal-target-name">Destinazione</b>
             </div>
             <div class="grid grid-cols-2 gap-2 pt-2 text-base font-bold">
@@ -627,6 +624,14 @@
 
         const translations = {
             it: {
+                solo_nuoto: "La barca non entra: ancora fuori, a distanza di sicurezza, e vai a nuoto.",
+                giri_t: "Cerchi un'idea?",
+                giri_p: "Tre giri che consigliamo, solo se ti va di seguirne uno.",
+                mappa_libera: "Vai dove vuoi: apri la mappa",
+                tab_dest_aria: "Posti da vedere",
+                rientro_t: "Tornare in banchina?",
+                rientro_p: "Il navigatore ti guida fino alla banchina Nauticovi.",
+                rientro_ora: "Rientro entro le {o}",
                 skip_link: "Salta al contenuto",
                 a_sole: "Pieno sole", a_chiama: "Chiama l'assistenza", a_wa: "Scrivi su WhatsApp", a_ricentra: "Ricentra sulla barca", a_orient: "Orientamento della mappa", a_3d: "Vista inclinata", a_chiudi_avviso: "Chiudi avviso", a_chiudi: "Chiudi",
                 header_sub: "Il tuo portale di bordo",
@@ -695,8 +700,8 @@
                 rules_title: "Regole tassative di bordo",
                 rule1_h: "Distanza dalla costa",
                 rule1_p: "Resta ad almeno 200 metri dalle spiagge con bagnanti e ad almeno 150 metri dalla costa rocciosa.",
-                rule2_h: "Velocità nelle grotte",
-                rule2_p: "Vietato entrare veloci nelle grotte. Procedere solo a motore al minimo o a remi.",
+                rule2_h: "Grotte e Arco Magno",
+                rule2_p: "Vietato entrare in barca, anche a motore al minimo. Dai ancora fuori, a distanza di sicurezza, ed entra a nuoto.",
                 rule3_h: "Protezione dei fondali",
                 rule3_p: "Vietato gettare l'ancora sulle praterie protette di Posidonia oceanica.",
                 share_title: "Scatta e condividi i tuoi momenti",
@@ -711,12 +716,20 @@
                 msg_keep_course: "Sei sulla rotta giusta! Prosegui diritto.",
                 msg_turn_right: "Gira a DESTRA per rimetterti in rotta!",
                 msg_turn_left: "Gira a SINISTRA per rimetterti in rotta!",
-                msg_near_100m: "Attenzione: Sei a meno di 100m! Riduci la velocità a motore al minimo.",
+                msg_near_100m: "Attenzione: sei a meno di 100 m. Rallenta e fermati a distanza di sicurezza.",
                 msg_arrived: "Sei arrivato a destinazione!",
                 route_dock_msg: "Rotta di Rientro verso Banchina Nauticovi",
                 route_active_prefix: "Rotta attiva verso: "
             },
             en: {
+                solo_nuoto: "Boats cannot go in: anchor outside at a safe distance and swim.",
+                giri_t: "Looking for an idea?",
+                giri_p: "Three trips we recommend, only if you feel like following one.",
+                mappa_libera: "Go wherever you like: open the map",
+                tab_dest_aria: "Places to see",
+                rientro_t: "Head back to the dock?",
+                rientro_p: "The navigator guides you to the Nauticovi dock.",
+                rientro_ora: "Back by {o}",
                 skip_link: "Skip to content",
                 a_sole: "Bright sun mode", a_chiama: "Call assistance", a_wa: "Message us on WhatsApp", a_ricentra: "Centre on the boat", a_orient: "Map orientation", a_3d: "Tilted view", a_chiudi_avviso: "Close alert", a_chiudi: "Close",
                 header_sub: "Your onboard portal",
@@ -785,8 +798,8 @@
                 rules_title: "Strict Onboard Rules",
                 rule1_h: "Distance from the coast",
                 rule1_p: "Stay at least 200 metres from beaches with swimmers and at least 150 metres from the rocky coast.",
-                rule2_h: "Cave Speed",
-                rule2_p: "Do not enter caves at speed. Proceed only at idle speed or with oars.",
+                rule2_h: "Caves and Arco Magno",
+                rule2_p: "No boats inside, not even at idle speed. Anchor outside at a safe distance and swim in.",
                 rule3_h: "Seabed Protection",
                 rule3_p: "Do not drop anchor on protected Posidonia oceanica beds.",
                 share_title: "Capture and share your moments",
@@ -801,12 +814,20 @@
                 msg_keep_course: "You're on the right course! Proceed straight.",
                 msg_turn_right: "Turn RIGHT to get back on course!",
                 msg_turn_left: "Turn LEFT to get back on course!",
-                msg_near_100m: "Caution: Less than 100m away! Reduce engine speed to idle.",
+                msg_near_100m: "Caution: less than 100 m away. Slow down and stop at a safe distance.",
                 msg_arrived: "You have arrived at your destination!",
                 route_dock_msg: "Return Route to Nauticovi Base",
                 route_active_prefix: "Active route to: "
             },
             es: {
+                solo_nuoto: "El barco no entra: ancla fuera, a distancia de seguridad, y ve a nado.",
+                giri_t: "¿Buscas una idea?",
+                giri_p: "Tres rutas que recomendamos, solo si te apetece seguir una.",
+                mappa_libera: "Ve adonde quieras: abre el mapa",
+                tab_dest_aria: "Lugares que ver",
+                rientro_t: "¿Volver al muelle?",
+                rientro_p: "El navegador te guía hasta el muelle de Nauticovi.",
+                rientro_ora: "Regreso antes de las {o}",
                 skip_link: "Saltar al contenido",
                 a_sole: "Modo pleno sol", a_chiama: "Llamar a asistencia", a_wa: "Escríbenos por WhatsApp", a_ricentra: "Centrar en el barco", a_orient: "Orientación del mapa", a_3d: "Vista inclinada", a_chiudi_avviso: "Cerrar aviso", a_chiudi: "Cerrar",
                 header_sub: "Tu portal de a bordo",
@@ -875,8 +896,8 @@
                 rules_title: "Reglas Estrictas de Bordo",
                 rule1_h: "Distancia a la costa",
                 rule1_p: "Mantente al menos a 200 metros de las playas con bañistas y a 150 metros de la costa rocosa.",
-                rule2_h: "Velocidad en Cuevas",
-                rule2_p: "Prohibido entrar rápido en las cuevas. Avanzar solo con motor al mínimo o a remos.",
+                rule2_h: "Cuevas y Arco Magno",
+                rule2_p: "Prohibido entrar en barco, ni siquiera al ralentí. Ancla fuera, a distancia de seguridad, y entra a nado.",
                 rule3_h: "Protección de Fondos",
                 rule3_p: "Prohibido echar el ancla sobre las praderas protegidas de Posidonia oceanica.",
                 share_title: "Captura y comparte tus momentos",
@@ -891,7 +912,7 @@
                 msg_keep_course: "¡Vas en el rumbo correcto! Sigue recto.",
                 msg_turn_right: "¡Gira a la DERECHA para corregir el rumbo!",
                 msg_turn_left: "¡Gira a la IZQUIERDA para corregir el rumbo!",
-                msg_near_100m: "Atención: ¡A menos de 100m! Reduce la velocidad del motor al mínimo.",
+                msg_near_100m: "Atención: estás a menos de 100 m. Reduce la velocidad y detente a distancia de seguridad.",
                 msg_arrived: "¡Has llegado a tu destino!",
                 route_dock_msg: "Ruta de Regreso a la Base Nauticovi",
                 route_active_prefix: "Ruta activa hacia: "
@@ -1052,6 +1073,9 @@
             }
         }
 
+        // Nelle grotte e all'Arco Magno la barca non entra mai: si àncora fuori e si va a nuoto
+        const soloNuoto = p => !!p && /grott|arco/i.test(p.titolo || '');
+
         function renderPoiCards() {
             const container = document.getElementById('punti-esatti-lista');
             if (!container) return;
@@ -1070,13 +1094,14 @@
                 container.innerHTML += `
                     <article class="posto">
                         <img src="${poi.immagine_url || 'storie/posto-leone.webp'}" alt="" loading="lazy">
-                        <div>
-                            <h3 class="font-display font-black uppercase text-slate-900 text-[26px] leading-[0.95]">${trCMS(poi, 'titolo')}</h3>
+                        <div class="p-4 pt-3.5">
+                            <h2 class="font-display font-black uppercase text-slate-900 text-[28px] leading-[0.95]">${trCMS(poi, 'titolo').split(/\s+\(/)[0]}</h2>
                             ${poi._km && poi._km < 900 ? `<p class="text-[15px] font-bold text-cyan-800 mt-1">${(translations[currentLang]?.km_banchina || translations.it.km_banchina).replace('{km}', poi._km.toLocaleString(currentLang === 'en' ? 'en-GB' : currentLang, { maximumFractionDigits: 1 }))}</p>` : ''}
-                            <p class="text-[15px] text-slate-700 leading-snug mt-1">${descTradotta}</p>
-                            <button type="button" onclick="chiediConfermaNavigazione('${poi.id}')" class="mt-2 border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold px-5 rounded-full text-[16px] inline-flex items-center gap-2 min-h-[48px] transition">
+                            ${soloNuoto(poi) ? `<p class="text-[15px] font-bold text-slate-900 leading-snug mt-2 flex gap-2"><i class="fa-solid fa-person-swimming text-cyan-700 mt-0.5" aria-hidden="true"></i>${translations[currentLang]?.solo_nuoto || translations.it.solo_nuoto}</p>` : ''}
+                            <button type="button" onclick="chiediConfermaNavigazione('${poi.id}')" class="mt-3 w-full bg-onda text-slate-900 font-extrabold px-5 rounded-full text-[16px] inline-flex items-center justify-center gap-2 min-h-[48px]">
                                 <i class="fa-solid fa-location-arrow" aria-hidden="true"></i> ${btnNavText}<span class="sr-only">: ${trCMS(poi, 'titolo')}</span>
                             </button>
+                            <p class="text-[15px] text-slate-700 leading-snug mt-3">${descTradotta}</p>
                         </div>
                     </article>
                 `;
@@ -2083,10 +2108,21 @@
             }
         }
 
+        function testiConferma(titolo, sotto, nome) {
+            const t = translations[currentLang] || translations.it;
+            document.getElementById('modal-titolo').innerText = t[titolo]; document.getElementById('modal-sub').innerText = t[sotto]; document.getElementById('modal-target-name').innerText = nome;
+        }
+        // Rientro: la rotta parte solo dopo la conferma, un tocco per sbaglio non cambia la navigazione in corso
+        function chiediRientro() {
+            destinazioneSelezionata = BANCHINA_PARTENZA;
+            const ora = (datiNoleggio.rientro || '').trim();
+            testiConferma('rientro_t', 'rientro_p', ora ? (translations[currentLang] || translations.it).rientro_ora.replace('{o}', ora) : '');
+            apriFinestra('confirm-modal');
+        }
         function chiediConfermaNavigazione(idPoi) {
             destinazioneSelezionata = poiList.find(p => String(p.id) === String(idPoi));
             if(destinazioneSelezionata) {
-                document.getElementById('modal-target-name').innerText = trCMS(destinazioneSelezionata, 'titolo');
+                testiConferma('modal_title', soloNuoto(destinazioneSelezionata) ? 'solo_nuoto' : 'modal_sub', trCMS(destinazioneSelezionata, 'titolo'));
                 apriFinestra('confirm-modal');
             }
         }
@@ -2237,11 +2273,6 @@
                 tip.innerHTML = t['meteo_tip_' + livello];
             }
             if (window.Portale) Portale.meteo(meteoAttuale, statoMare, livello);
-            const top = document.getElementById('weather-alert-top');
-            if (top) {
-                top.className = 'text-[15px] p-3 rounded-2xl border-2 font-bold ' + (livello === 'ok' || livello === 'na' ? 'hidden' : stili[1]);
-                top.innerHTML = livello === 'ok' || livello === 'na' ? '' : t['meteo_tip_' + livello];
-            }
         }
 
         // Recensione Google: durante il noleggio resta nascosta, compare dopo l'orario di rientro
@@ -3194,6 +3225,7 @@ function calcolaRotta(lat, lng, tLat, tLng) {
                 if (f) { f.className = 'fa-solid fa-arrow-up text-slate-900 text-[40px] transition-transform duration-500'; f.style.transform = `rotate(${(v || 0) < 0.8 ? 0 : angolo}deg)`; }
                 msg = dist <= 200 ? t2('vicino') : ((v || 0) < 0.8 ? t2('lento') : (Math.abs(angolo) <= 25 ? t2('dritto') : (Math.abs(angolo) >= 150 ? t2('inverti') : (angolo > 0 ? t2('destra') : t2('sinistra')))));
             }
+            if (dist <= 300 && soloNuoto(destinazioneAttiva)) msg = (translations[currentLang] || translations.it).solo_nuoto;
             if (m) m.textContent = msg + ((v || 0) >= 0.8 ? ` · ${formattaDecimale((v * 1.94384).toFixed(1))} ${t2('nodi')}` : '');
             document.getElementById('hud-freccia-box')?.setAttribute('aria-label', t2('freccia') + ': ' + msg);
         }

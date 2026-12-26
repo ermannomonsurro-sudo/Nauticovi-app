@@ -40,8 +40,6 @@
         .scrollbar-nascosta { scrollbar-width: none; }
         .scrollbar-nascosta::-webkit-scrollbar { display: none; }
         .arco-card button[aria-expanded="true"] .fa-plus { transform: rotate(45deg); }
-        .vantaggi > :nth-child(even) { border-left: 1px solid #D6E0E2; } .vantaggi > :nth-child(n+3) { border-top: 1px solid #D6E0E2; }
-        @media (min-width: 768px) { .vantaggi > :nth-child(n+3) { border-top: 0; } .vantaggi > :nth-child(3) { border-left: 1px solid #D6E0E2; } }
         /* Sezione dell'app: due schermate vere, la storia davanti al portale */
         .app-giornata { display: grid; gap: 2.25rem; padding-block: 1.5rem; }
         .app-giornata dl > div { padding: .9rem 0; border-top: 2px solid #B5C4C8; } .app-giornata dt { font: 900 1.7rem/1 "Big Shoulders Display", sans-serif; color: var(--abisso); } .app-giornata dd { font-size: 16px; line-height: 1.5; color: #33444A; margin-top: .3rem; }
@@ -163,7 +161,7 @@
     <main id="contenuto" class="pagina max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-8 -mt-10 relative z-20">
 
         <!-- STATS / HIGHLIGHTS AD IMPATTO VISIVO -->
-        <div class="vantaggi grid grid-cols-2 md:grid-cols-4 bg-white rounded-2xl shadow-lg text-center text-xs">
+        <div class="grid grid-cols-3 divide-x divide-slate-200 bg-white rounded-2xl shadow-lg text-center text-xs">
             <div class="p-3 md:p-5">
                 <i class="fa-solid fa-id-card text-cyan-700 text-[22px] mb-1 block"></i>
                 <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_no_license_title">Senza patente</b>
@@ -178,11 +176,6 @@
                 <i class="fa-solid fa-location-arrow text-cyan-700 text-[22px] mb-1 block" aria-hidden="true"></i>
                 <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_app_title">Navigatore e diario</b>
                 <span class="text-[13px] leading-snug text-slate-600 block mt-1" data-i18n="stat_app_sub">Compresi nel noleggio</span>
-            </div>
-            <div class="p-3 md:p-5">
-                <i class="fa-solid fa-snowflake text-amber-600 text-[22px] mb-1 block"></i>
-                <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_fridge_title">Frigo + ghiaccio</b>
-                <span class="text-[13px] leading-snug text-slate-500 block mt-1" data-i18n="stat_fridge_sub">Su richiesta · 15 €</span>
             </div>
         </div>
 
@@ -208,7 +201,7 @@
                     </div>
                 </button>
                 <div id="slot-dino" class="hidden mt-3 text-base leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
-                    <p id="index-desc-dino" data-i18n="dest_dino_desc">L'Isola di Dino è il simbolo di Praia a Mare. Circumnavigandola potrai entrare nella maestosa <b>Grotta Azzurra</b> per fare il bagno in acque cristalline ed esplorare la spettacolare <b>Grotta del Leone</b>, famosa per la roccia naturale a forma di leone sdraiato.</p>
+                    <p id="index-desc-dino" data-i18n="dest_dino_desc">L'Isola di Dino è il simbolo di Praia a Mare. Ancora fuori dalla <b>Grotta Azzurra</b> ed entra a nuoto in acque cristalline, poi scopri la <b>Grotta del Leone</b>, famosa per la roccia naturale a forma di leone sdraiato.</p>
                     <p class="text-[14px] font-bold text-cyan-800" data-i18n="dest_dino_time">Distanza: 5 minuti • Ideale per snorkeling e tuffi</p>
                 </div>
             </article>
@@ -252,7 +245,7 @@
                 <h2 id="app-t" class="font-display font-black text-[42px] md:text-6xl leading-none text-slate-900" data-i18n="app_t">Il navigatore ti porta, il diario racconta</h2>
                 <p class="text-[17px] text-slate-700 leading-relaxed mt-4" data-i18n="app_p">Con la barca hai un portale tutto tuo sul telefono. È compreso nel noleggio e si apre da un link: niente da scaricare.</p>
                 <dl class="mt-6">
-                    <div><dt data-i18n="app_1t">Scegli il giro</dt><dd data-i18n="app_1p">Tre percorsi pronti, dalle grotte dell'Isola di Dino fino a Maratea.</dd></div>
+                    <div><dt data-i18n="app_1t">Scegli dove andare</dt><dd data-i18n="app_1p">Le mete più belle, la mappa per andare liberi e tre giri consigliati.</dd></div>
                     <div><dt data-i18n="app_2t">Segui la rotta</dt><dd data-i18n="app_2p">Il navigatore ti avvisa vicino alle zone vietate e quando è ora di rientrare.</dd></div>
                     <div><dt data-i18n="app_3t">Se serve, ci trovi</dt><dd data-i18n="app_3p">Con un tocco ci chiami o ci mandi la tua posizione.</dd></div>
                     <div><dt data-i18n="app_4t">Porta a casa la storia</dt><dd data-i18n="app_4p">A fine giornata il tuo giro e le tue foto diventano una storia pronta per Instagram.</dd></div>
@@ -471,8 +464,8 @@
                 stat_app_sub: "Compresi nel noleggio",
                 app_t: "Il navigatore ti porta, il diario racconta",
                 app_p: "Con la barca hai un portale tutto tuo sul telefono. È compreso nel noleggio e si apre da un link: niente da scaricare.",
-                app_1t: "Scegli il giro",
-                app_1p: "Tre percorsi pronti, dalle grotte dell'Isola di Dino fino a Maratea.",
+                app_1t: "Scegli dove andare",
+                app_1p: "Le mete più belle, la mappa per andare liberi e tre giri consigliati.",
                 app_2t: "Segui la rotta",
                 app_2p: "Il navigatore ti avvisa vicino alle zone vietate e quando è ora di rientrare.",
                 app_3t: "Se serve, ci trovi",
@@ -491,13 +484,11 @@
                 stat_no_license_sub: "Guida facile 30/40 CV",
                 stat_weather_title: "Garanzia meteo",
                 stat_weather_sub: "Rimborso o cambio data",
-                stat_fridge_title: "Frigo + ghiaccio",
-                stat_fridge_sub: "Su richiesta · 15 €",
                 destinations_title: "Le meraviglie da esplorare",
                 destinations_subtitle: "Tocca per aprire",
                 dest_dino_title: "Isola di Dino, Grotta Azzurra & Leone",
                 dest_dino_sub: "A soli 5 minuti di navigazione dalla costa",
-                dest_dino_desc: "L'Isola di Dino è il simbolo di Praia a Mare. Circumnavigandola potrai entrare nella maestosa <b>Grotta Azzurra</b> per fare il bagno in acque cristalline ed esplorare la spettacolare <b>Grotta del Leone</b>, famosa per la roccia naturale a forma di leone sdraiato.",
+                dest_dino_desc: "L'Isola di Dino è il simbolo di Praia a Mare. Ancora fuori dalla <b>Grotta Azzurra</b> ed entra a nuoto in acque cristalline, poi scopri la <b>Grotta del Leone</b>, famosa per la roccia naturale a forma di leone sdraiato.",
                 dest_dino_time: "Distanza: 5 minuti • Ideale per snorkeling e tuffi",
                 dest_arcomagno_title: "Arco Magno & Grotta del Saraceno",
                 dest_arcomagno_sub: "San Nicola Arcella • Laguna naturale incastonata nella roccia",
@@ -537,8 +528,8 @@
                 stat_app_sub: "Included in the rental",
                 app_t: "The navigator guides you, the logbook tells the story",
                 app_p: "With the boat you get your own portal on your phone. It is included in the rental and opens from a link: nothing to download.",
-                app_1t: "Choose your trip",
-                app_1p: "Three routes ready to go, from the caves of Dino Island to Maratea.",
+                app_1t: "Choose where to go",
+                app_1p: "The best places, a map to roam freely and three recommended trips.",
                 app_2t: "Follow the route",
                 app_2p: "The navigator warns you near restricted areas and when it is time to head back.",
                 app_3t: "We are one tap away",
@@ -557,13 +548,11 @@
                 stat_no_license_sub: "Easy driving 30/40 HP",
                 stat_weather_title: "Weather guarantee",
                 stat_weather_sub: "Refund or new date",
-                stat_fridge_title: "Cool box with ice",
-                stat_fridge_sub: "On request · €15",
                 destinations_title: "Wonders to explore",
                 destinations_subtitle: "Tap to open",
                 dest_dino_title: "Dino Island, Blue Grotto & Lion Cave",
                 dest_dino_sub: "Just 5 minutes by boat from the shore",
-                dest_dino_desc: "Dino Island is the landmark of Praia a Mare. Sailing around it, you can enter the majestic <b>Blue Grotto</b> for a swim in crystal waters and explore the breathtaking <b>Lion's Cave</b>, famous for its rock shaped like a lying lion.",
+                dest_dino_desc: "Dino Island is the landmark of Praia a Mare. Anchor outside the <b>Blue Grotto</b> and swim in through crystal waters, then discover the <b>Lion's Cave</b>, famous for its rock shaped like a lying lion.",
                 dest_dino_time: "Distance: 5 minutes • Great for snorkelling and jumping in",
                 dest_arcomagno_title: "Arco Magno & Saracen Cave",
                 dest_arcomagno_sub: "San Nicola Arcella • Natural lagoon surrounded by cliffs",
@@ -603,8 +592,8 @@
                 stat_app_sub: "Incluidos en el alquiler",
                 app_t: "El navegador te guía, el diario lo cuenta",
                 app_p: "Con el barco tienes tu propio portal en el teléfono. Está incluido en el alquiler y se abre desde un enlace: nada que descargar.",
-                app_1t: "Elige la ruta",
-                app_1p: "Tres rutas listas, desde las cuevas de la Isla de Dino hasta Maratea.",
+                app_1t: "Elige adónde ir",
+                app_1p: "Los mejores lugares, el mapa para ir por libre y tres rutas recomendadas.",
                 app_2t: "Sigue el rumbo",
                 app_2p: "El navegador te avisa cerca de las zonas prohibidas y cuando es hora de volver.",
                 app_3t: "Si hace falta, aquí estamos",
@@ -623,13 +612,11 @@
                 stat_no_license_sub: "Fácil manejo 30/40 CV",
                 stat_weather_title: "Garantía meteorológica",
                 stat_weather_sub: "Reembolso o cambio de fecha",
-                stat_fridge_title: "Nevera con hielo",
-                stat_fridge_sub: "Bajo petición · 15 €",
                 destinations_title: "Maravillas por explorar",
                 destinations_subtitle: "Toca para ver",
                 dest_dino_title: "Isla de Dino, Cueva Azul y Cueva del León",
                 dest_dino_sub: "A solo 5 minutos de navegación",
-                dest_dino_desc: "La Isla de Dino es el símbolo de Praia a Mare. Al bordearla entrarás en la majestuosa <b>Cueva Azul</b> para nadar en aguas cristalinas y explorar la <b>Cueva del León</b>, famosa por su roca con forma de león tumbado.",
+                dest_dino_desc: "La Isla de Dino es el símbolo de Praia a Mare. Ancla fuera de la <b>Cueva Azul</b> y entra a nado en aguas cristalinas; después descubre la <b>Cueva del León</b>, famosa por su roca con forma de león tumbado.",
                 dest_dino_time: "Distancia: 5 minutos • Ideal para snorkel y saltos",
                 dest_arcomagno_title: "Arco Magno y Cueva del Saraceno",
                 dest_arcomagno_sub: "San Nicola Arcella • Laguna natural entre acantilados",
