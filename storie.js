@@ -332,8 +332,16 @@
             if (P && d.luoghi.length) { const o = ora(P.t), wo = Math.max(largo(o, 108), largo(P.nome, 33, 800)) + 44, dx = x + w - (solo ? 0 : 92), ho = o ? 154 : 64; c.fillStyle = q.st[0][0]; c.fillRect(dx - wo, y + h - ho, wo + (solo ? 0 : 0), ho); if (o) scrivi(c, o, dx - 22, y + h - 58, 108, q.st[0][1], 'right'); scrivi(c, P.nome, dx - 22, y + h - 19, 33, q.st[0][1], 'right', 800); }
         });
         const POS = { 1: [[66, 1050, 540, 450, -5]], 2: [[52, 1056, 450, 440, -6], [530, 1142, 450, 390, 4]], 3: [[34, 1060, 380, 384, -7], [376, 1094, 400, 420, 3], [716, 1140, 336, 384, -4]], 4: [[28, 1086, 282, 350, -6], [284, 1120, 282, 354, 4], [540, 1092, 278, 352, -3], [786, 1136, 270, 350, 5]] }[n] || [], COL = [1, 3, 2, 0];
-        piccoli.forEach((p, i) => bollo(c, ...POS[i], false, (x, y, w, h) => {
-            const [bg, ink] = q.st[COL[i]], fo = w < 270 ? 62 : 74, ph = h - fo - 44; c.fillStyle = bg; c.fillRect(x, y, w, h); copri(c, p.im, x + 12, y + 12, w - 24, ph, .5, .5);
+        // foto verticale: francobollo verticale con la foto a tutta altezza e l'etichetta sopra
+        const POSV = { 1: [[90, 1030, 390, 510, -5]], 2: [[104, 1056, 350, 470, -6], [590, 1136, 324, 408, 4]], 3: [[42, 1064, 326, 430, -7], [392, 1100, 326, 430, 3], [728, 1138, 318, 404, -4]], 4: POS };
+        piccoli.forEach((p, i) => bollo(c, ...(vert(p.im) ? POSV[n] : POS)[i], false, (x, y, w, h) => {
+            const [bg, ink] = q.st[COL[i]];
+            if (vert(p.im)) {
+                c.fillStyle = bg; c.fillRect(x, y, w, h); copri(c, p.im, x + 10, y + 10, w - 20, h - 20, .5, .5);
+                const fo = w < 270 ? 54 : 66, fn = corpo(p.n, w - 40, 26, 800), lw = Math.max(p.t ? largo(p.t, fo) : 0, largo(p.n, fn, 800)) + 28, lh = p.t ? fo * .8 + 56 : 46;
+                c.fillStyle = bg; c.fillRect(x, y + h - lh, lw, lh); if (p.t) scrivi(c, p.t, x + 14, y + h - 41, fo, ink); scrivi(c, p.n, x + 14, y + h - 13, fn, ink, 'left', 800); return;
+            }
+            const fo = w < 270 ? 62 : 74, ph = h - fo - 44; c.fillStyle = bg; c.fillRect(x, y, w, h); copri(c, p.im, x + 12, y + 12, w - 24, ph, .5, .5);
             if (p.t) scrivi(c, p.t, x + 14, y + h - 41, fo, ink); scrivi(c, p.n, x + 15, y + h - 11, corpo(p.n, w - 28, 27, 800), ink, 'left', 800);
         }));
         timbro(c, 676, 380, d.giorno, l);
@@ -359,13 +367,15 @@
         const a = su(d.nome ? l.cap : l.cap1), b = su(d.nome || l.cap2), fa = corpo(a, 660, 218), fb = corpo(b, 930, 430), giu = Math.max(0, 340 - .8 * fb) * .62;
         gira(c, 394, 490 + giu, -3, () => { ombra(c, 0, 4, 24, 'rgba(4,30,50,.75)'); scrivi(c, a, -330, .4 * fa - 4, fa, '#fff'); });
         const solo = n === 1 && !f0; // una tappa e nessuna foto: un solo oblo' grande al centro
+        const alta = f0 && vert(f0.im); // foto verticale: riquadro verticale, oblo' ai lati invece che sotto
         if (!solo) {
             const im = f0 ? f0.im : P ? await fotoPosto(P) : await pronta('posto-leone');
-            gira(c, 540, 1071, 2.5, () => { ombra(c, 0, 26, 50, 'rgba(50,30,0,.45)'); c.fillStyle = '#fff'; c.fillRect(-422, -235, 844, 470); via(c); copri(c, im, -404, -217, 808, 434, .5, .42); });
+            if (alta) gira(c, n === 1 ? 350 : 540, 1158, 2.5, () => { ombra(c, 0, 26, 50, 'rgba(50,30,0,.45)'); c.fillStyle = '#fff'; c.fillRect(-255, -322, 510, 644); via(c); copri(c, im, -239, -306, 478, 612, .5, .5); });
+            else gira(c, 540, 1071, 2.5, () => { ombra(c, 0, 26, 50, 'rgba(50,30,0,.45)'); c.fillStyle = '#fff'; c.fillRect(-422, -235, 844, 470); via(c); copri(c, im, -404, -217, 808, 434, .5, .42); });
         }
         const yb = 579 + giu + .8 * fb;
         gira(c, 535, yb - .4 * fb, -3, () => { c.save(); ombra(c, 0, 15, 40, 'rgba(4,20,30,.5)'); scrivi(c, b, -465, .4 * fb + 11, fb, q.ink); c.restore(); [7, 3].forEach(v => scrivi(c, b, -465, .4 * fb + v, fb, q.ink)); scrivi(c, b, -465, .4 * fb, fb, q.nome); });
-        const POS = solo ? [[280, 868, 520, 0]] : { 1: [[598, 990, 410, 5]], 2: [[124, 1048, 360, -5], [596, 1048, 360, 5]], 3: [[28, 1088, 320, -5], [380, 1106, 320, 2], [732, 1084, 320, 5]], 4: [[14, 1128, 262, -5], [277, 1156, 262, 2], [540, 1128, 262, -2], [804, 1154, 262, 5]] }[n] || [];
+        const POS = solo ? [[280, 868, 520, 0]] : alta ? { 1: [[606, 1010, 400, 5]], 2: [[20, 1130, 310, -5], [750, 1130, 310, 5]], 3: [[20, 1130, 300, -5], [800, 922, 246, 4], [800, 1212, 246, -3]], 4: [[30, 922, 246, -4], [30, 1212, 246, 3], [804, 922, 246, 4], [804, 1212, 246, -3]] }[n] || [] : { 1: [[598, 990, 410, 5]], 2: [[124, 1048, 360, -5], [596, 1048, 360, 5]], 3: [[28, 1088, 320, -5], [380, 1106, 320, 2], [732, 1084, 320, 5]], 4: [[14, 1128, 262, -5], [277, 1156, 262, 2], [540, 1128, 262, -2], [804, 1154, 262, 5]] }[n] || [];
         for (let i = 0; i < n; i++) { const f = d.foto.length > 1 || n > 1 ? d.foto.find(x => x.luogo === lu[i].id && (x !== f0 || d.foto.length === 1 && n > 1)) : null; await oblo(c, ...POS[i], lu[i], f ? f.im : await fotoPosto(lu[i]), q, k); }
         const t = su(frase), fs = corpo(t, 936, 122); scrivi(c, t, 540, 1508 + (96 - .8 * fs) / 2 + .8 * fs, fs, q.cap, 'center');
         // grado: un gallone per tappa, da 1 a 4

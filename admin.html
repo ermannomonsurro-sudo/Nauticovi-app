@@ -4628,7 +4628,7 @@
 
         function resetFormCMS() {
             E('cmsForm').reset();
-            setV('cms_edit_id', '');
+            setV('cms_edit_id', ''); setV('cms_colore', ''); // i campi nascosti non li azzera reset()
             setTxt('btn-salva-cms-text', 'Salva in Cloud');
             show('btn-annulla-edit-cms', false);
             toggleCampiCMS();
