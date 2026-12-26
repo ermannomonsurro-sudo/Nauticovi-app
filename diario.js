@@ -24,7 +24,7 @@
             grazie: 'Grazie, {nome}!', grazie_anon: 'Grazie!', grazie_p: 'Speriamo che la giornata in mare ti sia piaciuta. Ti va di raccontarla?',
             recensione: 'Scrivi una recensione', due_min: 'Bastano due minuti e ci aiuti tantissimo.',
             sub_vuoto: 'Il percorso si sta registrando', sub: '{p} su {tot}', sub_posti: '{n} posti', sub_posto: '1 posto', sub_foto: '{n} foto', sub_fine: 'Rivivi la giornata e condividila', privacy: 'Il diario resta solo su questo telefono e si cancella da solo dopo 10 giorni.', apri: 'Il tuo diario di bordo',
-            storia_titolo: 'La mia giornata\nin mare', banchina: 'Banchina', h: 'h', min: 'min'
+            storia_titolo: 'La mia giornata\nin mare', banchina: 'Banchina', st_scegli: 'Scegli la tua storia', st_apri: 'Crea la tua storia', st_storia: 'Storia', st_colori: 'Colori', st_frase: 'Frase', st_foto: 'Foto', st_salva: 'Salva', st_condividi: 'Condividi', st_tag: 'Tag copiato: incollalo nella storia', st_foto_p: 'Tocca le foto da mettere nella storia, al massimo 4.', foto_err_st: 'Non sono riuscito a preparare la storia. Riprova.', st_foto_no: 'Senza foto usiamo quelle dei posti che hai visto.', st_tipi: { sopra: 'Sopra e sotto', mappa: 'Mappa', francobolli: 'Francobolli', capitano: 'Capitano' }, st_pal: { nv: 'Nauticovi', f: 'Corallo', m: 'Mare', n: 'Sabbia' }, h: 'h', min: 'min'
         },
         en: {
             titolo: 'Logbook', giornata: 'Your day', giornata_nome: 'Your day, {nome}', chiudi: 'Close',
@@ -40,7 +40,7 @@
             grazie: 'Thank you, {nome}!', grazie_anon: 'Thank you!', grazie_p: 'We hope you enjoyed your day at sea. Would you tell others about it?',
             recensione: 'Write a review', due_min: 'It takes two minutes and helps us a lot.',
             sub_vuoto: 'Recording your route', sub: '{p} su {tot}', sub_posti: '{n} places', sub_posto: '1 place', sub_foto: '{n} photos', sub_fine: 'Relive your day and share it', privacy: 'Your logbook stays on this phone only and deletes itself after 10 days.', apri: 'Your logbook',
-            storia_titolo: 'My day\nat sea', banchina: 'Dock', h: 'h', min: 'min'
+            storia_titolo: 'My day\nat sea', banchina: 'Dock', st_scegli: 'Choose your story', st_apri: 'Create your story', st_storia: 'Story', st_colori: 'Colours', st_frase: 'Caption', st_foto: 'Photos', st_salva: 'Save', st_condividi: 'Share', st_tag: 'Tag copied: paste it in your story', st_foto_p: 'Tap the photos to put in the story, 4 at most.', foto_err_st: 'The story could not be prepared. Try again.', st_foto_no: 'With no photos we use those of the places you saw.', st_tipi: { sopra: 'Above and below', mappa: 'Map', francobolli: 'Stamps', capitano: 'Captain' }, st_pal: { nv: 'Nauticovi', f: 'Coral', m: 'Sea', n: 'Sand' }, h: 'h', min: 'min'
         },
         es: {
             titolo: 'Diario de a bordo', giornata: 'Tu día', giornata_nome: 'Tu día, {nome}', chiudi: 'Cerrar',
@@ -56,7 +56,7 @@
             grazie: '¡Gracias, {nome}!', grazie_anon: '¡Gracias!', grazie_p: 'Esperamos que hayas disfrutado del día en el mar. ¿Nos lo cuentas?',
             recensione: 'Escribir una reseña', due_min: 'Son dos minutos y nos ayudas mucho.',
             sub_vuoto: 'Grabando tu recorrido', sub: '{p} su {tot}', sub_posti: '{n} lugares', sub_posto: '1 lugar', sub_foto: '{n} fotos', sub_fine: 'Revive tu día y compártelo', privacy: 'El diario se queda solo en este teléfono y se borra solo a los 10 días.', apri: 'Tu diario de a bordo',
-            storia_titolo: 'Mi día\nen el mar', banchina: 'Muelle', h: 'h', min: 'min'
+            storia_titolo: 'Mi día\nen el mar', banchina: 'Muelle', st_scegli: 'Elige tu historia', st_apri: 'Crea tu historia', st_storia: 'Historia', st_colori: 'Colores', st_frase: 'Frase', st_foto: 'Fotos', st_salva: 'Guardar', st_condividi: 'Compartir', st_tag: 'Etiqueta copiada: pégala en la historia', st_foto_p: 'Toca las fotos para la historia, 4 como máximo.', foto_err_st: 'No se pudo preparar la historia. Inténtalo de nuevo.', st_foto_no: 'Sin fotos usamos las de los lugares que has visto.', st_tipi: { sopra: 'Arriba y abajo', mappa: 'Mapa', francobolli: 'Sellos', capitano: 'Capitán' }, st_pal: { nv: 'Nauticovi', f: 'Coral', m: 'Mar', n: 'Arena' }, h: 'h', min: 'min'
         }
     };
     const lingua = () => { try { return (typeof currentLang !== 'undefined' && currentLang) || localStorage.getItem('nauticovi_lang') || 'it'; } catch (e) { return 'it'; } };
@@ -327,7 +327,7 @@
                     } catch (e) { console.warn('[diario] foto', f.type, f.size, e); saltate++; }
                 }
                 if (saltate) avviso(files.length === 1 ? T('foto_err') : T('saltate').replace('{n}', saltate));
-                if (aggiunte) { setTimeout(() => avviso(T('aggiunte').replace('{n}', aggiunte)), saltate ? 2600 : 0); aggiornaPulsante(); if (document.getElementById('diario')) { disegnaFoto(); anteprima(); } }
+                if (aggiunte) { setTimeout(() => avviso(T('aggiunte').replace('{n}', aggiunte)), saltate ? 2600 : 0); aggiornaPulsante(); if (document.getElementById('diario')) { disegnaFoto(); anteprima(); } if (sc) { sc.cambiata = true; pannello(); ridisegna(true); } }
             });
             document.body.appendChild(el); input[k] = el;
         }
@@ -344,6 +344,11 @@
         el.textContent = t; el.classList.remove('hidden'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 3500);
     }
 
+    // ---- Storie tra cui scegliere (storie.js, caricato quando si apre il diario). Se non arriva resta la storia semplice qui sotto.
+    function storiaSemplice() {
+        return `<div class="mx-auto w-[62%] aspect-[9/16] rounded-2xl overflow-hidden" style="background:#0F3442"><img id="diario-anteprima" alt="${esc(T('anteprima'))}" class="w-full h-full object-cover hidden"></div>
+            <button type="button" data-azione="storia" class="w-full min-h-[52px] rounded-full font-extrabold text-[17px] flex items-center justify-center gap-2" style="background:#3CD6C6;color:#0A2430"><i class="fa-brands fa-instagram" aria-hidden="true"></i> ${esc(T('condividi'))}</button>`;
+    }
     // ---- Finestra del diario
     // Impaginazione: mappa a tutta larghezza, poi la giornata come una sola linea turchese (orari a sinistra,
     // tappe e foto a destra, nell'ordine in cui sono successe), poi storia da condividere e ringraziamento.
@@ -385,8 +390,7 @@
                     <section class="rounded-[2rem] p-5 text-white space-y-3" style="background:#0A2430">
                         <h2 class="font-display font-black text-[34px] leading-none">${esc(T('storia_t'))}</h2>
                         <p class="text-[16px] leading-relaxed text-slate-200">${esc(T('storia_p'))}</p>
-                        <div class="mx-auto w-[62%] aspect-[9/16] rounded-2xl overflow-hidden" style="background:#0F3442"><img id="diario-anteprima" alt="${esc(T('anteprima'))}" class="w-full h-full object-cover hidden"></div>
-                        <button type="button" data-azione="storia" class="w-full min-h-[52px] rounded-full font-extrabold text-[17px] flex items-center justify-center gap-2" style="background:#3CD6C6;color:#0A2430"><i class="fa-brands fa-instagram" aria-hidden="true"></i> ${esc(T('condividi'))}</button>
+                        <div id="diario-storia">${storiaSemplice()}</div>
                     </section>
                     <section class="space-y-3">
                         <h2 class="font-display font-black text-[40px] leading-none text-slate-900">${esc(n ? T('grazie').replace('{nome}', n) : T('grazie_anon'))}</h2>
@@ -400,7 +404,7 @@
         el.addEventListener('click', e => {
             const b = e.target.closest('[data-azione]'); if (!b) return;
             const a = b.dataset.azione;
-            if (a === 'chiudi') chiudi(); else if (a === 'galleria') chiediFoto(false); else if (a === 'storia') storia(b);
+            if (a === 'chiudi') chiudi(); else if (a === 'galleria') chiediFoto(false); else if (a === 'storia') storia(b); else if (a === 'scegli') apriScelta(b.dataset.tipo);
             else if (a === 'elimina' && confirm(T('elimina_chiedi'))) eliminaFoto(+b.dataset.id).then(() => { disegnaFoto(); aggiornaPulsante(); anteprima(); });
             else if (a === 'stella') stella(+b.dataset.id);
         });
@@ -433,6 +437,7 @@
         }).join('');
     }
     function chiudi(silenzioso) {
+        chiudiScelta(true);
         const el = document.getElementById('diario'); if (!el) return;
         try { if (mappaDiario) mappaDiario.remove(); } catch (e) {} mappaDiario = null;
         urlFoto.forEach(u => URL.revokeObjectURL(u)); urlFoto = [];
@@ -466,23 +471,138 @@
     async function stella(id) {
         const f = await listaFoto(), o = f.find(x => x.id === id); if (!o) return;
         if (!o.storia && f.filter(x => x.storia).length >= 4) return avviso(T('max_storia'));
-        o.storia = !o.storia; await aggiornaFoto(o); disegnaFoto(); anteprima();
+        o.storia = !o.storia; rec.fotoScelte = true; salva(true); await aggiornaFoto(o); disegnaFoto(); anteprima();
     }
     // Foto della storia: quelle con la stella, altrimenti fino a 4 sparse lungo la giornata
     async function fotoStoria() {
         const f = (await listaFoto()).sort((a, b) => a.t - b.t), sc = f.filter(x => x.storia);
-        if (sc.length) return sc.slice(0, 4);
+        if (sc.length || carica().fotoScelte) return sc.slice(0, 4);
         if (f.length <= 4) return f;
         return [0, 1, 2, 3].map(i => f[Math.round(i * (f.length - 1) / 3)]);
     }
     let ultimaStoria = null, urlAnteprima = null, giroAnteprima = 0;
-    async function anteprima() {
+    async function anteprimaSemplice() {
         const img = document.getElementById('diario-anteprima'); if (!img) return;
         const mio = ++giroAnteprima;
         try { const b = await disegnaStoria(true).catch(() => disegnaStoria(false)); if (mio !== giroAnteprima) return; ultimaStoria = b; if (urlAnteprima) URL.revokeObjectURL(urlAnteprima); urlAnteprima = URL.createObjectURL(b); img.src = urlAnteprima; img.classList.remove('hidden'); } catch (e) {}
     }
 
-    // ---- Storia 1080x1920 (creata sul telefono)
+    let storiePronte = null;
+    function caricaStorie() {
+        if (window.Storie) return Promise.resolve();
+        return storiePronte || (storiePronte = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'storie.js'; s.onload = ok; s.onerror = () => { storiePronte = null; s.remove(); ko(new Error('storie.js')); }; document.head.appendChild(s); }));
+    }
+    const immaginiFoto = new Map(); // foto del cliente gia' aperte, per ridisegnare in fretta
+    async function apriFoto(o) {
+        if (!immaginiFoto.has(o.id)) { const u = URL.createObjectURL(o.blob), im = await caricaImg(u); URL.revokeObjectURL(u); if (!im) return null; immaginiFoto.set(o.id, im); }
+        return immaginiFoto.get(o.id);
+    }
+    // Tutto quello che serve a storie.js: solo dati veri della giornata
+    async function datiStoria() {
+        const x = numeri(), corto = t => t.replace(/\s*\(.*\)\s*/, '').replace(/\s*&.*$/, '');
+        const luoghi = postiInOrdine().map(p => ({ id: p.id, titolo: p.titolo, nome: corto(titoloPosto({ titolo: p.titolo, traduzioni: p.tr })), lat: p.lat, lng: p.lng, t: p.t0, sec: p.sec, img: p.img }));
+        const foto = [];
+        for (const o of await fotoStoria()) {
+            const im = await apriFoto(o); if (!im) continue;
+            let lu = null, m = 400; if (o.lat) luoghi.forEach(l => { const d = metri(l.lat, l.lng, o.lat, o.lng); if (d < m) { m = d; lu = l.id; } });
+            foto.push({ im, t: o.t, lat: o.lat, lng: o.lng, luogo: lu });
+        }
+        const B = banchina(); let vicino = null;
+        if (!luoghi.length) { // nessuna sosta: lo sfondo e' la meta piu' vicina alle foto o alla banchina
+            const rif = foto.filter(f => f.lat).concat([B]); let m = Infinity;
+            try { (poiList || []).forEach(p => { const c = coordsPosto(p); if (!c || !p.immagine_url) return; const d = Math.min(...rif.map(r => metri(r.lat, r.lng, c.lat, c.lng))); if (d < m) { m = d; vicino = { id: String(p.id), titolo: p.titolo || '', nome: corto(titoloPosto(p)), lat: c.lat, lng: c.lng, img: p.immagine_url }; } }); } catch (e) {}
+        }
+        return { lingua: lingua(), nome: nome(), giorno: x.partenza || (foto[0] && foto[0].t) || Math.round(Date.now() / 1000), luoghi, vicino, rotta: rec.punti, banchina: B, miglia: x.miglia, durata: x.sec >= 300 ? durata(x.sec) : '', foto };
+    }
+    function sceltaStoria(tipi) { const s = Object.assign({ tipo: 'sopra', pal: 'nv', frase: 0 }, carica().storia); if (!tipi.includes(s.tipo)) s.tipo = tipi[0]; return s; }
+    // Nel diario: una miniatura per ogni storia, un tocco apre la scelta
+    async function anteprima() {
+        const box = document.getElementById('diario-storia'); if (!box) return;
+        const mio = ++giroAnteprima;
+        try {
+            await caricaStorie(); const d = await datiStoria(), tipi = Storie.tipi(d), s = sceltaStoria(tipi), tele = [];
+            for (const t of tipi) tele.push(await Storie.disegna(Object.assign({}, s, { tipo: t }), d, .3));
+            if (mio !== giroAnteprima) return;
+            box.className = 'space-y-4';
+            box.innerHTML = `<div class="grid grid-cols-2 gap-3">${tipi.map(t => `<button type="button" data-azione="scegli" data-tipo="${t}" class="text-left min-w-0"><span class="block aspect-[9/16] rounded-2xl overflow-hidden" data-tela></span><span class="block mt-1.5 text-[15px] font-bold text-white">${esc(T('st_tipi')[t])}</span></button>`).join('')}</div>
+            <button type="button" data-azione="scegli" class="w-full min-h-[52px] rounded-full font-extrabold text-[17px] flex items-center justify-center gap-2" style="background:#3CD6C6;color:#0A2430"><i class="fa-brands fa-instagram" aria-hidden="true"></i> ${esc(T('st_apri'))}</button>`;
+            box.querySelectorAll('[data-tela]').forEach((p, i) => { tele[i].className = 'w-full h-full block'; tele[i].setAttribute('aria-hidden', 'true'); p.appendChild(tele[i]); });
+        } catch (e) { console.warn('[diario] storie', e); if (mio === giroAnteprima) { if (!document.getElementById('diario-anteprima')) box.innerHTML = storiaSemplice(); anteprimaSemplice(); } }
+    }
+
+    // Schermata "Scegli la tua storia": anteprima grande, sotto storia / colori / frase / foto, poi condividi o salva
+    let sc = null;
+    async function apriScelta(tipo) {
+        chiudiScelta(); await caricaStorie(); const d = await datiStoria(), tipi = Storie.tipi(d), s = sceltaStoria(tipi); if (tipo) s.tipo = tipo;
+        const el = document.createElement('div'); el.id = 'diario-scelta'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', T('st_scegli'));
+        el.className = 'fixed inset-0 z-[115] flex flex-col text-white'; el.style.cssText = 'background:#051820;height:100dvh';
+        el.innerHTML = `<header class="shrink-0 flex items-center justify-between pl-4 pr-2 py-1" style="padding-top:calc(.25rem + env(safe-area-inset-top,0px))"><h2 class="font-bold text-[17px]">${esc(T('st_scegli'))}</h2><button type="button" data-sc="chiudi" aria-label="${esc(T('chiudi'))}" class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-[18px]"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></header>
+            <div id="sc-palco" class="relative flex-1 min-h-0 flex items-center justify-center px-3" style="touch-action:pan-y"><canvas id="sc-tela" width="540" height="960" role="img" aria-label="${esc(T('anteprima'))}" class="max-h-full max-w-full rounded-2xl" style="aspect-ratio:9/16;height:100%;width:auto;object-fit:contain"></canvas></div>
+            <div role="tablist" class="shrink-0 grid grid-cols-4 gap-1 px-3 pt-2 max-w-md w-full mx-auto">${['storia', 'colori', 'frase', 'foto'].map(k => `<button type="button" role="tab" data-sc="scheda" data-v="${k}" class="min-h-[44px] rounded-full text-[15px] font-bold">${esc(T('st_' + k))}</button>`).join('')}</div>
+            <div id="sc-pannello" role="tabpanel" class="shrink-0 h-[92px] max-w-md w-full mx-auto overflow-x-auto overflow-y-hidden flex items-center"></div>
+            <footer class="shrink-0 grid grid-cols-[1fr_auto] gap-2 px-3 max-w-md w-full mx-auto" style="padding-bottom:calc(.75rem + env(safe-area-inset-bottom,0px))"><button type="button" data-sc="condividi" class="min-h-[52px] rounded-full font-extrabold text-[17px] flex items-center justify-center gap-2" style="background:#3CD6C6;color:#0A2430"><i class="fa-brands fa-instagram" aria-hidden="true"></i> <span>${esc(T('st_condividi'))}</span></button><button type="button" data-sc="salva" class="min-h-[52px] px-5 rounded-full font-bold text-[16px] border-2 border-white/60 flex items-center gap-2"><i class="fa-solid fa-download" aria-hidden="true"></i> ${esc(T('st_salva'))}</button></footer>`;
+        sc = { el, d, tipi, s, scheda: 'storia', giro: 0, file: null, url: [] };
+        el.addEventListener('click', tocco);
+        el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); chiudiScelta(); } });
+        // dito a destra o sinistra sull'anteprima: storia precedente o successiva
+        let x0 = null; const p = el.querySelector('#sc-palco'); p.addEventListener('pointerdown', e => { x0 = e.clientX; }); p.addEventListener('pointerup', e => { if (x0 == null || !sc) return; const m = e.clientX - x0; x0 = null; if (Math.abs(m) < 45) return; const i = sc.tipi.indexOf(sc.s.tipo), n = sc.tipi.length; cambia({ tipo: sc.tipi[(i + (m < 0 ? 1 : n - 1)) % n] }); });
+        const dia = document.getElementById('diario'); if (dia) dia.inert = true;
+        document.body.appendChild(el); pannello(); ridisegna(); el.querySelector('[data-sc="chiudi"]').focus();
+    }
+    function chiudiScelta(tutto) {
+        if (!sc) return; sc.url.forEach(u => URL.revokeObjectURL(u)); sc.el.remove(); const cambiata = sc.cambiata; sc = null;
+        const dia = document.getElementById('diario'); if (dia && !tutto) { dia.inert = false; dia.querySelector('[data-azione="scegli"]')?.focus({ preventScroll: true }); if (cambiata) { disegnaFoto(); anteprima(); } }
+    }
+    function cambia(v) { Object.assign(sc.s, v); sc.cambiata = true; rec.storia = Object.assign({}, sc.s); salva(); pannello(); ridisegna(); }
+    async function pannello() {
+        const io = sc, box = io.el.querySelector('#sc-pannello'), s = io.s;
+        io.el.querySelectorAll('[role="tab"]').forEach(b => { const on = b.dataset.v === io.scheda; b.setAttribute('aria-selected', on); b.style.cssText = on ? 'background:#fff;color:#0A2430' : 'color:#D6E6E8'; });
+        const riga = h => `<div class="flex gap-2 px-3 min-w-full items-center">${h}</div>`, pill = (k, v, on, t) => `<button type="button" data-sc="${k}" data-v="${v}" aria-pressed="${on}" class="shrink-0 min-h-[48px] px-4 rounded-full text-[15px] font-bold whitespace-nowrap border-2" style="${on ? 'background:#3CD6C6;color:#0A2430;border-color:#3CD6C6' : 'border-color:rgba(255,255,255,.35)'}">${t}</button>`;
+        const pos = box.scrollLeft, prima = box.dataset.v === io.scheda; let h = '';
+        if (io.scheda === 'storia') h = `<div class="grid gap-2 px-3 w-full" style="grid-template-columns:repeat(${io.tipi.length},minmax(0,1fr))">${io.tipi.map(t => `<button type="button" data-sc="tipo" data-v="${t}" aria-pressed="${t === s.tipo}" class="min-h-[56px] px-1 rounded-2xl text-[14px] font-bold leading-tight border-2" style="${t === s.tipo ? 'background:#3CD6C6;color:#0A2430;border-color:#3CD6C6' : 'border-color:rgba(255,255,255,.35)'}">${esc(T('st_tipi')[t])}</button>`).join('')}</div>`;
+        else if (io.scheda === 'colori') h = `<div class="grid grid-cols-4 gap-2 px-3 w-full">${['nv', 'f', 'm', 'n'].map(k => { const c = Storie.PAL[k].punto; return `<button type="button" data-sc="pal" data-v="${k}" aria-pressed="${k === s.pal}" class="min-h-[76px] flex flex-col items-center justify-center gap-1.5 text-[14px] font-bold"><span class="w-11 h-11 rounded-full" style="background:linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%);box-shadow:0 0 0 2px #051820,0 0 0 ${k === s.pal ? '5px #fff' : '3px rgba(255,255,255,.35)'}"></span>${esc(T('st_pal')[k])}</button>`; }).join('')}</div>`;
+        else if (io.scheda === 'frase') h = riga(Storie.frasi(lingua()).map((f, i) => pill('frase', i, i === s.frase, esc(f))).join(''));
+        else {
+            const tutte = (await listaFoto()).sort((a, b) => a.t - b.t), su = (await fotoStoria()).map(f => f.id); if (sc !== io || io.scheda !== 'foto') return;
+            io.url.forEach(u => URL.revokeObjectURL(u)); io.url = tutte.map(f => URL.createObjectURL(f.blob));
+            h = riga(tutte.map((f, i) => { const n = su.indexOf(f.id) + 1; return `<button type="button" data-sc="foto" data-v="${f.id}" aria-pressed="${n > 0}" aria-label="${esc(T('foto_ora').replace('{t}', oraDa(f.t)))}" class="relative shrink-0 w-[68px] h-[68px] rounded-xl overflow-hidden" style="${n ? 'box-shadow:0 0 0 3px #3CD6C6' : 'opacity:.55'}"><img src="${io.url[i]}" alt="" class="w-full h-full object-cover">${n ? '<span class="absolute top-1 right-1 w-6 h-6 rounded-full flex items-center justify-center text-[12px]" style="background:#3CD6C6;color:#0A2430"><i class="fa-solid fa-check" aria-hidden="true"></i></span>' : ''}</button>`; }).join('') + `<button type="button" data-sc="galleria" aria-label="${esc(T('aggiungi'))}" class="shrink-0 w-[68px] h-[68px] rounded-xl border-2 border-dashed border-white/60 text-[20px]"><i class="fa-solid fa-plus" aria-hidden="true"></i></button><p class="shrink-0 w-[210px] text-[14px] leading-snug text-slate-200">${esc(T(su.length ? 'st_foto_p' : 'st_foto_no'))}</p>`);
+        }
+        box.innerHTML = h; box.dataset.v = io.scheda; box.scrollLeft = prima ? pos : 0;
+        const on = box.querySelector('[aria-pressed="true"]'); if (on && io.scheda !== 'foto') { const a = on.getBoundingClientRect(), b = box.getBoundingClientRect(); if (a.left < b.left + 12) box.scrollLeft += a.left - b.left - 12; else if (a.right > b.right - 12) box.scrollLeft += a.right - b.right + 12; }
+    }
+    // Si disegna subito a piena grandezza: il file e' gia' pronto quando si tocca Condividi (iPhone lo pretende)
+    async function ridisegna(nuovi) {
+        const io = sc, mio = ++io.giro; io.file = null;
+        try {
+            if (nuovi) { io.d = await datiStoria(); io.tipi = Storie.tipi(io.d); }
+            const t = await Storie.disegna(io.s, io.d, 1); if (sc !== io || mio !== io.giro) return;
+            const v = io.el.querySelector('#sc-tela'), c = v.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(t, 0, 0, v.width, v.height);
+            const b = await new Promise(ok => t.toBlob(ok, 'image/jpeg', .92)); t.width = t.height = 0;
+            if (b && sc === io && mio === io.giro) io.file = new File([b], 'storia-nauticovi.jpg', { type: 'image/jpeg' });
+        } catch (e) { console.warn('[diario] storia', e); if (sc === io && mio === io.giro) avviso(T('foto_err_st')); }
+    }
+    async function scegliFoto(id) {
+        const f = await listaFoto(); // la prima volta si parte da quelle gia' proposte
+        if (!rec.fotoScelte) { const su = (await fotoStoria()).map(x => x.id); for (const x of f) if (!!x.storia !== su.includes(x.id)) { x.storia = su.includes(x.id); await aggiornaFoto(x); } }
+        const o = f.find(x => x.id === id); if (!o) return;
+        if (!o.storia && f.filter(x => x.storia).length >= 4) { avviso(T('max_storia')); return; }
+        o.storia = !o.storia; rec.fotoScelte = true; salva(true); await aggiornaFoto(o); if (sc) { sc.cambiata = true; pannello(); ridisegna(true); }
+    }
+    function salvaFile(f) { const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); avviso(T('scaricata')); }
+    function tocco(e) {
+        const b = e.target.closest('[data-sc]'); if (!b || !sc) return; const k = b.dataset.sc, v = b.dataset.v;
+        if (k === 'chiudi') chiudiScelta(); else if (k === 'scheda') { sc.scheda = v; pannello(); }
+        else if (k === 'tipo' || k === 'pal') cambia({ [k]: v }); else if (k === 'frase') cambia({ frase: +v });
+        else if (k === 'foto') scegliFoto(+v); else if (k === 'galleria') chiediFoto(false);
+        else if (!sc.file) avviso(T('preparo'));
+        else if (k === 'salva') salvaFile(sc.file);
+        else if (navigator.canShare && navigator.canShare({ files: [sc.file] })) {
+            try { navigator.clipboard.writeText(HANDLE).then(() => avviso(T('st_tag')), () => {}); } catch (er) {} // la menzione cliccabile non si puo' inserire da qui: il tag si incolla
+            navigator.share({ files: [sc.file] }).catch(() => {});
+        } else salvaFile(sc.file);
+    }
+
+    // ---- Storia semplice 1080x1920 (creata sul telefono): riserva se storie.js o le sue immagini non si caricano
     const caricaImg = (src, cross) => new Promise(ok => { const i = new Image(); if (cross) i.crossOrigin = 'anonymous'; const t = setTimeout(() => ok(null), 5000); i.onload = () => { clearTimeout(t); ok(i); }; i.onerror = () => { clearTimeout(t); ok(null); }; i.src = src; });
     function tondo(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
     function copri(ctx, img, x, y, w, h, fy) { const s = Math.max(w / img.width, h / img.height), sw = w / s, sh = h / s; ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) * (fy == null ? .5 : fy), sw, sh, x, y, w, h); }
