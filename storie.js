@@ -14,9 +14,9 @@
         n: { ink: '#2B3335', acc: '#5E7F80', acc2: '#E9DCC6', w1: '#FFFFFF', w2: '#D5DED6', nome: '#FFFFFF', cap: '#2B3335', st: [['#2B3335', '#FFFFFF'], ['#E2C79F', '#2B3335'], ['#6F8F8E', '#FFFFFF'], ['#8C8478', '#FFFFFF']], punto: ['#5E7F80', '#E9DCC6'] }
     };
     const L = {
-        it: { t1: 'La mia giornata in', t2: 'Barca', cap: 'Capitan', cap1: 'Per un giorno', cap2: 'Capitano', miglia: 'miglia', inmare: '{d} in mare', banchina: 'Banchina', ore: 'Ore {h}', altri: 'e altri {n}', barca: 'In barca', mesi: 'GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC', posto: ['posto', 'posti'], loc: 'it-IT', frasi: ['L’ufficio di oggi', 'Niente ombrellone, grazie', 'Lunedì può aspettare', 'Posto in prima fila', 'Oggi guido io'] },
-        en: { t1: 'My day on the', t2: 'Boat', cap: 'Captain', cap1: 'For one day', cap2: 'Captain', miglia: 'miles', inmare: '{d} at sea', banchina: 'Dock', ore: '{h}', altri: 'and {n} more', barca: 'On board', mesi: 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC', posto: ['place', 'places'], loc: 'en-GB', frasi: ['Today’s office', 'No sunbed, thanks', 'Monday can wait', 'Front row seat', 'I’m driving today'] },
-        es: { t1: 'Mi día en', t2: 'Barco', cap: 'Capitán', cap1: 'Por un día', cap2: 'Capitán', miglia: 'millas', inmare: '{d} en el mar', banchina: 'Muelle', ore: '{h}', altri: 'y {n} más', barca: 'A bordo', mesi: 'ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC', posto: ['lugar', 'lugares'], loc: 'es-ES', frasi: ['La oficina de hoy', 'Sin sombrilla, gracias', 'El lunes puede esperar', 'En primera fila', 'Hoy conduzco yo'] }
+        it: { t1: 'La mia giornata in', t2: 'Barca', cap: 'Capitan', cap1: 'Per un giorno', cap2: 'Capitano', miglia: 'miglia', inmare: '{d} in mare', banchina: 'Banchina', ore: 'Ore {h}', altri: 'e altri {n}', barca: 'In barca', mesi: 'GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC', posto: ['posto', 'posti'], loc: 'it-IT', frasi: ['L’ufficio di oggi', 'Niente ombrellone, grazie'] },
+        en: { t1: 'My day on the', t2: 'Boat', cap: 'Captain', cap1: 'For one day', cap2: 'Captain', miglia: 'miles', inmare: '{d} at sea', banchina: 'Dock', ore: '{h}', altri: 'and {n} more', barca: 'On board', mesi: 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC', posto: ['place', 'places'], loc: 'en-GB', frasi: ['Today’s office', 'No sunbed, thanks'] },
+        es: { t1: 'Mi día en', t2: 'Barco', cap: 'Capitán', cap1: 'Por un día', cap2: 'Capitán', miglia: 'millas', inmare: '{d} en el mar', banchina: 'Muelle', ore: '{h}', altri: 'y {n} más', barca: 'A bordo', mesi: 'ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC', posto: ['lugar', 'lugares'], loc: 'es-ES', frasi: ['La oficina de hoy', 'Sin sombrilla, gracias'] }
     };
     // Tipo di posto, riconosciuto dal titolo italiano del CMS: serve per "2 grotte, 1 arco"
     const TIPI = [[/grott/i, { it: ['grotta', 'grotte'], en: ['cave', 'caves'], es: ['cueva', 'cuevas'] }], [/\barc(o|hi)\b/i, { it: ['arco', 'archi'], en: ['arch', 'arches'], es: ['arco', 'arcos'] }], [/secc[ah]/i, { it: ['secca', 'secche'], en: ['shoal', 'shoals'], es: ['bajo', 'bajos'] }], [/spiagg/i, { it: ['spiaggia', 'spiagge'], en: ['beach', 'beaches'], es: ['playa', 'playas'] }], [/\b(cala|baia)\b/i, { it: ['baia', 'baie'], en: ['bay', 'bays'], es: ['cala', 'calas'] }], [/isol/i, { it: ['isola', 'isole'], en: ['island', 'islands'], es: ['isla', 'islas'] }]];
@@ -71,6 +71,7 @@
     }
     // Il posto della giornata (sosta piu' lunga); senza soste, il piu' vicino
     const principale = d => d.luoghi.slice().sort((a, b) => (b.sec || 0) - (a.sec || 0))[0] || d.vicino || null;
+    const senzaFoto = d => d.luoghi.filter(l => !d.foto.slice(0, 4).some(f => f.luogo === l.id)); // tappe visitate senza una foto del cliente
     const fotoDi = (d, l) => d.foto.find(f => f.luogo === l.id);
 
     // ================= 1. SOPRA E SOTTO
@@ -90,10 +91,9 @@
         c.save(); c.beginPath(); c.moveTo(0, 0); onda(0); c.lineTo(W, 0); c.closePath(); c.clip(); ombra(c, 0, 10, 44, 'rgba(3,18,26,.75)'); scrivi(c, t2, 58, 1182, f2, '#fff'); c.restore();
         c.save(); c.beginPath(); onda(0); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.clip(); c.globalAlpha = .9; scrivi(c, t2, 58, 1182, f2, sfuma(c, 0, 985, 0, 1200, [[0, q.w1], [1, q.w2]])); c.restore();
         c.save(); c.beginPath(); onda(0); c.lineWidth = 6; c.strokeStyle = '#fff'; c.stroke(); c.beginPath(); onda(10); c.globalAlpha = .5; c.lineWidth = 8; c.strokeStyle = q.w2; c.stroke(); c.restore();
-        // bolle: le foto del cliente; senza foto, gli altri posti visti
-        let b = [];
-        for (const f of d.foto.slice(0, 4)) b.push([f.im, .5, .45]);
-        if (!b.length) for (const x of d.luoghi.filter(x => !P || x.id !== P.id).slice(0, 3)) b.push([await fotoPosto(x), .5, .5]);
+        // bolle: le foto del cliente, poi quelle nostre delle tappe rimaste senza (la principale e' gia' lo sfondo)
+        const b = d.foto.slice(0, 4).map(f => [f.im, .5, .45]);
+        for (const x of senzaFoto(d).filter(x => !P || x.id !== P.id)) if (b.length < 4) b.push([await fotoPosto(x), .5, .5]);
         const POS = { 1: [[66, 1196, 318]], 2: [[60, 1200, 306], [364, 1300, 168]], 3: [[60, 1200, 306], [362, 1222, 144], [384, 1378, 126]], 4: [[60, 1200, 306], [362, 1218, 140], [408, 1364, 116], [322, 1412, 90]] }[b.length] || [];
         POS.forEach(([x, y, s], i) => {
             const r = s / 2, cx = x + r, cy = y + r; c.save(); ombra(c, 0, 22, 44, 'rgba(2,24,24,.6)'); cerchio(c, cx, cy, r); c.fillStyle = '#0A4A50'; c.fill(); via(c); cerchio(c, cx, cy, r); c.clip(); copri(c, b[i][0], x, y, s, s, b[i][1], b[i][2]);
@@ -156,9 +156,9 @@
         const fe = d.luoghi.length > 4 ? 25 : 29;
         tap.forEach(t => { const h = ora(t.l.t), w = largo(t.l.nome + (h ? ' ' + h : ''), fe, 800) + 32; etich.push(Object.assign(posa(t, w, fe + 18, R), { t })); });
         const wb = largo(l.banchina, 32 * (lon ? .85 : 1), 800), eb = posa({ x: ban[0], y: ban[1] }, wb, 34, 26 * z);
-        // polaroid: le foto del cliente; senza foto, i posti visti
-        let ph = []; for (const f of d.foto.slice(0, 4)) { const lu = d.luoghi.find(x => x.id === f.luogo); ph.push({ im: f.im, t: lu ? lu.nome : l.ore.replace('{h}', ora(f.t)), a: f.lat ? pro(f.lat, f.lng) : null }); }
-        if (!ph.length) for (const x of (d.luoghi.length ? d.luoghi : [d.vicino]).filter(Boolean).slice(0, 4)) ph.push({ im: await fotoPosto(x), t: x.nome, a: pro(x.lat, x.lng) });
+        // polaroid: le foto del cliente, poi quelle nostre delle tappe rimaste senza
+        let ph = []; for (const f of d.foto.slice(0, 4)) { const lu = d.luoghi.find(x => x.id === f.luogo); ph.push({ im: f.im, t: lu ? lu.nome : f.t ? l.ore.replace('{h}', ora(f.t)) : l.barca, a: f.lat ? pro(f.lat, f.lng) : null }); }
+        for (const x of senzaFoto(d)) if (ph.length < 4) ph.push({ im: await fotoPosto(x), t: x.nome, a: pro(x.lat, x.lng) });
         const lati = { 1: [430, 380, 330, 280], 2: [320, 280, 240], 3: [270, 236, 200], 4: [236, 208, 180] }[ph.length] || [], giri = [-7, 6, 4, 7], fatte = [];
         ph.forEach((p, i) => {
             let best = null; lati.forEach((s, g) => { const w = s + 40, h = s + 88, a = p.a || [330, 1000]; for (let x = 22; x + w <= 1062; x += 20) for (let y = 480; y + h <= 1640; y += 20) { const v = costo(x, y, w, h, 12) + Math.hypot(x + w / 2 - a[0], y + h / 2 - a[1]) * .02 + g * 5; if (!best || v < best.v) best = { x: x + 6, y: y + 10, s, v, w, h }; } });
@@ -208,7 +208,7 @@
         const P = principale(d), pk = P ? chiave(P) : 'leone', piccoli = [];
         for (const x of d.luoghi.filter(x => !P || x.id !== P.id)) { const f = fotoDi(d, x); piccoli.push({ im: f ? f.im : await fotoPosto(x), t: ora(x.t), n: x.nome, o: x.t, f }); if (piccoli.length === 4) break; }
         for (const f of d.foto) if (piccoli.length < 3 && !piccoli.some(p => p.f === f)) { const lu = d.luoghi.find(x => x.id === f.luogo); piccoli.push({ im: f.im, t: ora(f.t), n: lu ? lu.nome : l.barca, o: f.t, f }); }
-        piccoli.sort((a, b) => a.o - b.o);
+        piccoli.sort((a, b) => (a.o || Infinity) - (b.o || Infinity) || 0);
         const n = piccoli.length, solo = !n, G = solo ? [92, 404, 896, 1096, -3] : [84, 392, 1100, 800, -3.5], im = pk === 'leone' ? await pronta('leone-cielo') : pk ? await pronta('posto-' + pk) : await fotoPosto(P);
         bollo(c, ...G, true, (x, y, w, h) => {
             copri(c, im, x, y, w, h, .5, pk === 'leone' ? .74 : .5); c.fillStyle = sfuma(c, 0, y, 0, y + 420, [[0, 'rgba(6,40,70,.42)'], [1, 'rgba(6,40,70,0)']]); c.fillRect(x, y, w, 420);
