@@ -8,7 +8,7 @@
     const T = (k, v) => { let s = TESTI[LING()][k] || TESTI.it[k] || ''; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
     const TESTI = {
         it: {
-            dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', indicativa: 'Rotta indicativa: in mare segui il navigatore.', carta: 'Carta del giro {g}, partenza e ritorno in banchina. Tappe: {t}.',
+            dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', indicativa: 'Rotta indicativa: in mare segui il navigatore.', carta: 'Carta: {g}, partenza e ritorno in banchina. Tappe: {t}.',
             meteo: '{m}, vento {v} nodi', meteo_a: '{m}, vento {v} nodi, acqua {a}°', meteo_na: 'Meteo non disponibile: guarda il mare e chiedi a noi.',
             tappa: 'Tappa {i} di {n}', salta: 'Vai alla tappa {i}', prossima: 'Prossima tappa: {p}', fine_giro: 'Giro finito: rientra in banchina', salta_fine: 'Salta e rientra',
             pr_t: 'Pronti a partire?', pr_p: 'Quattro cose da sapere, un minuto. In banchina te le facciamo vedere dal vivo.', pr_vai: 'Siamo pronti, apri il portale', pr_mancano: 'Tocca “Ho capito” su ogni punto: ne mancano {n}.', pr_manca: 'Tocca “Ho capito” anche sull’ultimo punto.', pr_ok: 'Ho capito', pr_salta: 'Sono già in mare: apri subito', pr_sos: 'SOS', pr_letto: 'Sei pronto: il giorno dell’uscita si apre subito il portale.', pr_leggi: 'Intanto, preparati',
@@ -16,7 +16,7 @@
             ic_b: 'Salva il portale sul telefono', ic_p: 'Lo ritrovi con un tocco, senza cercare il messaggio.', ic_ios: 'Tocca Condividi, poi “Aggiungi alla schermata Home”.', ic_altro: 'Apri il menu del browser e tocca “Aggiungi a schermata Home”.', ic_ok: 'Salvato: cerca l’icona Nauticovi sul telefono.'
         },
         en: {
-            dove: 'Where to today, {n}?', dove0: 'Where to today?', scegli: 'Choose your trip', parti: 'Start this trip', indicativa: 'Approximate route: at sea, follow the navigator.', carta: 'Chart of the trip {g}, starting and ending at the dock. Stops: {t}.',
+            dove: 'Where to today, {n}?', dove0: 'Where to today?', scegli: 'Choose your trip', parti: 'Start this trip', indicativa: 'Approximate route: at sea, follow the navigator.', carta: 'Chart: {g}, starting and ending at the dock. Stops: {t}.',
             meteo: '{m}, wind {v} knots', meteo_a: '{m}, wind {v} knots, water {a}°', meteo_na: 'Weather not available: check the sea and ask us.',
             tappa: 'Stop {i} of {n}', salta: 'Go to stop {i}', prossima: 'Next stop: {p}', fine_giro: 'Trip complete: back to the dock', salta_fine: 'Skip and head back',
             pr_t: 'Ready to go?', pr_p: 'Four things to know, one minute. We will show you everything at the dock too.', pr_vai: 'We are ready, open the portal', pr_mancano: 'Tap “Got it” on each point: {n} left.', pr_manca: 'Tap “Got it” on the last point too.', pr_ok: 'Got it', pr_salta: 'Already at sea: open now', pr_sos: 'SOS', pr_letto: 'You are ready: on the day, the portal opens straight away.', pr_leggi: 'Meanwhile, get ready',
@@ -24,7 +24,7 @@
             ic_b: 'Save the portal on your phone', ic_p: 'Find it in one tap, without looking for the message.', ic_ios: 'Tap Share, then “Add to Home Screen”.', ic_altro: 'Open the browser menu and tap “Add to Home screen”.', ic_ok: 'Saved: look for the Nauticovi icon on your phone.'
         },
         es: {
-            dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', indicativa: 'Ruta aproximada: en el mar sigue el navegador.', carta: 'Carta de la ruta {g}, con salida y regreso al muelle. Paradas: {t}.',
+            dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', indicativa: 'Ruta aproximada: en el mar sigue el navegador.', carta: 'Carta: {g}, con salida y regreso al muelle. Paradas: {t}.',
             meteo: '{m}, viento {v} nudos', meteo_a: '{m}, viento {v} nudos, agua {a}°', meteo_na: 'Tiempo no disponible: observa el mar y pregúntanos.',
             tappa: 'Parada {i} de {n}', salta: 'Ir a la parada {i}', prossima: 'Próxima parada: {p}', fine_giro: 'Ruta terminada: vuelve al muelle', salta_fine: 'Saltar y volver',
             pr_t: '¿Listos para zarpar?', pr_p: 'Cuatro cosas que saber, un minuto. En el muelle también te las enseñamos.', pr_vai: 'Estamos listos, abrir el portal', pr_mancano: 'Toca «Entendido» en cada punto: faltan {n}.', pr_manca: 'Toca «Entendido» también en el último punto.', pr_ok: 'Entendido', pr_salta: 'Ya estoy en el mar: abrir ahora', pr_sos: 'SOS', pr_letto: 'Todo listo: el día de la salida el portal se abre directamente.', pr_leggi: 'Mientras tanto, prepárate',
