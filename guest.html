@@ -615,7 +615,7 @@
 
         const translations = {
             it: {
-                solo_nuoto: "La barca non entra: ancora fuori, a 200 metri, e vai a nuoto.",
+                solo_nuoto: "La barca non entra: ancora fuori, a 200 metri, e vai a nuoto.", solo_sguardo: "Si ammira dalla barca, ad almeno 200 metri. Vietato passare sotto l'arco, anche a nuoto.",
                 giri_t: "Cerchi un'idea?",
                 giri_p: "Tre giri che consigliamo, solo se ti va di seguirne uno.",
                 mappa_libera: "Vai dove vuoi: apri la mappa",
@@ -692,7 +692,7 @@
                 rule1_h: "Distanza dalla costa",
                 rule1_p: "Resta ad almeno 200 metri dalle spiagge con bagnanti e ad almeno 150 metri dalla costa rocciosa.",
                 rule2_h: "Grotte e Arco Magno",
-                rule2_p: "Vietato entrare in barca, anche a motore al minimo. Dai ancora fuori, a 200 metri, ed entra a nuoto.",
+                rule2_p: "Vietato entrare in barca, anche a motore al minimo. Nelle grotte ancora fuori, a 200 metri, ed entra a nuoto. Sotto l'Arco Magno non si passa neanche a nuoto: guardalo dalla barca.",
                 rule3_h: "Protezione dei fondali",
                 rule3_p: "Vietato gettare l'ancora sulle praterie protette di Posidonia oceanica.",
                 share_title: "Scatta e condividi i tuoi momenti",
@@ -713,7 +713,7 @@
                 route_active_prefix: "Rotta attiva verso: "
             },
             en: {
-                solo_nuoto: "Boats cannot go in: anchor 200 metres away and swim.",
+                solo_nuoto: "Boats cannot go in: anchor 200 metres away and swim.", solo_sguardo: "Admire it from the boat, at least 200 metres away. Passing under the arch is forbidden, even swimming.",
                 giri_t: "Looking for an idea?",
                 giri_p: "Three trips we recommend, only if you feel like following one.",
                 mappa_libera: "Go wherever you like: open the map",
@@ -790,7 +790,7 @@
                 rule1_h: "Distance from the coast",
                 rule1_p: "Stay at least 200 metres from beaches with swimmers and at least 150 metres from the rocky coast.",
                 rule2_h: "Caves and Arco Magno",
-                rule2_p: "No boats inside, not even at idle speed. Anchor 200 metres away and swim in.",
+                rule2_p: "No boats inside, not even at idle speed. At the caves, anchor 200 metres away and swim in. Under Arco Magno even swimming is forbidden: admire it from the boat.",
                 rule3_h: "Seabed Protection",
                 rule3_p: "Do not drop anchor on protected Posidonia oceanica beds.",
                 share_title: "Capture and share your moments",
@@ -811,7 +811,7 @@
                 route_active_prefix: "Active route to: "
             },
             es: {
-                solo_nuoto: "El barco no entra: ancla fuera, a 200 metros, y ve a nado.",
+                solo_nuoto: "El barco no entra: ancla fuera, a 200 metros, y ve a nado.", solo_sguardo: "Se admira desde el barco, a 200 metros como mínimo. Prohibido pasar bajo el arco, también a nado.",
                 giri_t: "¿Buscas una idea?",
                 giri_p: "Tres rutas que recomendamos, solo si te apetece seguir una.",
                 mappa_libera: "Ve adonde quieras: abre el mapa",
@@ -888,7 +888,7 @@
                 rule1_h: "Distancia a la costa",
                 rule1_p: "Mantente al menos a 200 metros de las playas con bañistas y a 150 metros de la costa rocosa.",
                 rule2_h: "Cuevas y Arco Magno",
-                rule2_p: "Prohibido entrar en barco, ni siquiera al ralentí. Ancla fuera, a 200 metros, y entra a nado.",
+                rule2_p: "Prohibido entrar en barco, ni siquiera al ralentí. En las cuevas ancla fuera, a 200 metros, y entra a nado. Bajo el Arco Magno no se pasa ni a nado: míralo desde el barco.",
                 rule3_h: "Protección de Fondos",
                 rule3_p: "Prohibido echar el ancla sobre las praderas protegidas de Posidonia oceanica.",
                 share_title: "Captura y comparte tus momentos",
@@ -1064,8 +1064,8 @@
             }
         }
 
-        // Nelle grotte e all'Arco Magno la barca non entra mai: si àncora fuori e si va a nuoto
-        const soloNuoto = p => !!p && /grott|arco/i.test(p.titolo || '');
+        // Nelle grotte la barca non entra mai: si àncora fuori e si va a nuoto. Sotto l'Arco Magno è vietato passare anche a nuoto (ordinanza comunale): si guarda dalla barca
+        const soloNuoto = p => !p ? '' : /magno/i.test(p.titolo || '') ? 'solo_sguardo' : /grott|arco/i.test(p.titolo || '') ? 'solo_nuoto' : '';
 
         function renderPoiCards() {
             const container = document.getElementById('punti-esatti-lista');
@@ -1088,7 +1088,7 @@
                         <div class="p-4 pt-3.5">
                             <h2 class="font-display font-black uppercase text-slate-900 text-[28px] leading-[0.95]">${trCMS(poi, 'titolo').split(/\s+\(/)[0]}</h2>
                             ${poi._km && poi._km < 900 ? `<p class="text-[15px] font-bold text-cyan-800 mt-1">${(translations[currentLang]?.km_banchina || translations.it.km_banchina).replace('{km}', poi._km.toLocaleString(currentLang === 'en' ? 'en-GB' : currentLang, { maximumFractionDigits: 1 }))}</p>` : ''}
-                            ${soloNuoto(poi) ? `<p class="text-[15px] font-bold text-slate-900 leading-snug mt-2 flex gap-2"><i class="fa-solid fa-person-swimming text-cyan-700 mt-0.5" aria-hidden="true"></i>${translations[currentLang]?.solo_nuoto || translations.it.solo_nuoto}</p>` : ''}
+                            ${soloNuoto(poi) ? `<p class="text-[15px] font-bold text-slate-900 leading-snug mt-2 flex gap-2"><i class="fa-solid ${soloNuoto(poi) === 'solo_sguardo' ? 'fa-eye' : 'fa-person-swimming'} text-cyan-700 mt-0.5" aria-hidden="true"></i>${translations[currentLang]?.[soloNuoto(poi)] || translations.it[soloNuoto(poi)]}</p>` : ''}
                             <button type="button" onclick="chiediConfermaNavigazione('${poi.id}')" class="mt-3 w-full bg-onda text-slate-900 font-extrabold px-5 rounded-full text-[16px] inline-flex items-center justify-center gap-2 min-h-[48px]">
                                 <i class="fa-solid fa-location-arrow" aria-hidden="true"></i> ${btnNavText}<span class="sr-only">: ${trCMS(poi, 'titolo')}</span>
                             </button>
@@ -2113,7 +2113,7 @@
         function chiediConfermaNavigazione(idPoi) {
             destinazioneSelezionata = poiList.find(p => String(p.id) === String(idPoi));
             if(destinazioneSelezionata) {
-                testiConferma('modal_title', soloNuoto(destinazioneSelezionata) ? 'solo_nuoto' : 'modal_sub', trCMS(destinazioneSelezionata, 'titolo'));
+                testiConferma('modal_title', soloNuoto(destinazioneSelezionata) || 'modal_sub', trCMS(destinazioneSelezionata, 'titolo'));
                 apriFinestra('confirm-modal');
             }
         }
@@ -3215,7 +3215,7 @@ function calcolaRotta(lat, lng, tLat, tLng) {
                 if (f) { f.className = 'fa-solid fa-arrow-up text-slate-900 text-[40px] transition-transform duration-500'; f.style.transform = `rotate(${(v || 0) < 0.8 ? 0 : angolo}deg)`; }
                 msg = dist <= 200 ? t2('vicino') : ((v || 0) < 0.8 ? t2('lento') : (Math.abs(angolo) <= 25 ? t2('dritto') : (Math.abs(angolo) >= 150 ? t2('inverti') : (angolo > 0 ? t2('destra') : t2('sinistra')))));
             }
-            if (dist <= 300 && soloNuoto(destinazioneAttiva)) msg = (translations[currentLang] || translations.it).solo_nuoto;
+            if (dist <= 300 && soloNuoto(destinazioneAttiva)) msg = (translations[currentLang] || translations.it)[soloNuoto(destinazioneAttiva)];
             if (m) m.textContent = msg + ((v || 0) >= 0.8 ? ` · ${formattaDecimale((v * 1.94384).toFixed(1))} ${t2('nodi')}` : '');
             document.getElementById('hud-freccia-box')?.setAttribute('aria-label', t2('freccia') + ': ' + msg);
         }

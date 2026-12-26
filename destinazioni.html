@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nauticovi · Guida ai posti da vedere in barca</title>
-    <meta name="description" content="Isola di Dino, Arco Magno e costa di Maratea: cosa vedere in barca da Praia a Mare, quanto ci vuole e quanto carburante serve.">
+    <meta name="description" content="Isola di Dino, Arco Magno, Grotta della Pecora e costa di Maratea: cosa vedere in barca da Praia a Mare, quanto ci vuole e quanto carburante serve.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Nauticovi">
     <meta property="og:title" content="Nauticovi · I posti da vedere in barca">
@@ -84,6 +84,8 @@
         .carta .viva .rotta { animation: salpa 1.8s cubic-bezier(.45,.05,.3,1) forwards; } .carta .viva .scia { opacity: 1; transition: opacity .8s .8s; } @keyframes salpa { to { stroke-dashoffset: 0; } }
         .carta text { text-anchor: middle; font: 900 48px "Big Shoulders Display", sans-serif; } .carta .tappa circle { fill: var(--onda); stroke: var(--abisso); stroke-width: 8; } .carta .tappa text { fill: var(--abisso); }
         .carta .molo circle { fill: var(--abisso); stroke: #fff; stroke-width: 8; } .carta .molo text { fill: #fff; font: 900 34px "Font Awesome 6 Free"; }
+        /* Costa: i posti uno dopo l'altro lungo una rotta, senza numeri (quelli sono le tappe sulla carta) */
+        .costa li { position: relative; padding: 0 0 1rem 1.9rem; } .costa li::before { content: ""; position: absolute; left: .2rem; top: .4rem; width: .9rem; height: .9rem; border-radius: 9999px; background: #3CD6C6; border: 3px solid #0A2430; z-index: 1; } .costa li:not(:last-child)::after { content: ""; position: absolute; left: .58rem; top: .9rem; bottom: -.5rem; width: 3px; background: #0A2430; }
         .tappe { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: .75rem; font-weight: 700; font-size: 16px; color: #0A2430; } .tappe li { display: inline-flex; align-items: center; gap: .5rem; } .tappe span { width: 1.6rem; height: 1.6rem; border-radius: 9999px; background: #0A2430; color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 900 1rem "Big Shoulders Display", sans-serif; }
         @media (prefers-reduced-motion: reduce) { .carta .viva .rotta { animation: none; stroke-dashoffset: 0; } .carta .viva .scia { transition: none; } }
     </style>
@@ -115,8 +117,9 @@
                 La costa si visita dal mare
             </h1>
             <p class="text-lg md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed" data-i18n="main_desc">
-                Tre giri da Praia a Mare: cosa vedi, quanto ci metti e quanto costa in tutto.
+                Da che parte andiamo? L'isola è di fronte, Scalea a sud, Maratea a nord.
             </p>
+            <nav id="direzioni" aria-label="Da che parte andiamo?" data-i18n-attr="aria-label:direzione" class="flex flex-wrap gap-2 pt-2" hidden></nav>
         </div>
     </header>
 
@@ -129,7 +132,7 @@
         <section class="bg-slate-900 rounded-[2rem] p-5 md:p-10 text-white grid md:grid-cols-2 gap-6 md:gap-10 md:items-center">
             <div class="carta" id="carta-completo" role="img" aria-label="Carta della costa con il giro completo" data-i18n-attr="aria-label:carta_completo"></div>
             <div><h2 class="font-display font-black text-[44px] md:text-6xl leading-[0.9]" data-i18n="closing_title">Vuoi vederli tutti?</h2>
-            <p class="text-[17px] leading-relaxed text-slate-200 mt-3" data-i18n="closing_desc">In una giornata intera fai Arco Magno, Isola di Dino e Maratea.</p>
+            <p class="text-[17px] leading-relaxed text-slate-200 mt-3" data-i18n="closing_desc">In una giornata intera fai Arco Magno, Isola di Dino e la Secca di Castrocucco, a Maratea.</p>
             <p id="costo-completo" class="text-[17px] font-bold text-onda mt-3"></p>
             <div class="flex flex-col gap-3 pt-5">
                 <a href="catalogo.html?giro=completo" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full"><i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_giro">Scegli la barca</span></a>
@@ -242,7 +245,7 @@
                     const badge = comune ? `<span class="inline-flex items-center gap-1 text-sm bg-onda text-slate-900 font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="com-${keyId}">${esc(comune)}</span></span>` : '';
 
                     container.innerHTML += `
-                        <article class="grid md:grid-cols-2 gap-5 md:gap-10 md:items-center" aria-labelledby="tit-${keyId}">
+                        <article id="posto-${idx}" class="scroll-mt-6 grid md:grid-cols-2 gap-5 md:gap-10 md:items-center" aria-labelledby="tit-${keyId}">
                             <div class="space-y-5 ${idx % 2 ? 'md:order-2' : ''}">
                                 <div class="ft-box arco aspect-[4/3] shadow-xl" data-swipe="${keyId}">
                                         ${foto.map((u, i) => `<img id="img-${keyId}-${i}" src="${esc(u)}" alt="${esc(trCMS(item, 'titolo'))} · ${esc(tt('a_foto').replace('{i}', i + 1).replace('{n}', foto.length))}" class="ft ${i === 0 ? '' : 'hidden'}">`).join('')}
@@ -259,6 +262,7 @@
                                 ${giro ? `<p class="text-[19px] font-bold text-slate-900 leading-snug mt-3" data-perche="${giro}"></p>` : ''}
                                 <p id="desc-${keyId}" class="whitespace-pre-line mt-3">${trCMS(item, 'descrizione') || ''}</p>
                                 ${giro ? `<div class="md:hidden mt-5">${cartaHtml(keyId + '-p')}</div>` : ''}
+                                ${giro && LUNGO[giro] ? `<div class="mt-6" data-lungo="${giro}"></div>` : ''}
                                 <div id="info-${keyId}" class="mt-5">${infoPosto(item)}</div>
                                 <div class="flex gap-2 mt-5">
                                     <a href="catalogo.html${giro ? '?giro=' + giro : ''}" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[56px] px-4 rounded-full text-center leading-tight flex items-center justify-center gap-2.5">
@@ -290,8 +294,8 @@
                 tagline: "Guida al mare di Praia a Mare e dintorni",
                 btn_book_generic: "Vedi barche e prezzi",
                 page_title: "Nauticovi · Guida ai posti da vedere in barca", a_foto: "foto {i} di {n}", info_label: "Informazioni pratiche",
-                info_min: "{n} min da Praia", info_min_leone: "{n} min alla Grotta del Leone",
-                main_title: "La costa si visita dal mare", main_desc: "Tre giri da Praia a Mare: cosa vedi, quanto ci metti e quanto costa in tutto.", carico: "Carico i posti…", errore: "Non riusciamo a caricare i posti in questo momento. Riprova tra poco o scrivici su WhatsApp.", foto_di: "{i} di {n}", btn_giro: "Scegli la barca", btn_wa: "Chiedi su WhatsApp", closing_title: "Vuoi vederli tutti?", closing_desc: "In una giornata intera fai Arco Magno, Isola di Dino e Maratea.", carta_completo: "Carta della costa con il giro completo: Arco Magno, Isola di Dino e Secca di Castrocucco", carta_a: "Carta della costa con la rotta dalla banchina: {t}", k_tempo: "Quanto tempo", k_bagno: "Il bagno", k_barca: "Quale barca", k_costo: "Quanto costa", tutte: "Vanno bene tutte", o: " o ", info_mezza: "basta la mezza giornata", info_intera: "meglio la giornata intera", costo_da: "Da circa {e}", costo_nota: "Barca più carburante stimato, a giugno e settembre", costo_nota_giro: "Isola e Arco Magno insieme: barca più carburante stimato, a giugno e settembre", perche_dino: "In cinque minuti sei davanti alla prima grotta.", perche_arcomagno: "Dal mare lo vedi intero, con il cielo dentro.", perche_maratea: "Una giornata intera tra acqua trasparente e pranzo a bordo.", nota_dino: "Ancori fuori dalle grotte ed entri a nuoto.", nota_arcomagno: "Ancori fuori e raggiungi la caletta a nuoto.", nota_maratea: "Porta maschera e boccaglio: l'acqua è trasparente."
+                info_min: "{n} min da Praia", info_min_leone: "{n} min alla Grotta del Leone", info_min_arco: "{n} min all'Arco Magno",
+                main_title: "La costa si visita dal mare", direzione: "Da che parte andiamo?", dir_dino: "L'isola di Dino", dir_arcomagno: "Verso Scalea", dir_maratea: "Verso Maratea", lungo_arcomagno: "Continuando verso Scalea", lungo_maratea: "Dove fermarsi, da sud a nord", k_sguardo: "L'arco si guarda", costo_nota_maratea: "Fino alla Secca di Castrocucco: barca più carburante stimato, a giugno e settembre. Più a nord serve più carburante.", main_desc: "Da che parte andiamo? L'isola è di fronte, Scalea a sud, Maratea a nord.", carico: "Carico i posti…", errore: "Non riusciamo a caricare i posti in questo momento. Riprova tra poco o scrivici su WhatsApp.", foto_di: "{i} di {n}", btn_giro: "Scegli la barca", btn_wa: "Chiedi su WhatsApp", closing_title: "Vuoi vederli tutti?", closing_desc: "In una giornata intera fai Arco Magno, Isola di Dino e la Secca di Castrocucco, a Maratea.", carta_completo: "Carta della costa con il giro completo: Arco Magno, Isola di Dino e Secca di Castrocucco", carta_a: "Carta della costa con la rotta dalla banchina: {t}", k_tempo: "Quanto tempo", k_bagno: "Il bagno", k_barca: "Quale barca", k_costo: "Quanto costa", tutte: "Vanno bene tutte", o: " o ", info_mezza: "basta la mezza giornata", info_intera: "meglio la giornata intera", costo_da: "Da circa {e}", costo_nota: "Barca più carburante stimato, a giugno e settembre", costo_nota_giro: "Isola e Arco Magno insieme: barca più carburante stimato, a giugno e settembre", perche_dino: "In cinque minuti sei davanti alla prima grotta.", perche_arcomagno: "Dal mare lo vedi intero, con il cielo dentro.", perche_maratea: "Una giornata intera tra acqua trasparente e pranzo a bordo.", nota_dino: "Ancori fuori dalle grotte ed entri a nuoto.", nota_arcomagno: "Dalla barca, ad almeno 200 metri. Vietato passare sotto l'arco, anche a nuoto.", nota_maratea: "Porta maschera e boccaglio: l'acqua è trasparente."
             },
             en: {
                 skip_link: "Skip to content",
@@ -300,8 +304,8 @@
                 tagline: "Sea guide to Praia a Mare and around",
                 btn_book_generic: "See boats and prices",
                 page_title: "Nauticovi · Guide to the places to see by boat", a_foto: "photo {i} of {n}", info_label: "Practical information",
-                info_min: "{n} min from Praia", info_min_leone: "{n} min to the Lion's Cave",
-                main_title: "This coast is best seen by boat", main_desc: "Three trips from Praia a Mare: what you see, how long it takes and what it costs in total.", carico: "Loading the places…", errore: "We can't load the places right now. Try again shortly or message us on WhatsApp.", foto_di: "{i} of {n}", btn_giro: "Choose a boat", btn_wa: "Ask on WhatsApp", closing_title: "Want to see them all?", closing_desc: "In one full day you can do Arco Magno, Dino Island and Maratea.", carta_completo: "Chart of the coast with the full tour: Arco Magno, Dino Island and Castrocucco Shoal", carta_a: "Chart of the coast with the route from the dock: {t}", k_tempo: "How long", k_bagno: "Swimming", k_barca: "Which boat", k_costo: "How much", tutte: "Any of our boats", o: " or ", info_mezza: "a half day is enough", info_intera: "better a full day", costo_da: "From about {e}", costo_nota: "Boat plus estimated fuel, in June and September", costo_nota_giro: "Island and Arco Magno together: boat plus estimated fuel, in June and September", perche_dino: "Five minutes and you are in front of the first cave.", perche_arcomagno: "From the sea you see all of it, with the sky inside.", perche_maratea: "A full day of clear water and lunch on board.", nota_dino: "You anchor outside the caves and swim in.", nota_arcomagno: "You anchor outside and swim to the cove.", nota_maratea: "Bring a mask and snorkel: the water is crystal clear."
+                info_min: "{n} min from Praia", info_min_leone: "{n} min to the Lion's Cave", info_min_arco: "{n} min to Arco Magno",
+                main_title: "This coast is best seen by boat", direzione: "Which way shall we go?", dir_dino: "Dino Island", dir_arcomagno: "Towards Scalea", dir_maratea: "Towards Maratea", lungo_arcomagno: "Continuing towards Scalea", lungo_maratea: "Where to stop, from south to north", k_sguardo: "Seeing the arch", costo_nota_maratea: "As far as Castrocucco Shoal: boat plus estimated fuel, in June and September. Further north takes more fuel.", main_desc: "Which way shall we go? The island is right in front, Scalea to the south, Maratea to the north.", carico: "Loading the places…", errore: "We can't load the places right now. Try again shortly or message us on WhatsApp.", foto_di: "{i} of {n}", btn_giro: "Choose a boat", btn_wa: "Ask on WhatsApp", closing_title: "Want to see them all?", closing_desc: "In one full day you can do Arco Magno, Dino Island and Castrocucco Shoal, in Maratea.", carta_completo: "Chart of the coast with the full tour: Arco Magno, Dino Island and Castrocucco Shoal", carta_a: "Chart of the coast with the route from the dock: {t}", k_tempo: "How long", k_bagno: "Swimming", k_barca: "Which boat", k_costo: "How much", tutte: "Any of our boats", o: " or ", info_mezza: "a half day is enough", info_intera: "better a full day", costo_da: "From about {e}", costo_nota: "Boat plus estimated fuel, in June and September", costo_nota_giro: "Island and Arco Magno together: boat plus estimated fuel, in June and September", perche_dino: "Five minutes and you are in front of the first cave.", perche_arcomagno: "From the sea you see all of it, with the sky inside.", perche_maratea: "A full day of clear water and lunch on board.", nota_dino: "You anchor outside the caves and swim in.", nota_arcomagno: "From the boat, at least 200 metres away. Passing under the arch is forbidden, even swimming.", nota_maratea: "Bring a mask and snorkel: the water is crystal clear."
             },
             es: {
                 skip_link: "Saltar al contenido",
@@ -310,8 +314,8 @@
                 tagline: "Guía del mar de Praia a Mare y alrededores",
                 btn_book_generic: "Ver barcos y precios",
                 page_title: "Nauticovi · Guía de los lugares para ver en barco", a_foto: "foto {i} de {n}", info_label: "Información práctica",
-                info_min: "{n} min desde Praia", info_min_leone: "{n} min a la Gruta del León",
-                main_title: "La costa se visita desde el mar", main_desc: "Tres rutas desde Praia a Mare: qué ves, cuánto tardas y cuánto cuesta en total.", carico: "Cargando los lugares…", errore: "No podemos cargar los lugares en este momento. Inténtalo en un rato o escríbenos por WhatsApp.", foto_di: "{i} de {n}", btn_giro: "Elige el barco", btn_wa: "Pregunta por WhatsApp", closing_title: "¿Quieres verlos todos?", closing_desc: "En un día completo haces Arco Magno, Isla de Dino y Maratea.", carta_completo: "Carta de la costa con la ruta completa: Arco Magno, Isla de Dino y Bajo de Castrocucco", carta_a: "Carta de la costa con la ruta desde el muelle: {t}", k_tempo: "Cuánto tiempo", k_bagno: "El baño", k_barca: "Qué barco", k_costo: "Cuánto cuesta", tutte: "Sirven todos", o: " o ", info_mezza: "basta con medio día", info_intera: "mejor el día completo", costo_da: "Desde unos {e}", costo_nota: "Barco más combustible estimado, en junio y septiembre", costo_nota_giro: "Isla y Arco Magno juntos: barco más combustible estimado, en junio y septiembre", perche_dino: "En cinco minutos estás frente a la primera cueva.", perche_arcomagno: "Desde el mar lo ves entero, con el cielo dentro.", perche_maratea: "Un día completo entre agua transparente y comida a bordo.", nota_dino: "Anclas fuera de las cuevas y entras a nado.", nota_arcomagno: "Anclas fuera y llegas a la cala a nado.", nota_maratea: "Lleva gafas y tubo: el agua es transparente."
+                info_min: "{n} min desde Praia", info_min_leone: "{n} min a la Gruta del León", info_min_arco: "{n} min al Arco Magno",
+                main_title: "La costa se visita desde el mar", direzione: "¿Hacia dónde vamos?", dir_dino: "Isla de Dino", dir_arcomagno: "Hacia Scalea", dir_maratea: "Hacia Maratea", lungo_arcomagno: "Siguiendo hacia Scalea", lungo_maratea: "Dónde parar, de sur a norte", k_sguardo: "El arco se mira", costo_nota_maratea: "Hasta el Bajo de Castrocucco: barco más combustible estimado, en junio y septiembre. Más al norte hace falta más combustible.", main_desc: "¿Hacia dónde vamos? La isla está enfrente, Scalea al sur, Maratea al norte.", carico: "Cargando los lugares…", errore: "No podemos cargar los lugares en este momento. Inténtalo en un rato o escríbenos por WhatsApp.", foto_di: "{i} de {n}", btn_giro: "Elige el barco", btn_wa: "Pregunta por WhatsApp", closing_title: "¿Quieres verlos todos?", closing_desc: "En un día completo haces Arco Magno, Isla de Dino y el Bajo de Castrocucco, en Maratea.", carta_completo: "Carta de la costa con la ruta completa: Arco Magno, Isla de Dino y Bajo de Castrocucco", carta_a: "Carta de la costa con la ruta desde el muelle: {t}", k_tempo: "Cuánto tiempo", k_bagno: "El baño", k_barca: "Qué barco", k_costo: "Cuánto cuesta", tutte: "Sirven todos", o: " o ", info_mezza: "basta con medio día", info_intera: "mejor el día completo", costo_da: "Desde unos {e}", costo_nota: "Barco más combustible estimado, en junio y septiembre", costo_nota_giro: "Isla y Arco Magno juntos: barco más combustible estimado, en junio y septiembre", perche_dino: "En cinco minutos estás frente a la primera cueva.", perche_arcomagno: "Desde el mar lo ves entero, con el cielo dentro.", perche_maratea: "Un día completo entre agua transparente y comida a bordo.", nota_dino: "Anclas fuera de las cuevas y entras a nado.", nota_arcomagno: "Desde el barco, a 200 metros como mínimo. Prohibido pasar bajo el arco, también a nado.", nota_maratea: "Lleva gafas y tubo: el agua es transparente."
             }
         };
 
@@ -333,7 +337,7 @@
                 const [a, k] = p.split(':'); const v = translations[lang] && translations[lang][k]; if (v) el.setAttribute(a, v);
             }));
             aggiornaTestiGuida();
-            aggiornaCarte();
+            aggiornaCarte(); aggiornaLungo();
             (guidaCache || []).forEach((item, idx) => { const el = document.getElementById('info-cms-' + idx); if (el) el.innerHTML = infoPosto(item); document.querySelectorAll(`[data-wa-titolo="${idx}"]`).forEach(a => a.setAttribute('aria-label', tt('a_wa_meta_posto').replace('{posto}', trCMS(item, 'titolo')))); });
             if (translations[lang] && translations[lang].page_title) document.title = translations[lang].page_title;
             if (window.Contatti) Contatti.aggiorna();
@@ -345,6 +349,27 @@
             { k: /arco|saracen|arcella/i, min: 12, giro: 'arcomagno' },
             { k: /maratea|sciabella|castrocucco/i, min: 30, giro: 'maratea' }
         ];
+        // Altri posti lungo la costa, in ordine da Praia. Senza coordinate: nel navigatore si aggiungono quando il gestore le conferma.
+        // Limiti: porto di Maratea a nord, inizio di Scalea a sud (Grotta della Pecora)
+        const LUNGO = {
+            arcomagno: [
+                { it: ['Arco di Enea', 'Un altro arco di roccia, vicino all’Arco Magno.'], en: ['Arco di Enea', 'Another rock arch, close to Arco Magno.'], es: ['Arco di Enea', 'Otro arco de roca, cerca del Arco Magno.'] },
+                { it: ['Torre Crawford', 'La torre di guardia di San Nicola Arcella, legata allo scrittore Francis Marion Crawford.'], en: ['Crawford Tower', 'The watchtower of San Nicola Arcella, linked to the writer Francis Marion Crawford.'], es: ['Torre Crawford', 'La torre de vigilancia de San Nicola Arcella, ligada al escritor Francis Marion Crawford.'] },
+                { it: ['Grotta della Pecora', 'All’ingresso una roccia sembra la testa di una pecora. È l’ultima tappa a sud.'], en: ['Grotta della Pecora (Sheep’s Cave)', 'A rock at the entrance looks like a sheep’s head. It is the last stop to the south.'], es: ['Grotta della Pecora (Cueva de la Oveja)', 'En la entrada, una roca parece la cabeza de una oveja. Es la última parada al sur.'] }
+            ],
+            maratea: [
+                { it: ['Secca di Castrocucco', 'Il primo posto che incontri venendo da Praia.'], en: ['Castrocucco Shoal', 'The first place you reach coming from Praia.'], es: ['Bajo de Castrocucco', 'El primer lugar que encuentras viniendo de Praia.'] },
+                { it: ['Isolotto di Santo Janni', 'Prende il nome da una cappella dedicata a San Giovanni.'], en: ['Santo Janni islet', 'Named after a chapel dedicated to Saint John.'], es: ['Islote de Santo Janni', 'Debe su nombre a una capilla dedicada a San Juan.'] },
+                { it: ['Spiaggia Nera, a Cala Jannita', 'Sabbia scura tra gli scogli. Accanto c’è la Grotta della Sciabella.'], en: ['Black Beach, at Cala Jannita', 'Dark sand among the rocks. The Sciabella cave is next to it.'], es: ['Playa Negra, en Cala Jannita', 'Arena oscura entre las rocas. Al lado está la cueva de la Sciabella.'] },
+                { it: ['Illicini', 'Una spiaggia di sabbia e ciottoli chiusa nel verde.'], en: ['Illicini', 'A beach of sand and pebbles surrounded by greenery.'], es: ['Illicini', 'Una playa de arena y guijarros rodeada de verde.'] },
+                { it: ['Spiaggia d’i Vranne', 'Ci si arriva solo dal mare.'], en: ['Vranne beach', 'You can only reach it by sea.'], es: ['Playa d’i Vranne', 'Solo se llega por mar.'] },
+                { it: ['Porto di Maratea', 'L’ultima tappa a nord.'], en: ['Port of Maratea', 'The last stop to the north.'], es: ['Puerto de Maratea', 'La última parada al norte.'] }
+            ]
+        };
+        function aggiornaLungo() {
+            document.querySelectorAll('[data-lungo]').forEach(b => { const g = b.dataset.lungo; b.innerHTML = `<h3 class="text-[19px] font-extrabold text-slate-900">${esc(tt('lungo_' + g))}</h3><ul class="costa mt-3">${LUNGO[g].map(p => { const x = p[currentLang] || p.it; return `<li><b class="block text-slate-900">${esc(x[0])}</b><span class="block text-[16px] leading-snug">${esc(x[1])}</span></li>`; }).join('')}</ul>`; });
+            const nav = document.getElementById('direzioni'); nav.innerHTML = guidaCache.map((it, i) => giroDi(it) ? `<a href="#posto-${i}" class="inline-flex items-center min-h-[48px] px-5 rounded-full bg-onda text-slate-900 font-bold text-[16px]">${esc(tt('dir_' + giroDi(it)))}</a>` : '').join(''); nav.hidden = !nav.innerHTML;
+        }
         let flottaCache = [];
         const infoDi = item => INFO_POSTI.find(x => x.k.test(String(item.titolo || '') + ' ' + String(item.sottotitolo || '')));
         const giroDi = item => (infoDi(item) || {}).giro || '';
@@ -361,7 +386,7 @@
             const p = infoDi(item); if (!p) return '';
             const g = Giri.GIRI[p.giro], da = costoDa(p.giro), cons = Giri.ordina(flottaCache, p.giro).filter(b => Giri.barca(b).maratea).map(nomeBarca);
             const riga = (ico, k, v) => `<div class="flex gap-3 py-3 border-t border-slate-300"><i class="fa-solid ${ico} text-cyan-700 text-[18px] w-6 text-center mt-1" aria-hidden="true"></i><div><dt class="text-[15px] text-slate-600 leading-tight">${esc(k)}</dt><dd class="font-bold text-slate-900 leading-snug">${v}</dd></div></div>`;
-            return `<dl aria-label="${esc(tt('info_label'))}">${riga('fa-clock', tt('k_tempo'), esc(tt(p.min === 5 ? 'info_min_leone' : 'info_min').replace('{n}', p.min)) + ', ' + esc(tt(g.durata === 'intera' ? 'info_intera' : 'info_mezza')))}${riga('fa-person-swimming', tt('k_bagno'), esc(tt('nota_' + p.giro)))}${riga('fa-ship', tt('k_barca'), g.lontano && cons.length ? esc(cons.join(tt('o'))) : esc(tt('tutte')))}${da ? riga('fa-tag', tt('k_costo'), esc(tt('costo_da').replace('{e}', euro(da))) + `<span class="block text-[15px] font-normal text-slate-600">${esc(tt(p.giro === 'arcomagno' ? 'costo_nota_giro' : 'costo_nota'))}</span>`) : ''}</dl>`;
+            return `<dl aria-label="${esc(tt('info_label'))}">${riga('fa-clock', tt('k_tempo'), esc(tt({ 5: 'info_min_leone', 12: 'info_min_arco' }[p.min] || 'info_min').replace('{n}', p.min)) + ', ' + esc(tt(g.durata === 'intera' ? 'info_intera' : 'info_mezza')))}${riga(p.giro === 'arcomagno' ? 'fa-eye' : 'fa-person-swimming', tt(p.giro === 'arcomagno' ? 'k_sguardo' : 'k_bagno'), esc(tt('nota_' + p.giro)))}${riga('fa-ship', tt('k_barca'), g.lontano && cons.length ? esc(cons.join(tt('o'))) : esc(tt('tutte')))}${da ? riga('fa-tag', tt('k_costo'), esc(tt('costo_da').replace('{e}', euro(da))) + `<span class="block text-[15px] font-normal text-slate-600">${esc(tt({ arcomagno: 'costo_nota_giro', maratea: 'costo_nota_maratea' }[p.giro] || 'costo_nota'))}</span>`) : ''}</dl>`;
         }
         function aggiornaCarte() {
             const nomi = g => Giri.GIRI[g].posti.map(p => Giri.POSTI[p][currentLang] || Giri.POSTI[p].it);
