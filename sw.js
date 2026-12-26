@@ -2,7 +2,7 @@
 // Pagine e file del sito: prima la rete, se manca il campo la copia salvata.
 // Mappa (OpenStreetMap / OpenSeaMap) e librerie: prima la copia salvata, poi la rete (le tessere viste restano sul telefono).
 const VERSIONE = 'nauticovi-v3';
-const PAGINE = ['guest.html', 'diario.html', 'diario.js', 'storie.js', 'tema.css', 'tema.js', 'logo.png', 'app-icon.png'];
+const PAGINE = ['guest.html', 'diario.html', 'diario.js', 'storie.js', 'portale.js', 'tema.css', 'tema.js', 'logo.png', 'app-icon.png'];
 const HOST_MAPPA = ['tile.openstreetmap.org', 'tiles.openseamap.org', 'tiles.openfreemap.org'];
 const HOST_LIBRERIE = ['unpkg.com', 'cdnjs.cloudflare.com', 'cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 const MAX_TESSERE = 3000; // spazio per la mappa offline della zona Nauticovi + le zone viste

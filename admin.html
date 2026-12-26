@@ -526,6 +526,14 @@
                                 <div id="upload_spinner" class="hidden text-xs text-cyan-700 font-bold flex items-center gap-2"><i class="fa-solid fa-spinner animate-spin"></i> Caricamento foto in corso...</div>
                             </div>
 
+                            <!-- TAPPE DEL GIRO: si toccano nell'ordine in cui si visitano -->
+                            <fieldset id="box-tappe-cms" class="p-3 bg-cyan-50/60 border border-cyan-200 rounded-xl space-y-2 hidden">
+                                <legend class="sr-only">Tappe del giro</legend>
+                                <b class="block text-cyan-900 text-sm">Tappe, nell'ordine in cui si visitano</b>
+                                <input type="hidden" id="cms_tappe" value="">
+                                <div id="cms-tappe-lista" class="grid gap-1.5"></div>
+                                <p class="text-xs text-slate-600">Tocca i posti in ordine. Toccane uno già scelto per toglierlo.</p>
+                            </fieldset>
                             <!-- GPS & AUDIO -->
                             <div id="box-gps-cms" class="p-3 bg-cyan-50/60 border border-cyan-200 rounded-xl space-y-2 hidden">
                                 <b class="block text-cyan-900 font-bold uppercase text-xs">📍 Coordinate GPS</b>
@@ -2779,10 +2787,11 @@
             if (_meteoCache.html && Date.now() - _meteoCache.t < 600000) { box.innerHTML = _meteoCache.html; return; }
             try {
                 const LAT = 39.8981, LON = 15.7772;
-                const [m, mar] = await Promise.all([
-                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,wind_speed_10m&wind_speed_unit=kn`).then(r => r.json()),
-                    fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${LAT}&longitude=${LON}&current=wave_height`).then(r => r.json())
-                ]);
+                // Stesso servizio del portale; se non risponde, la fonte diretta
+                const nostro = await fetch('api/meteo').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+                const diretto = u => fetch(u).then(r => r.json()).catch(() => ({}));
+                const m = nostro.vento != null ? { current: { wind_speed_10m: nostro.vento, temperature_2m: nostro.aria } } : await diretto(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,wind_speed_10m&wind_speed_unit=kn`);
+                const mar = nostro.onde != null ? { current: { wave_height: nostro.onde } } : await diretto(`https://marine-api.open-meteo.com/v1/marine?latitude=${LAT}&longitude=${LON}&current=wave_height`);
                 const vento = Math.round(m.current && m.current.wind_speed_10m != null ? m.current.wind_speed_10m : NaN);
                 const temp = Math.round(m.current && m.current.temperature_2m != null ? m.current.temperature_2m : NaN);
                 const onde = mar.current && mar.current.wave_height != null ? Number(mar.current.wave_height) : NaN;
@@ -4253,7 +4262,7 @@
             destinazioni: { ico: '📍', nome: 'Destinazione GPS', dove: 'portale di bordo › Mete e mappa', tit: 'Nome del luogo', sub: 'Etichetta breve (opzionale)', desc: 'Descrizione', foto: 1, gps: 1, audio: 1 },
             base:         { ico: '⚓', nome: 'Base nautica', dove: 'portale di bordo › mappa e "Rientro in banchina"', tit: 'Nome della base', desc: 'Descrizione', foto: 1, gps: 1 },
             pericoli:     { ico: '⚠️', nome: 'Segnale di pericolo', dove: 'portale di bordo › mappa (segnaposto rosso)', tit: 'Titolo avviso', desc: 'Descrizione del pericolo', gps: 1 },
-            itinerari:    { ico: '🧭', nome: 'Itinerario', dove: 'portale di bordo › Mete › Giri completi', tit: 'Nome itinerario', sub: 'Durata / tipo (es. 2 ore)', desc: 'Descrizione', foto: 1, gps: 1 },
+            itinerari:    { ico: '🧭', nome: 'Itinerario', dove: 'portale di bordo › Mete › Giri completi', tit: 'Nome itinerario', sub: 'Durata e carburante (es. Mezza giornata, 4–7 litri)', desc: 'Descrizione', tappe: 1 },
             tips:         { ico: '💡', nome: 'Consiglio di bordo', dove: 'portale di bordo › Regole › Consigli', tit: 'Titolo del consiglio', desc: 'Testo del consiglio' },
             divieti:      { ico: '🚫', nome: 'Divieto / regola', dove: 'portale di bordo › Regole', tit: 'Titolo della regola', desc: 'Testo della regola' },
             flotta:       { ico: '🚤', nome: 'Imbarcazione', dove: 'pagina Barche e prezzi', tit: 'Nome imbarcazione', sub: 'Specifiche tecniche (es. Gommone • Max 6 persone)', desc: 'Descrizione', foto: 1, galleria: 1, prezzi: 1, tipoBarca: 1 },
@@ -4366,6 +4375,7 @@
             show('box-foto-cms', !!T.foto);
             show('box-galleria-extra', !!T.galleria);
             show('box-gps-cms', !!T.gps);
+            show('box-tappe-cms', !!T.tappe); if (T.tappe) disegnaTappeCMS();
             show('subbox-audio-cms', !!T.audio);
             show('box-prezzi-cms', !!T.prezzi);
             show('box-tipo-barca', !!T.tipoBarca);
@@ -4621,7 +4631,7 @@
             const it = listaCMSCache.find(i => String(i.id) === String(id));
             if (!it) return;
             const c = catNorm(it.categoria);
-            E('cms_categoria').value = c;
+            E('cms_categoria').value = c; setV('cms_tappe', (it.tappe || []).join(','));
             toggleCampiCMS();
             setV('cms_edit_id', it.id); setV('cms_titolo', it.titolo); setV('cms_sottotitolo', it.sottotitolo);
             setV('cms_descrizione', it.descrizione); setV('cms_immagine_url', it.immagine_url);
@@ -4640,9 +4650,15 @@
             E('cmsForm').scrollIntoView({ behavior: 'smooth' });
         }
 
+        function disegnaTappeCMS() {
+            const scelte = val('cms_tappe').split(',').filter(Boolean), posti = listaCMSCache.filter(i => i.categoria === 'destinazioni');
+            E('cms-tappe-lista').innerHTML = posti.length ? posti.map(p => { const n = scelte.indexOf(String(p.id)); return `<button type="button" aria-pressed="${n >= 0}" onclick="toccaTappaCMS('${esc(p.id)}')" class="min-h-[44px] px-3 rounded-xl border-2 text-left text-sm font-bold flex items-center gap-2.5 ${n >= 0 ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-300 text-slate-800'}"><span class="w-6 h-6 rounded-full flex items-center justify-center text-sm font-black ${n >= 0 ? 'bg-onda text-slate-900' : 'bg-slate-100 text-slate-600'}">${n >= 0 ? n + 1 : '+'}</span>${esc(p.titolo)}</button>`; }).join('') : '<p class="text-sm text-slate-700">Prima inserisci almeno una destinazione.</p>';
+        }
+        function toccaTappaCMS(id) { const s = val('cms_tappe').split(',').filter(Boolean), i = s.indexOf(id); if (i >= 0) s.splice(i, 1); else s.push(id); setV('cms_tappe', s.join(',')); disegnaTappeCMS(); }
+
         function resetFormCMS() {
             E('cmsForm').reset();
-            setV('cms_edit_id', ''); setV('cms_colore', ''); // i campi nascosti non li azzera reset()
+            setV('cms_edit_id', ''); setV('cms_colore', ''); setV('cms_tappe', ''); // i campi nascosti non li azzera reset()
             setTxt('btn-salva-cms-text', 'Salva in Cloud');
             show('btn-annulla-edit-cms', false);
             toggleCampiCMS();
@@ -4744,6 +4760,7 @@
             // Colonne "extra": inviate solo se compilate (o già presenti) → nessun errore se la colonna non esiste ancora
             const extra = (col, v) => { if (v || (orig && col in orig)) d[col] = v || null; };
             if (T.galleria) { extra('foto_2', val('cms_foto_2').trim()); extra('foto_3', val('cms_foto_3').trim()); }
+            if (T.tappe) { const s = val('cms_tappe').split(',').filter(Boolean); if (!s.length) { toast('Scegli almeno una tappa del giro.', 'warn'); btn.disabled = false; return; } d.tappe = s; }
             if (T.audio) extra('audio_url', val('cms_audio_url').trim());
 
             // Gli slot della home sono 3: se lo slot è occupato si propone la sostituzione

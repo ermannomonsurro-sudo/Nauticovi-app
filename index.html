@@ -40,6 +40,15 @@
         .scrollbar-nascosta { scrollbar-width: none; }
         .scrollbar-nascosta::-webkit-scrollbar { display: none; }
         .arco-card button[aria-expanded="true"] .fa-plus { transform: rotate(45deg); }
+        .vantaggi > :nth-child(even) { border-left: 1px solid #D6E0E2; } .vantaggi > :nth-child(n+3) { border-top: 1px solid #D6E0E2; }
+        @media (min-width: 768px) { .vantaggi > :nth-child(n+3) { border-top: 0; } .vantaggi > :nth-child(3) { border-left: 1px solid #D6E0E2; } }
+        /* Sezione dell'app: due schermate vere, la storia davanti al portale */
+        .app-giornata { display: grid; gap: 2.25rem; padding-block: 1.5rem; }
+        .app-giornata dl > div { padding: .9rem 0; border-top: 2px solid #B5C4C8; } .app-giornata dt { font: 900 1.7rem/1 "Big Shoulders Display", sans-serif; color: var(--abisso); } .app-giornata dd { font-size: 16px; line-height: 1.5; color: #33444A; margin-top: .3rem; }
+        .app-schermi { position: relative; max-width: 24rem; width: 100%; margin-inline: auto; padding-bottom: 3rem; } .app-schermi img { display: block; height: auto; }
+        .app-schermi img:first-child { width: 66%; border-radius: 1.9rem; border: 7px solid var(--abisso); box-shadow: 0 24px 50px rgba(5,24,32,.3); }
+        .app-schermi img:last-child { position: absolute; right: 0; bottom: 0; width: 46%; border-radius: 1.25rem; border: 5px solid #fff; box-shadow: 0 20px 44px rgba(5,24,32,.4); }
+        @media (min-width: 768px) { .app-giornata { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 3.5rem; } }
         /* Tablet e computer: le sezioni di testo restano a misura di lettura, quelle con .largo usano tutta la larghezza */
         @media (min-width: 768px) {
             main.pagina > :not(.largo) { max-width: 48rem; margin-left: auto; margin-right: auto; }
@@ -154,7 +163,7 @@
     <main id="contenuto" class="pagina max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-8 -mt-10 relative z-20">
 
         <!-- STATS / HIGHLIGHTS AD IMPATTO VISIVO -->
-        <div class="grid grid-cols-3 divide-x divide-slate-200 bg-white rounded-2xl shadow-lg text-center text-xs">
+        <div class="vantaggi grid grid-cols-2 md:grid-cols-4 bg-white rounded-2xl shadow-lg text-center text-xs">
             <div class="p-3 md:p-5">
                 <i class="fa-solid fa-id-card text-cyan-700 text-[22px] mb-1 block"></i>
                 <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_no_license_title">Senza patente</b>
@@ -164,6 +173,11 @@
                 <i class="fa-solid fa-shield-heart text-emerald-600 text-[22px] mb-1 block"></i>
                 <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_weather_title">Garanzia meteo</b>
                 <span class="text-[13px] leading-snug text-slate-500 block mt-1" data-i18n="stat_weather_sub">Rimborso o cambio data</span>
+            </div>
+            <div class="p-3 md:p-5">
+                <i class="fa-solid fa-location-arrow text-cyan-700 text-[22px] mb-1 block" aria-hidden="true"></i>
+                <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_app_title">Navigatore e diario</b>
+                <span class="text-[13px] leading-snug text-slate-600 block mt-1" data-i18n="stat_app_sub">Compresi nel noleggio</span>
             </div>
             <div class="p-3 md:p-5">
                 <i class="fa-solid fa-snowflake text-amber-600 text-[22px] mb-1 block"></i>
@@ -230,6 +244,24 @@
             <a href="destinazioni.html" class="md:hidden mt-2 inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 min-h-[52px] rounded-full w-full">
                 <i class="fa-solid fa-map-location-dot text-onda" aria-hidden="true"></i> <span data-i18n="btn_full_guide">Scopri foto e guida dei posti</span>
             </a>
+        </section>
+
+        <!-- L'APP COME MOTIVO PER NOLEGGIARE: compresa nel noleggio, nessun link al portale -->
+        <section class="largo app-giornata" aria-labelledby="app-t">
+            <div>
+                <h2 id="app-t" class="font-display font-black text-[42px] md:text-6xl leading-none text-slate-900" data-i18n="app_t">Il navigatore ti porta, il diario racconta</h2>
+                <p class="text-[17px] text-slate-700 leading-relaxed mt-4" data-i18n="app_p">Con la barca hai un portale tutto tuo sul telefono. È compreso nel noleggio e si apre da un link: niente da scaricare.</p>
+                <dl class="mt-6">
+                    <div><dt data-i18n="app_1t">Scegli il giro</dt><dd data-i18n="app_1p">Tre percorsi pronti, dalle grotte dell'Isola di Dino fino a Maratea.</dd></div>
+                    <div><dt data-i18n="app_2t">Segui la rotta</dt><dd data-i18n="app_2p">Il navigatore ti avvisa vicino alle zone vietate e quando è ora di rientrare.</dd></div>
+                    <div><dt data-i18n="app_3t">Se serve, ci trovi</dt><dd data-i18n="app_3p">Con un tocco ci chiami o ci mandi la tua posizione.</dd></div>
+                    <div><dt data-i18n="app_4t">Porta a casa la storia</dt><dd data-i18n="app_4p">A fine giornata il tuo giro e le tue foto diventano una storia pronta per Instagram.</dd></div>
+                </dl>
+            </div>
+            <div class="app-schermi">
+                <img src="sito/portale-it.webp" data-img-lingua="sito/portale-{l}.webp" width="585" height="1200" loading="lazy" alt="Il portale di bordo sul telefono: la rotta del giro Isola e Arco Magno disegnata sulla carta" data-i18n-alt="app_alt1">
+                <img src="sito/storia-it.webp" data-img-lingua="sito/storia-{l}.webp" width="594" height="1056" loading="lazy" alt="Esempio di storia Instagram creata dal diario di bordo, con rotta e foto della giornata" data-i18n-alt="app_alt2">
+            </div>
         </section>
 
         <!-- COME SI PRENOTA: tre passi in ordine -->
@@ -435,6 +467,20 @@
 
         const translations = {
             it: {
+                stat_app_title: "Navigatore e diario",
+                stat_app_sub: "Compresi nel noleggio",
+                app_t: "Il navigatore ti porta, il diario racconta",
+                app_p: "Con la barca hai un portale tutto tuo sul telefono. È compreso nel noleggio e si apre da un link: niente da scaricare.",
+                app_1t: "Scegli il giro",
+                app_1p: "Tre percorsi pronti, dalle grotte dell'Isola di Dino fino a Maratea.",
+                app_2t: "Segui la rotta",
+                app_2p: "Il navigatore ti avvisa vicino alle zone vietate e quando è ora di rientrare.",
+                app_3t: "Se serve, ci trovi",
+                app_3p: "Con un tocco ci chiami o ci mandi la tua posizione.",
+                app_4t: "Porta a casa la storia",
+                app_4p: "A fine giornata il tuo giro e le tue foto diventano una storia pronta per Instagram.",
+                app_alt1: "Il portale di bordo sul telefono: la rotta del giro Isola e Arco Magno disegnata sulla carta",
+                app_alt2: "Esempio di storia Instagram creata dal diario di bordo, con rotta e foto della giornata",
                 skip_link: "Salta al contenuto",
                 tagline: "Noleggio barche e SUP a Praia a Mare",
                 hero_title: "Il tuo mare, la tua barca, zero pensieri.",
@@ -487,6 +533,20 @@
                 admin_access: "Area riservata gestore"
             },
             en: {
+                stat_app_title: "Navigator and logbook",
+                stat_app_sub: "Included in the rental",
+                app_t: "The navigator guides you, the logbook tells the story",
+                app_p: "With the boat you get your own portal on your phone. It is included in the rental and opens from a link: nothing to download.",
+                app_1t: "Choose your trip",
+                app_1p: "Three routes ready to go, from the caves of Dino Island to Maratea.",
+                app_2t: "Follow the route",
+                app_2p: "The navigator warns you near restricted areas and when it is time to head back.",
+                app_3t: "We are one tap away",
+                app_3p: "Call us or send us your position with one tap.",
+                app_4t: "Take the story home",
+                app_4p: "At the end of the day, your trip and photos become a story ready for Instagram.",
+                app_alt1: "The on-board portal on a phone: the Island and Arco Magno route drawn on the chart",
+                app_alt2: "Example of an Instagram story made by the logbook, with the route and photos of the day",
                 skip_link: "Skip to content",
                 tagline: "Boat and SUP rental in Praia a Mare",
                 hero_title: "Your Sea, Your Boat, Zero Worries.",
@@ -539,6 +599,20 @@
                 admin_access: "Staff area"
             },
             es: {
+                stat_app_title: "Navegador y diario",
+                stat_app_sub: "Incluidos en el alquiler",
+                app_t: "El navegador te guía, el diario lo cuenta",
+                app_p: "Con el barco tienes tu propio portal en el teléfono. Está incluido en el alquiler y se abre desde un enlace: nada que descargar.",
+                app_1t: "Elige la ruta",
+                app_1p: "Tres rutas listas, desde las cuevas de la Isla de Dino hasta Maratea.",
+                app_2t: "Sigue el rumbo",
+                app_2p: "El navegador te avisa cerca de las zonas prohibidas y cuando es hora de volver.",
+                app_3t: "Si hace falta, aquí estamos",
+                app_3p: "Con un toque nos llamas o nos envías tu posición.",
+                app_4t: "Llévate la historia a casa",
+                app_4p: "Al final del día, tu ruta y tus fotos se convierten en una historia lista para Instagram.",
+                app_alt1: "El portal de a bordo en el teléfono: la ruta Isla y Arco Magno dibujada en la carta",
+                app_alt2: "Ejemplo de historia de Instagram creada por el diario de a bordo, con la ruta y las fotos del día",
                 skip_link: "Saltar al contenido",
                 tagline: "Alquiler de barcos y SUP en Praia a Mare",
                 hero_title: "Tu mar, tu barco, cero preocupaciones.",
@@ -608,6 +682,7 @@
                     el.innerHTML = translations[lang][key];
                 }
             });
+            document.querySelectorAll('[data-img-lingua]').forEach(el => { const u = el.dataset.imgLingua.replace('{l}', lang); if (el.getAttribute('src') !== u) el.src = u; const a = translations[lang][el.dataset.i18nAlt]; if (a) el.alt = a; });
             document.querySelectorAll('[data-i18n-aria]').forEach(el => {
                 const key = el.getAttribute('data-i18n-aria');
                 if (translations[lang] && translations[lang][key]) el.setAttribute('aria-label', translations[lang][key]);

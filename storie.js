@@ -396,6 +396,8 @@
         return o;
     }
     window.Storie = {
+        // carta illustrata che contiene tutti i punti: quale sfondo e dove cadono (usata dal portale)
+        carta: (banchina, luoghi) => { const sc = ['vicino', 'lontano'].find(s => { const r = IN[s]; return [banchina, ...luoghi].every(p => { const [x, y] = PRO[s](p.lat, p.lng); return x >= r[0] && y >= r[1] && x <= r[2] && y <= r[3]; }); }); return sc ? { sc, punto: PRO[sc] } : null; },
         disegna, rottaStimata, animata, video, puoVideo: () => modoVideo().then(m => !!m, () => false), PAL, frasi: x => (L[x] || L.it).frasi,
         tipi: d => ['sopra', 'mappa', 'francobolli', 'capitano'].filter(t => t !== 'mappa' || (d.rotta.length > 5 && d.miglia >= .2)) // serve un percorso, registrato o stimato
     };
