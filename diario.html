@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0A2430">
+    <title>Nauticovi · Diario di bordo</title>
+    <!-- Diario di bordo fuori dal portale: diario.html?id=UUID, mandato su WhatsApp con il messaggio di grazie.
+         Stesso sito del portale: se si apre con lo stesso browser ritrova percorso e foto; altrimenti si parte da "Dove sei stato?". -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tema.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tema.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css">
+    <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
+    <link rel="icon" type="image/png" href="app-icon.png">
+    <style>#diario > div > header [data-azione="chiudi"] { display: none; }</style>
+</head>
+<body style="background:#0A2430">
+<main id="stato" class="min-h-screen flex flex-col items-center justify-center gap-5 p-6 text-center text-white max-w-md mx-auto" aria-live="polite">
+    <img src="logo.png" alt="Nauticovi" class="w-24 h-24 object-contain">
+    <p id="stato-t" class="text-[19px] font-bold"></p>
+    <div id="stato-b" class="w-full"></div>
+</main>
+<script>
+    // quello che diario.js legge di solito da guest.html
+    let currentLang = 'it', poiList = [], datiNoleggio = {};
+    const BANCHINA_PARTENZA = { latitudine: 39.8691, longitudine: 15.7887 };
+    function trCMS(o, k) { const v = o && o.traduzioni && o.traduzioni[currentLang] && o.traduzioni[currentLang][k]; return (v != null && String(v).trim() !== '') ? v : (o && o[k] != null ? o[k] : ''); }
+    function dataLungaStato(iso, l) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString(l === 'en' ? 'en-GB' : (l || 'it'), { weekday: 'long', day: 'numeric', month: 'long' }) : ''; }
+    (function () {
+        const TESTI = {
+            it: { carico: 'Apro il tuo diario…', no: 'Questo link non è valido. Chiedi a Nauticovi di rimandartelo.', rete: 'Non riesco a caricare il diario. Controlla la connessione.', prima: 'Il tuo diario si apre il giorno dell’uscita: {data}.', riprova: 'Riprova', portale: 'Apri il portale di bordo', apri: 'Apri il diario' },
+            en: { carico: 'Opening your logbook…', no: 'This link is not valid. Ask Nauticovi to send it again.', rete: 'Your logbook could not be loaded. Check your connection.', prima: 'Your logbook opens on the day of your trip: {data}.', riprova: 'Try again', portale: 'Open the on-board portal', apri: 'Open the logbook' },
+            es: { carico: 'Abriendo tu diario…', no: 'Este enlace no es válido. Pide a Nauticovi que te lo reenvíe.', rete: 'No se puede cargar el diario. Comprueba la conexión.', prima: 'Tu diario se abre el día de la salida: {data}.', riprova: 'Reintentar', portale: 'Abrir el portal de a bordo', apri: 'Abrir el diario' }
+        };
+        const q = new URLSearchParams(location.search), id = (q.get('id') || '').trim();
+        // lingua: quella del link (?lang=), quella scelta nel portale, quella del telefono
+        try { currentLang = [q.get('lang'), localStorage.getItem('nauticovi_lang'), (navigator.language || '').slice(0, 2)].find(x => TESTI[x]) || (/^it/.test(navigator.language || 'it') ? 'it' : 'en'); } catch (e) {}
+        document.documentElement.lang = currentLang; const T = TESTI[currentLang];
+        const mostra = (t, b, fn) => { document.getElementById('stato-t').textContent = t; const box = document.getElementById('stato-b'); box.innerHTML = ''; if (!b) return; const el = document.createElement(typeof fn === 'string' ? 'a' : 'button'); el.className = 'w-full min-h-[52px] rounded-full font-extrabold text-[17px] flex items-center justify-center'; el.style.cssText = 'background:#3CD6C6;color:#0A2430'; el.textContent = b; if (typeof fn === 'string') el.href = fn; else el.onclick = fn; box.appendChild(el); };
+        const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/', H = { apikey: 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo', 'Content-Type': 'application/json' };
+        const leggi = async (u, o) => { const r = await fetch(URL_DB + u, Object.assign({ headers: H }, o)); if (!r.ok) throw new Error(r.status); return r.json(); };
+        async function avvia() {
+            mostra(T.carico); if (!id) return mostra(T.no);
+            let d, cms;
+            try {
+                [d, cms] = await Promise.all([
+                    leggi('rpc/get_guest_info', { method: 'POST', body: JSON.stringify({ p_id: id }) }),
+                    leggi('cms_contenuti?select=id,categoria,titolo,sottotitolo,traduzioni,immagine_url,latitudine,longitudine&categoria=in.(destinazioni,base)').catch(() => { try { return JSON.parse(localStorage.getItem('nauticovi_guest_cms') || '[]') || []; } catch (e) { return []; } })
+                ]);
+            } catch (e) { return mostra(T.rete, T.riprova, avvia); }
+            if (!d) return mostra(T.no);
+            datiNoleggio = { cliente: d.nome_cliente || '', barca: d.barca || '', date: d.data_noleggio || '', rientro: d.ora_rientro || '', uscita: d.ora_uscita || '' };
+            const o = new Date(), oggi = [o.getFullYear(), String(o.getMonth() + 1).padStart(2, '0'), String(o.getDate()).padStart(2, '0')].join('-');
+            if (datiNoleggio.date > oggi) return mostra(T.prima.replace('{data}', dataLungaStato(datiNoleggio.date, currentLang)));
+            const cat = x => String(x.categoria).toLowerCase(), B = cms.find(x => cat(x) === 'base'); if (B && +B.latitudine && +B.longitudine) { BANCHINA_PARTENZA.latitudine = +B.latitudine; BANCHINA_PARTENZA.longitudine = +B.longitudine; }
+            poiList = cms.filter(x => cat(x) === 'destinazioni');
+            const s = document.createElement('script'); s.src = 'diario.js'; s.onerror = () => mostra(T.rete, T.riprova, () => location.reload());
+            s.onload = () => {
+                // in mare si naviga dal portale: qui il diario apre la storia solo a giornata finita
+                const finita = Diario.giornataFinita(); if (finita) mostra('', T.apri, () => Diario.apri()); else mostra('', T.portale, 'guest.html?id=' + encodeURIComponent(id));
+                if (finita) Diario.apri(true);
+            };
+            document.body.appendChild(s);
+        }
+        avvia();
+    })();
+</script>
+</body>
+</html>

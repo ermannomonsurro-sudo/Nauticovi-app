@@ -14,9 +14,9 @@
         n: { ink: '#2B3335', acc: '#5E7F80', acc2: '#E9DCC6', w1: '#FFFFFF', w2: '#D5DED6', nome: '#FFFFFF', cap: '#2B3335', st: [['#2B3335', '#FFFFFF'], ['#E2C79F', '#2B3335'], ['#6F8F8E', '#FFFFFF'], ['#8C8478', '#FFFFFF']], punto: ['#5E7F80', '#E9DCC6'] }
     };
     const L = {
-        it: { t1: 'La mia giornata in', t2: 'Barca', cap: 'Capitan', cap1: 'Per un giorno', cap2: 'Capitano', miglia: 'miglia', inmare: '{d} in mare', banchina: 'Banchina', ore: 'Ore {h}', altri: 'e altri {n}', barca: 'In barca', mesi: 'GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC', posto: ['posto', 'posti'], loc: 'it-IT', frasi: ['L’ufficio di oggi', 'Niente ombrellone, grazie'] },
-        en: { t1: 'My day on the', t2: 'Boat', cap: 'Captain', cap1: 'For one day', cap2: 'Captain', miglia: 'miles', inmare: '{d} at sea', banchina: 'Dock', ore: '{h}', altri: 'and {n} more', barca: 'On board', mesi: 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC', posto: ['place', 'places'], loc: 'en-GB', frasi: ['Today’s office', 'No sunbed, thanks'] },
-        es: { t1: 'Mi día en', t2: 'Barco', cap: 'Capitán', cap1: 'Por un día', cap2: 'Capitán', miglia: 'millas', inmare: '{d} en el mar', banchina: 'Muelle', ore: '{h}', altri: 'y {n} más', barca: 'A bordo', mesi: 'ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC', posto: ['lugar', 'lugares'], loc: 'es-ES', frasi: ['La oficina de hoy', 'Sin sombrilla, gracias'] }
+        it: { t1: 'La mia giornata in', t2: 'Barca', cap: 'Capitan', cap1: 'Per un giorno', cap2: 'Capitano', miglia: 'miglia', inmare: '{d} in mare', banchina: 'Banchina', ore: 'Ore {h}', altri: 'e altri {n}', barca: 'In barca', stimate: 'miglia stimate', indicativa: 'Rotta indicativa', mesi: 'GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC', posto: ['posto', 'posti'], loc: 'it-IT', frasi: ['L’ufficio di oggi', 'Niente ombrellone, grazie'] },
+        en: { t1: 'My day on the', t2: 'Boat', cap: 'Captain', cap1: 'For one day', cap2: 'Captain', miglia: 'miles', inmare: '{d} at sea', banchina: 'Dock', ore: '{h}', altri: 'and {n} more', barca: 'On board', stimate: 'miles, estimated', indicativa: 'Approximate route', mesi: 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC', posto: ['place', 'places'], loc: 'en-GB', frasi: ['Today’s office', 'No sunbed, thanks'] },
+        es: { t1: 'Mi día en', t2: 'Barco', cap: 'Capitán', cap1: 'Por un día', cap2: 'Capitán', miglia: 'millas', inmare: '{d} en el mar', banchina: 'Muelle', ore: '{h}', altri: 'y {n} más', barca: 'A bordo', stimate: 'millas estimadas', indicativa: 'Ruta aproximada', mesi: 'ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC', posto: ['lugar', 'lugares'], loc: 'es-ES', frasi: ['La oficina de hoy', 'Sin sombrilla, gracias'] }
     };
     // Tipo di posto, riconosciuto dal titolo italiano del CMS: serve per "2 grotte, 1 arco"
     const TIPI = [[/grott/i, { it: ['grotta', 'grotte'], en: ['cave', 'caves'], es: ['cueva', 'cuevas'] }], [/\barc(o|hi)\b/i, { it: ['arco', 'archi'], en: ['arch', 'arches'], es: ['arco', 'arcos'] }], [/secc[ah]/i, { it: ['secca', 'secche'], en: ['shoal', 'shoals'], es: ['bajo', 'bajos'] }], [/spiagg/i, { it: ['spiaggia', 'spiagge'], en: ['beach', 'beaches'], es: ['playa', 'playas'] }], [/\b(cala|baia)\b/i, { it: ['baia', 'baie'], en: ['bay', 'bays'], es: ['cala', 'calas'] }], [/isol/i, { it: ['isola', 'isole'], en: ['island', 'islands'], es: ['isla', 'islas'] }]];
@@ -34,7 +34,7 @@
             i.onload = () => fine(i); i.onerror = () => fine(null); i.src = src;
         }));
     }
-    async function pronta(n) { const i = await img('storie/' + n + '.webp'); if (!i) throw new Error('storie/' + n); return i; }
+    async function pronta(n, est) { const i = await img('storie/' + n + '.' + (est || 'webp')); if (!i) throw new Error('storie/' + n); return i; }
     const chiave = l => { const p = l && PRONTI.find(x => x[0].test(l.titolo || '')); return p ? p[1] : null; };
     // Foto di un posto: dal CMS; se non arriva, quella preparata
     async function fotoPosto(l) { const k = chiave(l); return (await img(l.img, true)) || (k ? await img('storie/posto-' + k + '.webp') : null) || await pronta('posto-leone'); }
@@ -125,7 +125,10 @@
     }
     async function mappa(c, d, q, k, frase, l) {
         const sc = scalaMappa(d), lon = sc === 'lontano', pro = PRO[sc], via_ = liscia(d.rotta.map(p => pro(p[0], p[1]))), z = lon ? .74 : 1;
-        c.drawImage(await pronta(sc + '-' + k), 0, 0, W, H);
+        const sfondo = await pronta(sc + '-' + k);
+        // strato: di solito disegna subito; per la storia animata ogni pezzo va su una tela sua (c._strati)
+        const strato = (tipo, fn, dove) => { if (!c._strati) return fn(c); const t = telaNuova(c._s); fn(t); c._strati.push(Object.assign({ tipo, tela: t.canvas }, dove)); };
+        strato('fondo', c => c.drawImage(sfondo, 0, 0, W, H));
         // tutto quello che non va coperto: [x, y, w, h, peso]
         const occ = [[56, 252, 150, 150, 9], [600, 262, 420, 50, 9]], dentro = (x, y, w, h, a) => Math.max(0, Math.min(x + w, a[0] + a[2]) - Math.max(x, a[0])) * Math.max(0, Math.min(y + h, a[1] + a[3]) - Math.max(y, a[1]));
         const passi = []; via_.forEach((p, i) => { if (!i) return; const o = via_[i - 1], n = Math.ceil(Math.hypot(p[0] - o[0], p[1] - o[1]) / 12); for (let j = 1; j <= n; j++) passi.push([o[0] + (p[0] - o[0]) * j / n, o[1] + (p[1] - o[1]) * j / n]); });
@@ -133,20 +136,23 @@
         // miglia giganti
         const N = numero(d.miglia, d.lingua), sp = .019, fn = Math.min(418, lon ? 500 / (largo(N, 1) - sp * (N.length - 1)) : 470 / (largo(N, 1) - sp * (N.length - 1)));
         const wn = largo(N, fn) - sp * fn * (N.length - 1), bn = 1613; occ.push([26, bn - .8 * fn, wn, .8 * fn + 20, 9]);
-        const numeroGrande = (dy, col) => { let x = 26; for (const ch of N) { scrivi(c, ch, x, bn + dy, fn, col); x += largo(ch, fn) - sp * fn; } };
-        c.save(); ombra(c, 0, 30, 40, 'rgba(3,16,24,.65)'); numeroGrande(8, q.acc); c.restore(); numeroGrande(3, q.acc); numeroGrande(0, q.acc2);
+        const migliaTxt = d.stima ? l.stimate : l.miglia, numeroGrande = (c, N, dy, col) => { let x = 26; for (const ch of N) { scrivi(c, ch, x, bn + dy, fn, col); x += largo(ch, fn) - sp * fn; } };
+        const cifre = (c, N) => { c.save(); ombra(c, 0, 30, 40, 'rgba(3,16,24,.65)'); numeroGrande(c, N, 8, q.acc); c.restore(); numeroGrande(c, N, 3, q.acc); numeroGrande(c, N, 0, q.acc2); };
+        if (c._strati) c._strati.cifre = v => { const t = telaNuova(c._s); cifre(t, numero(v, d.lingua)); return t.canvas; }; else cifre(c, N);
         const dur = l.inmare.replace('{d}', d.durata);
-        c.save(); ombra(c, 0, 2, 12, 'rgba(3,16,24,.9)');
-        if (lon) { const y = bn - .8 * fn - 26, m = l.miglia + (d.durata ? ', ' + dur : ''); scrivi(c, m, 36, y, 36, '#fff', 'left', 800); occ.push([36, y - 34, largo(m, 36, 800), 44, 9]); }
-        else { const x = 26 + wn + 14; scrivi(c, l.miglia, x, 1486, 44, '#fff', 'left', 800); if (d.durata) scrivi(c, dur, x, 1527, 31, '#fff', 'left', 700); occ.push([x, 1448, Math.max(largo(l.miglia, 44, 800), largo(dur, 31, 700)), 90, 9]); }
-        c.restore();
+        strato('fondo', c => { c.save(); ombra(c, 0, 2, 12, 'rgba(3,16,24,.9)');
+        if (lon || d.stima) { const y = bn - .8 * fn - 26, m = migliaTxt + (d.durata ? ', ' + dur : ''); scrivi(c, m, 36, y, 36, '#fff', 'left', 800); occ.push([36, y - 34, largo(m, 36, 800), 44, 9]); }
+        else { const x = 26 + wn + 14; scrivi(c, migliaTxt, x, 1486, 44, '#fff', 'left', 800); if (d.durata) scrivi(c, dur, x, 1527, 31, '#fff', 'left', 700); occ.push([x, 1448, Math.max(largo(migliaTxt, 44, 800), largo(dur, 31, 700)), 90, 9]); }
+        c.restore(); });
         // titolo sulla terra, a destra
-        const T = righe(frase, 402, 330, 122, .86); T.r.forEach((r, i) => scrivi(c, r, W - 64, 336 + (.845 + T.i * i) * T.fs, T.fs, q.ink, 'right')); occ.push([600, 330, 420, T.r.length * T.fs * T.i + 26, 9]);
-        scrivi(c, '© OpenStreetMap', W - 64, 1611, 24, q.ink, 'right', 700); occ.push([820, 1584, 200, 34, 6]);
+        const T = righe(frase, 402, 330, 122, .86); strato('fondo', c => T.r.forEach((r, i) => scrivi(c, r, W - 64, 336 + (.845 + T.i * i) * T.fs, T.fs, q.ink, 'right'))); occ.push([600, 330, 420, T.r.length * T.fs * T.i + 26, 9]);
+        strato('fondo', c => { scrivi(c, '© OpenStreetMap', W - 64, 1611, 24, q.ink, 'right', 700); if (d.stima) scrivi(c, l.indicativa, W - 64, 1578, 28, q.ink, 'right', 800); }); if (d.stima) { const w = largo(l.indicativa, 28, 800); occ.push([W - 74 - w, 1540, w + 20, 80, 14]); } occ.push([820, 1584, 200, 34, 6]);
         // rotta
-        const traccia = (w, col, tr) => { c.beginPath(); via_.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.lineWidth = w * z; c.strokeStyle = col; c.setLineDash(tr ? tr.map(v => v * z) : []); c.stroke(); };
-        c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; ombra(c, 0, 0, 60, '#fff'); traccia(40, 'rgba(255,255,255,.55)'); via(c); traccia(30, q.ink); traccia(17, '#fff'); c.lineCap = 'butt'; traccia(17, q.acc, [34, 20]); c.setLineDash([]);
-        const B = pro(d.banchina.lat, d.banchina.lng), b0 = via_[0], ban = Math.hypot(b0[0] - B[0], b0[1] - B[1]) < 90 ? b0 : B; cerchio(c, ban[0], ban[1], 22 * z); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 10 * z; c.strokeStyle = q.ink; c.stroke(); c.restore();
+        const traccia = (c, via_, w, col, tr) => { c.beginPath(); via_.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.lineWidth = w * z; c.strokeStyle = col; c.setLineDash(tr ? tr.map(v => v * z) : []); c.stroke(); };
+        const linea = (c, v, alone) => { c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; if (alone) ombra(c, 0, 0, 60, '#fff'); traccia(c, v, 40, 'rgba(255,255,255,.55)'); via(c); traccia(c, v, 30, q.ink); traccia(c, v, 17, '#fff'); c.lineCap = 'butt'; traccia(c, v, 17, q.acc, [34, 20]); c.setLineDash([]); c.restore(); };
+        const B = pro(d.banchina.lat, d.banchina.lng), b0 = via_[0], ban = Math.hypot(b0[0] - B[0], b0[1] - B[1]) < 90 ? b0 : B;
+        if (c._strati) { c._strati.linea = linea; c._strati.via = via_; c._strati.z = z; c._strati.q = q; } else linea(c, via_, true);
+        strato('molo', c => { cerchio(c, ban[0], ban[1], 22 * z); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 10 * z; c.strokeStyle = q.ink; c.stroke(); });
         // tappe: il punto della rotta piu' vicino al posto; se due numeri si toccano si allontanano
         const R = (d.luoghi.length > 5 ? 32 : 40) * (lon ? .85 : 1), tap = d.luoghi.map(x => { const p = pro(x.lat, x.lng); let m = p, md = 1e9; passi.forEach(s => { const e = Math.hypot(s[0] - p[0], s[1] - p[1]); if (e < md) { md = e; m = s; } }); return { l: x, x: m[0], y: m[1] }; });
         const fissi = tap.concat([{ x: ban[0], y: ban[1], fermo: true }]);
@@ -165,15 +171,124 @@
             let best = null; lati.forEach((s, g) => { const w = s + 40, h = s * (vert(p.im) ? 1.25 : 1) + 88, a = p.a || [330, 1000]; for (let x = 22; x + w <= 1062; x += 20) for (let y = 480; y + h <= 1640; y += 20) { const v = costo(x, y, w, h, 12) + Math.hypot(x + w / 2 - a[0], y + h / 2 - a[1]) * .02 + g * 5; if (!best || v < best.v) best = { x: x + 6, y: y + 10, s, v, w, h }; } });
             occ.push([best.x - 6, best.y - 10, best.w, best.h, 5]); fatte.push(Object.assign(best, p, { r: giri[i] }));
         });
-        fatte.forEach(p => gira(c, p.x + p.s / 2 + 14, p.y + p.s * (vert(p.im) ? 1.25 : 1) / 2 + 36, p.r, () => {
+        fatte.forEach(p => strato('foto', c => gira(c, p.x + p.s / 2 + 14, p.y + p.s * (vert(p.im) ? 1.25 : 1) / 2 + 36, p.r, () => {
             const sh = p.s * (vert(p.im) ? 1.25 : 1), w = p.s + 28, fs = Math.max(27, Math.round(p.s / 8.4)), h = sh + 28 + fs + 20, x = -w / 2, y = -h / 2; ombra(c, 0, 20, 36, 'rgba(4,20,30,.5)'); c.fillStyle = '#fff'; c.fillRect(x, y, w, h); via(c);
             copri(c, p.im, x + 14, y + 14, p.s, sh, .5, .5); const t = su(p.t); scrivi(c, t, x + 14, y + sh + 28 + fs * .92, corpo(t, p.s, fs), '#0A2430');
             c.save(); c.translate(0, y - 1); c.rotate(-.052); c.globalAlpha = .88; c.fillStyle = q.acc; c.fillRect(-56, -19, 112, 38); c.restore();
-        }));
-        c.save(); ombra(c, 0, 1, 10, 'rgba(255,255,255,.7)'); scrivi(c, l.banchina, eb.x, eb.y + 27, 32 * (lon ? .85 : 1), q.ink, 'left', 800); c.restore();
-        tap.forEach((t, i) => { cerchio(c, t.x, t.y, R); c.fillStyle = q.ink; c.fill(); cerchio(c, t.x, t.y, R * .825); c.fillStyle = '#fff'; c.fill(); scrivi(c, String(i + 1), t.x, t.y + R * .5, R * 1.25, q.ink, 'center'); });
-        etich.forEach(e => gira(c, e.x + e.w / 2, e.y + e.h / 2, -2, () => { ombra(c, 0, 8, 16, 'rgba(4,20,30,.4)'); c.fillStyle = q.ink; c.fillRect(-e.w / 2, -e.h / 2, e.w, e.h); via(c); scrivi(c, e.t.l.nome, -e.w / 2 + 16, fe * .34, fe, '#fff', 'left', 800); if (e.t.l.t) scrivi(c, ora(e.t.l.t), e.w / 2 - 16, fe * .34, fe, q.acc2, 'right', 800); }));
-        await firma(c, 'bianco', 56, 252, 150, q.ink, 64, 270, false);
+        }), { cx: p.x + p.s / 2 + 14, cy: p.y + p.h / 2, a: p.a }));
+        strato('molo', c => { c.save(); ombra(c, 0, 1, 10, 'rgba(255,255,255,.7)'); scrivi(c, l.banchina, eb.x, eb.y + 27, 32 * (lon ? .85 : 1), q.ink, 'left', 800); c.restore(); });
+        tap.forEach((t, i) => strato('tappa', c => { cerchio(c, t.x, t.y, R); c.fillStyle = q.ink; c.fill(); cerchio(c, t.x, t.y, R * .825); c.fillStyle = '#fff'; c.fill(); scrivi(c, String(i + 1), t.x, t.y + R * .5, R * 1.25, q.ink, 'center'); }, { cx: t.x, cy: t.y, a: [t.x, t.y] }));
+        etich.forEach(e => strato('nome', c => gira(c, e.x + e.w / 2, e.y + e.h / 2, -2, () => { ombra(c, 0, 8, 16, 'rgba(4,20,30,.4)'); c.fillStyle = q.ink; c.fillRect(-e.w / 2, -e.h / 2, e.w, e.h); via(c); scrivi(c, e.t.l.nome, -e.w / 2 + 16, fe * .34, fe, '#fff', 'left', 800); if (e.t.l.t) scrivi(c, ora(e.t.l.t), e.w / 2 - 16, fe * .34, fe, q.acc2, 'right', 800); }), { cx: e.x + e.w / 2, cy: e.y + e.h / 2, a: [e.t.x, e.t.y] }));
+        const tf = c._strati ? telaNuova(c._s) : c; await firma(tf, 'bianco', 56, 252, 150, q.ink, 64, 270, false); if (tf !== c) c._strati.push({ tipo: 'fondo', tela: tf.canvas });
+    }
+
+    // ---- Rotta stimata: quando il percorso non e' stato registrato, in mare fra la banchina e le tappe confermate.
+    // Usa la terra disegnata sulle nostre mappe (storie/terra-*.png, celle da 4 px; canale di Dino chiuso): funziona anche la sera, senza navigatore.
+    const GW = 270, GH = 480, CELLA = 4, terre = {};
+    const INVERSA = { vicino: (x, y) => [39.866667 - (y - 881) / (111.03 * 438.3), 15.7887 + (x - 799) / (85.44 * 438.3)], lontano: (x, y) => { const M = 384 * 8192, a = (x / .86 + 1709969.626) / M, b = (y / .86 + 1190917.386) / M; return [Math.atan(Math.sinh(Math.PI * (1 - 2 * b))) * 180 / Math.PI, a * 360 - 180]; } };
+    const PXKM = { vicino: 438.3, lontano: 384 * 8192 * .86 / 360 / 85.44 }, IN = { vicino: [30, 570, 1050, 1570], lontano: [20, 430, 1060, 1600] };
+    async function terra(sc) {
+        if (terre[sc]) return terre[sc];
+        const o = document.createElement('canvas'); o.width = GW; o.height = GH; const c = o.getContext('2d', { willReadFrequently: true }); c.drawImage(await pronta('terra-' + sc, 'png'), 0, 0); const p = c.getImageData(0, 0, GW, GH).data, n = GW * GH, dist = new Float32Array(n).fill(1e6);
+        for (let i = 0; i < n; i++) if (p[i * 4] > 127) dist[i] = 0;
+        const v = (i, j, w) => { if (dist[j] + w < dist[i]) dist[i] = dist[j] + w; }; // distanza dalla costa, in celle
+        for (let y = 1; y < GH; y++) for (let x = 1; x < GW - 1; x++) { const i = y * GW + x; v(i, i - 1, 1); v(i, i - GW, 1); v(i, i - GW - 1, 1.41); v(i, i - GW + 1, 1.41); }
+        for (let y = GH - 2; y >= 0; y--) for (let x = GW - 2; x > 0; x--) { const i = y * GW + x; v(i, i + 1, 1); v(i, i + GW, 1); v(i, i + GW + 1, 1.41); v(i, i + GW - 1, 1.41); }
+        return terre[sc] = dist;
+    }
+    // Strada piu' breve in mare da una cella a tutte le altre: sotto costa costa di piu', cosi' si passa al largo quando si puo'
+    function strade(dist, da, largoC, usate) {
+        const n = GW * GH, g = new Float64Array(n).fill(Infinity), prima = new Int32Array(n).fill(-1), hk = [], hi = []; g[da] = 0;
+        const metti = (k, i) => { let a = hk.length; hk.push(k); hi.push(i); while (a) { const b = a - 1 >> 1; if (hk[b] <= k) break; hk[a] = hk[b]; hi[a] = hi[b]; a = b; } hk[a] = k; hi[a] = i; };
+        const togli = () => { const r = [hk[0], hi[0]], k = hk.pop(), i = hi.pop(), m = hk.length; if (m) { let a = 0; for (;;) { let b = 2 * a + 1; if (b >= m) break; if (b + 1 < m && hk[b + 1] < hk[b]) b++; if (hk[b] >= k) break; hk[a] = hk[b]; hi[a] = hi[b]; a = b; } hk[a] = k; hi[a] = i; } return r; };
+        metti(0, da);
+        while (hk.length) {
+            const [k, i] = togli(); if (k > g[i]) continue; const x = i % GW, y = i / GW | 0;
+            for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) {
+                if (!dx && !dy || x + dx < 0 || x + dx >= GW || y + dy < 0 || y + dy >= GH) continue; const j = i + dy * GW + dx; if (!dist[j]) continue;
+                const t = Math.max(0, 1 - dist[j] / largoC), w = k + (dx && dy ? 1.414 : 1) * (1 + 7 * t * t + (usate ? usate[j] : 0)); if (w < g[j]) { g[j] = w; prima[j] = i; metti(w, j); }
+            }
+        }
+        return { g, prima };
+    }
+    // -> { punti [[lat,lng]], miglia, ordine [id] } oppure null se le tappe non stanno sulle mappe
+    async function rottaStimata(banchina, luoghi) {
+        if (!luoghi.length || !banchina) return null;
+        const sc = ['vicino', 'lontano'].find(s => { const r = IN[s]; return [banchina, ...luoghi].every(p => { const [x, y] = PRO[s](p.lat, p.lng); return x >= r[0] && y >= r[1] && x <= r[2] && y <= r[3]; }); }); if (!sc) return null;
+        const dist = await terra(sc), largoC = .15 * PXKM[sc] / CELLA, cella = (p, min) => { const [px, py] = PRO[sc](p.lat, p.lng), cx = px / CELLA, cy = py / CELLA; let b = -1, m = 1e9; for (let i = 0; i < dist.length; i++) if (dist[i] >= min) { const e = Math.hypot(i % GW + .5 - cx, (i / GW | 0) + .5 - cy); if (e < m) { m = e; b = i; } } return b; };
+        const N = [cella(banchina, 1), ...luoghi.map(p => cella(p, largoC * .55))], S = N.map(i => strade(dist, i, largoC)), D = (a, b) => S[a].g[N[b]];
+        // ordine: quello degli orari; le tappe senza orario dove allungano meno il giro
+        const giro = luoghi.map((p, i) => [p.t, i + 1]).filter(x => x[0]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+        luoghi.map((p, i) => [p.t, i + 1]).filter(x => !x[0]).sort((a, b) => D(0, b[1]) - D(0, a[1])).forEach(([, i]) => { let b = 0, m = Infinity; for (let k = 0; k <= giro.length; k++) { const p = k ? giro[k - 1] : 0, s = k < giro.length ? giro[k] : 0, v = D(p, i) + D(i, s) - D(p, s); if (v < m) { m = v; b = k; } } giro.splice(b, 0, i); });
+        const usate = new Float32Array(GW * GH), celle = [], tappe = [0, ...giro, 0]; // al ritorno ci si scosta dalla scia dell'andata
+        for (let k = 1; k < tappe.length; k++) {
+            const da = N[tappe[k - 1]], r = strade(dist, da, largoC, usate); if (!isFinite(r.g[N[tappe[k]]])) return null; const t = []; for (let i = N[tappe[k]]; i >= 0; i = r.prima[i]) t.push(i); t.reverse();
+            t.forEach((i, h) => { if (!h || h === t.length - 1 || !(h % 5)) celle.push(i); const x = i % GW, y = i / GW | 0; for (let dy = -6; dy < 7; dy++) for (let dx = -6; dx < 7; dx++) { const e = Math.hypot(dx, dy), X = x + dx, Y = y + dy; if (e < 6.5 && X >= 0 && X < GW && Y >= 0 && Y < GH) usate[Y * GW + X] = Math.max(usate[Y * GW + X], 1.4 * (1 - e / 7)); } });
+        }
+        const px = celle.map(i => [(i % GW + .5) * CELLA, ((i / GW | 0) + .5) * CELLA]), li = liscia(px); let km = 0; li.forEach((p, i) => { if (i) km += Math.hypot(p[0] - li[i - 1][0], p[1] - li[i - 1][1]) / PXKM[sc]; });
+        return { punti: px.map(p => INVERSA[sc](p[0], p[1])), miglia: km / 1.852, ordine: giro.map(i => luoghi[i - 1].id) };
+    }
+
+    // ---- Mappa animata: la rotta si disegna, la barca la percorre, tappe e foto compaiono al passaggio. L'ultimo fotogramma e' la storia ferma.
+    const DURATA = 7.5, VIA0 = .5, VIA1 = 5.3;
+    const telaNuova = s => { const o = document.createElement('canvas'); o.width = Math.round(W * s); o.height = Math.round(H * s); const c = o.getContext('2d'); c._s = s; c.scale(s, s); c.imageSmoothingQuality = 'high'; return c; };
+    async function animata(s, d, scala) {
+        await preparaCaratteri(); const c = telaNuova(scala); c.canvas.width = c.canvas.height = 1; const S = c._strati = []; const l = L[d.lingua] || L.it, p = PAL[s.pal] ? s.pal : 'nv';
+        await mappa(c, d, PAL[p], p, l.frasi[s.frase] || l.frasi[0], l);
+        const fondo = telaNuova(scala); S.filter(x => x.tipo === 'fondo').forEach(x => { fondo.drawImage(x.tela, 0, 0, W, H); x.tela.width = 0; });
+        const v = S.via, lung = [0]; v.forEach((q, i) => { if (i) lung.push(lung[i - 1] + Math.hypot(q[0] - v[i - 1][0], q[1] - v[i - 1][1])); }); const tot = lung[lung.length - 1] || 1;
+        const dolce = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, quando = u => { let a = 0, b = 1; for (let i = 0; i < 20; i++) { const m = (a + b) / 2; if (dolce(m) < u) a = m; else b = m; } return VIA0 + (VIA1 - VIA0) * a; };
+        const passaggio = a => { let m = 1e9, k = 0; v.forEach((q, i) => { const e = Math.hypot(q[0] - a[0], q[1] - a[1]); if (e < m - .5) { m = e; k = i; } }); return quando(lung[k] / tot); };
+        const su_ = S.filter(x => x.cx != null), foto = su_.filter(x => x.tipo === 'foto'); su_.forEach(x => { x.t = x.a ? passaggio(x.a) + (x.tipo === 'nome' ? .12 : x.tipo === 'foto' ? .28 : 0) : VIA0 + (VIA1 - VIA0) * (foto.indexOf(x) + 1) / (foto.length + 1); });
+        // foto troppo vicine fra loro: una alla volta
+        foto.slice().sort((a, b) => a.t - b.t).forEach((x, i, f) => { if (i) x.t = Math.max(x.t, f[i - 1].t + .3); x.t = Math.min(x.t, DURATA - 1.4); });
+        const alone = telaNuova(scala); S.linea(alone, v, true); let cifra = null, tela = null;
+        const molla = u => u >= 1 ? 1 : 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2);
+        const barca = (c, x, y, a) => { c.save(); c.translate(x, y); c.rotate(a); c.scale(1.25 * (.55 + .45 * S.z), 1.25 * (.55 + .45 * S.z)); ombra(c, 0, 8, 16, 'rgba(4,20,30,.55)'); c.beginPath(); c.moveTo(46, 0); c.quadraticCurveTo(22, -22, -30, -19); c.quadraticCurveTo(-36, 0, -30, 19); c.quadraticCurveTo(22, 22, 46, 0); c.closePath(); c.fillStyle = '#fff'; c.fill(); via(c); c.lineWidth = 5; c.strokeStyle = S.q.ink; c.stroke(); c.fillStyle = S.q.acc; tondo(c, -18, -9, 30, 18, 6); c.fill(); c.restore(); };
+        const disegna_ = (c, t) => {
+            const k = c.canvas.width / W; c.setTransform(k, 0, 0, k, 0, 0); c._s = k; c.drawImage(fondo.canvas, 0, 0, W, H);
+            const u = dolce(Math.max(0, Math.min(1, (t - VIA0) / (VIA1 - VIA0)))), n = numero(d.miglia * u, d.lingua); if (n !== cifra) { cifra = n; if (tela) tela.width = 0; tela = S.cifre(d.miglia * u); } c.drawImage(tela, 0, 0, W, H);
+            let punta = v[0], ang = 0;
+            if (u >= 1) c.drawImage(alone.canvas, 0, 0, W, H);
+            else if (u > 0) { const L_ = u * tot; let i = 1; while (i < lung.length - 1 && lung[i] < L_) i++; const f = (L_ - lung[i - 1]) / Math.max(.001, lung[i] - lung[i - 1]), a = v[i - 1], b = v[i]; punta = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; const x = v[Math.max(0, i - 3)], y = v[Math.min(v.length - 1, i + 2)]; ang = Math.atan2(y[1] - x[1], y[0] - x[0]); S.linea(c, v.slice(0, i).concat([punta]), false); }
+            else { const y = v[Math.min(v.length - 1, 4)]; ang = Math.atan2(y[1] - v[0][1], y[0] - v[0][0]); }
+            S.forEach(x => {
+                if (x.tipo === 'molo') c.drawImage(x.tela, 0, 0, W, H);
+                else if (x.cx != null && t > x.t) { const z = molla(Math.min(1, (t - x.t) / .38)); if (z >= 1) c.drawImage(x.tela, 0, 0, W, H); else if (z > 0) { c.save(); c.translate(x.cx, x.cy); c.scale(z, z); c.translate(-x.cx, -x.cy); c.drawImage(x.tela, 0, 0, W, H); c.restore(); } }
+            });
+            if (u < 1) barca(c, punta[0], punta[1], ang);
+        };
+        return { durata: DURATA, disegna: disegna_, libera: () => { S.forEach(x => { x.tela.width = 0; }); fondo.canvas.width = alone.canvas.width = 0; if (tela) tela.width = 0; } };
+    }
+
+    // ---- Dal disegno al file MP4, sul telefono. Prima scelta WebCodecs (piu' veloce del tempo reale), riserva MediaRecorder.
+    const VW = 720, VH = 1280, FPS = 30;
+    async function modoVideo() {
+        const base = { width: VW, height: VH, bitrate: 6e6, framerate: FPS, avc: { format: 'avc' } };
+        if (window.VideoEncoder && window.VideoFrame) for (const codec of ['avc1.4d0028', 'avc1.42e028', 'avc1.42001f']) try { const r = await VideoEncoder.isConfigSupported({ ...base, codec }); if (r.supported) return { tipo: 'codec', conf: { ...base, codec } }; } catch (e) {}
+        try { const m = ['video/mp4;codecs=avc1.42E01F', 'video/mp4'].find(x => MediaRecorder.isTypeSupported(x)); if (m && HTMLCanvasElement.prototype.captureStream) return { tipo: 'registra', mime: m }; } catch (e) {}
+        return null;
+    }
+    let mux = null;
+    const caricaMux = () => mux || (mux = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'mp4-muxer.min.js'; s.onload = ok; s.onerror = () => { mux = null; s.remove(); ko(new Error('mp4-muxer')); }; document.head.appendChild(s); }));
+    // passo(avanzamento 0-1, tela): per l'anteprima; ferma(): vero se il cliente ha cambiato idea
+    async function video(an, passo, ferma) {
+        const modo = await modoVideo(); if (!modo) throw new Error('video non disponibile'); const o = document.createElement('canvas'); o.width = VW; o.height = VH; const c = o.getContext('2d'), N = Math.round(an.durata * FPS);
+        if (modo.tipo === 'codec') {
+            await caricaMux(); const M = window.Mp4Muxer, m = new M.Muxer({ target: new M.ArrayBufferTarget(), video: { codec: 'avc', width: VW, height: VH, frameRate: FPS }, fastStart: 'in-memory' }); let errore = null;
+            const e = new VideoEncoder({ output: (x, y) => m.addVideoChunk(x, y), error: x => { errore = x; } }); e.configure(modo.conf);
+            try {
+                for (let i = 0; i < N; i++) {
+                    if (errore) throw errore; if (ferma()) return null;
+                    an.disegna(c, i / FPS); const f = new VideoFrame(o, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) }); e.encode(f, { keyFrame: i % 60 === 0 }); f.close();
+                    if (i % 3 === 0) passo((i + 1) / N, o); do await new Promise(r => setTimeout(r)); while (e.encodeQueueSize > 4 && !errore);
+                }
+                await e.flush(); if (errore) throw errore; m.finalize(); return new Blob([m.target.buffer], { type: 'video/mp4' });
+            } finally { if (e.state !== 'closed') e.close(); }
+        }
+        an.disegna(c, 0); const r = new MediaRecorder(o.captureStream(FPS), { mimeType: modo.mime, videoBitsPerSecond: 6e6 }), pezzi = [], fine = new Promise((ok, ko) => { r.onstop = ok; r.onerror = ko; }); r.ondataavailable = x => { if (x.data.size) pezzi.push(x.data); }; r.start(); const t0 = performance.now(); let via_ = false;
+        await new Promise(ok => { const g = () => { const t = (performance.now() - t0) / 1000; if (via_ = ferma()) return ok(); an.disegna(c, Math.min(t, an.durata)); passo(Math.min(1, t / an.durata), o); t < an.durata ? requestAnimationFrame(g) : ok(); }; g(); });
+        r.stop(); await fine; return via_ ? null : new Blob(pezzi, { type: 'video/mp4' });
     }
 
     // ================= 3. FRANCOBOLLI
@@ -260,10 +375,10 @@
 
     const TIPO = { sopra, mappa, francobolli, capitano };
     let caratteri = null;
+    const preparaCaratteri = () => caratteri = caratteri || Promise.all(['900 100px "Big Shoulders Display"', '500 40px Figtree', '700 40px Figtree', '800 40px Figtree'].map(f => document.fonts.load(f))).catch(() => {});
     // dati: { lingua, nome, giorno (s), luoghi [{id,titolo,nome,lat,lng,t,sec,img}], vicino, rotta [[lat,lng]], banchina, miglia, durata, foto [{im,t,lat,lng,luogo}] }
     async function disegna(s, d, scala) {
-        caratteri = caratteri || Promise.all(['900 100px "Big Shoulders Display"', '500 40px Figtree', '700 40px Figtree', '800 40px Figtree'].map(f => document.fonts.load(f))).catch(() => {});
-        await caratteri;
+        await preparaCaratteri();
         const k = scala || 1, o = document.createElement('canvas'); o.width = Math.round(W * k); o.height = Math.round(H * k);
         const c = o.getContext('2d'); c._s = k; c.scale(k, k); c.imageSmoothingQuality = 'high';
         const l = L[d.lingua] || L.it, p = PAL[s.pal] ? s.pal : 'nv';
@@ -271,7 +386,7 @@
         return o;
     }
     window.Storie = {
-        disegna, PAL, frasi: x => (L[x] || L.it).frasi,
-        tipi: d => ['sopra', 'mappa', 'francobolli', 'capitano'].filter(t => t !== 'mappa' || (!d.stima && d.rotta.length > 5 && d.miglia >= .2)) // senza percorso niente mappa
+        disegna, rottaStimata, animata, video, puoVideo: () => modoVideo().then(m => !!m, () => false), PAL, frasi: x => (L[x] || L.it).frasi,
+        tipi: d => ['sopra', 'mappa', 'francobolli', 'capitano'].filter(t => t !== 'mappa' || (d.rotta.length > 5 && d.miglia >= .2)) // serve un percorso, registrato o stimato
     };
 })();

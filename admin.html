@@ -1760,6 +1760,7 @@
         // ---------- Messaggi WhatsApp e link personali ----------
         // Link personale del cliente: contiene solo l'ID, dati e orari sono letti dal database
         function linkGuest(n) { return `${window.location.origin}/guest.html?id=${n.id}`; }
+        function linkDiario(n, lang) { return `${window.location.origin}/diario.html?id=${n.id}${lang && lang !== 'it' ? '&lang=' + lang : ''}`; }
         function linkCheckin(n) { return `${window.location.origin}/checkin.html?id=${n.id}`; }
 
         // ---------- Messaggi WhatsApp: testi modificabili dal CMS (categoria "messaggi") ----------
@@ -1771,7 +1772,7 @@
             giorno:   { nome: "Mattina dell'uscita", quando: 'Si manda il giorno del noleggio (pulsante "Link di oggi").' },
             grazie:   { nome: 'Grazie dopo il rientro', quando: 'Si manda dopo il rientro e il saldo (pulsante "Invia il grazie").' }
         };
-        const MSG_SEGNAPOSTO = ['nome', 'nome_completo', 'barca', 'data', 'ora_uscita', 'ora_rientro', 'riga_rientro', 'importo', 'caparra', 'link_checkin', 'link_portale', 'video_checkin', 'video_portale', 'video_grazie'];
+        const MSG_SEGNAPOSTO = ['nome', 'nome_completo', 'barca', 'data', 'ora_uscita', 'ora_rientro', 'riga_rientro', 'importo', 'caparra', 'link_checkin', 'link_portale', 'link_diario', 'video_checkin', 'video_portale', 'video_grazie'];
         const MSG_DEFAULT = {
             conferma: {
                 it: 'Ciao {nome_completo}! Confermiamo il noleggio della barca {barca} del {data}. Importo: €{importo} (Caparra 50%: €{caparra}).\n{riga_rientro}\n\n⚡ *Velocizza il tuo imbarco!* Compila il check-in online qui: {link_checkin}\n🎬 Come si compila, in meno di 30 secondi: {video_checkin}\n\n🧭 *Il tuo portale di bordo con navigatore GPS* (si attiva il giorno del noleggio): {link_portale}',
@@ -1784,9 +1785,9 @@
                 es: '¡Buenos días {nome}! Hoy se zarpa ⚓ Aquí tienes tu portal de a bordo con navegador GPS, tiempo y audioguías: {link_portale}\n\n{riga_rientro}\n\n💡 Ábrelo ahora y añádelo a la pantalla de inicio: lo encontrarás enseguida en el mar.'
             },
             grazie: {
-                it: 'Grazie per aver navigato con noi, {nome}! 🌊\nNel tuo portale di bordo trovi il *diario della giornata*, con la storia pronta da condividere: {link_portale}\n🎬 Come si fa, in 30 secondi: {video_grazie}\n\n📸 Se la pubblichi su Instagram e tagghi @noleggio_barche_praia, ti mandiamo il 10% di sconto sul prossimo noleggio, valido per tutta la stagione.\n\n⭐ E se ti va, lasciaci una recensione: ci aiuta tanto. La trovi nel diario.',
-                en: 'Thank you for sailing with us, {nome}! 🌊\nIn your on-board portal you will find your *logbook of the day*, with a story ready to share: {link_portale}\n\n📸 Post it on Instagram and tag @noleggio_barche_praia: we will send you 10% off your next rental, valid all season.\n\n⭐ And if you like, leave us a review: it helps us a lot. You will find it in the logbook.',
-                es: '¡Gracias por navegar con nosotros, {nome}! 🌊\nEn tu portal de a bordo tienes el *diario del día*, con la historia lista para compartir: {link_portale}\n\n📸 Publícala en Instagram y etiqueta a @noleggio_barche_praia: te enviamos un 10% de descuento en el próximo alquiler, válido toda la temporada.\n\n⭐ Y si te apetece, déjanos una reseña: nos ayuda mucho. La encontrarás en el diario.'
+                it: 'Grazie per aver navigato con noi, {nome}! 🌊\nEcco il *diario della tua giornata*, con la storia pronta da condividere: {link_diario}\n🎬 Come si fa, in 30 secondi: {video_grazie}\n\n📸 Se la pubblichi su Instagram e tagghi @noleggio_barche_praia, ti mandiamo il 10% di sconto sul prossimo noleggio, valido per tutta la stagione.\n\n⭐ E se ti va, lasciaci una recensione: ci aiuta tanto. La trovi nel diario.',
+                en: 'Thank you for sailing with us, {nome}! 🌊\nHere is your *logbook of the day*, with a story ready to share: {link_diario}\n\n📸 Post it on Instagram and tag @noleggio_barche_praia: we will send you 10% off your next rental, valid all season.\n\n⭐ And if you like, leave us a review: it helps us a lot. You will find it in the logbook.',
+                es: '¡Gracias por navegar con nosotros, {nome}! 🌊\nAquí tienes el *diario de tu día*, con la historia lista para compartir: {link_diario}\n\n📸 Publícala en Instagram y etiqueta a @noleggio_barche_praia: te enviamos un 10% de descuento en el próximo alquiler, válido toda la temporada.\n\n⭐ Y si te apetece, déjanos una reseña: nos ayuda mucho. La encontrarás en el diario.'
             }
         };
         const RIGA_RIENTRO = { it: '⏰ Rientro in banchina entro le {ora}.', en: '⏰ Back at the dock by {ora}.', es: '⏰ Regreso al muelle antes de las {ora}.' };
@@ -1809,7 +1810,7 @@
                 ora_uscita: ore(n.ora_uscita), ora_rientro: ore(n.ora_rientro),
                 riga_rientro: n.ora_rientro ? (RIGA_RIENTRO[lang] || RIGA_RIENTRO.it).replace('{ora}', ore(n.ora_rientro)) : '',
                 importo: n.importo != null ? String(n.importo) : '', caparra: n.caparra != null ? String(n.caparra) : '',
-                link_checkin: n.id ? linkCheckin(n) : '', link_portale: n.id ? linkGuest(n) : '',
+                link_checkin: n.id ? linkCheckin(n) : '', link_portale: n.id ? linkGuest(n) : '', link_diario: n.id ? linkDiario(n, lang) : '',
                 video_checkin: videoPresenti.checkin ? base + 'checkin-it.mp4' : '', video_portale: videoPresenti.portale ? base + 'portale-it.mp4' : '', video_grazie: videoPresenti.grazie ? base + 'grazie-it.mp4' : ''
             };
             return modello.split('\n').filter(riga => !(riga.match(/\{(\w+)\}/g) || []).some(k => k.slice(1, -1) in val && !val[k.slice(1, -1)]))
