@@ -2078,22 +2078,15 @@
                 return;
             }
 
-            let clienteData = {
-                nome_cognome: noleggio.nome_cliente,
-                cf_piva: "",
-                email: "",
-                indirizzo: "Praia a Mare",
-                cap: "87028",
-                citta: "Praia a Mare"
-            };
-
-            try {
-                const { data: checkinData } = await _supabase
-                    .from('checkin').select('*').eq('noleggio_id', noleggioId).maybeSingle();
-                if (checkinData && checkinData.nome_cognome) {
-                    clienteData = { ...clienteData, ...checkinData };
-                }
-            } catch (err) {}
+            // La bozza parte solo con i dati del check-in: senza, uscirebbe con un indirizzo inventato e "Italia" anche per gli stranieri
+            const { data: clienteData, error: errCheckin } = await _supabase
+                .from('checkin').select('*').eq('noleggio_id', noleggioId).maybeSingle();
+            if (errCheckin) { toast('Non riesco a leggere i dati del check-in: la bozza non è stata creata. Controlla la connessione e riprova.', 'err'); return; }
+            if (!clienteData || !clienteData.nome_cognome) {
+                toast('Per la fattura mancano i dati del cliente: inseriscili qui, poi crea la bozza.', 'warn', { durata: 10000 });
+                apriCheckinNoleggio(noleggioId);
+                return;
+            }
 
             const importoTotale = Math.round(parseFloat(noleggio.importo) * 100) / 100;
             if (!importoTotale || importoTotale <= 0) {
@@ -2103,7 +2096,7 @@
 
             const paese = clienteData.paese || 'IT', nomePaese = Paesi.nome(paese);
             // Check-in fatto da straniero prima che esistesse il campo: il paese va chiesto, non dato per italiano
-            if (clienteData.noleggio_id && !clienteData.paese && !String(clienteData.cf_piva || '').trim()) {
+            if (!clienteData.paese && !String(clienteData.cf_piva || '').trim()) {
                 toast('Manca il paese del cliente straniero: aggiungilo in "Dati check-in", poi crea la bozza.', 'warn', { durata: 10000 });
                 return;
             }
