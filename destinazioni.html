@@ -12,6 +12,8 @@
     <meta property="og:image" content="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <script src="contatti.js" defer></script>
+    <script src="storie.js"></script>
+    <script src="giri.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tema.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +64,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         .hero-dest {
-            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80');
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95)), url('storie/posto-azzurra.webp');
             background-size: cover;
             background-position: center;
         }
@@ -76,18 +78,14 @@
             transform: scale(1.15);
             border-color: #3CD6C6;
         }
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.5);
-            transition: all 0.3s ease;
-        }
-        .dot.active {
-            background-color: #3CD6C6;
-            width: 18px;
-            border-radius: 999px;
-        }
+        /* Carta della costa con la rotta del giro */
+        .carta { position: relative; aspect-ratio: 5 / 4; border-radius: 2rem; overflow: hidden; background: #0C6779; } .carta svg { display: block; width: 100%; height: 100%; }
+        .carta .scia { fill: none; stroke: rgba(10,36,48,.55); stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; opacity: 0; } .carta .rotta { fill: none; stroke: #fff; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+        .carta .viva .rotta { animation: salpa 1.8s cubic-bezier(.45,.05,.3,1) forwards; } .carta .viva .scia { opacity: 1; transition: opacity .8s .8s; } @keyframes salpa { to { stroke-dashoffset: 0; } }
+        .carta text { text-anchor: middle; font: 900 48px "Big Shoulders Display", sans-serif; } .carta .tappa circle { fill: var(--onda); stroke: var(--abisso); stroke-width: 8; } .carta .tappa text { fill: var(--abisso); }
+        .carta .molo circle { fill: var(--abisso); stroke: #fff; stroke-width: 8; } .carta .molo text { fill: #fff; font: 900 34px "Font Awesome 6 Free"; }
+        .tappe { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: .75rem; font-weight: 700; font-size: 16px; color: #0A2430; } .tappe li { display: inline-flex; align-items: center; gap: .5rem; } .tappe span { width: 1.6rem; height: 1.6rem; border-radius: 9999px; background: #0A2430; color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 900 1rem "Big Shoulders Display", sans-serif; }
+        @media (prefers-reduced-motion: reduce) { .carta .viva .rotta { animation: none; stroke-dashoffset: 0; } .carta .viva .scia { transition: none; } }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans pb-16">
@@ -114,134 +112,30 @@
                 GUIDA AL MARE • PRAIA A MARE & DINTORNI
             </p>
             <h1 class="font-display font-black uppercase text-[56px] md:text-[104px] leading-[0.86] max-w-[12ch]" data-i18n="main_title">
-                Scopri le meraviglie della costa
+                La costa si visita dal mare
             </h1>
             <p class="text-lg md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed" data-i18n="main_desc">
-                Cosa vedere, quanto ci vuole in barca e dove fermarsi per il bagno nei posti più belli della Riviera dei Cedri e della Costa Lucana.
+                Tre giri da Praia a Mare: cosa vedi, quanto ci metti e quanto costa in tutto.
             </p>
         </div>
     </header>
 
     <main id="contenuto" class="max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-10 pt-10 relative z-20">
 
-        <!-- SCHEDE FISSE DI RIPIEGO (nascoste quando il CMS contiene schede) -->
-        <div id="destinazioni-statiche" class="space-y-6 md:space-y-0 md:grid md:grid-cols-2 md:gap-6 md:items-start">
-        <!-- SCHEDA 1: ISOLA DI DINO (CON CAROSELLO DINAMICO A 3 FOTO) -->
-        <article class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden space-y-3">
-            <div class="relative aspect-[4/3] group">
-                <div id="carousel-dino" class="absolute inset-0 ft-box">
-                    <img id="img-dino-0" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="Isola di Dino Panoramica" class="ft transition-opacity duration-500 block">
-                    <img id="img-dino-1" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Grotta Azzurra" class="ft transition-opacity duration-500 hidden">
-                    <img id="img-dino-2" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="Grotta del Leone" class="ft transition-opacity duration-500 hidden">
-                </div>
-
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent p-4 flex flex-col justify-end text-white pointer-events-none">
-                    <span class="text-xs bg-cyan-500 text-slate-900 font-black uppercase px-2 py-0.5 rounded w-max mb-1">
-                        📍 Praia a Mare
-                    </span>
-                    <h2 id="dino-title-txt" class="text-lg font-extrabold" data-i18n="dino_card_title">Isola di Dino e le sue grotte</h2>
-                </div>
-
-                <button aria-label="Foto precedente" data-i18n-attr="aria-label:a_prev" onclick="prevImage('dino')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <button aria-label="Foto successiva" data-i18n-attr="aria-label:a_next" onclick="nextImage('dino')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-
-                <div class="absolute bottom-2 right-4 flex gap-1.5 z-10">
-                    <span id="dot-dino-0" class="dot active"></span>
-                    <span id="dot-dino-1" class="dot"></span>
-                    <span id="dot-dino-2" class="dot"></span>
-                </div>
-            </div>
-
-            <div class="p-4 space-y-3 text-base leading-relaxed text-slate-600">
-                <div class="flex items-center gap-3 text-[13px] font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <div><i class="fa-solid fa-clock text-cyan-600"></i> 5 min alla Grotta del Leone</div>
-                    <div>•</div>
-                    <div><i class="fa-solid fa-water text-emerald-600"></i> 6 grotte principali</div>
-                </div>
-
-                <p id="dino-desc-txt" data-i18n="dino_history">
-                    L'<b>Isola di Dino</b> è una maestosa isola calcarea che sorge di fronte a Praia a Mare. Circumnavigarla in barca permette di esplorare insenature mozzafiato.
-                </p>
-
-                <div class="space-y-2 pt-1">
-                    <b class="text-slate-800 uppercase text-xs block tracking-wider" data-i18n="dino_highlights_title">Punti d'Interesse Imperdibili:</b>
-                    <div class="bg-cyan-50 p-2.5 rounded-xl border border-cyan-100">
-                        <b class="text-cyan-900 block" data-i18n="grotta_azzurra_title">1. Grotta Azzurra</b>
-                        <span data-i18n="grotta_azzurra_desc">La grotta più famosa dell'isola, nota per i giochi di luce dove il mare assume un colore cobalto brillante.</span>
-                    </div>
-                </div>
-
-                <a href="catalogo.html" class="mt-2 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 min-h-[48px] rounded-xl shadow transition text-center flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-ship text-cyan-400"></i> <span data-i18n="btn_book_spot">Noleggia una barca per l'Isola di Dino</span>
-                </a>
-            </div>
-        </article>
-
-        <!-- SCHEDA 2: ARCO MAGNO (CON CAROSELLO DINAMICO A 3 FOTO) -->
-        <article class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden space-y-3">
-            <div class="relative aspect-[4/3] group">
-                <div id="carousel-arcomagno" class="absolute inset-0 ft-box">
-                    <img id="img-arcomagno-0" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="Arco Magno Panoramica" class="ft transition-opacity duration-500 block">
-                    <img id="img-arcomagno-1" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="Laguna Arco Magno" class="ft transition-opacity duration-500 hidden">
-                    <img id="img-arcomagno-2" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Grotta del Saraceno" class="ft transition-opacity duration-500 hidden">
-                </div>
-
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent p-4 flex flex-col justify-end text-white pointer-events-none">
-                    <span class="text-xs bg-emerald-500 text-slate-900 font-black uppercase px-2 py-0.5 rounded w-max mb-1">
-                        📍 San Nicola Arcella
-                    </span>
-                    <h2 id="arcomagno-title-txt" class="text-lg font-extrabold" data-i18n="arcomagno_card_title">Arco Magno & Grotta del Saraceno</h2>
-                </div>
-
-                <button aria-label="Foto precedente" data-i18n-attr="aria-label:a_prev" onclick="prevImage('arcomagno')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <button aria-label="Foto successiva" data-i18n-attr="aria-label:a_next" onclick="nextImage('arcomagno')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-
-                <div class="absolute bottom-2 right-4 flex gap-1.5 z-10">
-                    <span id="dot-arcomagno-0" class="dot active"></span>
-                    <span id="dot-arcomagno-1" class="dot"></span>
-                    <span id="dot-arcomagno-2" class="dot"></span>
-                </div>
-            </div>
-
-            <div class="p-4 space-y-3 text-base leading-relaxed text-slate-600">
-                <div class="flex items-center gap-3 text-[13px] font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <div><i class="fa-solid fa-clock text-cyan-600"></i> 12 min da Praia</div>
-                    <div>•</div>
-                    <div><i class="fa-solid fa-camera text-emerald-600"></i> Laguna naturale</div>
-                </div>
-
-                <p id="arcomagno-desc-txt" data-i18n="arcomagno_history">
-                    L'<b>Arco Magno</b> è un imponente arco naturale scavato nella roccia dalla forza del mare.
-                </p>
-
-                <a href="catalogo.html" class="mt-2 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 min-h-[48px] rounded-xl shadow transition text-center flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-ship text-emerald-400"></i> <span data-i18n="btn_book_spot_arco">Noleggia una barca per l'Arco Magno</span>
-                </a>
-            </div>
-        </article>
-
-        </div>
-
         <!-- SCHEDE DINAMICHE DAL CMS -->
-        <div id="destinazioni-extra-cms" class="space-y-12 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:gap-y-14 md:items-start"></div>
+        <div id="destinazioni-extra-cms" class="space-y-16 md:space-y-24"><p class="text-[16px] text-slate-700 py-8" data-i18n="carico">Carico i posti…</p></div>
 
-        <!-- CHIUSURA: dalla guida alla prenotazione -->
-        <div class="bg-cyan-800 rounded-[2rem] p-6 md:p-10 text-white space-y-3">
-            <h2 class="font-display font-black text-[44px] md:text-6xl leading-[0.88]" data-i18n="closing_title">Hai scelto dove andare?</h2>
-            <p class="text-base text-slate-300" data-i18n="closing_desc">Le barche sono senza patente e partono da Praia a Mare.</p>
-            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                <a href="catalogo.html" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full"><i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_fleet">Scopri flotta e prezzi</span></a>
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" data-wa="generico" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full"><i class="fa-brands fa-whatsapp text-emerald-400 text-lg" aria-hidden="true"></i> WhatsApp</a>
-            </div>
-        </div>
+        <!-- CHIUSURA: tutto in un giorno, poi la prenotazione -->
+        <section class="bg-slate-900 rounded-[2rem] p-5 md:p-10 text-white grid md:grid-cols-2 gap-6 md:gap-10 md:items-center">
+            <div class="carta" id="carta-completo" role="img" aria-label="Carta della costa con il giro completo" data-i18n-attr="aria-label:carta_completo"></div>
+            <div><h2 class="font-display font-black text-[44px] md:text-6xl leading-[0.9]" data-i18n="closing_title">Vuoi vederli tutti?</h2>
+            <p class="text-[17px] leading-relaxed text-slate-200 mt-3" data-i18n="closing_desc">In una giornata intera fai Arco Magno, Isola di Dino e Maratea.</p>
+            <p id="costo-completo" class="text-[17px] font-bold text-onda mt-3"></p>
+            <div class="flex flex-col gap-3 pt-5">
+                <a href="catalogo.html?giro=completo" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full"><i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_giro">Scegli la barca</span></a>
+                <a href="https://wa.me/393484364498" data-wa="generico" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full"><i class="fa-brands fa-whatsapp text-onda text-lg" aria-hidden="true"></i> <span data-i18n="btn_wa">Chiedi su WhatsApp</span></a>
+            </div></div>
+        </section>
 
     </main>
 
@@ -286,7 +180,7 @@
                 .replace(/'/g, '&#39;');
         }
 
-        const currentSlide = { dino: 0, arcomagno: 0 };
+        const currentSlide = {};
 
         function showSlide(dest, index) {
             const total = slideCount[dest] || 3;
@@ -296,23 +190,9 @@
 
             for (let i = 0; i < total; i++) {
                 const img = document.getElementById(`img-${dest}-${i}`);
-                const dot = document.getElementById(`dot-${dest}-${i}`);
-                if (i === index) {
-                    if (img) img.classList.remove('hidden');
-                    if (dot) dot.classList.add('active');
-                } else {
-                    if (img) img.classList.add('hidden');
-                    if (dot) dot.classList.remove('active');
-                }
+                if (img) img.classList.toggle('hidden', i !== index);
             }
-        }
-
-        function espandiDesc(id, btn) {
-            const p = document.getElementById('desc-' + id);
-            const aperto = p.classList.toggle('line-clamp-4') === false;
-            btn.setAttribute('aria-expanded', aperto);
-            const t = translations[localStorage.getItem('nauticovi_lang') || 'it'] || translations.it;
-            btn.textContent = aperto ? t.read_less : t.read_more;
+            const pos = document.getElementById('pos-' + dest); if (pos) pos.textContent = tt('foto_di').replace('{i}', index + 1).replace('{n}', total);
         }
 
         // Scorrimento col dito sulle foto (oltre alle frecce)
@@ -334,27 +214,27 @@
         function prevImage(dest) { showSlide(dest, currentSlide[dest] - 1); }
 
         // GUIDA DESTINAZIONI DINAMICA DA CMS (categoria `guida_destinazione`): quante schede vuoi, fino a 3 foto ciascuna.
-        // Se il CMS è vuoto restano visibili le due schede fisse della pagina.
         const slideCount = {};
 
         async function sincronizzaFotoCMS() {
             if (!_supabase) return;
             try {
-                const { data, error } = await _supabase.from('cms_contenuti').select('*').eq('categoria', 'guida_destinazione')
-                    .order('ordine', { ascending: true }).order('created_at', { ascending: true });
-                if (error || !data || data.length === 0) return;
-
                 const container = document.getElementById('destinazioni-extra-cms');
-                const statiche = document.getElementById('destinazioni-statiche');
-                if (!container) return;
-                if (statiche) statiche.classList.add('hidden');
+                const { data: righe, error } = await _supabase.from('cms_contenuti').select('*').in('categoria', ['guida_destinazione', 'destinazioni', 'flotta'])
+                    .order('ordine', { ascending: true }).order('created_at', { ascending: true });
+                const data = (righe || []).filter(r => r.categoria === 'guida_destinazione');
+                if (error || !data.length) { mostraErrore(); return; }
+                flottaCache = righe.filter(r => r.categoria === 'flotta' && !r.ritirata);
                 container.innerHTML = '';
                 guidaCache = data;
 
                 data.forEach((item, idx) => {
                     const keyId = `cms-${idx}`;
-                    const foto = [item.immagine_url, item.foto_2, item.foto_3].filter(Boolean);
-                    if (foto.length === 0) foto.push('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80');
+                    // Le foto generiche di Unsplash non sono di questi posti: finché ci sono, si usano le foto vere delle mete del portale
+                    const giro = giroDi(item), mete = giro ? Giri.GIRI[giro].posti.slice().reverse().map(p => (righe.find(r => r.categoria === 'destinazioni' && Giri.POSTI[p].k.test(r.titolo || '')) || {}).immagine_url) : [];
+                    let foto = [item.immagine_url, item.foto_2, item.foto_3].filter(u => u && !/images\.unsplash\.com/.test(u));
+                    if (!foto.length) foto = mete.filter(Boolean).slice(0, 1);
+                    if (!foto.length) foto.push('storie/posto-azzurra.webp');
                     slideCount[keyId] = foto.length;
                     currentSlide[keyId] = 0;
                     const multi = foto.length > 1;
@@ -362,29 +242,29 @@
                     const badge = comune ? `<span class="inline-flex items-center gap-1 text-sm bg-onda text-slate-900 font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="com-${keyId}">${esc(comune)}</span></span>` : '';
 
                     container.innerHTML += `
-                        <article class="space-y-4">
-                            <div class="relative aspect-[4/3] group" data-swipe="${keyId}">
-                                <div class="absolute inset-0 ft-box arco shadow-xl">
-                                    ${foto.map((u, i) => `<img id="img-${keyId}-${i}" src="${esc(u)}" alt="${esc(trCMS(item, 'titolo'))} · ${esc(tt('a_foto').replace('{i}', i + 1).replace('{n}', foto.length))}" class="ft transition-opacity duration-500 ${i === 0 ? 'block' : 'hidden'}">`).join('')}
+                        <article class="grid md:grid-cols-2 gap-5 md:gap-10 md:items-center" aria-labelledby="tit-${keyId}">
+                            <div class="space-y-5 ${idx % 2 ? 'md:order-2' : ''}">
+                                <div class="ft-box arco aspect-[4/3] shadow-xl" data-swipe="${keyId}">
+                                        ${foto.map((u, i) => `<img id="img-${keyId}-${i}" src="${esc(u)}" alt="${esc(trCMS(item, 'titolo'))} · ${esc(tt('a_foto').replace('{i}', i + 1).replace('{n}', foto.length))}" class="ft ${i === 0 ? '' : 'hidden'}">`).join('')}
+                                    ${multi ? `
+                                    <button type="button" aria-label="Foto precedente" data-i18n-attr="aria-label:a_prev" onclick="prevImage('${keyId}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/80 hover:bg-slate-900 text-white w-12 h-12 rounded-full flex items-center justify-center border border-white/30"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                                    <button type="button" aria-label="Foto successiva" data-i18n-attr="aria-label:a_next" onclick="nextImage('${keyId}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/80 hover:bg-slate-900 text-white w-12 h-12 rounded-full flex items-center justify-center border border-white/30"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                                    <span id="pos-${keyId}" aria-live="polite" class="absolute bottom-3 right-3 bg-slate-900 text-white text-[14px] font-bold px-3 py-1 rounded-full"></span>` : ''}
                                 </div>
-                                
-                                ${multi ? `
-                                <button aria-label="Foto precedente" data-i18n-attr="aria-label:a_prev" onclick="prevImage('${keyId}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-left"></i></button>
-                                <button aria-label="Foto successiva" data-i18n-attr="aria-label:a_next" onclick="nextImage('${keyId}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-right"></i></button>
-                                <div class="absolute bottom-2 right-4 flex gap-1.5 z-10">
-                                    ${foto.map((u, i) => `<span id="dot-${keyId}-${i}" class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
-                                </div>` : ''}
+                                ${giro ? `<div class="hidden md:block">${cartaHtml(keyId + '-g')}</div>` : ''}
                             </div>
-                            <div class="px-1 space-y-3 text-[16px] leading-relaxed text-slate-700">
+                            <div class="text-[17px] leading-relaxed text-slate-700">
                                 ${badge}
-                                <h2 id="tit-${keyId}" class="font-display font-black uppercase text-[34px] leading-[0.92] text-slate-900">${esc(trCMS(item, 'titolo'))}</h2>
-                                <p id="desc-${keyId}" class="whitespace-pre-line">${item.descrizione || ''}</p>
-                                <div id="info-${keyId}">${infoPosto(item)}</div>
-                                <div class="flex gap-2">
-                                    <a href="catalogo.html" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[52px] rounded-full transition text-center flex items-center justify-center gap-2">
-                                        <i class="fa-solid fa-ship text-onda" aria-hidden="true"></i> <span data-i18n="btn_book_generic">Vedi barche e prezzi</span>
+                                <h2 id="tit-${keyId}" class="font-display font-black uppercase text-[38px] md:text-[52px] leading-[0.92] text-slate-900 mt-3">${esc(trCMS(item, 'titolo'))}</h2>
+                                ${giro ? `<p class="text-[19px] font-bold text-slate-900 leading-snug mt-3" data-perche="${giro}"></p>` : ''}
+                                <p id="desc-${keyId}" class="whitespace-pre-line mt-3">${trCMS(item, 'descrizione') || ''}</p>
+                                ${giro ? `<div class="md:hidden mt-5">${cartaHtml(keyId + '-p')}</div>` : ''}
+                                <div id="info-${keyId}" class="mt-5">${infoPosto(item)}</div>
+                                <div class="flex gap-2 mt-5">
+                                    <a href="catalogo.html${giro ? '?giro=' + giro : ''}" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[56px] px-4 rounded-full text-center leading-tight flex items-center justify-center gap-2.5">
+                                        <i class="fa-solid fa-ship text-onda" aria-hidden="true"></i> <span data-i18n="${giro ? 'btn_giro' : 'btn_book_generic'}">Vedi barche e prezzi</span>
                                     </a>
-                                    <a href="https://wa.me/393484364498" data-wa="posto:${esc(item.titolo || '')}" target="_blank" rel="noopener" aria-label="${esc(tt('a_wa_meta_posto').replace('{posto}', trCMS(item, 'titolo')))}" data-wa-titolo="${idx}" class="w-[52px] min-h-[52px] rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
+                                    <a href="https://wa.me/393484364498" data-wa="posto:${esc(item.titolo || '')}" target="_blank" rel="noopener" aria-label="${esc(tt('a_wa_meta_posto').replace('{posto}', trCMS(item, 'titolo')))}" data-wa-titolo="${idx}" class="w-14 min-h-[56px] shrink-0 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center">
                                         <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
                                     </a>
                                 </div>
@@ -392,12 +272,13 @@
                         </article>`;
                 });
                 setLanguage(localStorage.getItem('nauticovi_lang') || 'it');
-                const primaFoto = data.find(d => d.immagine_url)?.immagine_url;
+                disegnaCarte(); matchMedia('(min-width: 768px)').addEventListener('change', disegnaCarte);
+                const primaFoto = data.find(d => d.immagine_url && !/images\.unsplash\.com/.test(d.immagine_url))?.immagine_url;
                 const hero = document.getElementById('hero-dest');
                 if (primaFoto && hero) hero.style.backgroundImage = `linear-gradient(to top, rgba(5, 24, 32, 0.95) 0%, rgba(5, 24, 32, 0.55) 55%, rgba(5, 24, 32, 0.35) 100%), url('${primaFoto.replace(/'/g, '%27')}')`;
                 attivaSwipe();
             } catch(e) {
-                console.error("Errore fetch destinazioni CMS:", e);
+                console.error("Errore fetch destinazioni CMS:", e); if (!guidaCache.length) mostraErrore();
             }
         }
 
@@ -405,65 +286,32 @@
             it: {
                 skip_link: "Salta al contenuto",
                 nav_home: "Home",
-                footer_sub: "Noleggio barche e SUP senza patente", a_prev: "Foto precedente", a_next: "Foto successiva", a_wa_meta: "Chiedi su WhatsApp per questa meta", a_wa_meta_posto: "Chiedi su WhatsApp: {posto}", info_litri_giro: "circa {l} litri per il giro Dino + Arco Magno",
+                footer_sub: "Noleggio barche e SUP senza patente", a_prev: "Foto precedente", a_next: "Foto successiva", a_wa_meta_posto: "Chiedi su WhatsApp: {posto}",
                 tagline: "Guida al mare di Praia a Mare e dintorni",
-                main_title: "Scopri le meraviglie della costa",
-                main_desc: "Cosa vedere, quanto ci vuole in barca e dove fermarsi per il bagno nei posti più belli della Riviera dei Cedri e della Costa Lucana.",
-                dino_card_title: "Isola di Dino e le sue grotte",
-                btn_book_spot: "Noleggia una barca per l'Isola di Dino",
-                arcomagno_card_title: "Arco Magno & Grotta del Saraceno",
-                btn_book_spot_arco: "Noleggia una barca per l'Arco Magno",
                 btn_book_generic: "Vedi barche e prezzi",
-                read_more: "Leggi tutto",
-                read_less: "Mostra meno",
-                closing_title: "Hai scelto dove andare?",
-                closing_desc: "Le barche sono senza patente e partono da Praia a Mare.",
                 page_title: "Nauticovi · Guida ai posti da vedere in barca", a_foto: "foto {i} di {n}", info_label: "Informazioni pratiche",
-                info_min: "{n} min da Praia", info_min_leone: "{n} min alla Grotta del Leone", info_litri: "circa {l} litri", info_mezza: "Basta la mezza giornata", info_intera: "Meglio la giornata intera",
-                nota_dino: "Ideale per snorkeling e tuffi: la barca resta fuori dalle grotte, si entra a nuoto.", nota_arco: "Scorcio fotografico unico: la barca si ferma fuori e alla caletta si arriva a nuoto.", nota_maratea: "Relax e acque incontaminate: porta il pranzo e fermati in una caletta.",
-                btn_fleet: "Scopri flotta e prezzi"
+                info_min: "{n} min da Praia", info_min_leone: "{n} min alla Grotta del Leone",
+                main_title: "La costa si visita dal mare", main_desc: "Tre giri da Praia a Mare: cosa vedi, quanto ci metti e quanto costa in tutto.", carico: "Carico i posti…", errore: "Non riusciamo a caricare i posti in questo momento. Riprova tra poco o scrivici su WhatsApp.", foto_di: "{i} di {n}", btn_giro: "Scegli la barca", btn_wa: "Chiedi su WhatsApp", closing_title: "Vuoi vederli tutti?", closing_desc: "In una giornata intera fai Arco Magno, Isola di Dino e Maratea.", carta_completo: "Carta della costa con il giro completo: Arco Magno, Isola di Dino e Secca di Castrocucco", carta_a: "Carta della costa con la rotta dalla banchina: {t}", k_tempo: "Quanto tempo", k_bagno: "Il bagno", k_barca: "Quale barca", k_costo: "Quanto costa", tutte: "Vanno bene tutte", o: " o ", info_mezza: "basta la mezza giornata", info_intera: "meglio la giornata intera", costo_da: "Da circa {e}", costo_nota: "Barca più carburante stimato, a giugno e settembre", costo_nota_giro: "Isola e Arco Magno insieme: barca più carburante stimato, a giugno e settembre", perche_dino: "In cinque minuti sei davanti alla prima grotta.", perche_arcomagno: "Dal mare lo vedi intero, con il cielo dentro.", perche_maratea: "Una giornata intera tra acqua trasparente e pranzo a bordo.", nota_dino: "Ancori fuori dalle grotte ed entri a nuoto.", nota_arcomagno: "Ancori fuori e raggiungi la caletta a nuoto.", nota_maratea: "Porta maschera e boccaglio: l'acqua è trasparente."
             },
             en: {
                 skip_link: "Skip to content",
                 nav_home: "Home",
-                footer_sub: "Boat & SUP rental, no licence needed", a_prev: "Previous photo", a_next: "Next photo", a_wa_meta: "Ask on WhatsApp about this place", a_wa_meta_posto: "Ask on WhatsApp: {posto}", info_litri_giro: "about {l} litres for the Dino + Arco Magno tour",
+                footer_sub: "Boat & SUP rental, no licence needed", a_prev: "Previous photo", a_next: "Next photo", a_wa_meta_posto: "Ask on WhatsApp: {posto}",
                 tagline: "Sea guide to Praia a Mare and around",
-                main_title: "Discover the wonders of the coast",
-                main_desc: "What to see, how long it takes by boat and where to stop for a swim along the coast.",
-                dino_card_title: "Dino Island & Its Caves",
-                btn_book_spot: "Rent Boat for Dino Island",
-                arcomagno_card_title: "Arco Magno & Saracen Cave",
-                btn_book_spot_arco: "Rent Boat for Arco Magno",
                 btn_book_generic: "See boats and prices",
-                read_more: "Read more",
-                read_less: "Show less",
-                closing_title: "Picked your spot?",
-                closing_desc: "Our boats need no licence and leave from Praia a Mare.",
                 page_title: "Nauticovi · Guide to the places to see by boat", a_foto: "photo {i} of {n}", info_label: "Practical information",
-                info_min: "{n} min from Praia", info_min_leone: "{n} min to the Lion's Cave", info_litri: "about {l} litres", info_mezza: "A half day is enough", info_intera: "Better a full day",
-                nota_dino: "Great for snorkelling and jumping in: the boat stays outside the caves, you swim in.", nota_arco: "A unique photo spot: the boat stops outside and you swim to the cove.", nota_maratea: "Relaxing, unspoilt water: bring lunch and stop in a cove.",
-                btn_fleet: "See boats and prices"
+                info_min: "{n} min from Praia", info_min_leone: "{n} min to the Lion's Cave",
+                main_title: "This coast is best seen by boat", main_desc: "Three trips from Praia a Mare: what you see, how long it takes and what it costs in total.", carico: "Loading the places…", errore: "We can't load the places right now. Try again shortly or message us on WhatsApp.", foto_di: "{i} of {n}", btn_giro: "Choose a boat", btn_wa: "Ask on WhatsApp", closing_title: "Want to see them all?", closing_desc: "In one full day you can do Arco Magno, Dino Island and Maratea.", carta_completo: "Chart of the coast with the full tour: Arco Magno, Dino Island and Castrocucco Shoal", carta_a: "Chart of the coast with the route from the dock: {t}", k_tempo: "How long", k_bagno: "Swimming", k_barca: "Which boat", k_costo: "How much", tutte: "Any of our boats", o: " or ", info_mezza: "a half day is enough", info_intera: "better a full day", costo_da: "From about {e}", costo_nota: "Boat plus estimated fuel, in June and September", costo_nota_giro: "Island and Arco Magno together: boat plus estimated fuel, in June and September", perche_dino: "Five minutes and you are in front of the first cave.", perche_arcomagno: "From the sea you see all of it, with the sky inside.", perche_maratea: "A full day of clear water and lunch on board.", nota_dino: "You anchor outside the caves and swim in.", nota_arcomagno: "You anchor outside and swim to the cove.", nota_maratea: "Bring a mask and snorkel: the water is crystal clear."
             },
             es: {
                 skip_link: "Saltar al contenido",
                 nav_home: "Inicio",
-                footer_sub: "Alquiler de barcos y SUP sin titulación", a_prev: "Foto anterior", a_next: "Foto siguiente", a_wa_meta: "Pregunta por WhatsApp sobre este lugar", a_wa_meta_posto: "Pregunta por WhatsApp: {posto}", info_litri_giro: "unos {l} litros para la ruta Dino + Arco Magno",
+                footer_sub: "Alquiler de barcos y SUP sin titulación", a_prev: "Foto anterior", a_next: "Foto siguiente", a_wa_meta_posto: "Pregunta por WhatsApp: {posto}",
                 tagline: "Guía del mar de Praia a Mare y alrededores",
-                main_title: "Descubre las maravillas de la costa",
-                main_desc: "Qué ver, cuánto se tarda en barco y dónde parar a bañarse en las mejores calas de la costa.",
-                dino_card_title: "Isla de Dino y sus cuevas",
-                btn_book_spot: "Alquilar barco para la Isla de Dino",
-                arcomagno_card_title: "Arco Magno y Cueva del Saraceno",
-                btn_book_spot_arco: "Alquilar barco para el Arco Magno",
                 btn_book_generic: "Ver barcos y precios",
-                read_more: "Leer más",
-                read_less: "Mostrar menos",
-                closing_title: "¿Ya sabes adónde ir?",
-                closing_desc: "Los barcos no necesitan licencia y salen de Praia a Mare.",
                 page_title: "Nauticovi · Guía de los lugares para ver en barco", a_foto: "foto {i} de {n}", info_label: "Información práctica",
-                info_min: "{n} min desde Praia", info_min_leone: "{n} min a la Gruta del León", info_litri: "unos {l} litros", info_mezza: "Basta con medio día", info_intera: "Mejor el día completo",
-                nota_dino: "Ideal para snorkel y saltos: el barco se queda fuera de las cuevas y se entra a nado.", nota_arco: "Un rincón único para fotos: el barco se detiene fuera y a la cala se llega a nado.", nota_maratea: "Relax y aguas vírgenes: lleva la comida y para en una cala.",
-                btn_fleet: "Ver barcos y precios"
+                info_min: "{n} min desde Praia", info_min_leone: "{n} min a la Gruta del León",
+                main_title: "La costa se visita desde el mar", main_desc: "Tres rutas desde Praia a Mare: qué ves, cuánto tardas y cuánto cuesta en total.", carico: "Cargando los lugares…", errore: "No podemos cargar los lugares en este momento. Inténtalo en un rato o escríbenos por WhatsApp.", foto_di: "{i} de {n}", btn_giro: "Elige el barco", btn_wa: "Pregunta por WhatsApp", closing_title: "¿Quieres verlos todos?", closing_desc: "En un día completo haces Arco Magno, Isla de Dino y Maratea.", carta_completo: "Carta de la costa con la ruta completa: Arco Magno, Isla de Dino y Bajo de Castrocucco", carta_a: "Carta de la costa con la ruta desde el muelle: {t}", k_tempo: "Cuánto tiempo", k_bagno: "El baño", k_barca: "Qué barco", k_costo: "Cuánto cuesta", tutte: "Sirven todos", o: " o ", info_mezza: "basta con medio día", info_intera: "mejor el día completo", costo_da: "Desde unos {e}", costo_nota: "Barco más combustible estimado, en junio y septiembre", costo_nota_giro: "Isla y Arco Magno juntos: barco más combustible estimado, en junio y septiembre", perche_dino: "En cinco minutos estás frente a la primera cueva.", perche_arcomagno: "Desde el mar lo ves entero, con el cielo dentro.", perche_maratea: "Un día completo entre agua transparente y comida a bordo.", nota_dino: "Anclas fuera de las cuevas y entras a nado.", nota_arcomagno: "Anclas fuera y llegas a la cala a nado.", nota_maratea: "Lleva gafas y tubo: el agua es transparente."
             }
         };
 
@@ -485,24 +333,49 @@
                 const [a, k] = p.split(':'); const v = translations[lang] && translations[lang][k]; if (v) el.setAttribute(a, v);
             }));
             aggiornaTestiGuida();
+            aggiornaCarte();
             (guidaCache || []).forEach((item, idx) => { const el = document.getElementById('info-cms-' + idx); if (el) el.innerHTML = infoPosto(item); document.querySelectorAll(`[data-wa-titolo="${idx}"]`).forEach(a => a.setAttribute('aria-label', tt('a_wa_meta_posto').replace('{posto}', trCMS(item, 'titolo')))); });
             if (translations[lang] && translations[lang].page_title) document.title = translations[lang].page_title;
             if (window.Contatti) Contatti.aggiorna();
         }
 
-        // Dati pratici per scegliere il giro: tempo da Praia, carburante stimato (come nel catalogo) e mezza o intera
+        // Tempi da Praia e giro corrispondente (litri, durata e tappe stanno in giri.js)
         const INFO_POSTI = [
-            { k: /dino/i, min: 5, litri: '4–7', durata: 'mezza', nota: 'nota_dino' },
-            { k: /arco|saracen|arcella/i, min: 12, litri: '10–15', giro: true, durata: 'mezza', nota: 'nota_arco' },
-            { k: /maratea|sciabella|castrocucco/i, min: 30, litri: '15–20', durata: 'intera', nota: 'nota_maratea' }
+            { k: /dino/i, min: 5, giro: 'dino' },
+            { k: /arco|saracen|arcella/i, min: 12, giro: 'arcomagno' },
+            { k: /maratea|sciabella|castrocucco/i, min: 30, giro: 'maratea' }
         ];
+        let flottaCache = [];
+        const infoDi = item => INFO_POSTI.find(x => x.k.test(String(item.titolo || '') + ' ' + String(item.sottotitolo || '')));
+        const giroDi = item => (infoDi(item) || {}).giro || '';
         const tt = k => (translations[currentLang] && translations[currentLang][k]) || translations.it[k] || '';
+        // Costo indicativo in bassa stagione: la barca adatta che costa meno, piu' il carburante minimo stimato
+        function costoDa(giro) {
+            const g = Giri.GIRI[giro], p = flottaCache.filter(b => !(g.lontano && Giri.barca(b).lenta)).map(b => Giri.prezzo(b, false, g.durata)).filter(Boolean);
+            return p.length ? Math.round(Math.min(...p) + Giri.benzina(giro)[0]) : null;
+        }
+        const nomeBarca = b => String(b.titolo || '').replace(/\s*\d+\s*CV\s*$/i, '').toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+        const euro = v => currentLang === 'en' ? '€' + v : v + ' €';
+        const cartaHtml = id => { const idx = id.split('-')[1]; return `<div class="carta" data-idx="${idx}" role="img" data-carta="${idx}"></div><ol class="tappe" data-tappe="${idx}"></ol>`; };
         function infoPosto(item) {
-            const p = INFO_POSTI.find(x => x.k.test(String(item.titolo || '') + ' ' + String(item.sottotitolo || '')));
-            if (!p) return '';
-            const chip = (ico, t) => `<li class="inline-flex items-center gap-1.5 bg-white rounded-full px-3 py-1.5 text-[15px] font-bold text-slate-800 shadow-sm"><i class="fa-solid ${ico} text-cyan-700" aria-hidden="true"></i>${t}</li>`;
-            return `<ul class="flex flex-wrap gap-2" aria-label="${tt('info_label')}">${chip('fa-clock', tt(p.min === 5 ? 'info_min_leone' : 'info_min').replace('{n}', p.min))}${chip('fa-gas-pump', tt(p.giro ? 'info_litri_giro' : 'info_litri').replace('{l}', p.litri))}${chip('fa-sun', tt(p.durata === 'intera' ? 'info_intera' : 'info_mezza'))}</ul>
-                <p class="text-[15px] text-slate-700 mt-2"><i class="fa-solid fa-person-swimming text-cyan-700" aria-hidden="true"></i> ${tt(p.nota)}</p>`;
+            const p = infoDi(item); if (!p) return '';
+            const g = Giri.GIRI[p.giro], da = costoDa(p.giro), cons = Giri.ordina(flottaCache, p.giro).filter(b => Giri.barca(b).maratea).map(nomeBarca);
+            const riga = (ico, k, v) => `<div class="flex gap-3 py-3 border-t border-slate-300"><i class="fa-solid ${ico} text-cyan-700 text-[18px] w-6 text-center mt-1" aria-hidden="true"></i><div><dt class="text-[15px] text-slate-600 leading-tight">${esc(k)}</dt><dd class="font-bold text-slate-900 leading-snug">${v}</dd></div></div>`;
+            return `<dl aria-label="${esc(tt('info_label'))}">${riga('fa-clock', tt('k_tempo'), esc(tt(p.min === 5 ? 'info_min_leone' : 'info_min').replace('{n}', p.min)) + ', ' + esc(tt(g.durata === 'intera' ? 'info_intera' : 'info_mezza')))}${riga('fa-person-swimming', tt('k_bagno'), esc(tt('nota_' + p.giro)))}${riga('fa-ship', tt('k_barca'), g.lontano && cons.length ? esc(cons.join(tt('o'))) : esc(tt('tutte')))}${da ? riga('fa-tag', tt('k_costo'), esc(tt('costo_da').replace('{e}', euro(da))) + `<span class="block text-[15px] font-normal text-slate-600">${esc(tt(p.giro === 'arcomagno' ? 'costo_nota_giro' : 'costo_nota'))}</span>`) : ''}</dl>`;
+        }
+        function aggiornaCarte() {
+            const nomi = g => Giri.GIRI[g].posti.map(p => Giri.POSTI[p][currentLang] || Giri.POSTI[p].it);
+            document.querySelectorAll('[data-carta]').forEach(c => { const g = giroDi(guidaCache[+c.dataset.carta]); c.setAttribute('aria-label', tt('carta_a').replace('{t}', nomi(g).join(', '))); });
+            document.querySelectorAll('[data-tappe]').forEach(o => { o.innerHTML = nomi(giroDi(guidaCache[+o.dataset.tappe])).map((n, i) => `<li><span aria-hidden="true">${i + 1}</span>${esc(n)}</li>`).join(''); });
+            document.querySelectorAll('[data-perche]').forEach(p => { p.textContent = tt('perche_' + p.dataset.perche); });
+            Object.keys(currentSlide).forEach(k => showSlide(k, currentSlide[k]));
+            const c = document.getElementById('costo-completo'), da = flottaCache.length && costoDa('completo'); if (c) c.textContent = da ? tt('costo_da').replace('{e}', euro(da)) + '. ' + tt('costo_nota') + '.' : '';
+        }
+        // Solo le carte visibili: su telefono e computer stanno in punti diversi della scheda
+        function disegnaCarte() { document.querySelectorAll('.carta').forEach(c => { if (!c.clientWidth || c.firstChild) return; Giri.carta(c, c.id === 'carta-completo' ? 'completo' : giroDi(guidaCache[+c.dataset.idx])); }); }
+        function mostraErrore() {
+            document.getElementById('destinazioni-extra-cms').innerHTML = `<p class="text-[17px] text-slate-700 py-6" data-i18n="errore">${esc(tt('errore'))}</p>`;
+            Giri.carta(document.getElementById('carta-completo'), 'completo');
         }
 
         window.addEventListener('DOMContentLoaded', () => {
