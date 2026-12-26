@@ -24,7 +24,7 @@
             grazie: 'Grazie, {nome}!', grazie_anon: 'Grazie!', grazie_p: 'Speriamo che la giornata in mare ti sia piaciuta. Ti va di raccontarla?',
             recensione: 'Scrivi una recensione', due_min: 'Bastano due minuti e ci aiuti tantissimo.',
             sub_vuoto: 'Il percorso si sta registrando', sub: '{p} su {tot}', sub_posti: '{n} posti', sub_posto: '1 posto', sub_foto: '{n} foto', sub_fine: 'Rivivi la giornata e condividila', privacy: 'Il diario resta solo su questo telefono e si cancella da solo dopo 10 giorni.', apri: 'Il tuo diario di bordo',
-            storia_titolo: 'La mia giornata\nin mare', banchina: 'Banchina', h: 'h', min: 'min'
+            storia_titolo: 'La mia giornata\nin mare', banchina: 'Banchina', dove_t: 'Dove sei stato?', dove_p: 'Se il portale era chiuso, qualche tappa può mancare. Tocca i posti dove ti sei fermato.', dove_ok: 'Continua', dove_apri: 'Manca una tappa? Aggiungila', dove_gia: 'Già nel diario', foto_senza: 'Foto dalla galleria', st_scegli: 'Scegli la tua storia', st_apri: 'Crea la tua storia', st_storia: 'Storia', st_colori: 'Colori', st_frase: 'Frase', st_foto: 'Foto', st_salva: 'Salva', st_condividi: 'Condividi', st_tag: 'Tag copiato: incollalo nella storia', st_foto_p: 'Tocca le foto da mettere nella storia, al massimo 4.', foto_err_st: 'Non sono riuscito a preparare la storia. Riprova.', st_foto_no: 'Senza foto usiamo quelle dei posti che hai visto.', st_tipi: { sopra: 'Sopra e sotto', mappa: 'Mappa', francobolli: 'Francobolli', capitano: 'Capitano' }, st_pal: { nv: 'Nauticovi', f: 'Corallo', m: 'Mare', n: 'Sabbia' }, h: 'h', min: 'min'
         },
         en: {
             titolo: 'Logbook', giornata: 'Your day', giornata_nome: 'Your day, {nome}', chiudi: 'Close',
@@ -40,7 +40,7 @@
             grazie: 'Thank you, {nome}!', grazie_anon: 'Thank you!', grazie_p: 'We hope you enjoyed your day at sea. Would you tell others about it?',
             recensione: 'Write a review', due_min: 'It takes two minutes and helps us a lot.',
             sub_vuoto: 'Recording your route', sub: '{p} su {tot}', sub_posti: '{n} places', sub_posto: '1 place', sub_foto: '{n} photos', sub_fine: 'Relive your day and share it', privacy: 'Your logbook stays on this phone only and deletes itself after 10 days.', apri: 'Your logbook',
-            storia_titolo: 'My day\nat sea', banchina: 'Dock', h: 'h', min: 'min'
+            storia_titolo: 'My day\nat sea', banchina: 'Dock', dove_t: 'Where did you stop?', dove_p: 'If the portal was closed, some stops may be missing. Tap the places where you stopped.', dove_ok: 'Continue', dove_apri: 'Missing a stop? Add it', dove_gia: 'Already in your logbook', foto_senza: 'Photo from your gallery', st_scegli: 'Choose your story', st_apri: 'Create your story', st_storia: 'Story', st_colori: 'Colours', st_frase: 'Caption', st_foto: 'Photos', st_salva: 'Save', st_condividi: 'Share', st_tag: 'Tag copied: paste it in your story', st_foto_p: 'Tap the photos to put in the story, 4 at most.', foto_err_st: 'The story could not be prepared. Try again.', st_foto_no: 'With no photos we use those of the places you saw.', st_tipi: { sopra: 'Above and below', mappa: 'Map', francobolli: 'Stamps', capitano: 'Captain' }, st_pal: { nv: 'Nauticovi', f: 'Coral', m: 'Sea', n: 'Sand' }, h: 'h', min: 'min'
         },
         es: {
             titolo: 'Diario de a bordo', giornata: 'Tu día', giornata_nome: 'Tu día, {nome}', chiudi: 'Cerrar',
@@ -56,7 +56,7 @@
             grazie: '¡Gracias, {nome}!', grazie_anon: '¡Gracias!', grazie_p: 'Esperamos que hayas disfrutado del día en el mar. ¿Nos lo cuentas?',
             recensione: 'Escribir una reseña', due_min: 'Son dos minutos y nos ayudas mucho.',
             sub_vuoto: 'Grabando tu recorrido', sub: '{p} su {tot}', sub_posti: '{n} lugares', sub_posto: '1 lugar', sub_foto: '{n} fotos', sub_fine: 'Revive tu día y compártelo', privacy: 'El diario se queda solo en este teléfono y se borra solo a los 10 días.', apri: 'Tu diario de a bordo',
-            storia_titolo: 'Mi día\nen el mar', banchina: 'Muelle', h: 'h', min: 'min'
+            storia_titolo: 'Mi día\nen el mar', banchina: 'Muelle', dove_t: '¿Dónde paraste?', dove_p: 'Si el portal estaba cerrado, puede faltar alguna parada. Toca los lugares donde paraste.', dove_ok: 'Continuar', dove_apri: '¿Falta una parada? Añádela', dove_gia: 'Ya está en el diario', foto_senza: 'Foto de la galería', st_scegli: 'Elige tu historia', st_apri: 'Crea tu historia', st_storia: 'Historia', st_colori: 'Colores', st_frase: 'Frase', st_foto: 'Fotos', st_salva: 'Guardar', st_condividi: 'Compartir', st_tag: 'Etiqueta copiada: pégala en la historia', st_foto_p: 'Toca las fotos para la historia, 4 como máximo.', foto_err_st: 'No se pudo preparar la historia. Inténtalo de nuevo.', st_foto_no: 'Sin fotos usamos las de los lugares que has visto.', st_tipi: { sopra: 'Arriba y abajo', mappa: 'Mapa', francobolli: 'Sellos', capitano: 'Capitán' }, st_pal: { nv: 'Nauticovi', f: 'Coral', m: 'Mar', n: 'Arena' }, h: 'h', min: 'min'
         }
     };
     const lingua = () => { try { return (typeof currentLang !== 'undefined' && currentLang) || localStorage.getItem('nauticovi_lang') || 'it'; } catch (e) { return 'it'; } };
@@ -114,15 +114,23 @@
         const h = Math.floor(m / 60), r = m % 60;
         return h + ' ' + T('h') + (r ? ' ' + String(r).padStart(2, '0') : '');
     }
-    function oraDa(t) { const d = new Date(t * 1000); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+    function oraDa(t) { if (!t) return ''; const d = new Date(t * 1000); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
     function nome() {
         try { const n = (datiNoleggio.cliente || '').trim().split(' ')[0]; return n ? n.charAt(0).toUpperCase() + n.slice(1).toLowerCase() : ''; } catch (e) { return ''; }
     }
+    // Portale chiuso: il GPS si ferma e nel percorso resta un buco. Li' non si inventano ne' linea ne' miglia.
+    function buco(a, b) { return b[2] - a[2] > 180 && metri(a[0], a[1], b[0], b[1]) > 500; }
+    function buchi() {
+        const p = carica().punti, B = banchina(), lon = q => metri(B.lat, B.lng, q[0], q[1]) > 500; if (!p.length) return { si: true, estremi: true };
+        const u = p[p.length - 1], estremi = lon(p[0]) || (lon(u) && Date.now() / 1000 - u[2] > 1800); // partenza o rientro non registrati
+        return { si: estremi || p.some((q, i) => i && buco(p[i - 1], q)), estremi };
+    }
+    function tratti() { const o = [[]]; carica().punti.forEach((q, i, p) => { if (i && buco(p[i - 1], q)) o.push([]); o[o.length - 1].push([q[1], q[0]]); }); return o.filter(t => t.length > 1); }
     function numeri() {
         const p = carica().punti, B = banchina();
-        let m = 0, primo = null, ultimo = null;
+        let m = 0, primo = null, ultimo = null; const b = buchi();
         for (let i = 0; i < p.length; i++) {
-            if (i) { const d = metri(p[i - 1][0], p[i - 1][1], p[i][0], p[i][1]); if (d < 3000) m += d; }
+            if (i && !buco(p[i - 1], p[i])) { const d = metri(p[i - 1][0], p[i - 1][1], p[i][0], p[i][1]); if (d < 3000) m += d; }
             if (metri(B.lat, B.lng, p[i][0], p[i][1]) > 200) { if (primo == null) primo = p[i][2]; ultimo = p[i][2]; }
         }
         let puntuale = false;
@@ -130,10 +138,26 @@
             const mR = /^([01]?\d|2[0-3]):([0-5]\d)/.exec((datiNoleggio.rientro || '').trim());
             if (mR && rec.arrivo) { const a = new Date(rec.arrivo * 1000); puntuale = a.getHours() * 60 + a.getMinutes() <= (+mR[1]) * 60 + (+mR[2]) + 5; }
         } catch (e) {}
-        return { miglia: m / 1852, sec: primo != null ? ultimo - primo : 0, posti: postiInOrdine().length, puntuale, partenza: primo };
+        return { miglia: b.si ? 0 : m / 1852, buchi: b.si, sec: primo != null && !b.si ? ultimo - primo : 0, posti: postiInOrdine().length, puntuale, partenza: primo };
     }
-    // Un posto conta se ci sei passato a meno di 250 m o ti sei fermato lì vicino almeno 3 minuti (non basta passarci a 500 m)
-    function postiInOrdine() { return Object.values(carica().posti).filter(p => (p.min == null ? 0 : p.min) <= 250 || p.sec >= 180).sort((a, b) => a.t0 - b.t0); }
+    // Una tappa conta se la barca e' andata piano (sotto 3 nodi) almeno 1 minuto entro 250 m o 3 minuti entro 500 m:
+    // passare e basta non conta. Contano anche una foto scattata li' (daFoto) e la risposta a "Dove sei stato?" (mano).
+    function gps(p) { return p.lento == null ? p.sec > 0 && ((p.min == null ? 0 : p.min) <= 250 || p.sec >= 180) : p.vicino >= 60 || p.lento >= 180; }
+    function postiInOrdine() { return Object.values(carica().posti).filter(p => gps(p) || p.daFoto || p.mano).map(p => gps(p) ? p : Object.assign({}, p, { t0: p.daFoto || null, sec: 0 })).sort((a, b) => (a.t0 || Infinity) - (b.t0 || Infinity) || 0); }
+    const nuovoPosto = (o, c) => ({ id: String(o.id), titolo: o.titolo || '', tr: o.traduzioni || null, img: o.immagine_url || '', lat: c.lat, lng: c.lng, t0: null, ult: 0, sec: 0, min: null, lento: 0, vicino: 0 });
+    // Tappe riconosciute dalle foto: scattate il giorno del noleggio entro 400 m da una destinazione
+    async function postiDaFoto() {
+        const P = carica().posti, giorno = t => { const d = new Date(t * 1000); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+        let oggi = ''; try { oggi = /^\d{4}-\d\d-\d\d$/.test(datiNoleggio.date || '') ? datiNoleggio.date : ''; } catch (e) {} if (!oggi) oggi = giorno(rec.punti.length ? rec.punti[0][2] : rec.creato / 1000);
+        const f = await listaFoto(), prima = JSON.stringify(P); Object.values(P).forEach(x => { delete x.daFoto; });
+        try {
+            f.filter(o => o.lat && o.t && !o.senzaOra && giorno(o.t) === oggi).sort((a, b) => b.t - a.t).forEach(o => {
+                let m = 400, v = null; (poiList || []).forEach(q => { const c = coordsPosto(q), d = c ? metri(c.lat, c.lng, o.lat, o.lng) : Infinity; if (d < m) { m = d; v = [q, c]; } });
+                if (v) { const id = String(v[0].id); (P[id] = P[id] || nuovoPosto(...v)).daFoto = o.t; }
+            });
+        } catch (e) {}
+        if (JSON.stringify(P) !== prima) salva();
+    }
 
     // ---- Ogni nuova posizione (chiamata da dopoPosizione in guest.html)
     // Si registra solo l'uscita in barca: dentro la zona Nauticovi e non sulla terraferma
@@ -146,6 +170,7 @@
         } catch (e) {}
         return true; // griglia del mare non ancora pronta: si tiene il punto
     }
+    let rif = null;
     function punto(lat, lng, v) {
         if (!isFinite(lat) || !isFinite(lng)) return;
         carica();
@@ -156,13 +181,18 @@
         if (!u || ora - u[2] >= OGNI_S || d >= OGNI_M) { p.push([+lat.toFixed(5), +lng.toFixed(5), ora]); if (p.length > 2500) p.splice(1, 1); salva(); }
 
         // Posti raggiunti
+        if (!rif) rif = u || [lat, lng, ora];
+        const dt = ora - rif[2], passo = dt >= 10, piano = passo && metri(rif[0], rif[1], lat, lng) / dt < 1.5; if (passo) rif = [lat, lng, ora];
         try {
             (poiList || []).forEach(o => {
                 const c = coordsPosto(o); if (!c || metri(c.lat, c.lng, lat, lng) > RAGGIO_POSTO) return;
                 const id = String(o.id), x = rec.posti[id];
                 const dd = metri(c.lat, c.lng, lat, lng);
-                if (!x) rec.posti[id] = { id, titolo: o.titolo || '', tr: o.traduzioni || null, img: o.immagine_url || '', lat: c.lat, lng: c.lng, t0: ora, ult: ora, sec: 0, min: dd };
-                else { x.sec += Math.min(ora - x.ult, 120); x.ult = ora; x.min = Math.min(x.min == null ? dd : x.min, dd); }
+                if (!x || !x.ult) rec.posti[id] = Object.assign(nuovoPosto(o, c), { t0: ora, ult: ora, min: dd }, x && { mano: x.mano, daFoto: x.daFoto });
+                else {
+                    x.sec += Math.min(ora - x.ult, 120); x.ult = ora; x.min = Math.min(x.min == null ? dd : x.min, dd);
+                    if (piano && x.lento != null) { if (!x.lento) x.t0 = ora; x.lento += Math.min(dt, 120); if (dd <= 250) x.vicino += Math.min(dt, 120); }
+                }
                 salva();
             });
         } catch (e) {}
@@ -319,15 +349,15 @@
                     if (n >= MAX_FOTO) { avviso(T('foto_max')); break; }
                     try {
                         const ex = camera ? {} : await leggiExif(f), blob = await riduci(f);
-                        const t = ex.t || Math.round(Date.now() / 1000);
+                        const t = ex.t || Math.round(Date.now() / 1000), senzaOra = !camera && !ex.t; // ora sconosciuta: non si mostra
                         let lat = ex.lat || null, lng = ex.lng || null;
                         if (lat == null && camera) { try { if (posBarca) { lat = posBarca[0]; lng = posBarca[1]; } } catch (e) {} }
-                        if (lat == null) { const q = posizioneVicina(t); if (q) { lat = q.lat; lng = q.lng; } }
-                        await salvaFoto({ chiave: CHIAVE, blob, lat, lng, t, storia: false }); n++; aggiunte++;
+                        if (lat == null && !senzaOra) { const q = posizioneVicina(t); if (q) { lat = q.lat; lng = q.lng; } }
+                        await salvaFoto({ chiave: CHIAVE, blob, lat, lng, t, senzaOra, storia: false }); n++; aggiunte++;
                     } catch (e) { console.warn('[diario] foto', f.type, f.size, e); saltate++; }
                 }
                 if (saltate) avviso(files.length === 1 ? T('foto_err') : T('saltate').replace('{n}', saltate));
-                if (aggiunte) { setTimeout(() => avviso(T('aggiunte').replace('{n}', aggiunte)), saltate ? 2600 : 0); aggiornaPulsante(); if (document.getElementById('diario')) { disegnaFoto(); anteprima(); } }
+                if (aggiunte) { await postiDaFoto(); setTimeout(() => avviso(T('aggiunte').replace('{n}', aggiunte)), saltate ? 2600 : 0); aggiornaPulsante(); if (document.getElementById('diario')) { disegnaFoto(); anteprima(); } if (sc) { sc.cambiata = true; pannello(); ridisegna(true); } }
             });
             document.body.appendChild(el); input[k] = el;
         }
@@ -344,6 +374,11 @@
         el.textContent = t; el.classList.remove('hidden'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 3500);
     }
 
+    // ---- Storie tra cui scegliere (storie.js, caricato quando si apre il diario). Se non arriva resta la storia semplice qui sotto.
+    function storiaSemplice() {
+        return `<div class="mx-auto w-[62%] aspect-[9/16] rounded-2xl overflow-hidden" style="background:#0F3442"><img id="diario-anteprima" alt="${esc(T('anteprima'))}" class="w-full h-full object-cover hidden"></div>
+            <button type="button" data-azione="storia" class="w-full min-h-[52px] rounded-full font-extrabold text-[17px] flex items-center justify-center gap-2" style="background:#3CD6C6;color:#0A2430"><i class="fa-brands fa-instagram" aria-hidden="true"></i> ${esc(T('condividi'))}</button>`;
+    }
     // ---- Finestra del diario
     // Impaginazione: mappa a tutta larghezza, poi la giornata come una sola linea turchese (orari a sinistra,
     // tappe e foto a destra, nell'ordine in cui sono successe), poi storia da condividere e ringraziamento.
@@ -375,18 +410,18 @@
                             <p class="text-[15px] font-bold" style="color:#0C6779">${esc([data, barca].filter(Boolean).join(', '))}</p>
                             <h2 id="diario-titolo" class="font-display font-black text-[44px] leading-[.95] text-slate-900 mt-1">${esc(n ? T('giornata_nome').replace('{nome}', n) : T('giornata'))}</h2>
                         </div>
-                        <div class="grid grid-cols-3 gap-4 pt-4 border-t-2 border-slate-900/10">${voce(num(x.miglia, 1), T('miglia'))}${voce(x.sec ? durata(x.sec) : '–', T('in_mare'))}${voce(String(x.posti), T('posti'))}</div>
+                        <div class="grid grid-cols-3 gap-4 pt-4 border-t-2 border-slate-900/10">${voce(x.buchi ? '–' : num(x.miglia, 1), T('miglia'))}${voce(x.sec ? durata(x.sec) : '–', T('in_mare'))}${voce(String(x.posti), T('posti')).replace('<p ', '<p id="diario-n-posti" ')}</div>
                     </div>
                     <section aria-labelledby="diario-giro-t">
                         <h2 id="diario-giro-t" class="${H2} mb-4">${esc(T('giro'))}</h2>
                         <ol id="diario-giro" class="relative"></ol>
+                        ${mancaDove() ? `<button type="button" data-azione="dove" class="w-full min-h-[48px] rounded-full bg-slate-900 text-white font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(T('dove_apri'))}</button>` : ''}
                         <button type="button" data-azione="galleria" class="mt-2 w-full min-h-[48px] rounded-full border-2 border-slate-900 text-slate-900 font-bold flex items-center justify-center gap-2"><i class="fa-regular fa-images" aria-hidden="true"></i> ${esc(T('aggiungi'))}</button>
                     </section>
                     <section class="rounded-[2rem] p-5 text-white space-y-3" style="background:#0A2430">
                         <h2 class="font-display font-black text-[34px] leading-none">${esc(T('storia_t'))}</h2>
                         <p class="text-[16px] leading-relaxed text-slate-200">${esc(T('storia_p'))}</p>
-                        <div class="mx-auto w-[62%] aspect-[9/16] rounded-2xl overflow-hidden" style="background:#0F3442"><img id="diario-anteprima" alt="${esc(T('anteprima'))}" class="w-full h-full object-cover hidden"></div>
-                        <button type="button" data-azione="storia" class="w-full min-h-[52px] rounded-full font-extrabold text-[17px] flex items-center justify-center gap-2" style="background:#3CD6C6;color:#0A2430"><i class="fa-brands fa-instagram" aria-hidden="true"></i> ${esc(T('condividi'))}</button>
+                        <div id="diario-storia">${storiaSemplice()}</div>
                     </section>
                     <section class="space-y-3">
                         <h2 class="font-display font-black text-[40px] leading-none text-slate-900">${esc(n ? T('grazie').replace('{nome}', n) : T('grazie_anon'))}</h2>
@@ -400,8 +435,8 @@
         el.addEventListener('click', e => {
             const b = e.target.closest('[data-azione]'); if (!b) return;
             const a = b.dataset.azione;
-            if (a === 'chiudi') chiudi(); else if (a === 'galleria') chiediFoto(false); else if (a === 'storia') storia(b);
-            else if (a === 'elimina' && confirm(T('elimina_chiedi'))) eliminaFoto(+b.dataset.id).then(() => { disegnaFoto(); aggiornaPulsante(); anteprima(); });
+            if (a === 'chiudi') chiudi(); else if (a === 'galleria') chiediFoto(false); else if (a === 'storia') storia(b); else if (a === 'scegli') apriScelta(b.dataset.tipo); else if (a === 'dove') chiediDove();
+            else if (a === 'elimina' && confirm(T('elimina_chiedi'))) eliminaFoto(+b.dataset.id).then(postiDaFoto).then(() => { disegnaFoto(); aggiornaPulsante(); anteprima(); });
             else if (a === 'stella') stella(+b.dataset.id);
         });
         el.addEventListener('keydown', e => { if (e.key === 'Escape') chiudi(); });
@@ -409,7 +444,7 @@
         document.body.appendChild(el);
         document.documentElement.style.overflow = 'hidden';
         el.querySelector('[data-azione="chiudi"]').focus();
-        disegnaMappa(); disegnaFoto(); anteprima();
+        disegnaMappa(); postiDaFoto().then(() => { const n = document.getElementById('diario-n-posti'); if (n) n.textContent = postiInOrdine().length; disegnaFoto(); anteprima(); });
     }
     // La giornata in ordine: partenza, posti e foto mescolati per orario, rientro.
     async function disegnaFoto() {
@@ -418,21 +453,22 @@
         const x = numeri(), foto = await listaFoto(), voci = [];
         if (x.partenza) voci.push({ t: x.partenza, tipo: 'banchina', testo: T('partenza') });
         postiInOrdine().forEach(p => voci.push({ t: p.t0, tipo: 'posto', p }));
-        foto.forEach(o => voci.push({ t: o.t, tipo: 'foto', o }));
+        foto.forEach(o => voci.push({ t: o.senzaOra ? null : o.t, tipo: 'foto', o }));
         if (rec.arrivo) voci.push({ t: rec.arrivo, tipo: 'banchina', testo: T('rientro_b'), puntuale: x.puntuale });
-        voci.sort((a, b) => a.t - b.t);
+        voci.sort((a, b) => (a.t || Infinity) - (b.t || Infinity) || 0);
         if (!voci.length) { box.innerHTML = `<li class="text-[15px] text-slate-600">${esc(T('foto_vuoto'))}</li>`; return; }
         const punto = (pieno) => `<span class="absolute left-[54px] top-1.5 w-4 h-4 rounded-full border-[3px] ${pieno ? '' : 'bg-white'}" style="border-color:#0A2430;${pieno ? 'background:#3CD6C6' : ''}" aria-hidden="true"></span>`;
         box.innerHTML = `<span class="absolute left-[60px] top-3 bottom-3 w-[4px] rounded-full" style="background:#3CD6C6" aria-hidden="true"></span>` + voci.map(v => {
-            const ora = `<time datetime="${new Date(v.t * 1000).toISOString()}" class="absolute left-0 top-0 w-[46px] text-right font-display font-black text-[20px] leading-none text-slate-900">${oraDa(v.t)}</time>`;
+            const ora = !v.t ? '' : `<time datetime="${new Date(v.t * 1000).toISOString()}" class="absolute left-0 top-0 w-[46px] text-right font-display font-black text-[20px] leading-none text-slate-900">${oraDa(v.t)}</time>`;
             let corpo = '';
             if (v.tipo === 'banchina') corpo = `<p class="text-[17px] font-bold text-slate-900 leading-tight">${esc(v.testo)}</p>${v.puntuale ? `<p class="mt-1 inline-flex items-center gap-1.5 text-[15px] font-bold" style="color:#065F46"><i class="fa-solid fa-check" aria-hidden="true"></i> ${esc(T('puntuale'))}</p>` : ''}`;
             else if (v.tipo === 'posto') { const p = v.p; corpo = `<h3 class="font-display font-black uppercase text-[26px] leading-[.95] text-slate-900">${esc(titoloPosto({ titolo: p.titolo, traduzioni: p.tr }))}</h3>${p.sec >= 300 ? `<p class="text-[15px] text-slate-600 mt-1">${esc(T('sosta').replace('{d}', durata(p.sec)))}</p>` : ''}${p.img ? `<img src="${esc(p.img)}" alt="" class="mt-3 w-full aspect-[16/9] object-cover rounded-2xl" loading="lazy" onerror="this.remove()">` : ''}`; }
-            else { const u = URL.createObjectURL(v.o.blob); urlFoto.push(u); corpo = `<div class="relative"><img src="${u}" alt="${esc(T('foto_ora').replace('{t}', oraDa(v.t)))}" class="w-full rounded-2xl object-cover" style="max-height:280px"><button type="button" data-azione="stella" data-id="${v.o.id}" aria-pressed="${v.o.storia ? 'true' : 'false'}" aria-label="${esc(T('in_storia'))}" class="absolute top-1 left-1 w-11 h-11 flex items-center justify-center"><span class="w-8 h-8 rounded-full flex items-center justify-center text-[14px]" style="${v.o.storia ? 'background:#3CD6C6;color:#0A2430' : 'background:rgba(10,36,48,.8);color:#fff'}"><i class="fa-${v.o.storia ? 'solid' : 'regular'} fa-star" aria-hidden="true"></i></span></button><button type="button" data-azione="elimina" data-id="${v.o.id}" aria-label="${esc(T('elimina'))}" class="absolute top-1 right-1 w-11 h-11 flex items-center justify-center"><span class="w-8 h-8 rounded-full bg-slate-900/80 text-white flex items-center justify-center text-[14px]"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></span></button></div>`; }
+            else { const u = URL.createObjectURL(v.o.blob); urlFoto.push(u); corpo = `<div class="relative"><img src="${u}" alt="${esc(v.t ? T('foto_ora').replace('{t}', oraDa(v.t)) : T('foto_senza'))}" class="w-full rounded-2xl object-cover" style="max-height:280px"><button type="button" data-azione="stella" data-id="${v.o.id}" aria-pressed="${v.o.storia ? 'true' : 'false'}" aria-label="${esc(T('in_storia'))}" class="absolute top-1 left-1 w-11 h-11 flex items-center justify-center"><span class="w-8 h-8 rounded-full flex items-center justify-center text-[14px]" style="${v.o.storia ? 'background:#3CD6C6;color:#0A2430' : 'background:rgba(10,36,48,.8);color:#fff'}"><i class="fa-${v.o.storia ? 'solid' : 'regular'} fa-star" aria-hidden="true"></i></span></button><button type="button" data-azione="elimina" data-id="${v.o.id}" aria-label="${esc(T('elimina'))}" class="absolute top-1 right-1 w-11 h-11 flex items-center justify-center"><span class="w-8 h-8 rounded-full bg-slate-900/80 text-white flex items-center justify-center text-[14px]"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></span></button></div>`; }
             return `<li class="relative pl-[84px] pb-7">${ora}${punto(v.tipo !== 'foto')}${corpo}</li>`;
         }).join('');
     }
     function chiudi(silenzioso) {
+        chiudiScelta(true); document.getElementById('diario-dove')?.remove();
         const el = document.getElementById('diario'); if (!el) return;
         try { if (mappaDiario) mappaDiario.remove(); } catch (e) {} mappaDiario = null;
         urlFoto.forEach(u => URL.revokeObjectURL(u)); urlFoto = [];
@@ -450,7 +486,7 @@
             const tela = mappaDiario.getCanvas(); tela.setAttribute('role', 'img'); tela.setAttribute('aria-label', T('mappa_a')); tela.removeAttribute('tabindex');
             mappaDiario.on('load', () => {
                 if (p.length >= 2) {
-                    mappaDiario.addSource('giro', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: p.map(x => [x[1], x[0]]) } } });
+                    mappaDiario.addSource('giro', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: tratti() } } });
                     mappaDiario.addLayer({ id: 'giro-bordo', type: 'line', source: 'giro', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0A2430', 'line-width': 8 } });
                     mappaDiario.addLayer({ id: 'giro', type: 'line', source: 'giro', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#3CD6C6', 'line-width': 5 } });
                 }
@@ -466,23 +502,158 @@
     async function stella(id) {
         const f = await listaFoto(), o = f.find(x => x.id === id); if (!o) return;
         if (!o.storia && f.filter(x => x.storia).length >= 4) return avviso(T('max_storia'));
-        o.storia = !o.storia; await aggiornaFoto(o); disegnaFoto(); anteprima();
+        o.storia = !o.storia; rec.fotoScelte = true; salva(true); await aggiornaFoto(o); disegnaFoto(); anteprima();
     }
     // Foto della storia: quelle con la stella, altrimenti fino a 4 sparse lungo la giornata
     async function fotoStoria() {
         const f = (await listaFoto()).sort((a, b) => a.t - b.t), sc = f.filter(x => x.storia);
-        if (sc.length) return sc.slice(0, 4);
+        if (sc.length || carica().fotoScelte) return sc.slice(0, 4);
         if (f.length <= 4) return f;
         return [0, 1, 2, 3].map(i => f[Math.round(i * (f.length - 1) / 3)]);
     }
     let ultimaStoria = null, urlAnteprima = null, giroAnteprima = 0;
-    async function anteprima() {
+    async function anteprimaSemplice() {
         const img = document.getElementById('diario-anteprima'); if (!img) return;
         const mio = ++giroAnteprima;
         try { const b = await disegnaStoria(true).catch(() => disegnaStoria(false)); if (mio !== giroAnteprima) return; ultimaStoria = b; if (urlAnteprima) URL.revokeObjectURL(urlAnteprima); urlAnteprima = URL.createObjectURL(b); img.src = urlAnteprima; img.classList.remove('hidden'); } catch (e) {}
     }
 
-    // ---- Storia 1080x1920 (creata sul telefono)
+    let storiePronte = null;
+    function caricaStorie() {
+        if (window.Storie) return Promise.resolve();
+        return storiePronte || (storiePronte = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'storie.js'; s.onload = ok; s.onerror = () => { storiePronte = null; s.remove(); ko(new Error('storie.js')); }; document.head.appendChild(s); }));
+    }
+    const immaginiFoto = new Map(); // foto del cliente gia' aperte, per ridisegnare in fretta
+    async function apriFoto(o) {
+        if (!immaginiFoto.has(o.id)) { const u = URL.createObjectURL(o.blob), im = await caricaImg(u); URL.revokeObjectURL(u); if (!im) return null; immaginiFoto.set(o.id, im); }
+        return immaginiFoto.get(o.id);
+    }
+    // Tutto quello che serve a storie.js: solo dati veri della giornata
+    async function datiStoria() {
+        await postiDaFoto();
+        const x = numeri(), corto = t => t.replace(/\s*\(.*\)\s*/, '').replace(/\s*&.*$/, '');
+        const luoghi = postiInOrdine().map(p => ({ id: p.id, titolo: p.titolo, nome: corto(titoloPosto({ titolo: p.titolo, traduzioni: p.tr })), lat: p.lat, lng: p.lng, t: p.t0, sec: p.sec, img: p.img }));
+        const foto = [];
+        for (const o of await fotoStoria()) {
+            const im = await apriFoto(o); if (!im) continue;
+            let lu = null, m = 400; if (o.lat) luoghi.forEach(l => { const d = metri(l.lat, l.lng, o.lat, o.lng); if (d < m) { m = d; lu = l.id; } });
+            foto.push({ im, t: o.senzaOra ? null : o.t, lat: o.lat, lng: o.lng, luogo: lu });
+        }
+        const B = banchina(); let vicino = null;
+        if (!luoghi.length) { // nessuna sosta: lo sfondo e' la meta piu' vicina alle foto o alla banchina
+            const rif = foto.filter(f => f.lat).concat([B]); let m = Infinity;
+            try { (poiList || []).forEach(p => { const c = coordsPosto(p); if (!c || !p.immagine_url) return; const d = Math.min(...rif.map(r => metri(r.lat, r.lng, c.lat, c.lng))); if (d < m) { m = d; vicino = { id: String(p.id), titolo: p.titolo || '', nome: corto(titoloPosto(p)), lat: c.lat, lng: c.lng, img: p.immagine_url }; } }); } catch (e) {}
+        }
+        return { lingua: lingua(), nome: nome(), giorno: x.partenza || (() => { try { return Date.parse(datiNoleggio.date + 'T12:00') / 1000; } catch (e) { return 0; } })() || Math.round(Date.now() / 1000), luoghi, vicino, rotta: rec.punti, banchina: B, miglia: x.miglia, durata: x.sec >= 300 ? durata(x.sec) : '', foto };
+    }
+    function sceltaStoria(tipi) { const s = Object.assign({ tipo: 'sopra', pal: 'nv', frase: 0 }, carica().storia); if (!tipi.includes(s.tipo)) s.tipo = tipi[0]; return s; }
+    // Nel diario: una miniatura per ogni storia, un tocco apre la scelta
+    async function anteprima() {
+        const box = document.getElementById('diario-storia'); if (!box) return;
+        const mio = ++giroAnteprima;
+        try {
+            await caricaStorie(); const d = await datiStoria(), tipi = Storie.tipi(d), s = sceltaStoria(tipi), tele = [];
+            for (const t of tipi) tele.push(await Storie.disegna(Object.assign({}, s, { tipo: t }), d, .3));
+            if (mio !== giroAnteprima) return;
+            box.className = 'space-y-4';
+            box.innerHTML = `<div class="grid grid-cols-2 gap-3">${tipi.map(t => `<button type="button" data-azione="scegli" data-tipo="${t}" class="text-left min-w-0"><span class="block aspect-[9/16] rounded-2xl overflow-hidden" data-tela></span><span class="block mt-1.5 text-[15px] font-bold text-white">${esc(T('st_tipi')[t])}</span></button>`).join('')}</div>
+            <button type="button" data-azione="scegli" class="w-full min-h-[52px] rounded-full font-extrabold text-[17px] flex items-center justify-center gap-2" style="background:#3CD6C6;color:#0A2430"><i class="fa-brands fa-instagram" aria-hidden="true"></i> ${esc(T('st_apri'))}</button>`;
+            box.querySelectorAll('[data-tela]').forEach((p, i) => { tele[i].className = 'w-full h-full block'; tele[i].setAttribute('aria-hidden', 'true'); p.appendChild(tele[i]); });
+        } catch (e) { console.warn('[diario] storie', e); if (mio === giroAnteprima) { if (!document.getElementById('diario-anteprima')) box.innerHTML = storiaSemplice(); anteprimaSemplice(); } }
+    }
+
+    // Schermata "Scegli la tua storia": anteprima grande, sotto storia / colori / frase / foto, poi condividi o salva
+    let sc = null;
+    // "Dove sei stato?": solo se manca un pezzo di percorso o non risulta nessuna tappa. Le destinazioni sono quelle del navigatore.
+    function mancaDove() { let n = 0; try { n = (poiList || []).filter(coordsPosto).length; } catch (e) {} return n > 0 && (buchi().si || !postiInOrdine().length || Object.values(carica().posti).some(p => p.mano)); }
+    function chiediDove(poi) {
+        document.getElementById('diario-dove')?.remove();
+        const gia = new Set(postiInOrdine().filter(p => gps(p) || p.daFoto).map(p => p.id)), scelti = new Set(Object.values(rec.posti).filter(p => p.mano).map(p => p.id)), dia = document.getElementById('diario');
+        const el = document.createElement('div'); el.id = 'diario-dove'; el.className = 'fixed inset-0 z-[116] flex flex-col'; el.style.cssText = 'background:#EAF0F1;height:100dvh'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'dove-t');
+        el.innerHTML = `<div class="flex-1 min-h-0 overflow-y-auto"><div class="max-w-md mx-auto px-5 pb-5 space-y-4" style="padding-top:calc(1.5rem + env(safe-area-inset-top,0px))"><h2 id="dove-t" class="font-display font-black text-[44px] leading-none text-slate-900">${esc(T('dove_t'))}</h2><p class="text-[17px] leading-relaxed text-slate-700">${esc(T('dove_p'))}</p><div class="space-y-2">${poiList.filter(coordsPosto).map(o => { const id = String(o.id), g = gia.has(id); return `<button type="button" data-id="${esc(id)}" ${g ? 'disabled' : ''} aria-pressed="${g || scelti.has(id)}" class="w-full min-h-[72px] p-2 rounded-2xl bg-white border-2 flex items-center gap-3 text-left text-slate-900">${o.immagine_url ? `<img src="${esc(o.immagine_url)}" alt="" class="w-14 h-14 rounded-xl object-cover shrink-0" onerror="this.remove()">` : ''}<span class="flex-1 min-w-0"><span class="block text-[17px] font-bold leading-tight">${esc(titoloPosto(o))}</span>${g ? `<span class="block text-[14px] text-slate-600">${esc(T('dove_gia'))}</span>` : ''}</span><span data-segno class="w-8 h-8 mr-1 rounded-full border-2 border-slate-900 flex items-center justify-center shrink-0"><i class="fa-solid fa-check" aria-hidden="true"></i></span></button>`; }).join('')}</div></div></div>
+            <div class="shrink-0 max-w-md w-full mx-auto px-5 pt-3" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))"><button type="button" data-ok class="w-full min-h-[52px] rounded-full font-extrabold text-[17px]" style="background:#3CD6C6;color:#0A2430">${esc(T('dove_ok'))}</button></div>`;
+        const segna = () => el.querySelectorAll('[data-id]').forEach(b => { const on = b.disabled || scelti.has(b.dataset.id), c = b.querySelector('[data-segno]'); b.setAttribute('aria-pressed', on); b.style.borderColor = on ? '#0A2430' : 'transparent'; c.style.background = on ? '#0A2430' : 'transparent'; c.style.color = on ? '#fff' : 'transparent'; });
+        const fine = ok => {
+            if (ok) { poiList.forEach(o => { const id = String(o.id), c = coordsPosto(o); if (scelti.has(id)) (rec.posti[id] = rec.posti[id] || nuovoPosto(o, c)).mano = true; else if (rec.posti[id]) delete rec.posti[id].mano; }); rec.dove = true; salva(true); }
+            el.remove(); if (dia) dia.inert = false; if (!ok) return; if (poi) poi(); else apri();
+        };
+        el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('ok' in b.dataset) return fine(true); scelti.has(b.dataset.id) ? scelti.delete(b.dataset.id) : scelti.add(b.dataset.id); segna(); });
+        el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); fine(false); } });
+        if (dia) dia.inert = true; document.body.appendChild(el); segna(); (el.querySelector('[data-id]:not([disabled])') || el.querySelector('[data-ok]')).focus();
+    }
+    async function apriScelta(tipo) {
+        await postiDaFoto(); if (!rec.dove && mancaDove()) return chiediDove(() => { disegnaFoto(); anteprima(); apriScelta(tipo); });
+        chiudiScelta(); await caricaStorie(); const d = await datiStoria(), tipi = Storie.tipi(d), s = sceltaStoria(tipi); if (tipo) s.tipo = tipo;
+        const el = document.createElement('div'); el.id = 'diario-scelta'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', T('st_scegli'));
+        el.className = 'fixed inset-0 z-[115] flex flex-col text-white'; el.style.cssText = 'background:#051820;height:100dvh';
+        el.innerHTML = `<header class="shrink-0 flex items-center justify-between pl-4 pr-2 py-1" style="padding-top:calc(.25rem + env(safe-area-inset-top,0px))"><h2 class="font-bold text-[17px]">${esc(T('st_scegli'))}</h2><button type="button" data-sc="chiudi" aria-label="${esc(T('chiudi'))}" class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-[18px]"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></header>
+            <div id="sc-palco" class="relative flex-1 min-h-0 flex items-center justify-center px-3" style="touch-action:pan-y"><canvas id="sc-tela" width="540" height="960" role="img" aria-label="${esc(T('anteprima'))}" class="max-h-full max-w-full rounded-2xl" style="aspect-ratio:9/16;height:100%;width:auto;object-fit:contain"></canvas></div>
+            <div role="tablist" class="shrink-0 grid grid-cols-4 gap-1 px-3 pt-2 max-w-md w-full mx-auto">${['storia', 'colori', 'frase', 'foto'].map(k => `<button type="button" role="tab" data-sc="scheda" data-v="${k}" class="min-h-[44px] rounded-full text-[15px] font-bold">${esc(T('st_' + k))}</button>`).join('')}</div>
+            <div id="sc-pannello" role="tabpanel" class="shrink-0 h-[92px] max-w-md w-full mx-auto overflow-x-auto overflow-y-hidden flex items-center"></div>
+            <footer class="shrink-0 grid grid-cols-[1fr_auto] gap-2 px-3 max-w-md w-full mx-auto" style="padding-bottom:calc(.75rem + env(safe-area-inset-bottom,0px))"><button type="button" data-sc="condividi" class="min-h-[52px] rounded-full font-extrabold text-[17px] flex items-center justify-center gap-2" style="background:#3CD6C6;color:#0A2430"><i class="fa-brands fa-instagram" aria-hidden="true"></i> <span>${esc(T('st_condividi'))}</span></button><button type="button" data-sc="salva" class="min-h-[52px] px-5 rounded-full font-bold text-[16px] border-2 border-white/60 flex items-center gap-2"><i class="fa-solid fa-download" aria-hidden="true"></i> ${esc(T('st_salva'))}</button></footer>`;
+        sc = { el, d, tipi, s, scheda: 'storia', giro: 0, file: null, url: [] };
+        el.addEventListener('click', tocco);
+        el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); chiudiScelta(); } });
+        // dito a destra o sinistra sull'anteprima: storia precedente o successiva
+        let x0 = null; const p = el.querySelector('#sc-palco'); p.addEventListener('pointerdown', e => { x0 = e.clientX; }); p.addEventListener('pointerup', e => { if (x0 == null || !sc) return; const m = e.clientX - x0; x0 = null; if (Math.abs(m) < 45) return; const i = sc.tipi.indexOf(sc.s.tipo), n = sc.tipi.length; cambia({ tipo: sc.tipi[(i + (m < 0 ? 1 : n - 1)) % n] }); });
+        const dia = document.getElementById('diario'); if (dia) dia.inert = true;
+        document.body.appendChild(el); pannello(); ridisegna(); el.querySelector('[data-sc="chiudi"]').focus();
+    }
+    function chiudiScelta(tutto) {
+        if (!sc) return; sc.url.forEach(u => URL.revokeObjectURL(u)); sc.el.remove(); const cambiata = sc.cambiata; sc = null;
+        const dia = document.getElementById('diario'); if (dia && !tutto) { dia.inert = false; dia.querySelector('[data-azione="scegli"]')?.focus({ preventScroll: true }); if (cambiata) { disegnaFoto(); anteprima(); } }
+    }
+    function cambia(v) { Object.assign(sc.s, v); sc.cambiata = true; rec.storia = Object.assign({}, sc.s); salva(); pannello(); ridisegna(); }
+    async function pannello() {
+        const io = sc, box = io.el.querySelector('#sc-pannello'), s = io.s;
+        io.el.querySelectorAll('[role="tab"]').forEach(b => { const on = b.dataset.v === io.scheda; b.setAttribute('aria-selected', on); b.style.cssText = on ? 'background:#fff;color:#0A2430' : 'color:#D6E6E8'; });
+        const riga = h => `<div class="flex gap-2 px-3 min-w-full items-center">${h}</div>`, pill = (k, v, on, t) => `<button type="button" data-sc="${k}" data-v="${v}" aria-pressed="${on}" class="shrink-0 min-h-[48px] px-4 rounded-full text-[15px] font-bold whitespace-nowrap border-2" style="${on ? 'background:#3CD6C6;color:#0A2430;border-color:#3CD6C6' : 'border-color:rgba(255,255,255,.35)'}">${t}</button>`;
+        const pos = box.scrollLeft, prima = box.dataset.v === io.scheda; let h = '';
+        if (io.scheda === 'storia') h = `<div class="grid gap-1.5 px-2 w-full" style="grid-template-columns:repeat(${io.tipi.length},minmax(0,1fr))">${io.tipi.map(t => `<button type="button" data-sc="tipo" data-v="${t}" aria-pressed="${t === s.tipo}" class="min-h-[56px] rounded-2xl text-[14px] font-bold leading-tight border-2" style="${t === s.tipo ? 'background:#3CD6C6;color:#0A2430;border-color:#3CD6C6' : 'border-color:rgba(255,255,255,.35)'}">${esc(T('st_tipi')[t])}</button>`).join('')}</div>`;
+        else if (io.scheda === 'colori') h = `<div class="grid grid-cols-4 gap-2 px-3 w-full">${['nv', 'f', 'm', 'n'].map(k => { const c = Storie.PAL[k].punto; return `<button type="button" data-sc="pal" data-v="${k}" aria-pressed="${k === s.pal}" class="min-h-[76px] flex flex-col items-center justify-center gap-1.5 text-[14px] font-bold"><span class="w-11 h-11 rounded-full" style="background:linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%);box-shadow:0 0 0 2px #051820,0 0 0 ${k === s.pal ? '5px #fff' : '3px rgba(255,255,255,.35)'}"></span>${esc(T('st_pal')[k])}</button>`; }).join('')}</div>`;
+        else if (io.scheda === 'frase') h = riga(Storie.frasi(lingua()).map((f, i) => pill('frase', i, i === s.frase, esc(f))).join(''));
+        else {
+            const tutte = (await listaFoto()).sort((a, b) => a.t - b.t), su = (await fotoStoria()).map(f => f.id); if (sc !== io || io.scheda !== 'foto') return;
+            io.url.forEach(u => URL.revokeObjectURL(u)); io.url = tutte.map(f => URL.createObjectURL(f.blob));
+            h = riga(tutte.map((f, i) => { const n = su.indexOf(f.id) + 1; return `<button type="button" data-sc="foto" data-v="${f.id}" aria-pressed="${n > 0}" aria-label="${esc(f.senzaOra ? T('foto_senza') : T('foto_ora').replace('{t}', oraDa(f.t)))}" class="relative shrink-0 w-[68px] h-[68px] rounded-xl overflow-hidden" style="${n ? 'box-shadow:0 0 0 3px #3CD6C6' : 'opacity:.55'}"><img src="${io.url[i]}" alt="" class="w-full h-full object-cover">${n ? '<span class="absolute top-1 right-1 w-6 h-6 rounded-full flex items-center justify-center text-[12px]" style="background:#3CD6C6;color:#0A2430"><i class="fa-solid fa-check" aria-hidden="true"></i></span>' : ''}</button>`; }).join('') + `<button type="button" data-sc="galleria" aria-label="${esc(T('aggiungi'))}" class="shrink-0 w-[68px] h-[68px] rounded-xl border-2 border-dashed border-white/60 text-[20px]"><i class="fa-solid fa-plus" aria-hidden="true"></i></button><p class="shrink-0 w-[210px] text-[14px] leading-snug text-slate-200">${esc(T(su.length ? 'st_foto_p' : 'st_foto_no'))}</p>`);
+        }
+        const fu = box.contains(document.activeElement) && document.activeElement.dataset; box.innerHTML = h; box.dataset.v = io.scheda;
+        if (fu && fu.v) box.querySelector(`[data-v="${fu.v}"]`)?.focus({ preventScroll: true }); // il fuoco resta sul pulsante toccato box.scrollLeft = prima ? pos : 0;
+        const on = box.querySelector('[aria-pressed="true"]'); if (on && io.scheda !== 'foto') { const a = on.getBoundingClientRect(), b = box.getBoundingClientRect(); if (a.left < b.left + 12) box.scrollLeft += a.left - b.left - 12; else if (a.right > b.right - 12) box.scrollLeft += a.right - b.right + 12; }
+    }
+    // Si disegna subito a piena grandezza: il file e' gia' pronto quando si tocca Condividi (iPhone lo pretende)
+    async function ridisegna(nuovi) {
+        const io = sc, mio = ++io.giro; io.file = null;
+        try {
+            if (nuovi) { io.d = await datiStoria(); io.tipi = Storie.tipi(io.d); }
+            const t = await Storie.disegna(io.s, io.d, 1); if (sc !== io || mio !== io.giro) return;
+            const v = io.el.querySelector('#sc-tela'), c = v.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(t, 0, 0, v.width, v.height);
+            const b = await new Promise(ok => t.toBlob(ok, 'image/jpeg', .92)); t.width = t.height = 0;
+            if (b && sc === io && mio === io.giro) io.file = new File([b], 'storia-nauticovi.jpg', { type: 'image/jpeg' });
+        } catch (e) { console.warn('[diario] storia', e); if (sc === io && mio === io.giro) avviso(T('foto_err_st')); }
+    }
+    async function scegliFoto(id) {
+        const f = await listaFoto(); // la prima volta si parte da quelle gia' proposte
+        if (!rec.fotoScelte) { const su = (await fotoStoria()).map(x => x.id); for (const x of f) if (!!x.storia !== su.includes(x.id)) { x.storia = su.includes(x.id); await aggiornaFoto(x); } }
+        const o = f.find(x => x.id === id); if (!o) return;
+        if (!o.storia && f.filter(x => x.storia).length >= 4) { avviso(T('max_storia')); return; }
+        o.storia = !o.storia; rec.fotoScelte = true; salva(true); await aggiornaFoto(o); if (sc) { sc.cambiata = true; pannello(); ridisegna(true); }
+    }
+    function salvaFile(f) { const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); avviso(T('scaricata')); }
+    function tocco(e) {
+        const b = e.target.closest('[data-sc]'); if (!b || !sc) return; const k = b.dataset.sc, v = b.dataset.v;
+        if (k === 'chiudi') chiudiScelta(); else if (k === 'scheda') { sc.scheda = v; pannello(); }
+        else if (k === 'tipo' || k === 'pal') cambia({ [k]: v }); else if (k === 'frase') cambia({ frase: +v });
+        else if (k === 'foto') scegliFoto(+v); else if (k === 'galleria') chiediFoto(false);
+        else if (!sc.file) avviso(T('preparo'));
+        else if (k === 'salva') salvaFile(sc.file);
+        else if (navigator.canShare && navigator.canShare({ files: [sc.file] })) {
+            try { navigator.clipboard.writeText(HANDLE).then(() => avviso(T('st_tag')), () => {}); } catch (er) {} // la menzione cliccabile non si puo' inserire da qui: il tag si incolla
+            navigator.share({ files: [sc.file] }).catch(() => {});
+        } else salvaFile(sc.file);
+    }
+
+    // ---- Storia semplice 1080x1920 (creata sul telefono): riserva se storie.js o le sue immagini non si caricano
     const caricaImg = (src, cross) => new Promise(ok => { const i = new Image(); if (cross) i.crossOrigin = 'anonymous'; const t = setTimeout(() => ok(null), 5000); i.onload = () => { clearTimeout(t); ok(i); }; i.onerror = () => { clearTimeout(t); ok(null); }; i.src = src; });
     function tondo(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
     function copri(ctx, img, x, y, w, h, fy) { const s = Math.max(w / img.width, h / img.height), sw = w / s, sh = h / s; ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) * (fy == null ? .5 : fy), sw, sh, x, y, w, h); }
@@ -577,7 +748,7 @@
         }
         function didascalia(o) {
             const vicino = posti.find(q => o.t >= q.t0 - 300 && o.t <= q.ult + 300);
-            return (vicino ? corto(vicino) + ', ' : '') + oraDa(o.t);
+            return (vicino ? corto(vicino) + ', ' : '') + (o.senzaOra ? '' : oraDa(o.t));
         }
 
         // Sfondo: foto della meta con la sosta più lunga (scelta e curata da Nauticovi nel CMS)
