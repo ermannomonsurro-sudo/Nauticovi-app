@@ -1,0 +1,84 @@
+/* Sito pubblico, proposta "La costa": terra gialla e mare blu della carta illustrata diventano lo sfondo delle pagine. Un solo carattere (Archivo), largo nei titoli. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap');
+:root { --costa: #FFE7AB; --mare: #0B57A4; --fondo: #062A4F; --boa: #D0341A; --testo: #3B4F66; --lato: clamp(1.25rem, 5vw, 5rem); }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { font: 400 17px/1.55 "Archivo", system-ui, sans-serif; color: var(--fondo); background: #fff; overflow-x: clip; }
+img { display: block; max-width: 100%; } button, input { font: inherit; color: inherit; } button { cursor: pointer; background: none; border: 0; padding: 0; } a { color: inherit; } ul, ol, dl { list-style: none; padding: 0; }
+h1, h2, h3, .insegna { font-stretch: 125%; font-weight: 850; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 10.2vw, 6.2rem); line-height: .96; } h2 { font-size: clamp(1.9rem, 7.6vw, 4rem); } h3 { font-size: clamp(1.35rem, 5.4vw, 1.9rem); }
+:focus-visible { outline: 3px solid var(--fondo); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } .su-mare :focus-visible, .su-fondo :focus-visible { outline-color: var(--costa); box-shadow: 0 0 0 3px var(--fondo); }
+.salta { position: absolute; left: -999px; } .salta:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .8rem 1.2rem; }
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Testata */
+.testata { display: flex; align-items: center; gap: .25rem 1.5rem; padding: .7rem var(--lato); background: var(--costa); } .testata img { height: 52px; width: auto; } .testata nav { margin-left: auto; display: flex; gap: clamp(.9rem, 3vw, 2.2rem); }
+.testata nav a { min-height: 48px; min-width: 48px; justify-content: center; display: inline-flex; align-items: center; font-weight: 700; text-decoration: none; border-bottom: 3px solid transparent; } .testata nav a:hover, .testata nav a[aria-current] { border-color: var(--boa); }
+
+/* Fasce: terra, mare, fondale. Il confine e' il profilo vero della costa tra Praia e San Nicola */
+.fascia { padding: clamp(3.2rem, 9vw, 7rem) var(--lato); position: relative; } .su-costa { background: var(--costa); } .su-mare { background: var(--mare); color: #fff; } .su-fondo { background: var(--fondo); color: #fff; }
+.riva { display: block; width: 100%; height: clamp(38px, 7vw, 92px); margin-bottom: -1px; }
+.attacco { max-width: 38ch; font-size: clamp(1.08rem, 2.6vw, 1.35rem); line-height: 1.45; margin-top: 1rem; }
+.boa { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 58px; padding: .6rem 1.6rem; background: var(--boa); color: #fff; font-weight: 750; font-size: 1.08rem; text-decoration: none; border-radius: 4px; text-align: center; line-height: 1.2; transition: background .15s; } .boa:hover { background: #AE2812; }
+.cima { display: inline-flex; align-items: center; min-height: 48px; font-weight: 750; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--boa); } .su-mare .cima, .su-fondo .cima { text-decoration-color: var(--costa); }
+
+/* Apertura */
+.apertura { background: var(--costa); display: grid; padding: 1.2rem 0 0; } .apertura > div:first-child { padding: 0 var(--lato) 1.6rem; } .apertura .boa { margin-top: 1.4rem; } .apertura .prezzo { margin-top: 1rem; font-weight: 600; }
+.carta { position: relative; background: #0c6f9c; overflow: hidden; } .carta svg { display: block; width: 100%; height: 100%; }
+.carta .scia { fill: none; stroke: rgba(6,42,79,.5); stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; } .carta .via { fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.carta .tappa circle { fill: var(--boa); stroke: #fff; stroke-width: 7; } .carta .tappa text { fill: #fff; font: 850 40px "Archivo", sans-serif; text-anchor: middle; } .carta .molo circle { fill: var(--fondo); stroke: #fff; stroke-width: 7; }
+.carta .nome { fill: #fff; font: 750 38px "Archivo", sans-serif; paint-order: stroke; stroke: var(--fondo); stroke-width: 11; stroke-linejoin: round; } .carta .barca { transition: opacity .3s; }
+.apertura .carta { aspect-ratio: 1 / .92; }
+
+.apertura h1 { font-size: clamp(1.9rem, 9vw, 4rem); } .apertura h1 span { display: block; white-space: nowrap; }
+
+/* Che giornata vuoi */
+.giornate { display: grid; gap: 0; margin-top: 1.8rem; border-top: 3px solid var(--fondo); } .giornata { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; align-items: baseline; width: 100%; text-align: left; padding: 1.1rem 0; border-bottom: 3px solid var(--fondo); } .giornata span { font-weight: 600; color: var(--testo); } .giornata b { font-size: clamp(1.3rem, 5.6vw, 2rem); }
+.giornata small { grid-column: 1 / -1; font-size: 1rem; color: var(--testo); } .giornata[aria-pressed="true"] { background: var(--costa); padding-inline: 1rem; margin-inline: -1rem; width: calc(100% + 2rem); } .giornata[aria-pressed="true"] :is(span, small) { color: var(--fondo); }
+.scelta .carta { aspect-ratio: 1; margin: 1.4rem calc(-1 * var(--lato)) 0; }
+.tappe { display: grid; gap: .1rem; margin: 1.3rem 0; } .tappe li { display: grid; grid-template-columns: 2.1rem 1fr; gap: .7rem; padding: .45rem 0; font-weight: 700; } .tappe i { font-style: normal; width: 2rem; height: 2rem; border-radius: 50%; background: var(--boa); color: #fff; display: grid; place-items: center; font-weight: 850; } .tappe span { display: block; font-weight: 400; color: var(--testo); }
+.regola { display: grid; gap: 1rem; margin: 1.4rem 0; } .regola fieldset { border: 0; padding: 0; min-width: 0; } .regola legend { font-weight: 700; margin-bottom: .4rem; padding: 0; }
+.leva { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 3px solid var(--fondo); border-radius: 4px; background: #fff; color: var(--fondo); } .leva button { min-height: 50px; padding: .3rem .5rem; font-weight: 700; line-height: 1.15; } .leva button + button { border-left: 3px solid var(--fondo); } .leva button[aria-pressed="true"] { background: var(--fondo); color: #fff; } .leva button:focus-visible { outline-offset: -6px; outline-color: var(--boa); box-shadow: none; }
+.contatore { display: grid; grid-template-columns: 56px 1fr 56px; border: 3px solid var(--fondo); border-radius: 4px; background: #fff; color: var(--fondo); text-align: center; align-items: center; } .contatore button { min-height: 50px; font-size: 1.6rem; font-weight: 800; line-height: 1; } .contatore output { font-weight: 800; font-size: 1.1rem; } .contatore button[aria-disabled="true"] { color: #8A98A8; }
+.conto { background: var(--fondo); color: #fff; padding: 1.4rem; margin: 1.2rem calc(-1 * var(--lato)) 0; padding-inline: var(--lato); } .conto .insegna { font-size: clamp(2.4rem, 12vw, 3.8rem); margin: .3rem 0 .5rem; } .conto p { color: #D5E2EF; } .conto .boa { width: 100%; margin-top: 1.1rem; } .conto small { display: block; font-size: .94rem; margin-top: .9rem; color: #D5E2EF; }
+.barche-scelta { display: grid; gap: .5rem; margin-top: .4rem; } .barche-scelta button { display: grid; grid-template-columns: 74px 1fr auto; gap: .9rem; align-items: center; text-align: left; border: 3px solid #C9D4DF; border-radius: 4px; padding: .5rem; padding-right: .9rem; min-height: 72px; } .barche-scelta img { width: 74px; height: 58px; object-fit: cover; } .barche-scelta b { display: block; line-height: 1.15; } .barche-scelta span span { font-size: .94rem; color: var(--testo); } .barche-scelta strong { font-size: 1.15rem; } .barche-scelta [aria-pressed="true"] { border-color: var(--boa); box-shadow: inset 0 0 0 1px var(--boa); }
+
+/* Posti */
+.posti-riga { display: grid; } .posto-foto { position: relative; } .posto-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; } .posto-foto div { padding: 1.1rem var(--lato) 2rem; } .posto-foto p { margin-top: .5rem; color: var(--testo); max-width: 44ch; }
+
+/* Navigatore */
+.navigatore { display: grid; gap: 2rem; } .navigatore dl { display: grid; gap: 1.4rem; margin-top: 2rem; } .navigatore dt { font-weight: 800; font-size: 1.2rem; } .navigatore dd { color: #E0EBF6; max-width: 42ch; } .navigatore figure { display: flex; align-items: flex-end; } .navigatore figure img:first-child { width: 66%; border: 7px solid var(--fondo); border-radius: 30px; height: auto; } .navigatore figure img:last-child { width: 42%; margin-left: -10%; margin-bottom: -1.4rem; height: auto; border: 5px solid #fff; border-radius: 14px; }
+
+/* Nomi delle barche come scritte sullo scafo */
+.scafi { margin-top: 1.8rem; border-top: 3px solid var(--fondo); } .scafi a { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: 1.05rem 0; border-bottom: 3px solid var(--fondo); text-decoration: none; align-items: baseline; } .scafi .insegna { font-size: clamp(1.55rem, 7.4vw, 3.6rem); } .scafi span:last-child { grid-column: 1 / -1; color: var(--testo); } .scafi strong { font-size: 1.1rem; white-space: nowrap; } .scafi a:hover .insegna { color: var(--mare); }
+
+.passi { counter-reset: p; display: grid; gap: 1.6rem; margin-top: 2rem; } .passi li { counter-increment: p; display: grid; grid-template-columns: 3.2rem 1fr; } .passi li::before { content: counter(p); font: 850 2.6rem/1 "Archivo", sans-serif; font-stretch: 125%; color: var(--boa); } .passi b { font-size: 1.2rem; display: block; line-height: 1.2; } .passi p { color: var(--testo); }
+.garanzia { margin-top: 2.6rem; padding: 1.5rem var(--lato); margin-inline: calc(-1 * var(--lato)); background: var(--costa); } .garanzia p { max-width: 52ch; margin-top: .5rem; }
+.domande { margin-top: 1.4rem; border-top: 3px solid var(--fondo); } .domande details { border-bottom: 3px solid var(--fondo); } .domande summary { min-height: 60px; padding: .9rem 0; font-weight: 750; font-size: 1.08rem; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; align-items: center; list-style: none; } .domande summary::-webkit-details-marker { display: none; } .domande summary::after { content: "+"; font-size: 1.7rem; line-height: 1; color: var(--boa); font-weight: 800; } .domande [open] summary::after { content: "–"; } .domande p { padding-bottom: 1.2rem; max-width: 60ch; }
+.piede { padding: 3rem var(--lato) 2.4rem; } .piede .boa { margin: 1.4rem 0; } .piede p { color: #D5E2EF; } .piede ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: 1rem; }
+
+/* Flotta */
+.filtro { position: sticky; top: 0; z-index: 10; background: var(--costa); padding: .7rem var(--lato); display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; border-bottom: 3px solid var(--fondo); } .filtro .contatore { grid-column: 1 / -1; } .filtro button { font-size: .98rem; } .filtro .contatore button { font-size: 1.5rem; }
+.scheda { display: grid; border-bottom: 3px solid var(--fondo); scroll-margin-top: 11rem; } .scheda .foto { position: relative; background: var(--fondo); } .scheda .foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; } .scheda .foto div { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .scheda .foto div img { flex: 0 0 100%; scroll-snap-align: start; } .scheda .foto small { position: absolute; right: .8rem; bottom: .8rem; background: var(--fondo); color: #fff; padding: .25rem .7rem; font-weight: 700; font-size: .94rem; }
+.scheda .dati { padding: 1.5rem var(--lato) 2.4rem; } .scheda h2 { font-size: clamp(2.2rem, 11.4vw, 4.6rem); } .scheda .perche { font-size: 1.15rem; line-height: 1.4; margin-top: .7rem; font-weight: 600; max-width: 36ch; }
+.scheda dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 1.8rem; margin: 1.2rem 0; } .scheda dt { font-size: .94rem; color: var(--testo); } .scheda dd { font-weight: 800; font-size: 1.12rem; } .scheda .costo { display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; } .scheda .costo .insegna { font-size: 2.7rem; } .scheda .costo span { color: var(--testo); } .scheda .boa { margin-top: 1rem; width: 100%; }
+.scheda.piccola .foto, .scheda.piccola dl, .scheda.piccola .perche, .scheda.piccola .costo, .scheda.piccola .boa { display: none; } .scheda.piccola h2 { font-size: 1.5rem; } .scheda.piccola .dati { padding-block: 1.2rem; } .scheda .no { display: none; color: var(--testo); margin-top: .3rem; } .scheda.piccola .no { display: block; }
+.scorri { overflow-x: auto; margin-inline: calc(-1 * var(--lato)); padding-inline: var(--lato); } table { border-collapse: collapse; width: 100%; min-width: 34rem; margin-top: 1.4rem; font-size: 1rem; } th, td { text-align: left; padding: .8rem 1rem .8rem 0; border-bottom: 2px solid var(--fondo); } thead th { font-weight: 600; color: var(--testo); } tbody th { font-weight: 800; }
+.patti { display: grid; gap: 1.6rem; margin-top: 1.8rem; } .patti dt { font-weight: 800; font-size: 1.2rem; } .patti dd { color: var(--testo); max-width: 46ch; }
+
+/* Posti: la carta resta ferma e la barca avanza leggendo */
+.viaggio .carta { position: sticky; top: 0; height: 44svh; z-index: 5; border-bottom: 3px solid var(--fondo); } .viaggio .strato { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; } .viaggio .strato.vivo { opacity: 1; }
+.sosta { padding: 1.8rem var(--lato) 3.2rem; min-height: 62svh; } .sosta img { width: calc(100% + 2 * var(--lato)); max-width: none; margin: 0 calc(-1 * var(--lato)) 1.4rem; aspect-ratio: 4 / 3; object-fit: cover; } .sosta .tempo { font-weight: 700; color: var(--mare); margin: .5rem 0 .8rem; } .sosta p + p { margin-top: .8rem; } .sosta .nuoto { border-left: 6px solid var(--boa); padding-left: 1rem; font-weight: 600; } .sosta .boa { margin-top: 1.4rem; width: 100%; }
+
+/* Contatto sempre a portata sul telefono */
+@media (min-width: 900px) {
+    .apertura { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; padding: 0; } .apertura .carta { aspect-ratio: auto; height: calc(100svh - 76px); min-height: 600px; } h1 { font-size: clamp(3rem, 5.6vw, 6.2rem); }
+    .apertura h1 { font-size: clamp(2.6rem, 4.4vw, 5.4rem); }
+    .scelta { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2rem 5vw; align-items: start; } .scelta .carta { margin: 0; position: sticky; top: 1.5rem; aspect-ratio: 1 / 1.05; } .conto { margin-inline: 0; padding-inline: 1.8rem; } .regola { grid-template-columns: 1fr 1fr; }
+    .posti-riga { grid-template-columns: repeat(3, 1fr); } .posto-foto img { aspect-ratio: 4 / 5; } .posto-foto div { padding-inline: 1.5rem; } .posto-foto:first-child div { padding-left: var(--lato); }
+    .navigatore { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 6vw; } .passi { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+    .due { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6vw; } .domande { margin-top: 0; }
+    .filtro { grid-template-columns: 1fr 1fr 1fr; } .filtro .contatore { grid-column: auto; } .scheda { grid-template-columns: 1.25fr 1fr; scroll-margin-top: 6rem; } .scheda:nth-child(even) .foto { order: 2; } .scheda .foto img { aspect-ratio: auto; height: 100%; min-height: 540px; } .scheda .dati { align-self: center; } .scheda h2 { font-size: clamp(2.6rem, 4.4vw, 4.6rem); } .scheda.piccola { grid-template-columns: 1fr; } .patti { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+    .viaggio { display: grid; grid-template-columns: 1fr 1fr; } .viaggio .carta { height: 100svh; border: 0; } .sosta { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .sosta img { width: 100%; margin: 0 0 1.4rem; aspect-ratio: 3 / 2; } .sosta .boa { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
