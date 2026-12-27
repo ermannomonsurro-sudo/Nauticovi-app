@@ -46,7 +46,6 @@
         .arco-card button[aria-expanded="true"] .fa-plus { transform: rotate(45deg); }
         /* Sezione dell'app: due schermate vere, la storia davanti al portale */
         .app-giornata { display: grid; gap: 2.25rem; padding-block: 1.5rem; }
-        .app-giornata dl > div { padding: .9rem 0; border-top: 2px solid #B5C4C8; } .app-giornata dt { font: 900 1.7rem/1 "Big Shoulders Display", sans-serif; color: var(--abisso); } .app-giornata dd { font-size: 16px; line-height: 1.5; color: #33444A; margin-top: .3rem; }
         .app-schermi { position: relative; max-width: 24rem; width: 100%; margin-inline: auto; padding-bottom: 3rem; } .app-schermi img { display: block; height: auto; }
         .app-schermi img:first-child { width: 66%; border-radius: 1.9rem; border: 7px solid var(--abisso); box-shadow: 0 24px 50px rgba(5,24,32,.3); }
         .app-schermi img:last-child { position: absolute; right: 0; bottom: 0; width: 46%; border-radius: 1.25rem; border: 5px solid #fff; box-shadow: 0 20px 44px rgba(5,24,32,.4); }
@@ -244,13 +243,7 @@
         <section class="largo app-giornata" aria-labelledby="app-t">
             <div>
                 <h2 id="app-t" class="font-display font-black text-[42px] md:text-6xl leading-none text-slate-900" data-i18n="app_t">Il navigatore ti porta, il diario racconta</h2>
-                <p class="text-[17px] text-slate-700 leading-relaxed mt-4" data-i18n="app_p">Con la barca hai un portale tutto tuo sul telefono. È compreso nel noleggio e si apre da un link: niente da scaricare.</p>
-                <dl class="mt-6">
-                    <div><dt data-i18n="app_1t">Scegli dove andare</dt><dd data-i18n="app_1p">Le mete più belle, la mappa per andare liberi e tre giri consigliati.</dd></div>
-                    <div><dt data-i18n="app_2t">Segui la rotta</dt><dd data-i18n="app_2p">Il navigatore ti avvisa vicino alle zone vietate e quando è ora di rientrare.</dd></div>
-                    <div><dt data-i18n="app_3t">Se serve, ci trovi</dt><dd data-i18n="app_3p">Con un tocco ci chiami o ci mandi la tua posizione.</dd></div>
-                    <div><dt data-i18n="app_4t">Porta a casa la storia</dt><dd data-i18n="app_4p">A fine giornata il tuo giro e le tue foto diventano una storia pronta per Instagram.</dd></div>
-                </dl>
+                <p class="text-[17px] text-slate-700 leading-relaxed mt-4" data-i18n="app_p">Sul telefono scegli dove andare, segui la rotta e sai quando è ora di rientrare. A fine giornata il tuo giro diventa una storia per Instagram. Niente da scaricare.</p>
             </div>
             <div class="app-schermi">
                 <img src="sito/portale-it.webp" data-img-lingua="sito/portale-{l}.webp" width="585" height="1200" loading="lazy" alt="Il portale di bordo sul telefono: la rotta del giro Isola e Arco Magno disegnata sulla carta" data-i18n-alt="app_alt1">
@@ -469,18 +462,10 @@
 
         const translations = {
             it: {
-                stat_app_title: "Navigatore e diario", voto_n: "4,9", voto: "136 recensioni su Google", barche_t: "Scegli la tua barca", barche_p: "Nel prezzo trovi tendalino, stereo Bluetooth, doccia, dotazioni di sicurezza, assicurazione base e navigatore. Il carburante lo paghi al rientro, solo quello che usi.", barche_cta: "Confronta barche e prezzi", barca_posti: "Fino a {n} persone", barca_da: "Da {e} la mezza giornata",
+                stat_app_title: "Navigatore e diario", voto_n: "4,9", voto: "136 recensioni su Google", barche_t: "Scegli la tua barca", barche_p: "Tendalino, stereo, doccia e navigatore compresi. Carburante a parte.", barche_cta: "Confronta barche e prezzi", barca_posti: "Fino a {n} persone", barca_da: "Da {e} la mezza giornata",
                 stat_app_sub: "Compresi nel noleggio",
                 app_t: "Il navigatore ti porta, il diario racconta",
-                app_p: "Con la barca hai un portale tutto tuo sul telefono. È compreso nel noleggio e si apre da un link: niente da scaricare.",
-                app_1t: "Scegli dove andare",
-                app_1p: "Le mete più belle, la mappa per andare liberi e tre giri consigliati.",
-                app_2t: "Segui la rotta",
-                app_2p: "Il navigatore ti avvisa vicino alle zone vietate e quando è ora di rientrare.",
-                app_3t: "Se serve, ci trovi",
-                app_3p: "Con un tocco ci chiami o ci mandi la tua posizione.",
-                app_4t: "Porta a casa la storia",
-                app_4p: "A fine giornata il tuo giro e le tue foto diventano una storia pronta per Instagram.",
+                app_p: "Sul telefono scegli dove andare, segui la rotta e sai quando è ora di rientrare. A fine giornata il tuo giro diventa una storia per Instagram. Niente da scaricare.",
                 app_alt1: "Il portale di bordo sul telefono: la rotta del giro Isola e Arco Magno disegnata sulla carta",
                 app_alt2: "Esempio di storia Instagram creata dal diario di bordo, con rotta e foto della giornata",
                 skip_link: "Salta al contenuto",
@@ -533,18 +518,10 @@
                 admin_access: "Area riservata gestore"
             },
             en: {
-                stat_app_title: "Navigator and logbook", voto_n: "4.9", voto: "136 reviews on Google", barche_t: "Choose your boat", barche_p: "The price includes a sunshade, Bluetooth stereo, shower, safety equipment, basic insurance and the navigator. You pay for fuel when you return, only what you use.", barche_cta: "Compare boats and prices", barca_posti: "Up to {n} people", barca_da: "From {e} for a half day",
+                stat_app_title: "Navigator and logbook", voto_n: "4.9", voto: "136 reviews on Google", barche_t: "Choose your boat", barche_p: "Sunshade, stereo, shower and navigator included. Fuel is extra.", barche_cta: "Compare boats and prices", barca_posti: "Up to {n} people", barca_da: "From {e} for a half day",
                 stat_app_sub: "Included in the rental",
                 app_t: "The navigator guides you, the logbook tells the story",
-                app_p: "With the boat you get your own portal on your phone. It is included in the rental and opens from a link: nothing to download.",
-                app_1t: "Choose where to go",
-                app_1p: "The best places, a map to roam freely and three recommended trips.",
-                app_2t: "Follow the route",
-                app_2p: "The navigator warns you near restricted areas and when it is time to head back.",
-                app_3t: "We are one tap away",
-                app_3p: "Call us or send us your position with one tap.",
-                app_4t: "Take the story home",
-                app_4p: "At the end of the day, your trip and photos become a story ready for Instagram.",
+                app_p: "On your phone you choose where to go, follow the route and know when to head back. At the end of the day your trip becomes an Instagram story. Nothing to download.",
                 app_alt1: "The on-board portal on a phone: the Island and Arco Magno route drawn on the chart",
                 app_alt2: "Example of an Instagram story made by the logbook, with the route and photos of the day",
                 skip_link: "Skip to content",
@@ -597,18 +574,10 @@
                 admin_access: "Staff area"
             },
             es: {
-                stat_app_title: "Navegador y diario", voto_n: "4,9", voto: "136 reseñas en Google", barche_t: "Elige tu barco", barche_p: "El precio incluye toldo, estéreo Bluetooth, ducha, equipo de seguridad, seguro básico y navegador. El combustible lo pagas al volver, solo el que uses.", barche_cta: "Compara barcos y precios", barca_posti: "Hasta {n} personas", barca_da: "Desde {e} el medio día",
+                stat_app_title: "Navegador y diario", voto_n: "4,9", voto: "136 reseñas en Google", barche_t: "Elige tu barco", barche_p: "Toldo, estéreo, ducha y navegador incluidos. Combustible aparte.", barche_cta: "Compara barcos y precios", barca_posti: "Hasta {n} personas", barca_da: "Desde {e} el medio día",
                 stat_app_sub: "Incluidos en el alquiler",
                 app_t: "El navegador te guía, el diario lo cuenta",
-                app_p: "Con el barco tienes tu propio portal en el teléfono. Está incluido en el alquiler y se abre desde un enlace: nada que descargar.",
-                app_1t: "Elige adónde ir",
-                app_1p: "Los mejores lugares, el mapa para ir por libre y tres rutas recomendadas.",
-                app_2t: "Sigue el rumbo",
-                app_2p: "El navegador te avisa cerca de las zonas prohibidas y cuando es hora de volver.",
-                app_3t: "Si hace falta, aquí estamos",
-                app_3p: "Con un toque nos llamas o nos envías tu posición.",
-                app_4t: "Llévate la historia a casa",
-                app_4p: "Al final del día, tu ruta y tus fotos se convierten en una historia lista para Instagram.",
+                app_p: "En el móvil eliges adónde ir, sigues el rumbo y sabes cuándo volver. Al final del día tu ruta se convierte en una historia para Instagram. Nada que descargar.",
                 app_alt1: "El portal de a bordo en el teléfono: la ruta Isla y Arco Magno dibujada en la carta",
                 app_alt2: "Ejemplo de historia de Instagram creada por el diario de a bordo, con la ruta y las fotos del día",
                 skip_link: "Saltar al contenido",
