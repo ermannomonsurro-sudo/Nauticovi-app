@@ -46,6 +46,7 @@
         a:not(.tappa) > .menu-segno { width: 14px; height: 14px; margin: -7px 0 0 9px; background: #fff; border-width: 2px; } #menu-sito nav [aria-current] .menu-segno { width: 40px; height: 40px; margin: -20px 0 0 -4px; background: #fff; } #menu-sito nav [aria-current] svg { display: block; width: 22px; height: 22px; }
         .menu-fondo { margin-top: auto; } .menu-mare { margin: 0 0 .9rem; max-width: 21ch; font: 500 16px/1.45 Figtree, system-ui, sans-serif; color: #EAF0F1; }
         #menu-sito .wa { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 999px; background: #3CD6C6; color: #0A2430; text-decoration: none; font: 700 17px/1.2 Figtree, system-ui, sans-serif; }
+        #menu-sito .chiama { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: .6rem; border-radius: 999px; border: 2px solid #fff; background: rgba(10,36,48,.85); color: #fff; text-decoration: none; font: 700 17px/1.2 Figtree, system-ui, sans-serif; }
         .menu-privacy { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; color: #D3E0E4; font: 500 15px/1.2 Figtree, system-ui, sans-serif; text-underline-offset: 4px; }
         #menu-sito :focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: none; }
         @media (max-height: 700px) { #menu-sito nav a.tappa { min-height: 48px; font-size: 30px; } #menu-sito nav a { min-height: 44px; } }
@@ -73,7 +74,7 @@
         menu = document.createElement('dialog'); menu.id = 'menu-sito';
         menu.innerHTML = `<div class="menu-dentro"><div class="menu-cima"><div class="menu-lingue" role="group">${tasti()}</div><button type="button" class="barra-btn chiudi">${svg('M5 5l14 14M19 5L5 19')}</button></div>
             <nav><svg class="menu-rotta" aria-hidden="true"><path class="bordo"/><path class="linea" pathLength="1"/></svg>${LINK.map(([k, u], i) => `<a href="${u}" class="${i < 3 ? 'tappa' : ''}" style="--x:${[2, 14, 0, 8, 2, 10][i]}px"${u === qui + '.html' ? ' aria-current="page"' : ''}><span class="menu-segno" aria-hidden="true">${svg(ANCORA)}</span><span data-voce="${k}"></span></a>`).join('')}</nav>
-            <div class="menu-fondo"><p class="menu-mare" hidden></p><a class="wa" data-wa="generico" data-voce="wa" href="https://wa.me/393484364498" target="_blank" rel="noopener"></a><a class="menu-privacy" href="privacy.html" data-voce="privacy"></a></div></div>`;
+            <div class="menu-fondo"><p class="menu-mare" hidden></p><a class="wa" data-wa="generico" data-voce="wa" href="https://wa.me/393484364498" target="_blank" rel="noopener"></a><a class="chiama" href="tel:+393484364498" data-chiama>Chiama 348 436 4498</a><a class="menu-privacy" href="privacy.html" data-voce="privacy"></a></div></div>`;
         document.body.appendChild(menu);
         // La rotta passa per tutte le tappe
         const rotta = () => { const n = menu.querySelector('nav'), a = n.getBoundingClientRect(), d = 'M' + [...n.querySelectorAll('.menu-segno')].map(x => { const r = x.getBoundingClientRect(); return (r.left - a.left + r.width / 2).toFixed(1) + ' ' + (r.top - a.top + r.height / 2).toFixed(1); }).join('L'); n.querySelectorAll('path.bordo, path.linea').forEach(p => p.setAttribute('d', d)); };

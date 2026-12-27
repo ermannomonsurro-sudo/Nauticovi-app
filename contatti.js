@@ -16,7 +16,8 @@
             banchina: 'Banchina Nauticovi, Praia a Mare',
             maps: 'Apri in Maps',
             orari: 'Mattina 9–13 · Pomeriggio 14–18 · Giornata intera 9–18',
-            privacy: 'Privacy e cookie'
+            privacy: 'Privacy e cookie',
+            chiama: 'Chiama 348 436 4498', spiaggia: 'sulla spiaggia'
         },
         en: {
             wa_generico: 'Hi! I would like information about a rental.\nDate: \nPeople: ',
@@ -26,7 +27,8 @@
             banchina: 'Nauticovi dock, Praia a Mare',
             maps: 'Open in Maps',
             orari: 'Morning 9am–1pm · Afternoon 2pm–6pm · Full day 9am–6pm',
-            privacy: 'Privacy and cookies'
+            privacy: 'Privacy and cookies',
+            chiama: 'Call +39 348 436 4498', spiaggia: 'on the beach'
         },
         es: {
             wa_generico: '¡Hola! Quisiera información sobre un alquiler.\nFecha: \nPersonas: ',
@@ -36,7 +38,8 @@
             banchina: 'Muelle Nauticovi, Praia a Mare',
             maps: 'Abrir en Maps',
             orari: 'Mañana 9–13 · Tarde 14–18 · Día completo 9–18',
-            privacy: 'Privacidad y cookies'
+            privacy: 'Privacidad y cookies',
+            chiama: 'Llama al +39 348 436 4498', spiaggia: 'en la playa'
         }
     };
     const lingua = () => { try { return localStorage.getItem('nauticovi_lang') || 'it'; } catch (e) { return 'it'; } };
@@ -64,11 +67,12 @@
         const maps = `https://www.google.com/maps/search/?api=1&query=${banchina.lat},${banchina.lon}`;
         document.querySelectorAll('[data-blocco-banchina]').forEach(el => {
             el.innerHTML = `<ul class="blocco-banchina space-y-2 text-[16px] leading-snug">
-                <li class="flex gap-2.5 items-start"><i class="fa-solid fa-location-dot mt-1 w-4 text-center" aria-hidden="true"></i><span><b>${esc(nome)}</b> · <a href="${maps}" target="_blank" rel="noopener" class="underline underline-offset-4 font-bold inline-flex items-center min-h-[44px]">${esc(t('maps'))}</a></span></li>
+                <li class="flex gap-2.5 items-start"><i class="fa-solid fa-location-dot mt-1 w-4 text-center" aria-hidden="true"></i><span><b>${esc(nome)}</b>, ${esc(t('spiaggia'))} · <a href="${maps}" target="_blank" rel="noopener" class="underline underline-offset-4 font-bold inline-flex items-center min-h-[44px]">${esc(t('maps'))}</a></span></li>
                 <li class="flex gap-2.5 items-start"><i class="fa-regular fa-clock mt-1 w-4 text-center" aria-hidden="true"></i><span>${esc(t('orari'))}</span></li>
             </ul>`;
         });
         document.querySelectorAll('[data-orari-uscite]').forEach(el => { el.textContent = t('orari'); });
+        document.querySelectorAll('[data-chiama]').forEach(el => { el.textContent = t('chiama'); });
         document.querySelectorAll('[data-link-privacy]').forEach(el => { el.textContent = t('privacy'); });
     }
     async function caricaBanchina() {

@@ -6,11 +6,11 @@
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { dati: '{m} minuti di barca, da circa {e}', dati0: '{m} minuti di barca', costo: 'Da circa {e}', wa: 'Chiedi su WhatsApp', barche: 'Barche e prezzi', mappa: 'Vedi la rotta sulla carta', carta: 'Carta della costa con la rotta dalla banchina', chiudi: 'Chiudi', prec: 'Foto precedente', succ: 'Foto successiva', di: '{i} di {n}', msg: 'Ciao! Vorrei andare a: {p}.\nData: \nPersone: ',
+        it: { dati: '{m} minuti di barca', prezzo: 'Da circa {e} a giugno e settembre, {h} a luglio e agosto', wa: 'Chiedi su WhatsApp', barche: 'Barche e prezzi', mappa: 'Vedi la rotta sulla carta', carta: 'Carta della costa con la rotta dalla banchina', chiudi: 'Chiudi', prec: 'Foto precedente', succ: 'Foto successiva', di: '{i} di {n}', msg: 'Ciao! Vorrei andare a: {p}.\nData: \nPersone: ',
             nuoto: 'Ancori fuori, a 200 metri, ed entri nelle grotte a nuoto.', arco: 'Si guarda dalla barca, ad almeno 200 metri. Vietato passare sotto l’arco, anche a nuoto.' },
-        en: { dati: '{m} minutes by boat, from about {e}', dati0: '{m} minutes by boat', costo: 'From about {e}', wa: 'Ask on WhatsApp', barche: 'Boats and prices', mappa: 'See the route on the chart', carta: 'Chart of the coast with the route from the dock', chiudi: 'Close', prec: 'Previous photo', succ: 'Next photo', di: '{i} of {n}', msg: 'Hi! I would like to go to: {p}.\nDate: \nPeople: ',
+        en: { dati: '{m} minutes by boat', prezzo: 'From about {e} in June and September, {h} in July and August', wa: 'Ask on WhatsApp', barche: 'Boats and prices', mappa: 'See the route on the chart', carta: 'Chart of the coast with the route from the dock', chiudi: 'Close', prec: 'Previous photo', succ: 'Next photo', di: '{i} of {n}', msg: 'Hi! I would like to go to: {p}.\nDate: \nPeople: ',
             nuoto: 'You anchor outside, 200 metres away, and swim into the caves.', arco: 'You admire it from the boat, at least 200 metres away. Passing under the arch is forbidden, even swimming.' },
-        es: { dati: '{m} minutos en barco, desde unos {e}', dati0: '{m} minutos en barco', costo: 'Desde unos {e}', wa: 'Pregunta por WhatsApp', barche: 'Barcos y precios', mappa: 'Ver la ruta en la carta', carta: 'Carta de la costa con la ruta desde el muelle', chiudi: 'Cerrar', prec: 'Foto anterior', succ: 'Foto siguiente', di: '{i} de {n}', msg: '¡Hola! Quisiera ir a: {p}.\nFecha: \nPersonas: ',
+        es: { dati: '{m} minutos en barco', prezzo: 'Desde unos {e} en junio y septiembre, {h} en julio y agosto', wa: 'Pregunta por WhatsApp', barche: 'Barcos y precios', mappa: 'Ver la ruta en la carta', carta: 'Carta de la costa con la ruta desde el muelle', chiudi: 'Cerrar', prec: 'Foto anterior', succ: 'Foto siguiente', di: '{i} de {n}', msg: '¡Hola! Quisiera ir a: {p}.\nFecha: \nPersonas: ',
             nuoto: 'Anclas fuera, a 200 metros, y entras a nado en las cuevas.', arco: 'Se admira desde el barco, a 200 metros como mínimo. Prohibido pasar bajo el arco, también a nado.' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
@@ -37,26 +37,27 @@
     const solo = h => new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent.trim(); // i testi del gestionale possono avere grassetti
     const testo = (p, i) => (p[L()] || p.it)[i] || p.it[i];
     let flotta = [];
-    const costo = g => { const x = Giri.GIRI[g], p = flotta.map(b => Giri.prezzo(b, false, x.durata)).filter(Boolean); if (!p.length) return ''; const e = Math.round(Math.min(...p) + Giri.benzina(g)[0]); return L() === 'en' ? '€' + e : e + ' €'; };
-    const dati = z => { const e = costo(z.id); return tt(e ? 'dati' : 'dati0', { m: z.min, e }); };
+    const costo = (g, alta) => { const x = Giri.GIRI[g], p = flotta.map(b => Giri.prezzo(b, alta, x.durata)).filter(Boolean); if (!p.length) return ''; const e = Math.round(Math.min(...p) + Giri.benzina(g)[0]); return L() === 'en' ? '€' + e : e + ' €'; };
+    const prezzo = g => { const e = costo(g, false), h = costo(g, true); return e && h ? tt('prezzo', { e, h }) : ''; };
+    const dati = z => { const p = prezzo(z.id); return esc(tt('dati', { m: z.min })) + (p ? `<span>${esc(p)}</span>` : ''); };
     const regola = r => r ? `<p class="divieto${r === 'nuoto' ? ' nuoto' : ''}"><i class="fa-solid ${r === 'arco' ? 'fa-ban' : 'fa-person-swimming'}" aria-hidden="true"></i><span>${esc(tt(r))}</span></p>` : '';
 
     function disegna() {
         $('zone').innerHTML = ZONE.map((z, i) => {
             const conFoto = z.posti.filter(p => p.foto && p.foto.length), senza = z.posti.filter(p => !conFoto.includes(p)), pari = conFoto.length > 1 && conFoto.length % 2 === 0;
-            return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}"><div class="stretto"><h2 id="t-${z.id}">${esc(testo(z, 0))}</h2><p class="frase">${esc(testo(z, 1))}</p><p class="dati">${esc(dati(z))}</p>
+            return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}"><div class="stretto"><h2 id="t-${z.id}">${esc(testo(z, 0))}</h2><p class="frase">${esc(testo(z, 1))}</p><p class="dati">${dati(z)}</p>
                 <ul class="posti">${conFoto.map((p, j) => `<li${pari && j === conFoto.length - 1 ? ' class="largo"' : ''}><h3><button type="button" class="posto" aria-haspopup="dialog" data-z="${i}" data-p="${z.posti.indexOf(p)}"><img src="${esc(p.foto[0])}" alt="" ${i || j ? 'loading="lazy"' : ''}><span>${esc(testo(p, 0))}</span></button></h3></li>`).join('')}</ul>
                 ${z.id === 'arcomagno' ? regola('arco') : ''}
                 ${senza.length ? `<ul class="altri">${senza.map(p => `<li><b>${esc(testo(p, 0))}</b>${esc(testo(p, 1))}</li>`).join('')}</ul>` : ''}</div></section>`;
         }).join('');
-        const c = costo('completo'); $('tutti-costo').hidden = !c; $('tutti-costo').textContent = c ? tt('costo', { e: c }) : '';
+        const c = prezzo('completo'); $('tutti-costo').hidden = !c; $('tutti-costo').textContent = c;
     }
 
     function apri(z, p) {
         const s = $('scheda'), nome = testo(p, 0), n = p.foto.length;
         s.innerHTML = `<button type="button" class="tondo chiudi-s" aria-label="${esc(tt('chiudi'))}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             <div class="s-foto"><div class="s-nastro">${p.foto.map((f, i) => `<img src="${esc(f)}" alt="${esc(nome)}${n > 1 ? ', ' + esc(tt('di', { i: i + 1, n })) : ''}">`).join('')}</div>${n > 1 ? `<div class="s-giro"><output aria-live="polite">${esc(tt('di', { i: 1, n }))}</output><button type="button" class="tondo" data-vai="-1" aria-label="${esc(tt('prec'))}"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="tondo" data-vai="1" aria-label="${esc(tt('succ'))}"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>` : ''}</div>
-            <div class="s-testo"><h2 id="s-nome">${esc(nome)}</h2><p>${esc(testo(p, 1))}</p>${p.min ? `<p class="dati">${esc(dati(z))}</p>` : ''}${regola(p.regola)}
+            <div class="s-testo"><h2 id="s-nome">${esc(nome)}</h2><p>${esc(testo(p, 1))}</p>${p.min ? `<p class="dati">${dati(z)}</p>` : ''}${regola(p.regola)}
                 <div class="tasti"><a class="tasto" href="https://wa.me/393484364498?text=${encodeURIComponent(tt('msg', { p: nome }))}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ${esc(tt('wa'))}</a><a class="tasto linea" href="catalogo.html?giro=${z.id}">${esc(tt('barche'))}</a></div>
                 ${p.rotta ? `<details><summary>${esc(tt('mappa'))} <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="carta" role="img" aria-label="${esc(tt('carta'))}"></div></details>` : ''}</div>`;
         const nastro = s.querySelector('.s-nastro'), pos = () => Math.round(nastro.scrollLeft / nastro.clientWidth);
