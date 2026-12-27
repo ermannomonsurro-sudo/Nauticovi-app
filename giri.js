@@ -5,7 +5,7 @@
     const EURO_L = 2.5; // costo medio indicativo della benzina al litro
     const BARCHE = [
         { k: /canaia/i, maratea: true, generica: true, it: "La nostra scelta se siete indecisi", en: "Our pick if you are not sure", es: "Nuestra elección si tenéis dudas" },
-        { k: /coverline/i, maratea: true, it: "È quella che porta più persone", en: "The one that carries the most people", es: "Es la que lleva más personas" },
+        { k: /coverline/i, maratea: true, it: "La più capiente, per gruppi e famiglie", en: "The roomiest, for groups and families", es: "La de mayor capacidad, para grupos y familias" },
         { k: /lancia/i, lenta: true, it: "Ampio prendisole, va più piano, costa meno", en: "Large sunbathing area, slower, costs less", es: "Amplio solárium, va más despacio, cuesta menos" },
         { k: /bosun/i, it: "Compatto: cinque metri", en: "Compact: five metres", es: "Compacta: cinco metros" },
         { k: /fiart|brezza/i, it: "Per coppie e piccole famiglie", en: "For couples and small families", es: "Para parejas y familias pequeñas" }

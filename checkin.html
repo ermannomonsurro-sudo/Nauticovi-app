@@ -30,16 +30,6 @@
         :focus-visible { outline: 3px solid #0A2430; outline-offset: 2px; box-shadow: 0 0 0 6px #3CD6C6; }
         html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-        .flag-btn {
-            cursor: pointer;
-            filter: grayscale(40%);
-            transition: all 0.2s ease;
-        }
-        .flag-btn.active {
-            filter: grayscale(0%);
-            transform: scale(1.15);
-            border-color: #3CD6C6;
-        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans pb-16">
@@ -56,17 +46,7 @@
                 <p class="text-xs tracking-widest text-cyan-400 font-bold uppercase hidden min-[400px]:block" data-i18n="header_sub">WEB CHECK-IN RAPIDO</p>
             </div>
             <!-- Selettore Lingua -->
-            <div class="flex gap-1.5">
-                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
-                    <span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg></span>
-                </button>
-                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
-                    <span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><clipPath id="gb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gb-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></span>
-                </button>
-                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800 rounded-full border border-slate-700 w-11 h-11 flex items-center justify-center text-lg">
-                    <span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg></span>
-                </button>
-            </div>
+            <div data-barra="lingua"></div><script src="menu.js"></script>
         </div>
     </header>
 
@@ -469,8 +449,7 @@
             disegnaPaesi();
             document.documentElement.lang = lang;
             
-            document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById('flag-' + lang).classList.add('active');
+            if (window.Barra) Barra.aggiorna(lang);
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');

@@ -70,16 +70,6 @@
             background-size: cover;
             background-position: center;
         }
-        .flag-btn {
-            cursor: pointer;
-            filter: grayscale(40%);
-            transition: all 0.2s ease;
-        }
-        .flag-btn.active {
-            filter: grayscale(0%);
-            transform: scale(1.15);
-            border-color: #3CD6C6;
-        }
         /* Carta della costa con la rotta del giro */
         .carta { position: relative; aspect-ratio: 5 / 4; border-radius: 2rem; overflow: hidden; background: #0C6779; } .carta svg { display: block; width: 100%; height: 100%; }
         .carta .scia { fill: none; stroke: rgba(10,36,48,.55); stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; opacity: 0; } .carta .rotta { fill: none; stroke: #fff; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -100,16 +90,10 @@
     <!-- HEADER CON BANDIERE & NAVIGAZIONE -->
     <header id="hero-dest" class="hero-dest text-white pt-5 pb-16 md:pb-24 px-5 border-b-4 border-onda relative">
         <div class="max-w-md md:max-w-5xl mx-auto flex justify-between items-center mb-6 relative z-30">
-            <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1.5 bg-slate-800/80 px-3 py-3 rounded-xl border border-slate-700 shadow min-h-[44px]">
-                <i class="fa-solid fa-house" aria-hidden="true"></i> <span data-i18n="nav_home">Home</span>
-            </a>
+            <a href="index.html" class="inline-flex items-center min-h-[48px]"><img src="logo.png" alt="Nauticovi, home" class="h-12 md:h-14 w-auto object-contain"></a>
 
             <!-- Bandiere Lingua -->
-            <div class="flex gap-2">
-                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Italiano"><span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg></span></button>
-                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="English"><span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><clipPath id="gb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gb-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></span></button>
-                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Español"><span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg></span></button>
-            </div>
+            <div data-barra="menu"></div><script src="menu.js"></script>
         </div>
 
         <div class="max-w-md md:max-w-5xl mx-auto space-y-3 relative z-10 pt-16 md:pt-28">
@@ -327,9 +311,7 @@
             currentLang = lang;
             localStorage.setItem('nauticovi_lang', lang);
             document.documentElement.lang = lang;
-            document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
-            const flagEl = document.getElementById('flag-' + lang);
-            if (flagEl) flagEl.classList.add('active');
+            if (window.Barra) Barra.aggiorna(lang);
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
