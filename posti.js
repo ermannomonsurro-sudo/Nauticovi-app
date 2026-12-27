@@ -37,7 +37,7 @@
     const solo = h => new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent.trim(); // i testi del gestionale possono avere grassetti
     const testo = (p, i) => (p[L()] || p.it)[i] || p.it[i];
     let flotta = [];
-    const costo = (g, alta) => { const x = Giri.GIRI[g], p = flotta.map(b => Giri.prezzo(b, alta, x.durata)).filter(Boolean); if (!p.length) return ''; const b = Giri.benzina(g), e = Math.round(Math.min(...p) + b[0]) + '–' + Math.round(Math.max(...p) + b[1]); return L() === 'en' ? '€' + e : e + '\u00a0€'; }; // dalla barca più economica alla più cara
+    const costo = (g, alta) => { const x = Giri.GIRI[g], p = flotta.map(b => Giri.prezzo(b, alta, x.durata)).filter(Boolean); if (!p.length) return ''; const b = Giri.benzina(g), e = Math.round(Math.min(...p) + b[0]) + '\u2060–\u2060' + Math.round(Math.max(...p) + b[1]); return L() === 'en' ? '€' + e : e + '\u00a0€'; }; // dalla barca più economica alla più cara
     const prezzo = g => { const e = costo(g, false), h = costo(g, true); return e && h ? tt('prezzo', { d: tt(Giri.GIRI[g].durata), e, h }) : ''; };
     const dati = z => { const p = prezzo(z.id); return esc(tt('dati', { m: z.min })) + (p ? `<span>${esc(p)}</span>` : ''); };
     const regola = r => r ? `<p class="divieto${r === 'nuoto' ? ' nuoto' : ''}"><i class="fa-solid ${r === 'arco' ? 'fa-ban' : 'fa-person-swimming'}" aria-hidden="true"></i><span>${esc(tt(r))}</span></p>` : '';

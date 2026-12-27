@@ -236,7 +236,7 @@
 
         // Il giro scelto in Destinazioni (?giro=) finisce solo nel messaggio WhatsApp: prezzi e barche restano uguali per tutti
         const GIRO = (g => Giri.GIRI[g] ? g : '')(new URLSearchParams(location.search).get('giro'));
-        const intervallo = (a, b) => { const f = v => Math.round(v).toLocaleString(currentLang === 'en' ? 'en-GB' : currentLang); return currentLang === 'en' ? `€${f(a)}–${f(b)}` : `${f(a)}–${f(b)} €`; };
+        const intervallo = (a, b) => { const f = v => Math.round(v).toLocaleString(currentLang === 'en' ? 'en-GB' : currentLang); return currentLang === 'en' ? `€${f(a)}\u2060–\u2060${f(b)}` : `${f(a)}\u2060–\u2060${f(b)}\u00a0€`; };
         // Totale barca + carburante: il giro scelto in Destinazioni, altrimenti il più corto (mezza giornata) e il più lungo (intera)
         const totale = (b, alta, g) => { const p = Giri.prezzo(b, alta, Giri.GIRI[g].durata); return p ? intervallo(...Giri.benzina(g).map(x => p + x)) : ''; };
         const riempi = (k, v) => { let t = tt(k); for (const x in v) t = t.replace('{' + x + '}', v[x]); return t; };
