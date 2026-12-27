@@ -187,7 +187,7 @@
         <section id="home-barche" class="largo pt-6 md:pt-10" aria-labelledby="barche-t">
             <h2 id="barche-t" class="font-display font-black text-[44px] md:text-6xl leading-[0.9] text-slate-900" data-i18n="barche_t">Scegli la tua barca</h2>
             <p class="text-[17px] text-slate-700 leading-relaxed mt-3 max-w-2xl" data-i18n="barche_p"></p>
-            <ul id="home-flotta" class="mt-5 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pb-4 md:grid md:grid-cols-5 md:mx-0 md:px-0 md:overflow-visible scrollbar-nascosta"></ul>
+            <ul id="home-flotta" class="mt-5 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pb-4 md:grid md:grid-cols-5 md:mx-0 md:px-0 md:overflow-visible scrollbar-nascosta"></ul>
             <a href="catalogo.html" class="mt-2 inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 min-h-[56px] rounded-full w-full md:w-auto"><i class="fa-solid fa-ship text-onda" aria-hidden="true"></i> <span data-i18n="barche_cta">Confronta barche e prezzi</span></a>
         </section>
 
@@ -243,7 +243,7 @@
         <section class="largo app-giornata" aria-labelledby="app-t">
             <div>
                 <h2 id="app-t" class="font-display font-black text-[42px] md:text-6xl leading-none text-slate-900" data-i18n="app_t">Il navigatore ti porta, il diario racconta</h2>
-                <p class="text-[17px] text-slate-700 leading-relaxed mt-4" data-i18n="app_p">Sul telefono scegli dove andare, segui la rotta e sai quando è ora di rientrare. A fine giornata il tuo giro diventa una storia per Instagram. Niente da scaricare.</p>
+                <p class="text-[17px] text-slate-700 leading-relaxed mt-4" data-i18n="app_p">Sul telefono scegli dove andare e segui la rotta. Ti avvisa vicino alle zone vietate e quando è ora di rientrare. Se serve, con un tocco ci mandi la tua posizione. A fine giornata il tuo giro diventa una storia per Instagram.</p>
             </div>
             <div class="app-schermi">
                 <img src="sito/portale-it.webp" data-img-lingua="sito/portale-{l}.webp" width="585" height="1200" loading="lazy" alt="Il portale di bordo sul telefono: la rotta del giro Isola e Arco Magno disegnata sulla carta" data-i18n-alt="app_alt1">
@@ -381,8 +381,8 @@
         function disegnaFlottaHome() {
             const ul = document.getElementById('home-flotta'), tr = k => (translations[currentLang] || {})[k] || translations.it[k], eu = v => currentLang === 'en' ? '€' + v : v + ' €';
             document.getElementById('home-barche').hidden = !flottaHome.length;
-            ul.innerHTML = Giri.ordina(flottaHome, '').map(b => { const n = Giri.persone(b), p = Giri.prezzo(b, false, 'mezza'), nome = esc(String(b.titolo || '').replace(/\s*\d+\s*CV\s*$/i, ''));
-                return `<li class="snap-start shrink-0 w-[62%] sm:w-[40%] md:w-auto"><a href="catalogo.html#barca-${esc(b.id)}" class="block h-full bg-white rounded-[1.6rem] p-2 pb-4 shadow-lg"><span class="block aspect-[4/3] rounded-[1.2rem] overflow-hidden bg-slate-300"><img src="${esc(b.immagine_url || 'storie/posto-azzurra.webp')}" alt="" loading="lazy" class="w-full h-full object-cover"></span><b class="block font-display font-black uppercase text-[24px] leading-none text-slate-900 mt-3 px-2">${nome}</b><span class="block text-[15px] text-slate-700 px-2 mt-1.5">${n ? esc(tr('barca_posti').replace('{n}', n)) : ''}</span>${p ? `<span class="block text-[15px] text-slate-700 px-2 mt-0.5">${esc(tr('barca_da')).replace('{e}', '<b class="text-slate-900">' + eu(p).replace(' ', '&nbsp;') + '</b>')}</span>` : ''}</a></li>`; }).join('');
+            ul.innerHTML = Giri.ordina(flottaHome, '').sort((a, b) => (Giri.prezzo(a, false, 'mezza') || 1e9) - (Giri.prezzo(b, false, 'mezza') || 1e9)).map(b => { const n = Giri.persone(b), p = Giri.prezzo(b, false, 'mezza'), nome = esc(String(b.titolo || '').replace(/\s*\d+\s*CV\s*$/i, ''));
+                return `<li class="snap-start shrink-0 w-[46%] sm:w-[32%] md:w-auto"><a href="catalogo.html#barca-${esc(b.id)}" class="block h-full bg-white rounded-[1.6rem] p-2 pb-4 shadow-lg"><span class="block aspect-[4/3] rounded-[1.2rem] overflow-hidden bg-slate-300"><img src="${esc(b.immagine_url || 'storie/posto-azzurra.webp')}" alt="" loading="lazy" class="w-full h-full object-cover"></span><b class="block font-display font-black uppercase text-[21px] leading-none text-slate-900 mt-3 px-2">${nome}</b><span class="block text-[15px] text-slate-700 px-2 mt-1.5">${n ? esc(tr('barca_posti').replace('{n}', n)) : ''}</span>${p ? `<span class="block text-[15px] text-slate-700 px-2 mt-0.5">${esc(tr('barca_da')).replace('{e}', '<b class="text-slate-900">' + eu(p).replace(' ', '&nbsp;') + '</b>')}</span>` : ''}</a></li>`; }).join('');
         }
         // Slot vetrina e FAQ del CMS nella lingua scelta (richiamata anche da setLanguage)
         function disegnaTestiCMSIndex() {
@@ -465,7 +465,7 @@
                 stat_app_title: "Navigatore e diario", voto_n: "4,9", voto: "136 recensioni su Google", barche_t: "Scegli la tua barca", barche_p: "Tendalino, stereo, doccia e navigatore compresi. Carburante a parte.", barche_cta: "Confronta barche e prezzi", barca_posti: "Fino a {n} persone", barca_da: "Da {e} la mezza giornata",
                 stat_app_sub: "Compresi nel noleggio",
                 app_t: "Il navigatore ti porta, il diario racconta",
-                app_p: "Sul telefono scegli dove andare, segui la rotta e sai quando è ora di rientrare. A fine giornata il tuo giro diventa una storia per Instagram. Niente da scaricare.",
+                app_p: "Sul telefono scegli dove andare e segui la rotta. Ti avvisa vicino alle zone vietate e quando è ora di rientrare. Se serve, con un tocco ci mandi la tua posizione. A fine giornata il tuo giro diventa una storia per Instagram.",
                 app_alt1: "Il portale di bordo sul telefono: la rotta del giro Isola e Arco Magno disegnata sulla carta",
                 app_alt2: "Esempio di storia Instagram creata dal diario di bordo, con rotta e foto della giornata",
                 skip_link: "Salta al contenuto",
@@ -521,7 +521,7 @@
                 stat_app_title: "Navigator and logbook", voto_n: "4.9", voto: "136 reviews on Google", barche_t: "Choose your boat", barche_p: "Sunshade, stereo, shower and navigator included. Fuel is extra.", barche_cta: "Compare boats and prices", barca_posti: "Up to {n} people", barca_da: "From {e} for a half day",
                 stat_app_sub: "Included in the rental",
                 app_t: "The navigator guides you, the logbook tells the story",
-                app_p: "On your phone you choose where to go, follow the route and know when to head back. At the end of the day your trip becomes an Instagram story. Nothing to download.",
+                app_p: "On your phone you choose where to go and follow the route. It warns you near restricted areas and when it is time to head back. If you need us, one tap sends us your position. At the end of the day your trip becomes an Instagram story.",
                 app_alt1: "The on-board portal on a phone: the Island and Arco Magno route drawn on the chart",
                 app_alt2: "Example of an Instagram story made by the logbook, with the route and photos of the day",
                 skip_link: "Skip to content",
@@ -577,7 +577,7 @@
                 stat_app_title: "Navegador y diario", voto_n: "4,9", voto: "136 reseñas en Google", barche_t: "Elige tu barco", barche_p: "Toldo, estéreo, ducha y navegador incluidos. Combustible aparte.", barche_cta: "Compara barcos y precios", barca_posti: "Hasta {n} personas", barca_da: "Desde {e} el medio día",
                 stat_app_sub: "Incluidos en el alquiler",
                 app_t: "El navegador te guía, el diario lo cuenta",
-                app_p: "En el móvil eliges adónde ir, sigues el rumbo y sabes cuándo volver. Al final del día tu ruta se convierte en una historia para Instagram. Nada que descargar.",
+                app_p: "En el móvil eliges adónde ir y sigues el rumbo. Te avisa cerca de las zonas prohibidas y cuando es hora de volver. Si hace falta, con un toque nos envías tu posición. Al final del día tu ruta se convierte en una historia para Instagram.",
                 app_alt1: "El portal de a bordo en el teléfono: la ruta Isla y Arco Magno dibujada en la carta",
                 app_alt2: "Ejemplo de historia de Instagram creada por el diario de a bordo, con la ruta y las fotos del día",
                 skip_link: "Saltar al contenido",
