@@ -9,37 +9,37 @@
     const SB_KEY = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const T = {
         it: {
-            wa_generico: 'Ciao! Vorrei informazioni per un noleggio.\nData: \nPersone: \nMezza o intera giornata: ',
-            wa_barca: 'Ciao! Vorrei informazioni per il noleggio della barca {b}.\nData: \nPersone: \nMezza o intera giornata: ',
+            wa_generico: 'Ciao! Vorrei informazioni per un noleggio.\nData: \nPersone: \nMattina, pomeriggio o giornata intera: ',
+            wa_barca: 'Ciao! Vorrei informazioni per il noleggio della barca {b}.\nData: \nPersone: \nMattina, pomeriggio o giornata intera: ',
             wa_sup: 'Ciao! Vorrei informazioni sul noleggio del SUP.\nData: \nPer quante ore: ',
             wa_posto: 'Ciao! Vorrei fare il giro: {p}.\nData: \nPersone: ',
             banchina: 'Banchina Nauticovi, Praia a Mare',
             maps: 'Apri in Maps',
-            orari: 'Mattina 9–13 · Pomeriggio 14–18 · Giornata intera 9–18',
+            orari: 'Mattina 9–13 · Pomeriggio 14–18 · Giornata intera 9–18', anticipo: 'Arriva almeno 15 minuti prima.',
             privacy: 'Privacy e cookie',
             chiama: 'Chiama 348 436 4498', spiaggia: 'sulla spiaggia', parcheggio: 'Parcheggio di fronte al lido Paradise Beach', arrivo: 'Come arrivare'
         },
         en: {
-            wa_generico: 'Hi! I would like information about a rental.\nDate: \nPeople: \nHalf or full day: ',
-            wa_barca: 'Hi! I would like information about renting the boat {b}.\nDate: \nPeople: \nHalf or full day: ',
+            wa_generico: 'Hi! I would like information about a rental.\nDate: \nPeople: \nMorning, afternoon or full day: ',
+            wa_barca: 'Hi! I would like information about renting the boat {b}.\nDate: \nPeople: \nMorning, afternoon or full day: ',
             wa_sup: 'Hi! I would like information about renting a SUP.\nDate: \nHow many hours: ',
             wa_posto: 'Hi! I would like to do this trip: {p}.\nDate: \nPeople: ',
             banchina: 'Nauticovi dock, Praia a Mare',
             maps: 'Open in Maps',
-            orari: 'Morning 9am–1pm · Afternoon 2pm–6pm · Full day 9am–6pm',
+            orari: 'Morning 9am–1pm · Afternoon 2pm–6pm · Full day 9am–6pm', anticipo: 'Please arrive at least 15 minutes early.',
             privacy: 'Privacy and cookies',
-            chiama: 'Call +39 348 436 4498', spiaggia: 'on the beach', parcheggio: 'Car park opposite the Paradise Beach lido', arrivo: 'How to get here'
+            chiama: 'Call +39 348 436 4498', spiaggia: 'on the beach', parcheggio: 'Car park opposite the Paradise Beach club', arrivo: 'How to get here'
         },
         es: {
-            wa_generico: '¡Hola! Quisiera información sobre un alquiler.\nFecha: \nPersonas: \nMedio día o día completo: ',
-            wa_barca: '¡Hola! Quisiera información sobre el alquiler del barco {b}.\nFecha: \nPersonas: \nMedio día o día completo: ',
+            wa_generico: '¡Hola! Quisiera información sobre un alquiler.\nFecha: \nPersonas: \nMañana, tarde o día completo: ',
+            wa_barca: '¡Hola! Quisiera información sobre el alquiler del barco {b}.\nFecha: \nPersonas: \nMañana, tarde o día completo: ',
             wa_sup: '¡Hola! Quisiera información sobre el alquiler de SUP.\nFecha: \nCuántas horas: ',
             wa_posto: '¡Hola! Quisiera hacer esta excursión: {p}.\nFecha: \nPersonas: ',
             banchina: 'Muelle Nauticovi, Praia a Mare',
             maps: 'Abrir en Maps',
-            orari: 'Mañana 9–13 · Tarde 14–18 · Día completo 9–18',
+            orari: 'Mañana 9–13 · Tarde 14–18 · Día completo 9–18', anticipo: 'Llega al menos 15 minutos antes.',
             privacy: 'Privacidad y cookies',
-            chiama: 'Llama al +39 348 436 4498', spiaggia: 'en la playa', parcheggio: 'Aparcamiento frente al lido Paradise Beach', arrivo: 'Cómo llegar'
+            chiama: 'Llama al +39 348 436 4498', spiaggia: 'en la playa', parcheggio: 'Aparcamiento frente al balneario Paradise Beach', arrivo: 'Cómo llegar'
         }
     };
     const lingua = () => { try { return localStorage.getItem('nauticovi_lang') || 'it'; } catch (e) { return 'it'; } };
@@ -69,7 +69,7 @@
             el.innerHTML = `<ul class="blocco-banchina space-y-2 text-[16px] leading-snug">
                 <li class="flex gap-2.5 items-start"><i class="fa-solid fa-location-dot mt-1 w-4 text-center" aria-hidden="true"></i><span><b>${esc(nome)}</b>, ${esc(t('spiaggia'))} · <a href="${maps}" target="_blank" rel="noopener" class="underline underline-offset-4 font-bold inline-flex items-center min-h-[44px]">${esc(t('maps'))}</a></span></li>${/dove-siamo/.test(location.pathname) ? '' : `
                 <li class="flex gap-2.5 items-start"><i class="fa-solid fa-square-parking mt-1 w-4 text-center" aria-hidden="true"></i><span>${esc(t('parcheggio'))} · <a href="dove-siamo.html" class="underline underline-offset-4 font-bold inline-flex items-center min-h-[44px]">${esc(t('arrivo'))}</a></span></li>`}
-                <li class="flex gap-2.5 items-start"><i class="fa-regular fa-clock mt-1 w-4 text-center" aria-hidden="true"></i><span>${esc(t('orari'))}</span></li>
+                <li class="flex gap-2.5 items-start"><i class="fa-regular fa-clock mt-1 w-4 text-center" aria-hidden="true"></i><span>${esc(t('orari'))}${/dove-siamo/.test(location.pathname) ? '' : '. ' + esc(t('anticipo'))}</span></li>
             </ul>`;
         });
         document.querySelectorAll('[data-orari-uscite]').forEach(el => { el.textContent = t('orari'); });

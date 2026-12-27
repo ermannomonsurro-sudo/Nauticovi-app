@@ -82,7 +82,7 @@
         const rotta = () => { const n = menu.querySelector('nav'), a = n.getBoundingClientRect(), d = 'M' + [...n.querySelectorAll('.menu-segno')].map(x => { const r = x.getBoundingClientRect(); return (r.left - a.left + r.width / 2).toFixed(1) + ' ' + (r.top - a.top + r.height / 2).toFixed(1); }).join('L'); n.querySelectorAll('path.bordo, path.linea').forEach(p => p.setAttribute('d', d)); };
         bm.addEventListener('click', () => { menu.showModal(); rotta(); caricaMare(); });
         addEventListener('resize', () => { if (menu.open) rotta(); });
-        let prima = scrollY; addEventListener('scroll', () => { if (menu.open) return; const y = scrollY, d = y - prima; if (y < 500) box.classList.remove('torna'); else if (Math.abs(d) < 12) return; else box.classList.toggle('torna', d < 0); prima = y; }, { passive: true });
+        let prima = scrollY; addEventListener('scroll', () => { if (menu.open) return; const y = scrollY, d = y - prima; if (y < 500) box.classList.remove('torna'); else if (Math.abs(d) < 12) return; else box.classList.toggle('torna', d < 0 && d > -innerHeight / 2); prima = y; }, { passive: true });
         menu.addEventListener('click', e => { const b = e.target.closest('[data-lingua]'); if (b) { window.setLanguage(b.dataset.lingua); rotta(); return; } if (e.target === menu || e.target.closest('a, .chiudi')) menu.close(); });
     }
     // Mare di adesso, dalla stessa fonte del portale: solo dati, nessun consiglio. Se manca un valore la riga non esce
