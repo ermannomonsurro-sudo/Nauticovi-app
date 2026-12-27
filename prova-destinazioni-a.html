@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex">
+    <title>Destinazioni, versione A</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="tema.css"><link rel="stylesheet" href="pagine.css"><link rel="stylesheet" href="prova-dest.css">
+    <script src="contatti.js" defer></script>
+</head>
+<body>
+<style>
+html { scroll-snap-type: y proximity; } main { display: block; padding: 0; }
+.scena { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background: #0A2430; overflow: hidden; scroll-snap-align: start; }
+.scena > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .scena::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,24,32,.92) 0%, rgba(5,24,32,.62) 34%, rgba(5,24,32,0) 62%, rgba(5,24,32,.35) 100%); }
+.scena > div { position: relative; z-index: 1; padding-bottom: 2.25rem; } .scena h1, .scena h2 { font-size: clamp(60px, 20vw, 88px); line-height: .84; text-transform: uppercase; color: #fff; margin: 0 0 .9rem; max-width: 8ch; } .scena p { max-width: 32rem; font-size: 19px; line-height: 1.4; } .scena .dati { font-weight: 700; margin-top: .6rem; font-size: 17px; }
+.scena .regola { color: #fff; margin-top: .8rem; font-size: 16px; } .scena .regola i { color: #3CD6C6; } .scena .tasto { margin-top: 1.4rem; border: 0; cursor: pointer; font-family: inherit; }
+.barra-fissa { position: absolute; inset: 0 0 auto; z-index: 30; color: #fff; } .barra-fissa .cima { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; } .barra-fissa img { height: 3.5rem; display: block; }
+.fine { min-height: 60svh; display: flex; align-items: center; scroll-snap-align: start; } @media (min-width: 768px) { .scena h1, .scena h2 { font-size: 150px; } .scena > div { padding-bottom: 4rem; } }
+</style>
+    <header class="barra-fissa"><div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><div data-barra="menu"></div><script src="menu.js"></script></div></header>
+    <main id="contenuto"><h1 class="salta">Destinazioni</h1><div id="scene"></div>
+        <section class="scuro fine"><div class="stretto"><h2>Vuoi vederli tutti?</h2><p class="intro">In una giornata intera fai Arco Magno, Isola di Dino e la Secca di Castrocucco, a Maratea.</p><div class="tasti"><a class="tasto" data-wa="generico" href="https://wa.me/393484364498" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Scrivici su WhatsApp</a><a class="tasto linea" href="catalogo.html">Barche e prezzi</a></div></div></section>
+    </main>
+    <dialog id="scheda" aria-labelledby="s-nome"><div id="s-dentro"></div></dialog>
+    <footer><strong>NAUTICOVI, Praia a Mare (CS)</strong><br><a href="privacy.html" data-link-privacy>Privacy e cookie</a></footer>
+    <script type="application/json" id="testi">{"en":{},"es":{}}</script><script src="pagina.js"></script>
+    <script src="giri.js"></script><script src="storie.js"></script><script src="prova-dest.js"></script>
+</body>
+</html>
