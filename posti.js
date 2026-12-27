@@ -1,0 +1,94 @@
+// Pagina Destinazioni: posti per direzione, scheda del posto, dati dal gestionale.
+// Gestionale: CMS › Destinazioni › "Scheda destinazione". Se il titolo è quello di un posto qui sotto, foto e testo prendono il suo posto;
+// se è nuovo, si aggiunge. Il Comune decide la direzione: Praia = di fronte, Maratea = nord, tutti gli altri = sud. Con almeno una foto diventa un riquadro, senza resta nell'elenco.
+(function () {
+    'use strict';
+    const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
+    const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
+    const T = {
+        it: { dati: '{m} minuti di barca, da circa {e}', dati0: '{m} minuti di barca', costo: 'Da circa {e}', wa: 'Chiedi su WhatsApp', barche: 'Barche e prezzi', mappa: 'Vedi la rotta sulla carta', carta: 'Carta della costa con la rotta dalla banchina', chiudi: 'Chiudi', prec: 'Foto precedente', succ: 'Foto successiva', di: '{i} di {n}', msg: 'Ciao! Vorrei andare a: {p}.\nData: \nPersone: ',
+            nuoto: 'Ancori fuori, a 200 metri, ed entri nelle grotte a nuoto.', arco: 'Si guarda dalla barca, ad almeno 200 metri. Vietato passare sotto l’arco, anche a nuoto.' },
+        en: { dati: '{m} minutes by boat, from about {e}', dati0: '{m} minutes by boat', costo: 'From about {e}', wa: 'Ask on WhatsApp', barche: 'Boats and prices', mappa: 'See the route on the chart', carta: 'Chart of the coast with the route from the dock', chiudi: 'Close', prec: 'Previous photo', succ: 'Next photo', di: '{i} of {n}', msg: 'Hi! I would like to go to: {p}.\nDate: \nPeople: ',
+            nuoto: 'You anchor outside, 200 metres away, and swim into the caves.', arco: 'You admire it from the boat, at least 200 metres away. Passing under the arch is forbidden, even swimming.' },
+        es: { dati: '{m} minutos en barco, desde unos {e}', dati0: '{m} minutos en barco', costo: 'Desde unos {e}', wa: 'Pregunta por WhatsApp', barche: 'Barcos y precios', mappa: 'Ver la ruta en la carta', carta: 'Carta de la costa con la ruta desde el muelle', chiudi: 'Cerrar', prec: 'Foto anterior', succ: 'Foto siguiente', di: '{i} de {n}', msg: '¡Hola! Quisiera ir a: {p}.\nFecha: \nPersonas: ',
+            nuoto: 'Anclas fuera, a 200 metros, y entras a nado en las cuevas.', arco: 'Se admira desde el barco, a 200 metros como mínimo. Prohibido pasar bajo el arco, también a nado.' }
+    };
+    // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
+    const ZONE = [
+        { id: 'dino', min: 5, it: ['Di fronte a Praia', 'In cinque minuti sei davanti alla prima grotta.'], en: ['Right in front of Praia', 'Five minutes and you are in front of the first cave.'], es: ['Enfrente de Praia', 'En cinco minutos estás frente a la primera cueva.'], posti: [
+            { k: /^isola di dino/i, min: 1, rotta: 1, regola: 'nuoto', foto: [F + 'uploads/1796846840524_nvv0e.jpg'], it: ['Isola di Dino', 'Due grotte da vedere: l’Azzurra, con la luce blu cobalto, e quella del Leone.'], en: ['Dino Island', 'Two caves to see: the Blue Grotto, with its cobalt-blue light, and the Lion’s Cave.'], es: ['Isla de Dino', 'Dos cuevas para ver: la Gruta Azul, con su luz azul cobalto, y la Gruta del León.'] },
+            { k: /leone/i, min: 1, rotta: 1, regola: 'nuoto', foto: [F + 'uploads/1796846759887_yv3cl.jpg'], it: ['Grotta del Leone', 'Prende il nome dalla roccia a forma di leone sdraiato. Il fondo di sabbia è ideale per l’ancora.'], en: ['Lion’s Cave', 'Named after the rock shaped like a lying lion. The sandy seabed is ideal for anchoring.'], es: ['Gruta del León', 'Debe su nombre a la roca con forma de león tumbado. El fondo de arena es ideal para fondear.'] },
+            { k: /azzurra/i, rotta: 1, regola: 'nuoto', foto: [F + 'migrazione/4fc83b6a-251f-41c8-9bcf-ed7852cf930d_immagine_url.webp'], it: ['Grotta Azzurra', 'La più famosa dell’isola, per i riflessi cobalto del mare.'], en: ['Blue Grotto', 'The most famous cave on the island, for the cobalt reflections of the sea.'], es: ['Gruta Azul', 'La más famosa de la isla, por los reflejos cobalto del mar.'] }] },
+        { id: 'arcomagno', min: 12, it: ['Verso sud, fino a Scalea', 'Archi di roccia, torri e grotte.'], en: ['Heading south, to Scalea', 'Rock arches, towers and caves.'], es: ['Hacia el sur, hasta Scalea', 'Arcos de roca, torres y cuevas.'], posti: [
+            { k: /arco magno/i, min: 1, rotta: 1, regola: 'arco', foto: [F + 'migrazione/bf93f552-7880-4757-b961-53df232562c1_immagine_url.jpg'], it: ['Arco Magno', 'Un arco di roccia scavato dal mare. Dalla barca lo vedi intero, con il cielo dentro.'], en: ['Arco Magno', 'A rock arch carved by the sea. From the boat you see all of it, with the sky inside.'], es: ['Arco Magno', 'Un arco de roca excavado por el mar. Desde el barco lo ves entero, con el cielo dentro.'] },
+            { k: /enea/i, it: ['Arco di Enea', 'Un altro arco di roccia, vicino all’Arco Magno.'], en: ['Arco di Enea', 'Another rock arch, close to Arco Magno.'], es: ['Arco di Enea', 'Otro arco de roca, cerca del Arco Magno.'] },
+            { k: /crawford/i, it: ['Torre Crawford', 'La torre di guardia di San Nicola Arcella, legata allo scrittore Francis Marion Crawford.'], en: ['Crawford Tower', 'The watchtower of San Nicola Arcella, linked to the writer Francis Marion Crawford.'], es: ['Torre Crawford', 'La torre de vigilancia de San Nicola Arcella, ligada al escritor Francis Marion Crawford.'] },
+            { k: /pecora/i, it: ['Grotta della Pecora', 'All’ingresso una roccia sembra la testa di una pecora.'], en: ['Grotta della Pecora (Sheep’s Cave)', 'A rock at the entrance looks like a sheep’s head.'], es: ['Grotta della Pecora (Cueva de la Oveja)', 'En la entrada, una roca parece la cabeza de una oveja.'] }] },
+        { id: 'maratea', min: 30, it: ['Verso nord, a Maratea', 'Una giornata intera tra acqua trasparente e pranzo a bordo.'], en: ['Heading north, to Maratea', 'A full day of clear water and lunch on board.'], es: ['Hacia el norte, a Maratea', 'Un día completo entre agua transparente y comida a bordo.'], posti: [
+            { k: /castrocucco/i, min: 1, rotta: 1, foto: [F + 'migrazione/38f14fdf-441f-4fff-8d9e-a1ce965675a3_immagine_url.jpg'], it: ['Secca di Castrocucco', 'La prima insenatura della costa di Maratea. Acqua limpida e ricca di vita: porta maschera e boccaglio.'], en: ['Castrocucco Shoal', 'The first cove of the Maratea coast. Clear water full of life: bring a mask and snorkel.'], es: ['Bajo de Castrocucco', 'La primera ensenada de la costa de Maratea. Agua transparente y llena de vida: lleva gafas y tubo.'] },
+            { k: /janni/i, it: ['Isolotto di Santo Janni', 'Prende il nome da una cappella dedicata a San Giovanni.'], en: ['Santo Janni islet', 'Named after a chapel dedicated to Saint John.'], es: ['Islote de Santo Janni', 'Debe su nombre a una capilla dedicada a San Juan.'] },
+            { k: /spiaggia nera|jannita/i, it: ['Spiaggia Nera', 'Sabbia scura tra gli scogli, a Cala Jannita. Accanto c’è la Grotta della Sciabella.'], en: ['Black Beach', 'Dark sand among the rocks, at Cala Jannita. The Sciabella cave is next to it.'], es: ['Playa Negra', 'Arena oscura entre las rocas, en Cala Jannita. Al lado está la cueva de la Sciabella.'] },
+            { k: /illicini/i, it: ['Illicini', 'Una spiaggia di sabbia e ciottoli chiusa nel verde.'], en: ['Illicini', 'A beach of sand and pebbles surrounded by greenery.'], es: ['Illicini', 'Una playa de arena y guijarros rodeada de verde.'] },
+            { k: /vranne/i, it: ['Spiaggia d’i Vranne', 'Ci si arriva solo dal mare.'], en: ['Vranne beach', 'You can only reach it by sea.'], es: ['Playa d’i Vranne', 'Solo se llega por mar.'] },
+            { k: /^porto/i, it: ['Porto di Maratea', 'Il punto più a nord dove arriviamo.'], en: ['Port of Maratea', 'The northernmost point we reach.'], es: ['Puerto de Maratea', 'El punto más al norte al que llegamos.'] }] }
+    ];
+    const $ = i => document.getElementById(i), L = () => T[document.documentElement.lang] ? document.documentElement.lang : 'it', tt = (k, v) => { let s = T[L()][k]; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
+    const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const solo = h => new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent.trim(); // i testi del gestionale possono avere grassetti
+    const testo = (p, i) => (p[L()] || p.it)[i] || p.it[i];
+    let flotta = [];
+    const costo = g => { const x = Giri.GIRI[g], p = flotta.map(b => Giri.prezzo(b, false, x.durata)).filter(Boolean); if (!p.length) return ''; const e = Math.round(Math.min(...p) + Giri.benzina(g)[0]); return L() === 'en' ? '€' + e : e + ' €'; };
+    const dati = z => { const e = costo(z.id); return tt(e ? 'dati' : 'dati0', { m: z.min, e }); };
+    const regola = r => r ? `<p class="divieto${r === 'nuoto' ? ' nuoto' : ''}"><i class="fa-solid ${r === 'arco' ? 'fa-ban' : 'fa-person-swimming'}" aria-hidden="true"></i><span>${esc(tt(r))}</span></p>` : '';
+
+    function disegna() {
+        $('zone').innerHTML = ZONE.map((z, i) => {
+            const conFoto = z.posti.filter(p => p.foto && p.foto.length), senza = z.posti.filter(p => !conFoto.includes(p)), pari = conFoto.length > 1 && conFoto.length % 2 === 0;
+            return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}"><div class="stretto"><h2 id="t-${z.id}">${esc(testo(z, 0))}</h2><p class="frase">${esc(testo(z, 1))}</p><p class="dati">${esc(dati(z))}</p>
+                <ul class="posti">${conFoto.map((p, j) => `<li${pari && j === conFoto.length - 1 ? ' class="largo"' : ''}><h3><button type="button" class="posto" aria-haspopup="dialog" data-z="${i}" data-p="${z.posti.indexOf(p)}"><img src="${esc(p.foto[0])}" alt="" ${i || j ? 'loading="lazy"' : ''}><span>${esc(testo(p, 0))}</span></button></h3></li>`).join('')}</ul>
+                ${z.id === 'arcomagno' ? regola('arco') : ''}
+                ${senza.length ? `<ul class="altri">${senza.map(p => `<li><b>${esc(testo(p, 0))}</b>${esc(testo(p, 1))}</li>`).join('')}</ul>` : ''}</div></section>`;
+        }).join('');
+        const c = costo('completo'); $('tutti-costo').hidden = !c; $('tutti-costo').textContent = c ? tt('costo', { e: c }) : '';
+    }
+
+    function apri(z, p) {
+        const s = $('scheda'), nome = testo(p, 0), n = p.foto.length;
+        s.innerHTML = `<button type="button" class="tondo chiudi-s" aria-label="${esc(tt('chiudi'))}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <div class="s-foto"><div class="s-nastro">${p.foto.map((f, i) => `<img src="${esc(f)}" alt="${esc(nome)}${n > 1 ? ', ' + esc(tt('di', { i: i + 1, n })) : ''}">`).join('')}</div>${n > 1 ? `<div class="s-giro"><output aria-live="polite">${esc(tt('di', { i: 1, n }))}</output><button type="button" class="tondo" data-vai="-1" aria-label="${esc(tt('prec'))}"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="tondo" data-vai="1" aria-label="${esc(tt('succ'))}"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>` : ''}</div>
+            <div class="s-testo"><h2 id="s-nome">${esc(nome)}</h2><p>${esc(testo(p, 1))}</p>${p.min ? `<p class="dati">${esc(dati(z))}</p>` : ''}${regola(p.regola)}
+                <div class="tasti"><a class="tasto" href="https://wa.me/393484364498?text=${encodeURIComponent(tt('msg', { p: nome }))}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ${esc(tt('wa'))}</a><a class="tasto linea" href="catalogo.html?giro=${z.id}">${esc(tt('barche'))}</a></div>
+                ${p.rotta ? `<details><summary>${esc(tt('mappa'))} <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="carta" role="img" aria-label="${esc(tt('carta'))}"></div></details>` : ''}</div>`;
+        const nastro = s.querySelector('.s-nastro'), pos = () => Math.round(nastro.scrollLeft / nastro.clientWidth);
+        if (n > 1) nastro.addEventListener('scroll', () => { const t = tt('di', { i: pos() + 1, n }), o = s.querySelector('output'); if (o.textContent !== t) o.textContent = t; }, { passive: true });
+        s.querySelectorAll('[data-vai]').forEach(b => b.addEventListener('click', () => nastro.scrollTo({ left: ((pos() + +b.dataset.vai + n) % n) * nastro.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+        s.querySelector('details')?.addEventListener('toggle', e => { const c = e.target.querySelector('.carta'); if (!e.target.open) return; if (!c.firstChild) Giri.carta(c, z.id); c.scrollIntoView({ block: 'nearest' }); });
+        s.showModal(); s.scrollTop = 0;
+    }
+    $('scheda').addEventListener('click', e => { if (e.target === $('scheda') || e.target.closest('.chiudi-s')) $('scheda').close(); });
+    $('zone').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) apri(ZONE[b.dataset.z], ZONE[b.dataset.z].posti[b.dataset.p]); });
+
+    // Dal gestionale: "destinazioni" (portale) dà solo una foto a chi non l'ha; "guida_destinazione" comanda su foto e testo
+    function unisci(righe) {
+        const foto = r => [r.immagine_url, r.foto_2, r.foto_3].filter(u => /^https:/.test(u || '') && !/images\.unsplash\.com/.test(u)), tutti = ZONE.flatMap(z => z.posti);
+        righe.filter(r => r.categoria === 'destinazioni').forEach(r => { const p = tutti.find(x => x.k && x.k.test(r.titolo || '')), f = foto(r); if (p && f.length && !(p.foto && p.foto.length > 1)) p.foto = f; });
+        righe.filter(r => r.categoria === 'guida_destinazione').forEach(r => {
+            const titolo = solo(r.titolo), comune = titolo + ' ' + (r.sottotitolo || ''), f = foto(r); if (!titolo || /^costa di maratea/i.test(titolo)) return; // la costa intera è già la sezione nord
+            let p = tutti.find(x => x.k && x.k.test(titolo));
+            if (!p) { p = {}; (/maratea/i.test(comune) ? ZONE[2] : /praia|dino/i.test(comune) ? ZONE[0] : ZONE[1]).posti.push(p); tutti.push(p); }
+            if (f.length) p.foto = f;
+            if (p.regola === 'arco') return; // testo dell'Arco Magno fisso: contiene il divieto
+            const tr = r.traduzioni || {}, d = solo(r.descrizione), v = l => [solo(tr[l] && tr[l].titolo) || (p[l] || [])[0] || titolo, solo(tr[l] && tr[l].descrizione) || (p[l] || [])[1] || d];
+            p.en = v('en'); p.es = v('es'); p.it = [titolo, d || (p.it || [])[1] || ''];
+        });
+    }
+    async function carica() {
+        try {
+            const r = await fetch(URL_DB + '?select=*&categoria=in.(guida_destinazione,destinazioni,flotta)&order=ordine.asc,created_at.asc', { headers: { apikey: CHIAVE } }); if (!r.ok) return;
+            const righe = await r.json(); flotta = righe.filter(x => x.categoria === 'flotta' && !x.ritirata); unisci(righe); disegna(); mira();
+        } catch (e) { /* senza rete restano i posti scritti qui */ }
+    }
+    const mira = () => { if (!mosso && location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); };
+    let mosso = false; for (const ev of ['touchmove', 'wheel', 'keydown']) addEventListener(ev, () => mosso = true, { once: true, passive: true });
+    disegna(); mira(); document.addEventListener('lingua', disegna); carica();
+})();

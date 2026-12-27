@@ -4274,7 +4274,7 @@
             index_slot:   { ico: '⭐', nome: 'Slot vetrina', dove: 'home › mete in evidenza (3 riquadri)', tit: 'Titolo dello slot', sub: 'Sottotitolo promozionale', desc: 'Breve descrizione', foto: 1, slot: 1 },
             index_faq:    { ico: '❓', nome: 'FAQ', dove: 'home › domande frequenti', tit: 'Domanda', desc: 'Risposta' },
             messaggi:     { ico: '💬', nome: 'Messaggio WhatsApp', dove: 'messaggi WhatsApp ai clienti (admin)', tit: 'Nome del messaggio', desc: 'Testo' },
-            guida_destinazione: { ico: '📸', nome: 'Scheda destinazione', dove: 'pagina Destinazioni', tit: 'Titolo della destinazione', sub: 'Comune (es. Praia a Mare)', desc: 'Descrizione estesa', foto: 1, galleria: 1, ordine: 1 }
+            guida_destinazione: { ico: '📸', nome: 'Scheda destinazione', dove: 'pagina Destinazioni', tit: 'Titolo della destinazione', sub: 'Comune (decide la direzione: Praia a Mare, San Nicola Arcella, Scalea, Maratea)', desc: 'Descrizione estesa', foto: 1, galleria: 1, ordine: 1 }
         };
         const ORDINATI = ['index_slot', 'guida_destinazione'];
 
@@ -4282,7 +4282,7 @@
             guest:        { label: 'Portale di bordo', ico: 'fa-compass', color: 'text-cyan-600', tipi: ['destinazioni', 'base', 'pericoli', 'itinerari', 'tips', 'divieti'], hint: 'Il portale che il cliente usa in barca: punti GPS, base, pericoli, itinerari, consigli e divieti. Non compaiono nel sito pubblico.' },
             catalogo:     { label: 'Catalogo', ico: 'fa-ship', color: 'text-cyan-600', tipi: ['flotta'], hint: 'Pagina Flotta e prezzi — le barche mostrate sopra a quelle fisse della pagina, con foto, specifiche e tariffe.' },
             home:         { label: 'Home', ico: 'fa-house', color: 'text-cyan-600', tipi: ['index_slot', 'index_faq'], hint: 'Home del sito — i 3 slot "Le meraviglie da esplorare" (foto, titolo, breve descrizione) e le FAQ (aggiungi, modifica, elimina).' },
-            destinazioni: { label: 'Destinazioni', ico: 'fa-map-location-dot', color: 'text-cyan-600', tipi: ['guida_destinazione'], hint: 'Pagina Destinazioni — guida pubblica con galleria fino a 3 foto. Aggiungi quante destinazioni vuoi: le schede si dispongono da sole nella pagina.' },
+            destinazioni: { label: 'Destinazioni', ico: 'fa-map-location-dot', color: 'text-cyan-600', tipi: ['guida_destinazione'], hint: 'Pagina Destinazioni — guida pubblica con galleria fino a 3 foto. Aggiungi quante destinazioni vuoi. Con almeno una foto il posto diventa un riquadro da toccare, senza foto resta nell\'elenco. Il Comune decide la direzione.' },
             messaggi:     { label: 'Messaggi WhatsApp', ico: 'fa-comments', color: 'text-emerald-700', tipi: ['messaggi'], hint: 'I tre messaggi che mandi ai clienti dall\'admin: conferma della prenotazione, mattina dell\'uscita e grazie dopo il rientro. Scrivi il testo con i segnaposto tra graffe: al momento dell\'invio diventano nome, barca, link e video del cliente.' },
         };
 
