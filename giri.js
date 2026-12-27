@@ -4,11 +4,11 @@
     'use strict';
     const EURO_L = 2.5; // costo medio indicativo della benzina al litro
     const BARCHE = [
-        { k: /canaia/i, maratea: true, it: ['Il miglior gommone', 'Se non sai quale scegliere, parti da questa: va bene per tutti i giri.'], en: ['Our best RIB', 'Not sure which one to pick? Start here: it suits every trip.'], es: ['La mejor neumática', 'Si no sabes cuál elegir, empieza por esta: sirve para todas las rutas.'] },
-        { k: /coverline/i, maratea: true, it: ['Il miglior scafo', 'È quella che porta più persone e va bene per tutti i giri.'], en: ['Our best motorboat', 'It carries the most people and suits every trip.'], es: ['La mejor lancha', 'Es la que lleva más personas y sirve para todas las rutas.'] },
-        { k: /lancia/i, lenta: true, it: ['La più spaziosa', 'Va più piano e costa meno: per goderti il mare senza fretta.'], en: ['The most spacious', 'Slower and cheaper: for enjoying the sea without rushing.'], es: ['La más espaciosa', 'Va más despacio y cuesta menos: para disfrutar del mar sin prisas.'] },
-        { k: /bosun/i, it: ['Gommone per tutti i giri', 'Compatto, cinque metri: isola, Arco Magno e anche Maratea.'], en: ['A RIB for every trip', 'Compact, five metres: the island, Arco Magno and Maratea too.'], es: ['Neumática para todas las rutas', 'Compacta, cinco metros: la isla, Arco Magno y también Maratea.'] },
-        { k: /fiart|brezza/i, it: ['Scafo per tutti i giri', 'Per coppie e famiglie fino a quattro persone.'], en: ['A motorboat for every trip', 'For couples and families of up to four.'], es: ['Lancha para todas las rutas', 'Para parejas y familias de hasta cuatro personas.'] }
+        { k: /canaia/i, maratea: true, generica: true, it: "La nostra scelta se siete indecisi", en: "Our pick if you are not sure", es: "Nuestra elección si tenéis dudas" },
+        { k: /coverline/i, maratea: true, it: "È quella che porta più persone", en: "The one that carries the most people", es: "Es la que lleva más personas" },
+        { k: /lancia/i, lenta: true, it: "Ampio prendisole, va più piano, costa meno", en: "Large sunbathing area, slower, costs less", es: "Amplio solárium, va más despacio, cuesta menos" },
+        { k: /bosun/i, it: "Compatto: cinque metri", en: "Compact: five metres", es: "Compacta: cinco metros" },
+        { k: /fiart|brezza/i, it: "Per coppie e piccole famiglie", en: "For couples and small families", es: "Para parejas y familias pequeñas" }
     ];
     // Litri e durata: gli stessi del vecchio calcolatore, confermati dal gestore il 26/12/2026
     const GIRI = {
@@ -32,12 +32,23 @@
     // Prima le barche consigliate; per i giri lunghi quella lenta va in fondo
     const ordina = (lista, giro) => lista.slice().sort((a, b) => { const x = barca(a), y = barca(b); return (GIRI[giro] && GIRI[giro].lontano ? !!x.lenta - !!y.lenta : 0) || x.ordine - y.ordine || String(a.titolo).localeCompare(String(b.titolo), 'it', { numeric: true }); });
 
+    // Numeri troppo vicini sulla carta: si allontanano quel tanto che basta per leggerli tutti (la rotta non cambia)
+    function distanzia(punti, molo) {
+        const p = punti.map(x => x.slice()), MIN = 84;
+        for (let giro = 0; giro < 12; giro++) for (let i = 0; i < p.length; i++) for (let j = i + 1; j <= p.length; j++) {
+            const fermo = j === p.length, a = p[i], b = fermo ? molo : p[j], dx = a[0] - b[0], dy = a[1] - b[1], d = Math.hypot(dx, dy) || 1, s = (MIN - d) / (fermo ? 1 : 2);
+            if (d >= MIN) continue;
+            a[0] += dx / d * s; a[1] += dy / d * s; if (!fermo) { b[0] -= dx / d * s; b[1] -= dy / d * s; }
+        }
+        return p;
+    }
+
     // Carta illustrata con la rotta (serve storie.js). La linea si disegna quando la carta entra nello schermo.
     async function carta(box, giro) {
         if (giro === 'arcomagno' || giro === 'completo') box.style.aspectRatio = giro === 'completo' ? '1 / 1.1' : '1'; // giri alti: la carta si allunga, le tappe restano dentro
         const g = GIRI[giro], luoghi = g.posti.map((p, i) => ({ id: p, lat: POSTI[p].lat, lng: POSTI[p].lng, t: i + 1 })), c = window.Storie && Storie.carta(BANCHINA, luoghi);
         if (!c) { box.hidden = true; return; }
-        const pt = luoghi.map(p => c.punto(p.lat, p.lng)), m = c.punto(BANCHINA.lat, BANCHINA.lng), ys = pt.concat([m]).map(p => p[1]), h = 1080 * box.clientHeight / box.clientWidth || 800;
+        const pt = distanzia(luoghi.map(p => c.punto(p.lat, p.lng)), c.punto(BANCHINA.lat, BANCHINA.lng)), m = c.punto(BANCHINA.lat, BANCHINA.lng), ys = pt.concat([m]).map(p => p[1]), h = 1080 * box.clientHeight / box.clientWidth || 800;
         const y0 = Math.max(0, Math.min(1920 - h, (Math.min(...ys) + Math.max(...ys)) / 2 - h / 2));
         const palla = (p, dentro, cls) => `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})" class="${cls}">${dentro}</g>`;
         box.innerHTML = `<svg viewBox="0 ${y0.toFixed(0)} 1080 ${h.toFixed(0)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="storie/${c.sc}-nv.webp" width="1080" height="1920"/><path class="scia"/><path class="rotta" pathLength="1"/>

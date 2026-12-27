@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Nauticovi Admin">
-    <link rel="apple-touch-icon" href="app-icon.png">
+    <link rel="apple-touch-icon" href="app-icon-192.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tema.js"></script>
     <script src="paesi.js"></script>
@@ -513,14 +513,14 @@
                             <!-- FOTO -->
                             <div id="box-foto-cms" class="space-y-2 p-3 bg-slate-100 rounded-xl border border-slate-200">
                                 <b class="block text-slate-800 font-bold uppercase text-xs"><i class="fa-solid fa-image text-cyan-600"></i> Foto principale</b>
-                                <p class="text-xs text-slate-600">Carica la foto così com'è, orizzontale o verticale: niente ritaglio. Il sito la adatta da solo ai riquadri.</p>
+                                <p class="text-xs text-slate-600">Orizzontale: resta intera. Verticale: scegli tu quale parte si vede.</p>
                                 <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_immagine_url')" aria-label="Carica foto principale" class="f-file">
                                 <input type="url" id="cms_immagine_url" aria-label="URL foto principale" oninput="aggiornaAnteprimeFoto()" placeholder="oppure incolla un URL https://..." class="f-in text-xs">
                                 <div id="box-galleria-extra" class="pt-2 border-t border-slate-300/60 space-y-2 hidden">
                                     <b class="block text-purple-900 font-bold uppercase text-xs">📸 Galleria (foto 2 e 3, facoltative)</b>
-                                    <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_foto_2')" class="f-file">
+                                    <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_foto_2')" aria-label="Carica foto 2" class="f-file">
                                     <input type="url" id="cms_foto_2" oninput="aggiornaAnteprimeFoto()" placeholder="Foto 2 — URL" class="f-in text-xs">
-                                    <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_foto_3')" class="f-file">
+                                    <input type="file" accept="image/*" onchange="uploadFotoSupabaseStorage(this,'cms_foto_3')" aria-label="Carica foto 3" class="f-file">
                                     <input type="url" id="cms_foto_3" oninput="aggiornaAnteprimeFoto()" placeholder="Foto 3 — URL" class="f-in text-xs">
                                 </div>
                                 <div id="box-anteprime-foto" class="hidden grid grid-cols-3 gap-2"></div>
@@ -571,10 +571,10 @@
                             <div id="box-prezzi-cms" class="hidden p-3 bg-cyan-50 border border-cyan-200 rounded-xl space-y-2">
                                 <b class="block text-cyan-900 font-bold uppercase text-xs">💶 Tariffe (€)</b>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <input type="number" id="cms_bassa_mezza" placeholder="Bassa mezza (120)" class="f-in">
-                                    <input type="number" id="cms_bassa_intera" placeholder="Bassa intera (200)" class="f-in">
-                                    <input type="number" id="cms_alta_mezza" placeholder="Alta mezza (150)" class="f-in">
-                                    <input type="number" id="cms_alta_intera" placeholder="Alta intera (220)" class="f-in">
+                                    <div><label for="cms_bassa_mezza" class="block text-xs font-bold text-slate-700">Giu/set, mezza giornata</label><input type="number" id="cms_bassa_mezza" placeholder="es. 120" class="f-in"></div>
+                                    <div><label for="cms_bassa_intera" class="block text-xs font-bold text-slate-700">Giu/set, giornata intera</label><input type="number" id="cms_bassa_intera" placeholder="es. 200" class="f-in"></div>
+                                    <div><label for="cms_alta_mezza" class="block text-xs font-bold text-slate-700">Lug/ago, mezza giornata</label><input type="number" id="cms_alta_mezza" placeholder="es. 150" class="f-in"></div>
+                                    <div><label for="cms_alta_intera" class="block text-xs font-bold text-slate-700">Lug/ago, giornata intera</label><input type="number" id="cms_alta_intera" placeholder="es. 220" class="f-in"></div>
                                 </div>
                             </div>
 
@@ -666,7 +666,7 @@
     </div>
 
     <!-- MODALE CERCA CLIENTE (da ogni schermata, tasto /) -->
-    <div id="cerca-modal" role="dialog" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[96] items-start justify-center p-3 pt-16" onclick="if (event.target === this) chiudiCercaGlobale()">
+    <div id="cerca-modal" role="dialog" aria-label="Cerca cliente" aria-modal="true" tabindex="-1" style="display:none" class="fixed inset-0 bg-slate-900/80 z-[96] items-start justify-center p-3 pt-16" onclick="if (event.target === this) chiudiCercaGlobale()">
         <div class="bg-white rounded-2xl p-4 w-full max-w-lg space-y-3 shadow-2xl max-h-[85vh] flex flex-col">
             <div class="flex items-center gap-2">
                 <label for="cerca-globale-q" class="sr-only">Cerca cliente</label>
@@ -749,7 +749,8 @@
             <input type="hidden" id="annulla_id" value="">
             <div>
                 <label class="block font-bold text-slate-600 uppercase">Motivo</label>
-                <select id="annulla_motivo" onchange="E('annulla_rimborso').checked = (this.value === 'meteo')" class="w-full mt-1 p-2 border rounded-lg bg-white outline-none font-semibold">
+                <select id="annulla_motivo" aria-label="Motivo della disdetta" class="w-full mt-1 p-2 border rounded-lg bg-white outline-none font-semibold">
+                    <option value="">— Scegli il motivo —</option>
                     <option value="meteo">Maltempo / mare mosso</option>
                     <option value="cliente">Richiesta del cliente</option>
                     <option value="guasto">Guasto / barca non disponibile</option>
@@ -1588,16 +1589,18 @@
             const n = listaNoleggi.find(x => String(x.id) === String(id));
             if (!n) return;
             setV('annulla_id', n.id);
-            setV('annulla_motivo', 'meteo');
+            setV('annulla_motivo', '');
             setV('annulla_nota', '');
-            E('annulla_rimborso').checked = true;
-            setTxt('annulla-info', `${n.nome_cliente} · ${n.barca || ''} · ${formattaDataIT(n.data_noleggio)}` + (n.caparra_ricevuta_il ? ` · caparra già ricevuta (€${n.caparra}): spunta il rimborso solo se la restituisci` : ''));
+            E('annulla_rimborso').checked = false;
+            E('annulla_rimborso').closest('label').style.display = n.caparra_ricevuta_il ? '' : 'none';
+            setTxt('annulla-info', `${n.nome_cliente} · ${n.barca || ''} · ${formattaDataIT(n.data_noleggio)}` + (n.caparra_ricevuta_il ? ` · caparra ricevuta (€${n.caparra}): spunta la casella solo se la restituisci` : ''));
             E('annulla-modal').style.display = 'flex';
         }
         function chiudiAnnulla() { E('annulla-modal').style.display = 'none'; }
 
         async function confermaAnnulla() {
             const id = val('annulla_id');
+            if (!val('annulla_motivo')) { toast('Scegli il motivo della disdetta', 'warn'); E('annulla_motivo').focus(); return; }
             const btn = E('btn-conferma-annulla');
             btn.disabled = true;
             const { error } = await _supabase.from('noleggi').update({
@@ -1908,6 +1911,8 @@
                     p: () => btnN('bg-white border border-emerald-500 text-emerald-800 hover:bg-emerald-50', `apriMessaggiNoleggio('${id}')`, 'fa-comments', 'Messaggi in altre lingue', 'I tre messaggi WhatsApp in italiano, inglese o spagnolo') },
                 copia: { ok: true, g: () => '',
                     p: () => btnN('bg-slate-200 hover:bg-slate-300 text-slate-700', `copiaLinkGuest('${id}', this)`, 'fa-link', 'Copia link', 'Copia il link personale del portale di bordo') },
+                toglicap: { ok: !!n.caparra_ricevuta_il && !saldato, g: () => '',
+                    p: () => btnN('bg-white border border-slate-300 text-slate-700 hover:bg-slate-50', `annullaCaparra('${id}')`, 'fa-rotate-left', `Togli caparra (ricevuta ${esc(dataCorta(n.caparra_ricevuta_il))})`, 'La caparra torna da ricevere') },
                 rientro: { ok: true,
                     g: () => btnG('bg-slate-800 hover:bg-slate-900 text-white', `apriRientro('${id}')`, 'fa-anchor', saldato ? 'Rientro / incasso' : 'Rientro e saldo'),
                     p: () => btnN('bg-slate-800 hover:bg-slate-900 text-white', `apriRientro('${id}')`, 'fa-anchor', saldato ? 'Rientro / incasso' : 'Rientro e saldo') },
@@ -1929,7 +1934,7 @@
             if (n.data_noleggio > oggi) primarie = A.caparra.ok ? ['invia', 'caparra'] : ['invia'];
             else if (n.data_noleggio === oggi) primarie = !saldato ? (senzaCheckin ? ['checkin', 'oggi', 'rientro'] : ['oggi', 'rientro']) : (!emessa && !isCollab() ? ['grazie', 'fic'] : ['grazie']);
             else primarie = !saldato ? ['rientro', 'grazie'] : (!emessa && !isCollab() ? ['grazie', 'fic'] : ['grazie']);
-            const ordineMenu = ['invia', 'oggi', 'grazie', 'messaggi', 'copia', 'checkin', 'caparra', 'rientro', 'fic', 'orari', 'ripeti', 'annulla', 'elimina'];
+            const ordineMenu = ['invia', 'oggi', 'grazie', 'messaggi', 'copia', 'checkin', 'caparra', 'toglicap', 'rientro', 'fic', 'orari', 'ripeti', 'annulla', 'elimina'];
             const listaP = primarie.filter(k => A[k].ok).map(k => A[k].g());
             return {
                 listaP,
@@ -2291,7 +2296,7 @@
                         </div>
                         <div class="flex items-center gap-1 flex-shrink-0">
                             ${(inCorso || futuro) ? `<button type="button" onclick="rimettiInServizio('${esc(p.id)}')" class="text-emerald-600 hover:text-emerald-800 p-1.5" title="Rimetti in servizio"><i class="fa-solid fa-circle-check"></i></button>` : ''}
-                            <button type="button" onclick="eliminaPeriodoFS('${esc(p.id)}')" class="text-red-400 hover:text-red-600 p-1.5" title="Elimina periodo"><i class="fa-solid fa-trash"></i></button>
+                            <button type="button" onclick="eliminaPeriodoFS('${esc(p.id)}')" class="text-red-600 hover:text-red-800 p-1.5" title="Elimina periodo"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>`;
                 }).join('') : '<p class="text-xs text-slate-600 italic">Nessun periodo registrato.</p>');
@@ -2665,13 +2670,13 @@
             const ord = { noleggi: (a, b) => b.n - a.n, ricavo: (a, b) => b.ricavo - a.ricavo, occupazione: (a, b) => (b.occPct ?? -1) - (a.occPct ?? -1) }[dashOrdine];
             const righe = d.barche.slice().sort((a, b) => ord(a, b) || String(a.barca.titolo).localeCompare(String(b.barca.titolo), 'it', { numeric: true }));
             const max = Math.max(1, ...righe.map(r => r.n));
-            const cella = (k, v) => `<div class="bg-slate-50 rounded-lg p-1.5"><span class="block text-xs text-slate-500 uppercase font-bold">${k}</span><b class="text-slate-800 text-xs">${v}</b></div>`;
+            const cella = (k, v) => `<div class="bg-slate-50 rounded-lg p-1.5"><span class="block text-xs text-slate-600 font-bold">${k}</span><b class="text-slate-800 text-xs">${v}</b></div>`;
             const corpo = righe.length ? righe.map((r, i) => {
                 const c = (typeof coloriBarca === 'function') ? coloriBarca(r.barca) : { solid: '#94a3b8', light: '#f1f5f9', text: '#475569' };
                 return `<div class="rounded-xl border border-slate-200 p-3 space-y-2" style="border-left:5px solid ${c.solid}">
                     <div class="flex justify-between items-center gap-2"><b class="text-sm text-slate-900">${i + 1}. ${esc(r.barca.titolo)}${r.barca.ritirata ? ' <span class="text-xs text-slate-400">(ritirata)</span>' : ''}</b><span class="text-sm font-black" style="color:${c.text}">${r.n} <span class="text-xs font-bold">noleggi</span></span></div>
                     ${dBarra(dPct(r.n, max), c.solid)}
-                    <div class="grid grid-cols-3 gap-1.5">${cella('Ricavo', fmtEuro(r.ricavo))}${cella('Occupazione', r.occPct == null ? '—' : r.occPct + '%')}${cella('Medio/uscita', fmtEuro(r.ricavoMedio))}</div>
+                    <div class="grid grid-cols-3 gap-1.5">${cella('Ricavo', fmtEuro(r.ricavo))}${cella('Occupata', r.occPct == null ? '—' : r.occPct + '%')}${cella('Per uscita', fmtEuro(r.ricavoMedio))}</div>
                     <div class="grid grid-cols-3 gap-1.5">${cella('Intere', r.intere)}${cella('Mezze', `${r.mattina + r.pomeriggio} <span class="font-normal text-xs text-slate-500">(${r.mattina} mat · ${r.pomeriggio} pom)</span>`)}${cella('Fuori servizio', r.fsGiorni + ' gg')}</div>
                     ${r.nCarb ? `<p class="text-xs text-slate-600">⛽ ${Math.round(r.litri * 10) / 10} L in ${r.nCarb} uscite · media ${Math.round(r.litriMedi * 10) / 10} L/uscita</p>` : ''}
                 </div>`;
@@ -2694,7 +2699,7 @@
 
         function sezStagione(d) {
             const s = d.stagionalita, tot = s.alta.n + s.bassa.n;
-            const blocco = (label, v, colore) => `<div class="rounded-xl p-3 text-white" style="background:${colore}"><span class="text-xs font-bold uppercase opacity-90">${label}</span><b class="block text-xl">${v.n} <span class="text-xs font-bold">noleggi</span></b><span class="text-xs">${fmtEuro(v.ricavo)} · medio ${fmtEuro(v.n ? v.ricavo / v.n : 0)}</span></div>`;
+            const blocco = (label, v, colore) => `<div class="rounded-xl p-3 text-white" style="background:${colore}"><span class="text-xs font-bold uppercase">${label}</span><b class="block text-xl">${v.n} <span class="text-xs font-bold">noleggi</span></b><span class="text-xs">${fmtEuro(v.ricavo)} · medio ${fmtEuro(v.n ? v.ricavo / v.n : 0)}</span></div>`;
             const maxM = Math.max(1, ...d.mesi.map(m => m.n));
             const mesi = d.mesi.length ? `<div class="flex items-end gap-1 h-28">${d.mesi.map(m => `<div class="flex-1 flex flex-col items-center justify-end h-full min-w-0"><span class="text-xs font-bold text-slate-700">${m.n || ''}</span><div class="w-full rounded-t bg-cyan-500" style="height:${Math.max(m.n ? 4 : 1, m.n * 80 / maxM)}px"></div><span class="text-xs text-slate-500 mt-0.5">${MESI_DASH[parseInt(m.ym.slice(5, 7), 10) - 1].slice(0, 3)}</span></div>`).join('')}</div>` : '';
             return dSezione('Alta e bassa stagione', 'fa-sun', `<div class="grid grid-cols-2 gap-2">${blocco('Alta (Lug–Ago)', s.alta, '#C2410C')}${blocco('Bassa (altri mesi)', s.bassa, '#0E7490')}</div>${tot ? mesi : '<p class="text-xs text-slate-400 italic">Nessun noleggio nel periodo.</p>'}`, 'Il grafico mostra i noleggi per mese (fino a 24 mesi).');
@@ -2729,7 +2734,10 @@
         function aggiornaBadge() {
             if (typeof statOperativo !== 'function') return;
             const op = statOperativo(listaNoleggi, dataLocaleISO());
-            BADGE = { oggi: op.oggi.length, noleggi: op.saldi.n + op.caparre.length + op.daFatturare };
+            // Solo ciò che è davvero da sistemare, come in "Da fare adesso": saldi dei giorni passati o in ritardo, caparre dei prossimi 7 giorni, fatture
+            const oggi = dataLocaleISO(), fra7 = dAddIso(oggi, 7), attivi = listaNoleggi.filter(n => n.stato_noleggio !== 'annullato');
+            const saldi = attivi.filter(n => (n.data_noleggio < oggi && !n.saldo_incassato_il) || minutiRitardo(n) > 0).length;
+            BADGE = { oggi: op.oggi.length, noleggi: saldi + op.caparre.filter(n => n.data_noleggio <= fra7).length + (isCollab() ? 0 : op.daFatturare) };
             setTxt('nav-oggi', op.oggi.length ? `Oggi: ${op.oggi.length} uscit${op.oggi.length === 1 ? 'a' : 'e'}` : 'Oggi: nessuna uscita');
             renderTabs();
         }
@@ -2846,10 +2854,6 @@
 
         function infoPagamento(n) {
             const p = [];
-            if (n.caparra_ricevuta_il) {
-                p.push(`Caparra ${esc(euro(n.caparra))} ricevuta il ${esc(formattaDataIT(n.caparra_ricevuta_il))}` +
-                    (n.saldo_incassato_il ? '' : ` <button type="button" onclick="annullaCaparra('${esc(n.id)}')" class="inline-flex items-center min-h-[44px] px-3 ml-1 rounded-full border border-slate-300 text-slate-700 font-bold hover:border-red-400 hover:text-red-700">Togli conferma caparra</button>`));
-            }
             if (n.saldo_incassato_il) p.push(`Saldo ${esc(euro(n.saldo_incassato))} incassato il ${esc(formattaDataIT(n.saldo_incassato_il))}`);
             if (n.litri_carburante != null || n.quota_carburante != null) {
                 p.push(`⛽ ${n.litri_carburante != null ? esc(n.litri_carburante) + ' L' : ''}${n.quota_carburante != null ? ' · ' + esc(euro(n.quota_carburante)) : ''}`);
@@ -3636,7 +3640,7 @@
                 const iso = aggiungiGiorni(inizio, i), g = statoGiorno(barche, idx, iso);
                 const fuori = iso.slice(0, 7) !== meseCorr, selezionato = iso === calSel, eOggi = iso === oggi;
                 const d = isoToDate(iso).getDate();
-                const num = `<span class="inline-flex items-center justify-center min-w-[22px] h-[22px] rounded-full text-xs font-bold ${eOggi ? 'bg-cyan-600 text-white' : (g.pieno ? 'text-rose-600' : 'text-slate-700')}">${d}</span>`;
+                const num = `<span class="inline-flex items-center justify-center min-w-[22px] h-[22px] rounded-full text-xs font-bold ${eOggi ? 'bg-cyan-600 text-white' : (g.pieno ? 'text-rose-700' : fuori ? 'text-slate-600' : 'text-slate-700')}">${d}</span>`;
                 let corpo;
                 if (largo) {
                     corpo = g.eventi.slice(0, 3).map(n => chipEvento(n, 'mt-0.5')).join('') +
@@ -3648,7 +3652,7 @@
                         g.fsBarche.slice(0, 2).map(() => '<i class="inline-block w-2 h-2 rounded-full border border-slate-400 bg-white"></i>').join('');
                     corpo = `<div class="flex flex-wrap justify-center gap-0.5 mt-1">${dots}</div>`;
                 }
-                celle += `<div onclick="calSelezionaGiorno('${iso}')" ${largo && iso >= oggi ? `data-drop-iso="${iso}"` : ''} class="cursor-pointer ${largo ? 'min-h-[92px] p-1' : 'min-h-[54px] p-0.5'} rounded-lg border ${selezionato ? 'border-cyan-500 ring-2 ring-cyan-300' : 'border-slate-200'} ${g.pieno ? 'bg-rose-50' : (fuori ? 'bg-slate-50' : 'bg-white')} ${fuori ? 'opacity-60' : ''} flex flex-col ${largo ? 'items-start' : 'items-center'}">${num}${corpo}</div>`;
+                celle += `<div onclick="calSelezionaGiorno('${iso}')" ${largo && iso >= oggi ? `data-drop-iso="${iso}"` : ''} class="cursor-pointer ${largo ? 'min-h-[92px] p-1' : 'min-h-[54px] p-0.5'} rounded-lg border ${selezionato ? 'border-cyan-500 ring-2 ring-cyan-300' : 'border-slate-200'} ${g.pieno ? 'bg-rose-50' : (fuori ? 'bg-slate-50' : 'bg-white')} flex flex-col ${largo ? 'items-start' : 'items-center'}">${num}${corpo}</div>`;
             }
 
             const griglia = `<div class="bg-white rounded-2xl shadow border border-slate-200 p-2 lg:col-span-2"><div class="grid grid-cols-7 gap-1">${intest}</div><div class="grid grid-cols-7 gap-1">${celle}</div>
@@ -3672,7 +3676,7 @@
                     const occ = n => {
                         const rientro = n.ora_rientro ? ' · rientro ' + String(n.ora_rientro).slice(0, 5) : '';
                         const pag = (typeof statoPagamento === 'function') ? statoPagamento(n) : null;
-                        return `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="w-full text-left rounded-xl p-2.5 shadow text-white" style="background:${c.pieno}"><b class="block text-sm truncate">${esc(n.nome_cliente)}</b><span class="text-xs opacity-95">${iconaSlot(n.tipo_uscita)} ${esc(etichettaSlot(n.tipo_uscita))}${esc(rientro)}</span><span class="block text-xs opacity-90 mt-0.5">${n.stato_checkin === 'completato' ? '✓' : '⌛'} check-in${pag ? ' · ' + esc(pag.label.replace(/^[^\wÀ-ú]+/, '')) : ''}</span></button>`;
+                        return `<button type="button" onclick="apriDettaglioNoleggio('${esc(n.id)}')" class="evento-pieno w-full text-left rounded-xl p-2.5 shadow text-white" style="background:${c.pieno}"><b class="block text-sm truncate">${esc(n.nome_cliente)}</b><span class="text-xs">${iconaSlot(n.tipo_uscita)} ${esc(etichettaSlot(n.tipo_uscita))}${esc(rientro)}</span><span class="block text-xs mt-0.5">${n.stato_checkin === 'completato' ? '✓' : '⌛'} check-in${pag ? ' · ' + esc(pag.label.replace(/^[^\wÀ-ú]+/, '')) : ''}</span></button>`;
                     };
                     const libero = (slot, label) => `<button type="button" onclick="nuovoNoleggioDa('${esc(b.id)}','${iso}','${slot}')" class="w-full rounded-xl p-2.5 border-2 border-dashed border-slate-300 hover:border-cyan-400 hover:bg-cyan-50 text-slate-500 text-xs font-bold text-center"><i class="fa-solid fa-plus"></i> ${label}<span class="block font-normal text-xs">libera</span></button>`;
                     corpo = (st.M && st.P && st.M.id === st.P.id) ? occ(st.M)
@@ -4623,7 +4627,7 @@
                     </div>
                     <div class="flex items-center gap-1 flex-shrink-0">
                         <button type="button" onclick="caricaInModificaCMS('${esc(it.id)}')" class="text-cyan-600 hover:text-cyan-800 p-1" title="Modifica"><i class="fa-solid fa-pen-to-square"></i></button>
-                        <button type="button" onclick="eliminaContenutoCMS('${esc(it.id)}')" class="text-red-400 hover:text-red-600 p-1" title="Elimina"><i class="fa-solid fa-trash"></i></button>
+                        <button type="button" onclick="eliminaContenutoCMS('${esc(it.id)}')" class="text-red-600 hover:text-red-800 p-1" title="Elimina"><i class="fa-solid fa-trash"></i></button>
                     </div></div>`;
             }).join('');
         }

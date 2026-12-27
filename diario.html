@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css">
     <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
-    <link rel="icon" type="image/png" href="app-icon.png">
+    <link rel="icon" type="image/png" href="app-icon-192.png">
     <style>[data-esci] { display: none; }</style>
 </head>
 <body style="background:#0A2430">
@@ -34,9 +34,9 @@
     function dataLungaStato(iso, l) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString(l === 'en' ? 'en-GB' : (l || 'it'), { weekday: 'long', day: 'numeric', month: 'long' }) : ''; }
     (function () {
         const TESTI = {
-            it: { carico: 'Apro il tuo diario…', no: 'Questo link non è valido. Chiedi a Nauticovi di rimandartelo.', rete: 'Non riesco a caricare il diario. Controlla la connessione.', prima: 'Il tuo diario si apre il giorno dell’uscita: {data}.', riprova: 'Riprova', portale: 'Apri il portale di bordo', apri: 'Apri il diario' },
-            en: { carico: 'Opening your logbook…', no: 'This link is not valid. Ask Nauticovi to send it again.', rete: 'Your logbook could not be loaded. Check your connection.', prima: 'Your logbook opens on the day of your trip: {data}.', riprova: 'Try again', portale: 'Open the on-board portal', apri: 'Open the logbook' },
-            es: { carico: 'Abriendo tu diario…', no: 'Este enlace no es válido. Pide a Nauticovi que te lo reenvíe.', rete: 'No se puede cargar el diario. Comprueba la conexión.', prima: 'Tu diario se abre el día de la salida: {data}.', riprova: 'Reintentar', portale: 'Abrir el portal de a bordo', apri: 'Abrir el diario' }
+            it: { carico: 'Apro il tuo diario…', no: 'Questo link non è valido. Scrivici e te lo rimandiamo.', wa: 'Scrivi su WhatsApp', wa_msg: 'Ciao! Il link del mio diario di bordo non funziona.', rete: 'Non riesco a caricare il diario. Controlla la connessione.', prima: 'Il tuo diario si apre il giorno dell’uscita: {data}.', riprova: 'Riprova', portale: 'Apri il portale di bordo', apri: 'Apri il diario' },
+            en: { carico: 'Opening your logbook…', no: 'This link is not valid. Message us and we will send it again.', wa: 'Message us on WhatsApp', wa_msg: 'Hi! My logbook link does not work.', rete: 'Your logbook could not be loaded. Check your connection.', prima: 'Your logbook opens on the day of your trip: {data}.', riprova: 'Try again', portale: 'Open the on-board portal', apri: 'Open the logbook' },
+            es: { carico: 'Abriendo tu diario…', no: 'Este enlace no es válido. Escríbenos y te lo reenviamos.', wa: 'Escribe por WhatsApp', wa_msg: '¡Hola! El enlace de mi diario de a bordo no funciona.', rete: 'No se puede cargar el diario. Comprueba la conexión.', prima: 'Tu diario se abre el día de la salida: {data}.', riprova: 'Reintentar', portale: 'Abrir el portal de a bordo', apri: 'Abrir el diario' }
         };
         const q = new URLSearchParams(location.search), id = (q.get('id') || '').trim();
         // lingua: quella del link (?lang=), quella scelta nel portale, quella del telefono
@@ -46,7 +46,7 @@
         const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/', H = { apikey: 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo', 'Content-Type': 'application/json' };
         const leggi = async (u, o) => { const r = await fetch(URL_DB + u, Object.assign({ headers: H }, o)); if (!r.ok) throw new Error(r.status); return r.json(); };
         async function avvia() {
-            mostra(T.carico); if (!id) return mostra(T.no);
+            mostra(T.carico); if (!id) return mostra(T.no, T.wa, 'https://wa.me/393484364498?text=' + encodeURIComponent(T.wa_msg));
             let d, cms;
             try {
                 [d, cms] = await Promise.all([
@@ -54,7 +54,7 @@
                     leggi('cms_contenuti?select=id,categoria,titolo,sottotitolo,traduzioni,immagine_url,latitudine,longitudine&categoria=in.(destinazioni,base)').catch(() => { try { return JSON.parse(localStorage.getItem('nauticovi_guest_cms') || '[]') || []; } catch (e) { return []; } })
                 ]);
             } catch (e) { return mostra(T.rete, T.riprova, avvia); }
-            if (!d) return mostra(T.no);
+            if (!d) return mostra(T.no, T.wa, 'https://wa.me/393484364498?text=' + encodeURIComponent(T.wa_msg));
             datiNoleggio = { cliente: d.nome_cliente || '', barca: d.barca || '', date: d.data_noleggio || '', rientro: d.ora_rientro || '', uscita: d.ora_uscita || '' };
             const o = new Date(), oggi = [o.getFullYear(), String(o.getMonth() + 1).padStart(2, '0'), String(o.getDate()).padStart(2, '0')].join('-');
             if (datiNoleggio.date > oggi) return mostra(T.prima.replace('{data}', dataLungaStato(datiNoleggio.date, currentLang)));

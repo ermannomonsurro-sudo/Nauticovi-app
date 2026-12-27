@@ -165,3 +165,5 @@ body.trascina-attivo [data-drop-iso] { outline: 2px dashed #0E7490; outline-offs
 #login-screen a { min-height: 44px; display: inline-flex; align-items: center; }
 #login-screen input { min-height: 48px; font-size: 16px; }
 #login-screen #btn-login { min-height: 48px; font-size: 15px; }
+/* Calendario: riquadri dei noleggi con angoli da scheda, così il nome non viene tagliato */
+#admin-panel button.evento-pieno.evento-pieno.rounded-xl { border-radius: 1rem !important; padding: .65rem .8rem; }

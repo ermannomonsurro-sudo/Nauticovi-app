@@ -18,10 +18,12 @@
     <style>
         #checkin-hero { background: linear-gradient(to top, rgba(5,24,32,.97) 0%, rgba(5,24,32,.7) 50%, rgba(5,24,32,.2) 100%), url('https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587592246_42gx2.jpg') center 55%/cover; }
         #checkin-form label { text-transform: none !important; font-size: 14px; color: #33444A; letter-spacing: 0; }
-        #checkin-form input:not([type=checkbox]) { border-radius: 1rem !important; background: #fff !important; border: 1.5px solid #D6E0E2 !important; min-height: 52px; padding-left: 1rem !important; }
+        #checkin-form input:not([type=checkbox]) { border-radius: 1rem !important; background: #fff !important; border: 1.5px solid #5E747C !important; min-height: 52px; padding-left: 1rem !important; }
+        #checkin-form select { border: 1.5px solid #5E747C !important; background-color: #fff !important; border-radius: 1rem !important; min-height: 52px; }
+        #checkin-form input::placeholder { color: #5E747C !important; opacity: 1; }
         #checkin-form input.border-red-500 { border-color: #DC2626 !important; }
         #checkin-form input:focus { border-color: #0A2430 !important; box-shadow: 0 0 0 3px #3CD6C6 !important; }
-        #checkin-success :is(h2, h3) { font-family: "Big Shoulders Display", sans-serif; font-size: 2.2rem; text-transform: uppercase; color: #3CD6C6; }
+        #checkin-success :is(h1, h2, h3) { font-family: "Big Shoulders Display", sans-serif; font-size: 2.2rem; text-transform: uppercase; color: #3CD6C6; }
         #checkin-success a { border-radius: 9999px !important; }
         body { background: #EAF0F1; }
         /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
@@ -71,14 +73,9 @@
     <main id="contenuto" class="max-w-md md:max-w-xl mx-auto p-4 md:py-8 space-y-5">
 
         <!-- Banner Benvenuto / Imbarco Prioritario -->
-        <div id="checkin-hero" class="rounded-[2rem] p-6 pt-28 text-white shadow-xl overflow-hidden">
-            <span class="bg-onda text-slate-900 text-[13px] px-3 py-1 rounded-full font-bold" data-i18n="badge_fast">
-                Prima di arrivare
-            </span>
-            <h1 class="font-display font-black uppercase text-[40px] leading-[0.9] mt-3" data-i18n="banner_title">Check-in in 1 minuto</h1>
-            <p class="text-[16px] text-slate-100 mt-2 leading-relaxed" data-i18n="banner_desc">
-                Compila i dati anagrafici e fiscali prima di arrivare al punto di noleggio per risparmiare tempo ed evitare attese in banchina.
-            </p>
+        <div id="checkin-hero" class="rounded-[2rem] p-5 pt-10 text-white shadow-xl overflow-hidden">
+            <h1 class="font-display font-black uppercase text-[40px] leading-[0.9]" data-i18n="banner_title">Check-in in 1 minuto</h1>
+            <p class="text-[16px] text-slate-100 mt-2 leading-relaxed" data-i18n="banner_desc">Così in banchina firmi e parti.</p>
         </div>
 
         <!-- Di quale prenotazione è il check-in (letto con get_guest_info) -->
@@ -99,19 +96,20 @@
         <!-- Video guida (solo in italiano finché non ci sono le altre lingue) -->
         <p data-video-it class="text-center"><a href="video/checkin-it.mp4" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-[44px] px-2 text-[15px] font-bold text-slate-700 underline underline-offset-4"><i class="fa-solid fa-circle-play text-[20px]" style="color:#0A2430" aria-hidden="true"></i>Guarda come si compila (25 secondi)</a></p>
         <form id="checkin-form" novalidate onsubmit="inviaCheckin(event)" class="bg-white p-6 rounded-[2rem] shadow-xl space-y-5 text-xs">
+            <p class="!text-[15px] text-slate-700" data-i18n="servono_tutti">Servono tutti i campi.</p>
             
             <h2 class="font-extrabold text-slate-800 text-sm uppercase tracking-wider border-b pb-2 flex items-center gap-2">
                 <i class="fa-solid fa-user text-cyan-600"></i> <span data-i18n="grp_chi">Chi firma il contratto</span>
             </h2>
 
             <div>
-                <label for="checkin-nome" class="block font-bold text-slate-700 uppercase" data-i18n="label_nome">Nome e cognome (o ragione sociale) *</label>
+                <label for="checkin-nome" class="block font-bold text-slate-700 uppercase" data-i18n="label_nome">Nome e cognome (o ragione sociale)</label>
                 <input type="text" id="checkin-nome" required placeholder="Es. Mario Rossi" data-i18n-attr="placeholder:ph_nome" autocomplete="name" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
             </div>
 
             <div>
                 <div>
-                    <label for="checkin-cf" class="block font-bold text-slate-700 uppercase" data-i18n="label_cf">Codice Fiscale *</label>
+                    <label for="checkin-cf" class="block font-bold text-slate-700 uppercase" data-i18n="label_cf">Codice Fiscale</label>
                     <input type="text" id="checkin-cf" required maxlength="16" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Es. RSSMRA80A01H501U" data-i18n-attr="placeholder:ph_cf" oninput="validaCampo('cf', false)" onblur="validaCampo('cf', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 placeholder:normal-case uppercase text-base">
                     <p id="err-cf" aria-live="polite" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 </div>
@@ -122,7 +120,7 @@
                 <span data-i18n="chk_straniero">Non ho un codice fiscale italiano (residente all'estero)</span>
             </label>
             <div id="box-paese" class="hidden">
-                <label for="checkin-paese" class="block font-bold text-slate-700 uppercase" data-i18n="label_paese">Paese di residenza *</label>
+                <label for="checkin-paese" class="block font-bold text-slate-700 uppercase" data-i18n="label_paese">Paese di residenza</label>
                 <select id="checkin-paese" autocomplete="country" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none text-base min-h-[46px]"></select>
             </div>
 
@@ -131,12 +129,12 @@
             </h2>
 
             <div>
-                <label for="checkin-tel" class="block font-bold text-slate-700 uppercase" data-i18n="label_tel">Telefono *</label>
+                <label for="checkin-tel" class="block font-bold text-slate-700 uppercase" data-i18n="label_tel">Telefono</label>
                 <input type="tel" id="checkin-tel" required autocomplete="tel" placeholder="Es. +39 333 1234567" data-i18n-attr="placeholder:ph_tel" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
             </div>
 
             <div>
-                <label for="checkin-email" class="block font-bold text-slate-700 uppercase" data-i18n="label_email">Email (per la fattura) *</label>
+                <label for="checkin-email" class="block font-bold text-slate-700 uppercase" data-i18n="label_email">Email (per la fattura)</label>
                 <input type="email" id="checkin-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Es. mario.rossi@email.it" data-i18n-attr="placeholder:ph_email" oninput="emailModificata()" onblur="validaCampo('email', true)" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 <p id="err-email" aria-live="polite" class="hidden text-[13px] text-red-600 font-semibold mt-1"></p>
                 <div id="sugg-email" class="hidden mt-1.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm text-amber-900 space-y-2"></div>
@@ -148,27 +146,27 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-2">
                 <div class="sm:col-span-2">
-                    <label for="checkin-indirizzo" class="block font-bold text-slate-700 uppercase" data-i18n="label_indirizzo">Indirizzo di residenza *</label>
+                    <label for="checkin-indirizzo" class="block font-bold text-slate-700 uppercase" data-i18n="label_indirizzo">Indirizzo di residenza</label>
                     <input type="text" id="checkin-indirizzo" required placeholder="Es. Via Roma 12" data-i18n-attr="placeholder:ph_indirizzo" autocomplete="street-address" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
                 <div>
-                    <label for="checkin-cap" class="block font-bold text-slate-700 uppercase" data-i18n="label_cap">CAP *</label>
+                    <label for="checkin-cap" class="block font-bold text-slate-700 uppercase" data-i18n="label_cap">CAP</label>
                     <input type="text" id="checkin-cap" required inputmode="numeric" autocomplete="postal-code" placeholder="Es. 87028" data-i18n-attr="placeholder:ph_cap" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-2">
                 <div>
-                    <label for="checkin-citta" class="block font-bold text-slate-700 uppercase" data-i18n="label_citta">Città *</label>
+                    <label for="checkin-citta" class="block font-bold text-slate-700 uppercase" data-i18n="label_citta">Città</label>
                     <input type="text" id="checkin-citta" required placeholder="Es. Praia a Mare" data-i18n-attr="placeholder:ph_citta" autocomplete="address-level2" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
                 <div>
-                    <label for="checkin-doc" class="block font-bold text-slate-700 uppercase" data-i18n="label_doc">Numero di carta d'identità o patente *</label>
+                    <label for="checkin-doc" class="block font-bold text-slate-700 uppercase" data-i18n="label_doc">Numero di carta d'identità o patente</label>
                     <input type="text" id="checkin-doc" autocapitalize="characters" spellcheck="false" required placeholder="Es. CA12345AA" data-i18n-attr="placeholder:ph_doc" autocomplete="off" autocapitalize="characters" class="w-full mt-1 p-2.5 border rounded-xl bg-slate-50 focus:ring-2 focus:ring-cyan-500 outline-none placeholder:text-slate-400 text-base">
                 </div>
             </div>
 
-            <p id="checkin-errore" role="alert" class="hidden bg-red-50 border border-red-300 text-red-800 rounded-xl p-3 text-[15px] font-semibold"></p>
+            <div id="checkin-errore" role="alert" class="hidden bg-red-50 border border-red-300 text-red-800 rounded-xl p-4 text-[15px] leading-snug font-semibold space-y-3"><p id="checkin-errore-t"></p><a id="checkin-errore-wa" href="https://wa.me/393484364498" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-700 text-white font-bold px-5 min-h-[48px] rounded-full"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-i18n="btn_scrivi_wa">Scrivi su WhatsApp</span></a></div>
             <button type="submit" id="btn-submit-checkin" class="w-full bg-onda hover:bg-onda-300 text-slate-900 font-bold py-4 rounded-full shadow-lg transition flex items-center justify-center gap-2 text-[19px] mt-4">
                 <i class="fa-solid fa-check-circle text-base"></i> <span data-i18n="btn_submit">Conferma il check-in</span>
             </button>
@@ -178,16 +176,13 @@
         <!-- MESSAGGIO DI CONFERMA / RICORDATORIO CONTRATTO CARTACEO -->
         <div id="checkin-success" class="hidden bg-slate-900 text-white p-7 rounded-[2rem] shadow-xl text-center space-y-3 border-t-8 border-onda">
             <i class="fa-solid fa-circle-check text-4xl"></i>
-            <h2 class="text-lg font-extrabold" data-i18n="success_title">Check-in completato!</h2>
+            <h1 class="text-lg font-extrabold" data-i18n="success_title">Check-in completato!</h1>
+            <p id="checkin-appuntamento" class="hidden text-[18px] font-bold leading-snug"></p>
             <p class="text-[15px] opacity-95 leading-relaxed" data-i18n="success_desc">Fatto! In banchina ti resta solo da firmare il contratto e prendere la barca.</p>
-            <div class="flex flex-col items-center gap-2 pt-1">
-                <a id="btn-guest-portal" href="guest.html" class="inline-block bg-white text-slate-900 font-bold px-5 py-3 rounded-xl text-sm shadow hover:bg-cyan-50 transition min-h-[44px]">
-                    <i class="fa-solid fa-compass text-cyan-600"></i> <span data-i18n="btn_guest">Apri il portale di bordo</span>
-                </a>
-                <p class="text-[13px] opacity-90 leading-relaxed" data-i18n="tip_home">Il portale di bordo si attiva il giorno del noleggio. Salvalo nella schermata Home del telefono per ritrovarlo subito in mare.</p>
-                <a href="index.html" class="inline-block bg-slate-900 text-white font-bold px-5 py-3 rounded-xl text-sm shadow hover:bg-slate-800 transition min-h-[44px]">
-                    <i class="fa-solid fa-house"></i> <span data-i18n="btn_home">Torna alla Home</span>
-                </a>
+            <div id="checkin-azioni" class="flex flex-col items-stretch gap-3 pt-2">
+                <a id="btn-maps" href="https://www.google.com/maps/search/?api=1&query=39.8691,15.7887" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-onda text-slate-900 font-bold px-5 min-h-[52px] text-[17px]"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="btn_maps">Apri in Maps</span></a>
+                <a id="btn-guest-portal" href="guest.html" class="inline-flex items-center justify-center gap-2 border-2 border-white/70 text-white font-bold px-5 min-h-[52px] text-[17px]"><i class="fa-solid fa-compass" aria-hidden="true"></i> <span data-i18n="btn_guest">Apri il portale di bordo</span></a>
+                <p class="text-[15px] text-slate-200 leading-relaxed" data-i18n="tip_home">Il portale si apre il giorno del noleggio. Salvalo sul telefono adesso.</p>
             </div>
         </div>
 
@@ -214,15 +209,15 @@
                 no_id: "Questo link non contiene il codice del tuo noleggio. Usa il link che ti abbiamo mandato su WhatsApp, oppure chiedici di rinviarlo.", btn_wa_link: "Chiedi il link su WhatsApp",
                 ph_nome: "Es. Mario Rossi", ph_cf: "Es. RSSMRA80A01H501U", ph_tel: "Es. +39 333 1234567", ph_email: "Es. mario.rossi@email.it", ph_indirizzo: "Es. Via Roma 12", ph_cap: "Es. 87028", ph_citta: "Es. Praia a Mare", ph_doc: "Es. CA12345AA", err_salva: "Il check-in non è stato registrato. Riprova tra poco; se non funziona scrivici su WhatsApp.", link_non_valido: "Questo link non corrisponde a nessun noleggio: forse la prenotazione è stata cambiata. Chiedici il link nuovo su WhatsApp.", wa_link_msg: "Ciao! Mi serve il link per il check-in.", err_nome: "Scrivi nome e cognome.", err_tel: "Il numero sembra incompleto: servono almeno 8 cifre.", err_cap: "Il CAP italiano ha 5 cifre (es. 87028).", err_rete: "Connessione non riuscita. Controlla la rete e riprova tra poco.",
                 header_sub: "WEB CHECK-IN RAPIDO",
-                badge_fast: "Prima di arrivare",
+                servono_tutti: "Servono tutti i campi.", btn_scrivi_wa: "Scrivi su WhatsApp", wa_err_msg: "Ciao! Non riesco a inviare il check-in.", ci_vediamo: "Ci vediamo {data} alle {ora} in banchina", ci_vediamo_no: "Ci vediamo {data} in banchina", btn_maps: "Apri in Maps", link_t: "Link non valido",
                 banner_title: "Check-in in 1 minuto",
                 grp_chi: "Chi firma il contratto",
                 grp_contatti: "Contatti",
                 grp_residenza: "Residenza e documento",
-                banner_desc: "Compila i dati anagrafici e fiscali prima di arrivare al punto di noleggio per risparmiare tempo ed evitare attese in banchina.",
+                banner_desc: "Così in banchina firmi e parti.",
                 form_header: "Dati Intestatario Contratto & Fattura",
-                label_nome: "Nome e cognome (o ragione sociale) *",
-                label_cf: "Codice Fiscale *",
+                label_nome: "Nome e cognome (o ragione sociale)",
+                label_cf: "Codice Fiscale",
                 chk_straniero: "Non ho un codice fiscale italiano (residente all'estero)",
                 err_cf_vuoto: "Inserisci il codice fiscale (o spunta la casella se non ne hai uno italiano).",
                 err_cf_invalido: "Il codice fiscale non sembra corretto: sono 16 tra lettere e cifre. Controlla di averlo scritto bene.",
@@ -231,13 +226,13 @@
                 sugg_email: "Intendevi <b>{email}</b>?",
                 btn_correggi: "Sì, correggi",
                 btn_no_giusta: "No, è giusta così",
-                label_tel: "Telefono *",
-                label_email: "Email (per la fattura) *",
-                label_indirizzo: "Indirizzo di residenza *",
-                label_cap: "CAP *",
-                label_citta: "Città *",
-                label_paese: "Paese di residenza *", scegli_paese: "Scegli il paese", err_paese: "Scegli il paese in cui vivi.", label_doc: "Numero di carta d'identità o patente *", label_doc_estero: "Numero del passaporto o della carta d'identità *",
-                pren_label: "La tua prenotazione", pren_testo: "{data} · {barca}", gia_fatto: "Hai già fatto il check-in da questo telefono il {data}. Per cambiare qualcosa rifallo da capo: per la tua privacy i dati non restano sul telefono.", btn_correggi_dati: "Rifai il check-in", privacy_link: "Leggi l'informativa", err_vuoto: "Compila questo campo.",
+                label_tel: "Telefono",
+                label_email: "Email (per la fattura)",
+                label_indirizzo: "Indirizzo di residenza",
+                label_cap: "CAP",
+                label_citta: "Città",
+                label_paese: "Paese di residenza", scegli_paese: "Scegli il paese", err_paese: "Scegli il paese in cui vivi.", label_doc: "Numero di carta d'identità o patente", label_doc_estero: "Numero del passaporto o della carta d'identità",
+                pren_label: "La tua prenotazione", pren_testo: "{data} · {barca}", gia_fatto: "Check-in fatto il {data}. Se qualcosa è cambiato, rifallo.", btn_correggi_dati: "Rifai il check-in", privacy_link: "Leggi l'informativa", err_vuoto: "Compila questo campo.",
                 btn_submit: "Conferma il check-in",
                 privacy_note: "I tuoi dati servono solo per il contratto di noleggio e la fattura, e li tratta Nauticovi.",
                 success_title: "Check-in completato!",
@@ -245,7 +240,7 @@
                 btn_home: "Torna alla Home",
                 btn_guest: "Apri il portale di bordo",
                 invio_in_corso: "Invio in corso…",
-                tip_home: "Il portale di bordo si attiva il giorno del noleggio. Salvalo nella schermata Home del telefono per ritrovarlo subito in mare."
+                tip_home: "Il portale si apre il giorno del noleggio. Salvalo sul telefono adesso."
             },
             en: {
                 skip_link: "Skip to content",
@@ -253,15 +248,15 @@
                 no_id: "This link doesn't include your rental code. Use the link we sent you on WhatsApp, or ask us to send it again.", btn_wa_link: "Ask for the link on WhatsApp",
                 ph_nome: "e.g. John Smith", ph_cf: "e.g. RSSMRA80A01H501U", ph_tel: "e.g. +44 7700 900123", ph_email: "e.g. john.smith@email.com", ph_indirizzo: "e.g. 10 High Street", ph_cap: "e.g. SW1A 1AA", ph_citta: "e.g. London", ph_doc: "e.g. 123456789", err_salva: "Your check-in was not saved. Try again shortly; if it still fails, message us on WhatsApp.", link_non_valido: "This link does not match any rental: your booking may have changed. Ask us for the new link on WhatsApp.", wa_link_msg: "Hi! I need the check-in link.", err_nome: "Enter your first and last name.", err_tel: "The number looks incomplete: at least 8 digits are needed.", err_cap: "Italian postcodes have 5 digits (e.g. 87028).", err_rete: "Connection failed. Check your network and try again shortly.",
                 header_sub: "FAST WEB CHECK-IN",
-                badge_fast: "Before you arrive",
+                servono_tutti: "All fields are required.", btn_scrivi_wa: "Message us on WhatsApp", wa_err_msg: "Hi! I cannot send my check-in.", ci_vediamo: "See you on {data} at {ora} at the dock", ci_vediamo_no: "See you on {data} at the dock", btn_maps: "Open in Maps", link_t: "Link not valid",
                 banner_title: "Check-in in 1 minute",
                 grp_chi: "Who signs the contract",
                 grp_contatti: "Contact details",
                 grp_residenza: "Address and ID",
-                banner_desc: "Fill in your personal and tax details before arriving at the rental point to save time and avoid waiting on the dock.",
+                banner_desc: "Then at the dock you just sign and go.",
                 form_header: "Contract Holder & Invoice Details",
-                label_nome: "Full name (or company name) *",
-                label_cf: "Italian Tax Code (Codice Fiscale) *",
+                label_nome: "Full name (or company name)",
+                label_cf: "Italian Tax Code (Codice Fiscale)",
                 chk_straniero: "I don't have an Italian tax code (resident abroad)",
                 err_cf_vuoto: "Enter your Italian tax code (or tick the box if you don't have one).",
                 err_cf_invalido: "The tax code doesn't look right: it has 16 letters and digits. Please check it.",
@@ -270,13 +265,13 @@
                 sugg_email: "Did you mean <b>{email}</b>?",
                 btn_correggi: "Yes, fix it",
                 btn_no_giusta: "No, it's correct",
-                label_tel: "Phone Number *",
-                label_email: "Email (for the invoice) *",
-                label_indirizzo: "Home address *",
-                label_cap: "ZIP / Postal Code *",
-                label_citta: "City *",
-                label_paese: "Country of residence *", scegli_paese: "Choose your country", err_paese: "Choose the country you live in.", label_doc: "ID card or driving licence number *", label_doc_estero: "Passport or ID card number *",
-                pren_label: "Your booking", pren_testo: "{data} · {barca}", gia_fatto: "You already checked in from this phone on {data}. To change something, check in again from the start: for your privacy your details are not kept on the phone.", btn_correggi_dati: "Check in again", privacy_link: "Read the privacy notice", err_vuoto: "Please fill in this field.",
+                label_tel: "Phone Number",
+                label_email: "Email (for the invoice)",
+                label_indirizzo: "Home address",
+                label_cap: "ZIP / Postal Code",
+                label_citta: "City",
+                label_paese: "Country of residence", scegli_paese: "Choose your country", err_paese: "Choose the country you live in.", label_doc: "ID card or driving licence number", label_doc_estero: "Passport or ID card number",
+                pren_label: "Your booking", pren_testo: "{data} · {barca}", gia_fatto: "Check-in done on {data}. If something has changed, do it again.", btn_correggi_dati: "Check in again", privacy_link: "Read the privacy notice", err_vuoto: "Please fill in this field.",
                 btn_submit: "Confirm Check-in",
                 privacy_note: "Your details are used only for the rental contract and the invoice, and are handled by Nauticovi.",
                 success_title: "Check-in completed!",
@@ -284,7 +279,7 @@
                 btn_home: "Back to Home",
                 btn_guest: "Open the on-board portal",
                 invio_in_corso: "Sending…",
-                tip_home: "The on-board portal unlocks on your rental day. Add it to your phone Home Screen to find it quickly at sea."
+                tip_home: "The portal opens on your rental day. Save it on your phone now."
             },
             es: {
                 skip_link: "Saltar al contenido",
@@ -292,15 +287,15 @@
                 no_id: "Este enlace no contiene el código de tu alquiler. Usa el enlace que te enviamos por WhatsApp o pídenos que te lo reenviemos.", btn_wa_link: "Pide el enlace por WhatsApp",
                 ph_nome: "Ej. Juan García", ph_cf: "Ej. RSSMRA80A01H501U", ph_tel: "Ej. +34 612 345 678", ph_email: "Ej. juan.garcia@email.es", ph_indirizzo: "Ej. Calle Mayor 10", ph_cap: "Ej. 28013", ph_citta: "Ej. Madrid", ph_doc: "Ej. 12345678Z", err_salva: "El check-in no se ha guardado. Inténtalo de nuevo en un momento; si sigue fallando, escríbenos por WhatsApp.", link_non_valido: "Este enlace no corresponde a ningún alquiler: quizá la reserva ha cambiado. Pídenos el enlace nuevo por WhatsApp.", wa_link_msg: "¡Hola! Necesito el enlace para el check-in.", err_nome: "Escribe nombre y apellidos.", err_tel: "El número parece incompleto: hacen falta al menos 8 cifras.", err_cap: "El código postal italiano tiene 5 cifras (ej. 87028).", err_rete: "Error de conexión. Revisa la red y vuelve a intentarlo en un momento.",
                 header_sub: "WEB CHECK-IN RÁPIDO",
-                badge_fast: "Antes de llegar",
+                servono_tutti: "Todos los campos son obligatorios.", btn_scrivi_wa: "Escribe por WhatsApp", wa_err_msg: "¡Hola! No consigo enviar el check-in.", ci_vediamo: "Nos vemos el {data} a las {ora} en el muelle", ci_vediamo_no: "Nos vemos el {data} en el muelle", btn_maps: "Abrir en Maps", link_t: "Enlace no válido",
                 banner_title: "Check-in en 1 minuto",
                 grp_chi: "Quién firma el contrato",
                 grp_contatti: "Contacto",
                 grp_residenza: "Dirección y documento",
-                banner_desc: "Rellena tus datos personales y fiscales antes de llegar al punto de alquiler para ahorrar tiempo y evitar esperas en el muelle.",
+                banner_desc: "Así en el muelle firmas y sales.",
                 form_header: "Datos del Titular del Contrato y Factura",
-                label_nome: "Nombre y apellidos (o razón social) *",
-                label_cf: "Código fiscal italiano (Codice Fiscale) *",
+                label_nome: "Nombre y apellidos (o razón social)",
+                label_cf: "Código fiscal italiano (Codice Fiscale)",
                 chk_straniero: "No tengo código fiscal italiano (resido en el extranjero)",
                 err_cf_vuoto: "Introduce tu código fiscal italiano (o marca la casilla si no tienes uno).",
                 err_cf_invalido: "El código fiscal no parece correcto: tiene 16 letras y cifras. Compruébalo.",
@@ -309,13 +304,13 @@
                 sugg_email: "¿Querías decir <b>{email}</b>?",
                 btn_correggi: "Sí, corregir",
                 btn_no_giusta: "No, es correcto",
-                label_tel: "Teléfono *",
-                label_email: "Correo electrónico (para la factura) *",
-                label_indirizzo: "Dirección de residencia *",
-                label_cap: "Código Postal *",
-                label_citta: "Ciudad *",
-                label_paese: "País de residencia *", scegli_paese: "Elige tu país", err_paese: "Elige el país en el que vives.", label_doc: "Nº de DNI, pasaporte o carné *", label_doc_estero: "Nº de pasaporte o documento de identidad *",
-                pren_label: "Tu reserva", pren_testo: "{data} · {barca}", gia_fatto: "Ya hiciste el check-in desde este teléfono el {data}. Para cambiar algo, repítelo desde el principio: por tu privacidad los datos no se guardan en el teléfono.", btn_correggi_dati: "Repetir el check-in", privacy_link: "Leer la información de privacidad", err_vuoto: "Rellena este campo.",
+                label_tel: "Teléfono",
+                label_email: "Correo electrónico (para la factura)",
+                label_indirizzo: "Dirección de residencia",
+                label_cap: "Código Postal",
+                label_citta: "Ciudad",
+                label_paese: "País de residencia", scegli_paese: "Elige tu país", err_paese: "Elige el país en el que vives.", label_doc: "Nº de DNI, pasaporte o carné", label_doc_estero: "Nº de pasaporte o documento de identidad",
+                pren_label: "Tu reserva", pren_testo: "{data} · {barca}", gia_fatto: "Check-in hecho el {data}. Si algo ha cambiado, repítelo.", btn_correggi_dati: "Repetir el check-in", privacy_link: "Leer la información de privacidad", err_vuoto: "Rellena este campo.",
                 btn_submit: "Confirmar check-in",
                 privacy_note: "Tus datos se usan solo para el contrato de alquiler y la factura, y los trata Nauticovi.",
                 success_title: "¡Check-in completado!",
@@ -323,7 +318,7 @@
                 btn_home: "Volver al Inicio",
                 btn_guest: "Abre el portal de a bordo",
                 invio_in_corso: "Enviando…",
-                tip_home: "El portal de a bordo se activa el día del alquiler. Añádelo a la pantalla de inicio del teléfono para encontrarlo enseguida en el mar."
+                tip_home: "El portal se abre el día del alquiler. Guárdalo ahora en el móvil."
             }
         };
 
@@ -467,7 +462,6 @@
         }
 
         function setLanguage(lang) {
-            document.querySelectorAll('[data-video-it]').forEach(e => e.classList.toggle('hidden', lang !== 'it'));
             currentLang = lang;
             localStorage.setItem('nauticovi_lang', lang);
             // Se il link indica una lingua e il cliente la cambia, vale la sua scelta anche ricaricando
@@ -490,11 +484,18 @@
             if (document.getElementById('checkin-straniero')) aggiornaEtichettaDoc();
             mostraPrenotazione();
             mostraGiaFatto();
+            mostraAppuntamento();
             // K4: errori già mostrati nella nuova lingua
             document.querySelectorAll('p[id^="err-checkin-"][data-err]').forEach(p => { if (p.dataset.err) p.textContent = t(p.dataset.err); });
             ['cf', 'email'].forEach(q => { const e = document.getElementById('err-' + q); if (e && !e.classList.contains('hidden') && e.textContent) validaCampo(q, true); });
-            const be = document.getElementById('checkin-errore'); if (be && be.dataset.err && !be.classList.contains('hidden')) be.textContent = t(be.dataset.err);
+            const be = document.getElementById('checkin-errore'); if (be && be.dataset.err && !be.classList.contains('hidden')) testoErroreInvio(be.dataset.err);
             if (document.getElementById('checkin-senza-id')) mostraLinkNonValido(document.getElementById('checkin-senza-id').dataset.chiave);
+            aggiornaVideo();
+        }
+        // Il video "come si compila" serve solo quando il modulo è sullo schermo (ed è solo in italiano)
+        function aggiornaVideo() {
+            const modulo = !document.getElementById('checkin-form').classList.contains('hidden');
+            document.querySelectorAll('[data-video-it]').forEach(e => e.classList.toggle('hidden', currentLang !== 'it' || !modulo));
         }
         // K1, K5: link senza codice o di un noleggio che non esiste più, detto subito e nella lingua scelta
         function mostraLinkNonValido(chiave) {
@@ -502,15 +503,22 @@
             const f = document.getElementById('checkin-form');
             document.getElementById('checkin-senza-id')?.remove();
             const wa = 'https://wa.me/393484364498?text=' + encodeURIComponent(t('wa_link_msg'));
-            f.insertAdjacentHTML('beforebegin', '<div id="checkin-senza-id" data-chiave="' + chiave + '" role="alert" class="bg-amber-50 border border-amber-300 text-amber-900 rounded-[1.5rem] p-4 text-[15px] space-y-3"><p>' + t(chiave) + '</p><a href="' + wa + '" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-700 text-white font-bold px-5 min-h-[48px] rounded-full"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>' + t('btn_wa_link') + '</span></a></div>');
+            f.insertAdjacentHTML('beforebegin', '<div id="checkin-senza-id" data-chiave="' + chiave + '" role="alert" class="bg-amber-50 border border-amber-300 text-amber-900 rounded-[1.5rem] p-4 text-[16px] space-y-3"><h1 class="!text-[30px] font-black leading-none">' + t('link_t') + '</h1><p>' + t(chiave) + '</p><a href="' + wa + '" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-700 text-white font-bold px-5 min-h-[48px] rounded-full"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>' + t('btn_wa_link') + '</span></a></div>');
             f.classList.add('hidden');
+            document.getElementById('checkin-hero')?.classList.add('hidden');
+            aggiornaVideo();
             document.getElementById('checkin-prenotazione')?.classList.add('hidden');
             document.getElementById('checkin-gia-fatto')?.classList.add('hidden');
+        }
+        function testoErroreInvio(chiave) {
+            document.getElementById('checkin-errore-t').textContent = t(chiave);
+            const id = new URLSearchParams(location.search).get('id') || '';
+            document.getElementById('checkin-errore-wa').href = 'https://wa.me/393484364498?text=' + encodeURIComponent(t('wa_err_msg') + (id ? '\n' + location.origin + location.pathname + '?id=' + id : ''));
         }
         // Errore d'invio nella pagina, non in una finestrella del browser
         function mostraErroreInvio(chiave) {
             const be = document.getElementById('checkin-errore'); if (!be) return;
-            be.dataset.err = chiave; be.textContent = t(chiave); be.classList.remove('hidden');
+            be.dataset.err = chiave; testoErroreInvio(chiave); be.classList.remove('hidden');
             be.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
@@ -527,6 +535,19 @@
             if (!box || !prenotazione) return;
             document.getElementById('checkin-pren-testo').textContent = t('pren_testo').replace('{data}', dataLunga(prenotazione.data_noleggio)).replace('{barca}', prenotazione.barca || '');
             box.classList.remove('hidden');
+        }
+        // A check-in fatto: quando e dove ci si vede. Se il noleggio è oggi il portale è già aperto e viene per primo
+        function mostraAppuntamento() {
+            const el = document.getElementById('checkin-appuntamento');
+            if (!el || !prenotazione || !prenotazione.data_noleggio) return;
+            const ora = String(prenotazione.ora_uscita || '').slice(0, 5), giorno = dataLunga(prenotazione.data_noleggio).replace(',', '');
+            el.textContent = t(ora ? 'ci_vediamo' : 'ci_vediamo_no').replace('{data}', currentLang === 'en' ? giorno : giorno.charAt(0).toLowerCase() + giorno.slice(1)).replace('{ora}', ora);
+            el.classList.remove('hidden');
+            const o = new Date(), oggi = [o.getFullYear(), String(o.getMonth() + 1).padStart(2, '0'), String(o.getDate()).padStart(2, '0')].join('-');
+            if (prenotazione.data_noleggio !== oggi) return;
+            const m = document.getElementById('btn-maps'), p = document.getElementById('btn-guest-portal'), a = m.className;
+            if (p.nextElementSibling === m) return;
+            m.className = p.className; p.className = a; m.parentNode.insertBefore(p, m);
         }
         async function caricaPrenotazione(id) {
             try {
@@ -546,11 +567,13 @@
             document.getElementById('btn-gia-portale').href = 'guest.html?id=' + encodeURIComponent(id);
             box.classList.remove('hidden');
             document.getElementById('checkin-form').classList.add('hidden');
+            aggiornaVideo();
         }
         function correggiCheckin() {
             const box = document.getElementById('checkin-gia-fatto');
             box.dataset.chiuso = '1'; box.classList.add('hidden');
             document.getElementById('checkin-form').classList.remove('hidden');
+            aggiornaVideo();
             document.getElementById('checkin-nome').focus();
         }
 
@@ -617,6 +640,7 @@
     document.getElementById('checkin-form').classList.add('hidden');
     document.getElementById('checkin-hero')?.classList.add('hidden');
     document.getElementById('checkin-success').classList.remove('hidden');
+    aggiornaVideo(); mostraAppuntamento();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
