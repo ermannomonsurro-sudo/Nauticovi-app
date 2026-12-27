@@ -21,6 +21,8 @@
     const stile = document.createElement('style');
     stile.textContent = `
         [data-barra] { display: flex; gap: .5rem; position: relative; }
+        /* Pagine lunghe: quando risali un po' il pulsante torna in alto a destra */
+        [data-barra].torna { position: fixed; z-index: 90; right: max(1rem, env(safe-area-inset-right)); top: calc(.75rem + env(safe-area-inset-top)); animation: barra-torna .2s ease-out; } [data-barra].torna .barra-btn { background: #0A2430; box-shadow: 0 6px 20px rgba(5,24,32,.4); } @keyframes barra-torna { from { transform: translateY(-72px); } }
         .barra-btn { min-width: 48px; height: 48px; padding: 0 .85rem; border-radius: 999px; border: 2px solid rgba(255,255,255,.45); background: rgba(10,36,48,.6); color: #fff; font: 700 16px/1 Figtree, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; cursor: pointer; }
         .barra-bandiera { display: block; flex: none; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); } .barra-bandiera svg { display: block; width: 100% !important; height: 100% !important; } .barra-lingue .nome { flex: 1; } .barra-lingue .barra-bandiera { box-shadow: 0 0 0 1px #B5C4C8; }
         .barra-btn:hover, .barra-btn[aria-expanded=true] { border-color: #3CD6C6; }
@@ -50,7 +52,7 @@
         .menu-privacy { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; color: #D3E0E4; font: 500 15px/1.2 Figtree, system-ui, sans-serif; text-underline-offset: 4px; }
         #menu-sito :focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: none; }
         @media (max-height: 700px) { #menu-sito nav a.tappa { min-height: 48px; font-size: 30px; } #menu-sito nav a { min-height: 44px; } }
-        @media (prefers-reduced-motion: reduce) { #menu-sito[open], #menu-sito[open] .linea { animation: none; } }`;
+        @media (prefers-reduced-motion: reduce) { #menu-sito[open], #menu-sito[open] .linea, [data-barra].torna { animation: none; } }`;
     document.head.appendChild(stile);
 
     const svg = (d, c) => `<svg viewBox="0 0 24 24" class="${c || ''}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -80,6 +82,7 @@
         const rotta = () => { const n = menu.querySelector('nav'), a = n.getBoundingClientRect(), d = 'M' + [...n.querySelectorAll('.menu-segno')].map(x => { const r = x.getBoundingClientRect(); return (r.left - a.left + r.width / 2).toFixed(1) + ' ' + (r.top - a.top + r.height / 2).toFixed(1); }).join('L'); n.querySelectorAll('path.bordo, path.linea').forEach(p => p.setAttribute('d', d)); };
         bm.addEventListener('click', () => { menu.showModal(); rotta(); caricaMare(); });
         addEventListener('resize', () => { if (menu.open) rotta(); });
+        let prima = scrollY; addEventListener('scroll', () => { if (menu.open) return; const y = scrollY, d = y - prima; if (y < 500) box.classList.remove('torna'); else if (Math.abs(d) < 12) return; else box.classList.toggle('torna', d < 0); prima = y; }, { passive: true });
         menu.addEventListener('click', e => { const b = e.target.closest('[data-lingua]'); if (b) { window.setLanguage(b.dataset.lingua); rotta(); return; } if (e.target === menu || e.target.closest('a, .chiudi')) menu.close(); });
     }
     // Mare di adesso, dalla stessa fonte del portale: solo dati, nessun consiglio. Se manca un valore la riga non esce
