@@ -65,7 +65,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         .scheda-barca { scroll-margin-top: 1rem; } .scheda-barca p, #contenuto > div p { text-wrap: pretty; }
-        .litri li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .5rem 0; border-top: 1px solid #C9D6DA; } .litri li:first-child { border-top: 0; } .litri b { color: #0A2430; }
+        .litri li { line-height: 1.4; padding: .5rem 0; border-top: 1px solid #C9D6DA; } .litri li:first-child { border-top: 0; } .litri b { display: block; color: #0A2430; }
         .tutti-prezzi summary { list-style: none; cursor: pointer; } .tutti-prezzi summary::-webkit-details-marker { display: none; } .tutti-prezzi[open] summary i { transform: rotate(180deg); }
     </style>
     <!-- Supabase Client JS SDK -->
@@ -77,7 +77,7 @@
     <!-- Header Brand con Pulsante Home e Selettore Bandiere -->
     <header class="bg-slate-900 text-white py-4 px-4 border-b-4 border-cyan-500">
         <div class="flex items-center justify-between max-w-md md:max-w-6xl mx-auto w-full">
-            <a href="index.html" class="inline-flex items-center min-h-[48px]"><img src="logo.png" alt="Nauticovi, home" class="h-12 md:h-14 w-auto object-contain"></a>
+            <a href="index.html" class="inline-flex items-center min-h-[48px]" style="border:0;background:none;padding:0"><img src="logo.png" alt="Nauticovi, home" class="h-12 md:h-14 w-auto object-contain"></a>
 
             <!-- Bandiere Lingua -->
             <div data-barra="menu"></div><script src="menu.js"></script>
