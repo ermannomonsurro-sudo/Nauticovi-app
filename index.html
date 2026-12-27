@@ -92,8 +92,8 @@
     <!-- Supabase Client JS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        /* "PREOCUPACIONES" è lunga: solo in spagnolo il titolo scende, sui telefoni */
-        @media (max-width: 429px) { :lang(es) .titolo-home { font-size: 54px; } } @media (max-width: 374px) { .titolo-home { font-size: 54px; } :lang(es) .titolo-home { font-size: 46px; } }
+        /* Titolo a tutta larghezza su tre righe; "PREOCUPACIONES" è più lunga, quindi solo in spagnolo scende */
+        .titolo-home { font-size: min(64px, 15.8vw); } @media (min-width: 768px) { .titolo-home { font-size: 120px; } } @media (max-width: 767px) { :lang(es) .titolo-home { font-size: min(60px, 13.8vw); } }
         .hero-bg {
             background: linear-gradient(to top, rgba(5, 24, 32, 0.96) 0%, rgba(5, 24, 32, 0.76) 38%, rgba(5, 24, 32, 0.62) 78%, rgba(5, 24, 32, 0.4) 100%), url('https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg');
             background-size: cover;
@@ -128,7 +128,7 @@
         <!-- Titolo grande in basso a sinistra, sopra la foto della barca -->
         <div class="relative z-10 max-w-5xl mx-auto px-5 pt-14 pb-24 md:pt-40 md:pb-28 min-h-[calc(100svh-4.5rem)] flex flex-col justify-end">
             <p class="text-white font-bold text-base md:text-lg" data-i18n="tagline">Noleggio barche e SUP a Praia a Mare</p>
-            <h1 class="font-display font-black uppercase titolo-home text-[64px] leading-[0.86] md:text-[120px] mt-3 max-w-[11ch]" data-i18n="hero_title">Il tuo mare, la tua barca, zero pensieri.</h1>
+            <h1 class="font-display font-black uppercase titolo-home leading-[0.86] md:text-[120px] mt-3 max-w-[11ch]" data-i18n="hero_title">Il tuo mare, la tua barca, zero pensieri.</h1>
             <p class="text-lg md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed mt-7" data-i18n="hero_desc">
                 <b>Senza patente</b>, da <b id="prezzo-min">80 €</b> la mezza giornata.
             </p>

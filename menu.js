@@ -30,7 +30,7 @@
         .barra-lingue button { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 .9rem; border: 0; border-radius: .9rem; background: none; color: #0A2430; font: 600 17px/1.2 Figtree, system-ui, sans-serif; text-align: left; cursor: pointer; }
         .barra-lingue button:hover { background: #EAF0F1; } .barra-lingue [aria-current] { font-weight: 800; background: #EAF0F1; } .barra-lingue [aria-current]::after { content: '✓'; }
         /* Menu: la carta della costa. Le pagine sono tappe sulla rotta, l'ancora segna dove sei */
-        #menu-sito { margin: 0 0 0 auto; width: 100vw; max-width: 460px; height: 100vh; height: 100dvh; max-height: none; border: 0; padding: 0; color: #fff; overflow: hidden; background: #0A2430 url(storie/lontano-nv.webp) right -17vh bottom / auto 150% no-repeat; }
+        #menu-sito { margin: 0 0 0 auto; width: 100vw; max-width: 460px; height: 100vh; height: 100dvh; max-height: none; border: 0; padding: 0; color: #fff; overflow: hidden; background: #0A2430 url(storie/lontano-nv.webp) right -21vh bottom / auto 150% no-repeat; }
         #menu-sito::backdrop { background: rgba(5,24,32,.65); } html:has(#menu-sito[open]) { overflow: hidden; }
         #menu-sito[open] { animation: menu-entra .24s cubic-bezier(.2,.8,.3,1); } @keyframes menu-entra { from { transform: translateX(48px); opacity: 0; } }
         .menu-dentro { box-sizing: border-box; height: 100%; overflow-y: auto; display: flex; flex-direction: column; padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); background: linear-gradient(90deg, rgba(10,36,48,.82) 0%, rgba(10,36,48,.62) 44%, rgba(10,36,48,0) 66%); }
