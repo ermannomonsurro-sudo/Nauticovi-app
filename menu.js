@@ -10,11 +10,11 @@
         es: '<svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg>'
     };
     const VOCI = {
-        it: { lingua: 'Lingua', menu: 'Menu', chiudi: 'Chiudi', home: 'Home', barche: 'Barche e prezzi', posti: 'Destinazioni', sup: 'SUP', prima: 'Prima volta in barca', portare: 'Cosa portare', prenota: 'Come si prenota', dove: 'Dove siamo', wa: 'Scrivici su WhatsApp', mare: 'Adesso in mare: {m}, vento {v} nodi, acqua {a}°', stati: ['calmo', 'poco mosso', 'mosso'], privacy: 'Privacy e cookie' },
-        en: { lingua: 'Language', menu: 'Menu', chiudi: 'Close', home: 'Home', barche: 'Boats and prices', posti: 'Destinations', sup: 'SUP', prima: 'First time on a boat', portare: 'What to bring', prenota: 'How to book', dove: 'Where we are', wa: 'Message us on WhatsApp', mare: 'At sea now: {m}, wind {v} knots, water {a}°', stati: ['calm', 'slight', 'rough'], privacy: 'Privacy and cookies' },
-        es: { lingua: 'Idioma', menu: 'Menú', chiudi: 'Cerrar', home: 'Inicio', barche: 'Barcos y precios', posti: 'Destinos', sup: 'SUP', prima: 'Primera vez en barco', portare: 'Qué llevar', prenota: 'Cómo reservar', dove: 'Dónde estamos', wa: 'Escríbenos por WhatsApp', mare: 'Ahora en el mar: {m}, viento {v} nudos, agua {a}°', stati: ['calma', 'marejadilla', 'marejada'], privacy: 'Privacidad y cookies' }
+        it: { lingua: 'Lingua', menu: 'Menu', chiudi: 'Chiudi', home: 'Home', barche: 'Barche e prezzi', posti: 'Destinazioni', sup: 'SUP', giornata: 'La tua giornata in barca', dove: 'Dove siamo', wa: 'Scrivici su WhatsApp', mare: 'Adesso in mare: {m}, vento {v} nodi, acqua {a}°', stati: ['calmo', 'poco mosso', 'mosso'], privacy: 'Privacy e cookie' },
+        en: { lingua: 'Language', menu: 'Menu', chiudi: 'Close', home: 'Home', barche: 'Boats and prices', posti: 'Destinations', sup: 'SUP', giornata: 'Your day on the boat', dove: 'Where we are', wa: 'Message us on WhatsApp', mare: 'At sea now: {m}, wind {v} knots, water {a}°', stati: ['calm', 'slight', 'rough'], privacy: 'Privacy and cookies' },
+        es: { lingua: 'Idioma', menu: 'Menú', chiudi: 'Cerrar', home: 'Inicio', barche: 'Barcos y precios', posti: 'Destinos', sup: 'SUP', giornata: 'Tu día en barco', dove: 'Dónde estamos', wa: 'Escríbenos por WhatsApp', mare: 'Ahora en el mar: {m}, viento {v} nudos, agua {a}°', stati: ['calma', 'marejadilla', 'marejada'], privacy: 'Privacidad y cookies' }
     };
-    const LINK = [['home', 'index.html'], ['barche', 'catalogo.html'], ['posti', 'destinazioni.html'], ['sup', 'sup.html'], ['prenota', 'prenota.html'], ['prima', 'prima-volta.html'], ['portare', 'cosa-portare.html'], ['dove', 'dove-siamo.html']];
+    const LINK = [['home', 'index.html'], ['barche', 'catalogo.html'], ['posti', 'destinazioni.html'], ['giornata', 'giornata.html'], ['sup', 'sup.html'], ['dove', 'dove-siamo.html']];
     const box = document.querySelector('[data-barra]'); if (!box) return;
     const conMenu = box.dataset.barra === 'menu', qui = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
 
@@ -72,7 +72,7 @@
     if (conMenu) {
         menu = document.createElement('dialog'); menu.id = 'menu-sito';
         menu.innerHTML = `<div class="menu-dentro"><div class="menu-cima"><div class="menu-lingue" role="group">${tasti()}</div><button type="button" class="barra-btn chiudi">${svg('M5 5l14 14M19 5L5 19')}</button></div>
-            <nav><svg class="menu-rotta" aria-hidden="true"><path class="bordo"/><path class="linea" pathLength="1"/></svg>${LINK.map(([k, u], i) => `<a href="${u}" class="${i < 3 ? 'tappa' : ''}" style="--x:${[2, 14, 0, 6, 12, 4, 10, 2][i]}px"${u === qui + '.html' ? ' aria-current="page"' : ''}><span class="menu-segno" aria-hidden="true">${svg(ANCORA)}</span><span data-voce="${k}"></span></a>`).join('')}</nav>
+            <nav><svg class="menu-rotta" aria-hidden="true"><path class="bordo"/><path class="linea" pathLength="1"/></svg>${LINK.map(([k, u], i) => `<a href="${u}" class="${i < 3 ? 'tappa' : ''}" style="--x:${[2, 14, 0, 8, 2, 10][i]}px"${u === qui + '.html' ? ' aria-current="page"' : ''}><span class="menu-segno" aria-hidden="true">${svg(ANCORA)}</span><span data-voce="${k}"></span></a>`).join('')}</nav>
             <div class="menu-fondo"><p class="menu-mare" hidden></p><a class="wa" data-wa="generico" data-voce="wa" href="https://wa.me/393484364498" target="_blank" rel="noopener"></a><a class="menu-privacy" href="privacy.html" data-voce="privacy"></a></div></div>`;
         document.body.appendChild(menu);
         // La rotta passa per tutte le tappe

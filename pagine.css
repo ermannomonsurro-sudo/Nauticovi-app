@@ -1,4 +1,4 @@
-/* Pagine informative del menu (SUP, prima volta, cosa portare, come si prenota, dove siamo). Colori e caratteri da tema.css */
+/* Pagine informative del menu (destinazioni, la tua giornata, SUP, dove siamo). Colori e caratteri da tema.css */
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--schiuma); color: #33444A; font: 400 17px/1.6 Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; } ul, ol { list-style: none; } a { color: inherit; }
