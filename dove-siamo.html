@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dove siamo a Praia a Mare | Nauticovi</title>
+    <meta name="description" content="La banchina Nauticovi è sulla spiaggia di Praia a Mare, davanti all&#x27;Isola di Dino. Dove parcheggiare, quando arrivare e indicazioni.">
+    <link rel="canonical" href="https://nauticoviapp.vercel.app/dove-siamo.html">
+    <meta property="og:url" content="https://nauticoviapp.vercel.app/dove-siamo.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Nauticovi">
+    <meta property="og:title" content="Dove siamo a Praia a Mare | Nauticovi">
+    <meta property="og:description" content="La banchina Nauticovi è sulla spiaggia di Praia a Mare, davanti all&#x27;Isola di Dino. Dove parcheggiare, quando arrivare e indicazioni.">
+    <meta property="og:image" content="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="tema.css">
+    <link rel="stylesheet" href="pagine.css">
+    <script src="contatti.js" defer></script>
+</head>
+<body>
+    <a href="#contenuto" class="salta" data-t="t13">Salta al contenuto</a>
+    <header class="testata carta-qui">
+        <div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><div data-barra="menu"></div><script src="menu.js"></script></div>
+        <div class="stretto titolo">
+            <p data-t="t1">Dove siamo</p><h1 data-t="t2">Sulla spiaggia di Praia a Mare</h1><p data-t="t3">Con l'Isola di Dino di fronte.</p>
+        </div>
+    </header>
+    <main id="contenuto">
+        <section><div class="stretto">
+            <h2 data-t="t4">Come arrivare</h2><div class="righe">
+                <div><h3 data-t="t5">Dove parcheggiare</h3><p data-t="t6">Cerca il lido Paradise Beach: il parcheggio è esattamente di fronte.</p></div>
+                <div><h3 data-t="t7">Quando arrivare</h3><p data-t="t8">Almeno 15 minuti prima: ti spieghiamo tutto con calma e parti in orario.</p></div>
+            </div><div data-blocco-banchina></div>
+        </div></section>
+        <section><div class="stretto">
+            <h2 data-t="t9">Chi siamo</h2><p class="intro" data-t="t10">Noleggiamo gommoni, barche senza patente e SUP. Ti diamo la barca, ti spieghiamo come si usa e ti accompagniamo con un navigatore fatto apposta per questa costa.</p><a class="voto" href="https://share.google/x81whRHwldPZQKUrw" target="_blank" rel="noopener"><b>4,9</b> <span data-t="t11">136 recensioni su Google</span></a><div class="tasti"><a class="tasto" data-wa="generico" href="https://wa.me/393484364498" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-t="t12">Scrivici su WhatsApp</span></a><a class="tasto linea" href="https://www.instagram.com/noleggio_barche_praia" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a></div>
+        </div></section>
+
+    </main>
+    <footer><strong>NAUTICOVI, Praia a Mare (CS)</strong><br><a href="privacy.html" data-link-privacy>Privacy e cookie</a></footer>
+    <script type="application/json" id="testi">{"en": {"t1": "Where we are", "t2": "On the beach in Praia a Mare", "t3": "With Dino Island right in front.", "t4": "Getting here", "t5": "Where to park", "t6": "Look for the Paradise Beach lido: the car park is right opposite.", "t7": "When to arrive", "t8": "At least 15 minutes early: we explain everything calmly and you leave on time.", "t9": "Who we are", "t10": "We rent RIBs, licence-free boats and SUPs. We give you the boat, show you how it works and guide you with a navigator made for this coast.", "t11": "136 reviews on Google", "t12": "Message us on WhatsApp", "titolo": "Where we are in Praia a Mare | Nauticovi", "t13": "Skip to content"}, "es": {"t1": "Dónde estamos", "t2": "En la playa de Praia a Mare", "t3": "Con la Isla de Dino enfrente.", "t4": "Cómo llegar", "t5": "Dónde aparcar", "t6": "Busca el lido Paradise Beach: el aparcamiento está justo enfrente.", "t7": "Cuándo llegar", "t8": "Al menos 15 minutos antes: te lo explicamos todo con calma y sales a tu hora.", "t9": "Quiénes somos", "t10": "Alquilamos lanchas neumáticas, barcos sin licencia y SUP. Te damos el barco, te explicamos cómo se usa y te acompañamos con un navegador hecho para esta costa.", "t11": "136 reseñas en Google", "t12": "Escríbenos por WhatsApp", "titolo": "Dónde estamos en Praia a Mare | Nauticovi", "t13": "Saltar al contenido"}}</script>
+    <script src="pagina.js"></script>
+    <script src="giri.js"></script>
+    <script src="storie.js"></script>
+    <script>
+    // Testata: la carta illustrata della costa con la banchina segnata
+    (() => {
+        const q = { lat: 39.8691, lng: 15.7887 }, isola = Giri.POSTI.azzurra, c = window.Storie && Storie.carta && Storie.carta(q, [Giri.POSTI.leone]); if (!c) return;
+        const [x, y] = c.punto(q.lat, q.lng), [ix, iy] = c.punto(isola.lat, isola.lng), s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        const disegna = () => {
+            const h = document.querySelector('.carta-qui'), r = h.clientWidth / h.clientHeight, alto = Math.min(1920, 1080 / r), largo = alto * r, l = document.documentElement.lang;
+            s.setAttribute('viewBox', `${Math.max(0, Math.min(1080 - largo, x - largo * .62)).toFixed(0)} ${Math.max(0, Math.min(1920 - alto, y - alto * .36)).toFixed(0)} ${largo.toFixed(0)} ${alto.toFixed(0)}`); s.setAttribute('preserveAspectRatio', 'xMidYMid slice'); s.setAttribute('aria-hidden', 'true');
+            s.innerHTML = `<image href="storie/${c.sc}-nv.webp" width="1080" height="1920"/><text x="${ix + 20}" y="${iy - 70}">${{ en: 'Dino Island', es: 'Isla de Dino' }[l] || 'Isola di Dino'}</text><circle class="onda-giro" cx="${x}" cy="${y}" r="46"/><circle cx="${x}" cy="${y}" r="46" fill="#0A2430" stroke="#fff" stroke-width="8"/><g transform="translate(${x - 28} ${y - 28}) scale(2.33)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v13M12 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM7.5 11.5h9M4 14c.6 4.2 3.8 7 8 7s7.4-2.8 8-7"/></g><text x="${x + 66}" y="${y + 20}">Nauticovi</text>`;
+        };
+        document.querySelector('.carta-qui').prepend(s); disegna(); addEventListener('resize', disegna); document.addEventListener('lingua', disegna);
+    })();
+    </script>
+</body>
+</html>
