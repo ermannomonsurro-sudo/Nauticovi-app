@@ -85,6 +85,19 @@
         .scheda-barca { scroll-margin-top: 1rem; } .scheda-barca p, #contenuto > div p { text-wrap: pretty; }
         .litri li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; line-height: 1.3; padding: .5rem 0; border-top: 1px solid #C9D6DA; } .litri li:first-child { border-top: 0; } .litri b { flex: none; font: 900 26px/1 "Big Shoulders Display", sans-serif; color: #0A2430; }
         .tutti-prezzi summary { list-style: none; cursor: pointer; } .tutti-prezzi summary::-webkit-details-marker { display: none; } .tutti-prezzi[open] summary i { transform: rotate(180deg); }
+        /* Solo telefono. Barra fissa con le barche: si accende quella in vista, un tocco porta a un'altra. Sparisce dopo l'ultima */
+        @media (max-width: 767px) {
+            html { scroll-padding-bottom: 6.5rem; }
+            #striscia-flotta { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px max(.6rem, (100% - 46rem) / 2) calc(6px + env(safe-area-inset-bottom)); min-height: 0; height: calc(88px + env(safe-area-inset-bottom)); gap: .3rem; grid-auto-columns: minmax(0, 1fr); overflow: hidden; background: #fff; box-shadow: 0 -4px 18px rgba(5,24,32,.18); transition: transform .3s, visibility .3s; } #striscia-flotta.via { transform: translateY(100%); visibility: hidden; }
+            #striscia-flotta a { padding: 0 1px; font-size: 12.5px; line-height: 1.1; color: #33444A; } #striscia-flotta :is(img, .vuoto) { height: 42px; border-radius: .8rem; border: 3px solid transparent; box-shadow: none; margin-bottom: .25rem; } #striscia-flotta [aria-current] { color: #0A2430; font-weight: 800; } #striscia-flotta [aria-current] img { border-color: #0C6779; } #striscia-flotta a:focus-visible { outline: 3px solid #0C6779; outline-offset: -2px; border-radius: .8rem; }
+        }
+        /* Telefono: la foto prende tutta la scheda, e il primo "Chiedi questa barca" sta nella prima schermata */
+        @media (max-width: 767px) {
+            main.pagina { padding-top: .75rem; } main.pagina > :first-child, main.pagina > section:nth-child(2), #flotta-dinamica-cms { margin-top: 0 !important; }
+            #flotta-dinamica-cms > :is(.scheda-barca, [aria-hidden]) { padding: 0; overflow: hidden; } #flotta-dinamica-cms > * > :first-child { border-radius: 0; aspect-ratio: 1.52; } #flotta-dinamica-cms > * > :last-child { padding: .8rem 1.15rem .5rem; } .scheda-barca img.ft { object-fit: cover !important; }
+            .scheda-barca h3 { font-size: 36px !important; line-height: .9; } .scheda-barca h3 + p { margin-top: .1rem; } .scheda-barca h3 ~ div > p { margin-top: 0; } .scheda-barca a[target] { margin-top: .6rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { #striscia-flotta { transition: none; } }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans">
@@ -290,6 +303,15 @@ document.getElementById('carb-p').innerHTML = `<ul class="litri">${['dino', 'arc
             const nav = document.getElementById('striscia-flotta'); nav.hidden = false; nav.innerHTML = barche.map(b => `<a href="#barca-${esc(b.id)}"><img src="${esc(mini(b.immagine_url || 'storie/posto-azzurra.webp'))}" data-intera="${esc(b.immagine_url || '')}" onerror="this.onerror=null;if(this.dataset.intera)this.src=this.dataset.intera" alt="">${esc(String(trCMS(b, 'titolo') || '').replace(/\s*\d+\s*CV\s*$/i, '').replace(/\s*\d+'\s*$/, '').toLowerCase().replace(/(^|\s)\S/g, x => x.toUpperCase()))}</a>`).join('');
         }
 
+        // Barra fissa: accende la barca in vista e si toglie di mezzo dopo l'ultima
+        function seguiFlotta() {
+            const nav = document.getElementById('striscia-flotta'), schede = [...document.querySelectorAll('.scheda-barca')]; if (!schede.length) return; let qui = -1;
+            schede.forEach((x, i) => { if (x.getBoundingClientRect().top < innerHeight * .5) qui = i; });
+            [...nav.children].forEach((a, i) => { if (i === qui) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+            nav.classList.toggle('via', schede[schede.length - 1].getBoundingClientRect().bottom < innerHeight * .7);
+        }
+        let attesoF = 0; ['scroll', 'resize'].forEach(e => addEventListener(e, () => { if (!attesoF) attesoF = requestAnimationFrame(() => { attesoF = 0; seguiFlotta(); }); }, { passive: true }));
+
         // CARICAMENTO DINAMICO FLOTTA DAL CMS SUPABASE CON PREZZI PERSONALIZZATI O DEFAULT
         let flottaCache = null, ridisegnoFlotta = false;
         // Avviso con WhatsApp al posto delle barche; con "sopra" resta sopra le schede grigie finché le barche arrivano
@@ -362,7 +384,7 @@ document.getElementById('carb-p').innerHTML = `<ul class="litri">${['dino', 'arc
                 // Applica la lingua scelta anche alle schede appena create
                 ridisegnoFlotta = true;
                 setLanguage(currentLang);
-                ridisegnoFlotta = false;
+                ridisegnoFlotta = false; seguiFlotta();
                 if (!soloDisegno && /^#barca-/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
             } catch (err) {
                 console.error("Errore caricamento flotta dinamica:", err);
