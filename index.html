@@ -47,8 +47,17 @@
         /* Sezione dell'app: due schermate vere, la storia davanti al portale */
         .app-giornata { display: grid; gap: 2.25rem; padding-block: 1.5rem; }
         .app-schermi { position: relative; max-width: 24rem; width: 100%; margin-inline: auto; padding-bottom: 3rem; } .app-schermi img { display: block; height: auto; }
-        .app-schermi img:first-child { width: 66%; border-radius: 1.9rem; border: 7px solid var(--abisso); box-shadow: 0 24px 50px rgba(5,24,32,.3); }
-        .app-schermi img:last-child { position: absolute; right: 0; bottom: 0; width: 46%; border-radius: 1.25rem; border: 5px solid #fff; box-shadow: 0 20px 44px rgba(5,24,32,.4); }
+        .nav-demo { container-type: inline-size; position: relative; width: 70%; aspect-ratio: 390 / 800; overflow: hidden; border-radius: 1.9rem; border: 7px solid var(--abisso); background: #A9E3E8; box-shadow: 0 24px 50px rgba(5,24,32,.3); }
+        .nav-demo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        /* 1 --u = 1 px del navigatore vero su uno schermo largo 390 */
+        .nav-demo > div { --u: calc(100cqw / 390); position: absolute; color: #fff; font-weight: 700; line-height: 1.1; }
+        .nd-alto { inset: calc(var(--u) * 14) calc(var(--u) * 12) auto; display: flex; align-items: center; gap: calc(var(--u) * 14); padding: calc(var(--u) * 15); border-radius: calc(var(--u) * 28); background: rgba(10,36,48,.95); }
+        .nd-freccia { flex: none; display: grid; place-items: center; width: calc(var(--u) * 82); height: calc(var(--u) * 82); border-radius: 50%; background: var(--onda); color: var(--abisso); font-size: calc(var(--u) * 42); }
+        .nd-alto [data-n="meta"] { color: var(--onda); font-size: calc(var(--u) * 20); white-space: nowrap; } .nd-alto [data-n="msg"] { font-size: calc(var(--u) * 18); white-space: nowrap; }
+        .nd-num { font: 900 calc(var(--u) * 56)/1 "Big Shoulders Display", sans-serif; white-space: nowrap; margin-block: calc(var(--u) * 3); } .nd-num small { font-size: calc(var(--u) * 26); margin-left: calc(var(--u) * 4); } .nd-num i { font-style: normal; font-size: calc(var(--u) * 26); color: #8599A0; margin-inline: calc(var(--u) * 7); }
+        .nd-lato { right: calc(var(--u) * 14); top: calc(var(--u) * 160); display: grid; gap: calc(var(--u) * 10); } .nd-lato span { display: grid; place-content: center; justify-items: center; width: calc(var(--u) * 60); height: calc(var(--u) * 60); border-radius: 50%; background: var(--onda); color: var(--abisso); font-size: calc(var(--u) * 20); font-weight: 800; box-shadow: 0 6px 14px rgba(5,24,32,.3); } .nd-lato small { font-size: calc(var(--u) * 13); }
+        .nd-basso { inset: auto calc(var(--u) * 12) calc(var(--u) * 14); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: calc(var(--u) * 8); padding: calc(var(--u) * 8); border-radius: 99px; background: rgba(10,36,48,.95); font-size: calc(var(--u) * 17); } .nd-basso span { display: grid; place-items: center; height: calc(var(--u) * 56); border-radius: 99px; background: rgba(255,255,255,.1); } .nd-basso span:nth-child(2) { background: #0C6779; } .nd-basso span:nth-child(3) { background: #B91C1C; font-weight: 900; }
+        .app-schermi > img { position: absolute; right: 0; bottom: 0; width: 46%; border-radius: 1.25rem; border: 5px solid #fff; box-shadow: 0 20px 44px rgba(5,24,32,.4); }
         @media (min-width: 768px) { .app-giornata { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 3.5rem; } }
         /* Tablet e computer: le sezioni di testo restano a misura di lettura, quelle con .largo usano tutta la larghezza */
         @media (min-width: 768px) {
@@ -99,6 +108,12 @@
             background-size: cover;
             background-position: center 65%;
         }
+        /* Telefono: titolo in alto, foto libera al centro, recensioni e pulsanti in basso. Velo scuro solo dietro ai testi. */
+        @media (max-width: 767px) {
+            .hero-bg { --giu: 250px; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: linear-gradient(to bottom, rgba(5,24,32,.64) 0, rgba(5,24,32,.62) 318px, rgba(5,24,32,0) 390px), linear-gradient(to top, rgba(5,24,32,.94) 0, rgba(5,24,32,.72) var(--giu), rgba(5,24,32,0) calc(var(--giu) + 65px)), url('https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg'); background-size: cover; background-position: center 65%; }
+            .hero-testi { flex: 1; } .hero-voto { margin-top: auto; } .hero-testi p, .hero-testi h1, .hero-voto { text-shadow: 0 1px 10px rgba(5,24,32,.45); }
+        }
+        @media (max-width: 767px) and (max-height: 720px) { .hero-bg { --giu: 212px; } .hero-giu { display: none; } .hero-testi { padding-bottom: 1.25rem; } }
         /* FAQ apribili una a una (details/summary) */
         details.faq-item summary { list-style: none; cursor: pointer; }
         details.faq-item summary::-webkit-details-marker { display: none; }
@@ -114,26 +129,26 @@
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans pb-16">
+<body class="bg-slate-100 text-slate-800 font-sans">
     <a href="#contenuto" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-slate-900 focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl" data-i18n="skip_link">Salta al contenuto</a>
 
     <!-- HERO SECTION SCENOGRAFICA CON LOGO & COVER MARE -->
     <header class="hero-bg text-white relative overflow-hidden border-b-4 border-onda">
         <!-- Barra: logo a sinistra, lingue a destra -->
-        <div class="relative z-30 max-w-5xl mx-auto px-5 pt-4 flex items-center justify-between">
+        <div class="relative z-30 w-full max-w-5xl mx-auto px-5 pt-4 flex items-center justify-between">
             <img src="logo.png" alt="Nauticovi" class="h-14 md:h-16 w-auto object-contain drop-shadow-lg">
             <div data-barra="menu"></div><script src="menu.js"></script>
         </div>
 
         <!-- Titolo grande in basso a sinistra, sopra la foto della barca -->
-        <div class="relative z-10 max-w-5xl mx-auto px-5 pt-14 pb-24 md:pt-40 md:pb-28 min-h-[calc(100svh-4.5rem)] flex flex-col justify-end">
+        <div class="relative z-10 max-w-5xl mx-auto hero-testi w-full px-5 pt-3 pb-2 md:pt-40 md:pb-28 md:min-h-[calc(100svh-4.5rem)] flex flex-col justify-end">
             <p class="text-white font-bold text-base md:text-lg" data-i18n="tagline">Noleggio barche e SUP a Praia a Mare</p>
             <h1 class="font-display font-black uppercase titolo-home leading-[0.86] md:text-[120px] mt-3 max-w-[11ch]" data-i18n="hero_title">Il tuo mare, la tua barca, zero pensieri.</h1>
-            <p class="text-lg md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed mt-7" data-i18n="hero_desc">
+            <p class="text-lg md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed mt-4 md:mt-7 mb-8 md:mb-0" data-i18n="hero_desc">
                 <b>Senza patente</b>, da <b id="prezzo-min">80 €</b> la mezza giornata.
             </p>
-            <a href="#recensioni" class="mt-7 inline-flex items-center gap-3 min-h-[48px] self-start text-white"><b class="font-display font-black text-[40px] leading-none" data-i18n="voto_n">4,9</b><span class="leading-tight text-[15px]"><span class="block text-amber-300 tracking-widest" aria-hidden="true">★★★★★</span><span class="underline underline-offset-4" data-i18n="voto">136 recensioni su Google</span></span></a>
-            <div class="mt-7 flex flex-col sm:flex-row gap-3 max-w-md sm:max-w-none">
+            <a href="#recensioni" class="hero-voto md:mt-7 inline-flex items-center gap-3 min-h-[48px] self-start text-white"><b class="font-display font-black text-[40px] leading-none" data-i18n="voto_n">4,9</b><span class="leading-tight text-[15px]"><span class="block text-amber-300 tracking-widest" aria-hidden="true">★★★★★</span><span class="underline underline-offset-4" data-i18n="voto">136 recensioni su Google</span></span></a>
+            <div class="mt-5 md:mt-7 flex flex-col sm:flex-row gap-3 max-w-md sm:max-w-none">
                 <a href="catalogo.html" class="inline-flex items-center justify-center gap-3 bg-onda hover:bg-onda-300 text-slate-900 text-lg font-bold px-7 min-h-[58px] rounded-full shadow-xl transition active:scale-95">
                     <i class="fa-solid fa-ship" aria-hidden="true"></i>
                     <span data-i18n="btn_catalog">Barche e prezzi</span>
@@ -143,10 +158,11 @@
                     <span data-i18n="btn_whatsapp">Scrivici su WhatsApp</span>
                 </a>
             </div>
+            <a href="#contenuto" class="hero-giu md:hidden self-center mt-1 w-11 h-11 flex items-center justify-center text-white/80" aria-label="Scorri" data-i18n-aria="scorri"><i class="fa-solid fa-chevron-down text-lg" aria-hidden="true"></i></a>
         </div>
     </header>
 
-    <main id="contenuto" class="pagina max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-8 -mt-10 relative z-20">
+    <main id="contenuto" class="pagina max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-8 md:-mt-10 relative z-20">
 
         <!-- STATS / HIGHLIGHTS AD IMPATTO VISIVO -->
         <div class="grid grid-cols-3 divide-x divide-slate-200 bg-white rounded-2xl shadow-lg text-center text-xs">
@@ -220,8 +236,14 @@
                 <p class="text-[17px] text-slate-700 leading-relaxed mt-4" data-i18n="app_p">Scegli dove andare e segui la rotta: ti avvisa vicino alle zone vietate e quando è ora di rientrare. Se serve aiuto, ci mandi la posizione su WhatsApp. A fine giornata hai la tua storia per Instagram.</p>
             </div>
             <div class="app-schermi">
-                <img src="sito/portale-it.webp" data-img-lingua="sito/portale-{l}.webp" width="585" height="1200" loading="lazy" alt="Il portale di bordo sul telefono: la rotta del giro Isola e Arco Magno disegnata sulla carta" data-i18n-alt="app_alt1">
-                <img src="sito/storia-it.webp" data-img-lingua="sito/storia-{l}.webp" width="594" height="1056" loading="lazy" alt="Esempio di storia Instagram creata dal diario di bordo, con rotta e foto della giornata" data-i18n-alt="app_alt2">
+                <!-- Navigatore simulato (navigatore-demo.js): stessi colori e comandi di guest.html -->
+                <div class="nav-demo" data-navigatore role="img" aria-label="Il navigatore sul telefono: la barca segue la rotta verso le grotte dell'Isola di Dino, con distanza, minuti e indicazioni" data-i18n-aria="app_alt1">
+                    <canvas aria-hidden="true"></canvas>
+                    <div class="nd-alto" aria-hidden="true"><span class="nd-freccia"><i class="fa-solid fa-arrow-up" data-n="freccia"></i></span><div><p data-n="meta">Grotta del Leone</p><p class="nd-num"><b data-n="dist">690</b><small data-n="u">m</small><i>·</i><b data-n="eta">2</b><small>min</small></p><p data-n="msg">Dritto così</p></div></div>
+                    <div class="nd-lato" aria-hidden="true"><span><i class="fa-solid fa-location-arrow"></i><small data-n="rotta">ROTTA</small></span><span>3D</span></div>
+                    <div class="nd-basso" aria-hidden="true"><span data-n="fine">Fine</span><span data-n="rientro">Rientro</span><span>SOS</span></div>
+                </div>
+                <img src="sito/storia-mappa-it.webp" data-img-lingua="sito/storia-mappa-{l}.webp" width="594" height="1056" loading="lazy" alt="Esempio di storia Instagram creata dal diario di bordo: la mappa con la rotta, le tappe e le foto della giornata" data-i18n-alt="app_alt2">
             </div>
         </section>
 
@@ -316,7 +338,7 @@
 
     </main>
 
-    <footer class="mt-10 text-center pb-24 pt-8">
+    <footer class="mt-10 text-center pb-5 pt-8">
         <p class="text-[13px] font-bold text-slate-700">NAUTICOVI • Praia a Mare (CS)</p>
         <p class="mt-1 text-[13px] text-slate-700"><a href="privacy.html" data-link-privacy class="inline-flex items-center min-h-[44px] underline underline-offset-4">Privacy e cookie</a></p>
     </footer>
@@ -325,6 +347,8 @@
     <a id="wa-fisso" href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" data-wa="generico" target="_blank" rel="noopener" data-i18n-aria="btn_whatsapp" aria-label="Scrivici su WhatsApp" class="fixed right-4 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xl border-2 border-white flex items-center justify-center transition duration-300 opacity-0 translate-y-4 pointer-events-none" style="bottom: calc(1rem + env(safe-area-inset-bottom));" tabindex="-1">
         <i class="fa-brands fa-whatsapp text-[28px]" aria-hidden="true"></i>
     </a>
+
+    <script src="navigatore-demo.js" defer></script>
 
     <!-- SERVICE WORKER REGISTRATION -->
     <script>
@@ -438,8 +462,9 @@
                 stat_app_sub: "Compresi nel noleggio",
                 app_t: "Il navigatore ti porta, il diario racconta",
                 app_p: "Scegli dove andare e segui la rotta: ti avvisa vicino alle zone vietate e quando è ora di rientrare. Se serve aiuto, ci mandi la posizione su WhatsApp. A fine giornata hai la tua storia per Instagram.",
-                app_alt1: "Il portale di bordo sul telefono: la rotta del giro Isola e Arco Magno disegnata sulla carta",
-                app_alt2: "Esempio di storia Instagram creata dal diario di bordo, con rotta e foto della giornata",
+                scorri: "Scorri",
+                app_alt1: "Il navigatore sul telefono: la barca segue la rotta verso le grotte dell'Isola di Dino, con distanza, minuti e indicazioni",
+                app_alt2: "Esempio di storia Instagram creata dal diario di bordo: la mappa con la rotta, le tappe e le foto della giornata",
                 skip_link: "Salta al contenuto",
                 tagline: "Noleggio barche e SUP a Praia a Mare",
                 hero_title: "Il tuo mare, la tua barca, zero pensieri.",
@@ -494,8 +519,9 @@
                 stat_app_sub: "Included in the rental",
                 app_t: "The navigator guides you, the logbook tells the story",
                 app_p: "Choose where to go and follow the route: it warns you near restricted areas and when it is time to head back. If you need help, send us your position on WhatsApp. At the end of the day you have your Instagram story.",
-                app_alt1: "The on-board portal on a phone: the Island and Arco Magno route drawn on the chart",
-                app_alt2: "Example of an Instagram story made by the logbook, with the route and photos of the day",
+                scorri: "Scroll down",
+                app_alt1: "The navigator on a phone: the boat follows the route to the caves of Dino Island, with distance, minutes and directions",
+                app_alt2: "Example of an Instagram story made by the logbook: the map with the route, stops and photos of the day",
                 skip_link: "Skip to content",
                 tagline: "Boat and SUP rental in Praia a Mare",
                 hero_title: "Your Sea, Your Boat, Zero Worries.",
@@ -550,8 +576,9 @@
                 stat_app_sub: "Incluidos en el alquiler",
                 app_t: "El navegador te guía, el diario lo cuenta",
                 app_p: "Elige adónde ir y sigue el rumbo: te avisa cerca de las zonas prohibidas y cuando es hora de volver. Si necesitas ayuda, nos envías tu posición por WhatsApp. Al final del día tienes tu historia para Instagram.",
-                app_alt1: "El portal de a bordo en el teléfono: la ruta Isla y Arco Magno dibujada en la carta",
-                app_alt2: "Ejemplo de historia de Instagram creada por el diario de a bordo, con la ruta y las fotos del día",
+                scorri: "Desliza",
+                app_alt1: "El navegador en el teléfono: el barco sigue la ruta hacia las cuevas de la Isla de Dino, con distancia, minutos e indicaciones",
+                app_alt2: "Ejemplo de historia de Instagram creada por el diario de a bordo: el mapa con la ruta, las paradas y las fotos del día",
                 skip_link: "Saltar al contenido",
                 tagline: "Alquiler de barcos y SUP en Praia a Mare",
                 hero_title: "Tu mar, tu barco, cero preocupaciones.",
