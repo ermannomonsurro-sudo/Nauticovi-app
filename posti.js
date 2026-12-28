@@ -7,9 +7,9 @@
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { dati: '{m} minuti dalla banchina', mezza: 'Mezza giornata', intera: 'Giornata intera', prezzo: '{d} da {e}, più carburante', wa: 'Chiedi su WhatsApp', barche: 'Barche e prezzi', dopo: 'Prossimo posto', nota: 'Rotta indicativa dalla banchina. Il giro lo decidi tu: puoi passarci anche da un altro posto.', carta: 'Carta della costa con la rotta dalla banchina', chiudi: 'Chiudi', scegli: 'Scegli la barca', altri: 'Altri posti in zona', vedi: 'Cosa vedere', banchina: 'Banchina', zone: 'Dove si va', minuti: '{m} min in barca', prec: 'Foto precedente', succ: 'Foto successiva', di: '{i} di {n}', msg: 'Ciao! Vorrei andare a: {p}.\nData: \nPersone: \nMattina, pomeriggio o giornata intera: ' },
-        en: { dati: '{m} minutes from the dock', mezza: 'Half day', intera: 'Full day', prezzo: '{d} from {e}, plus fuel', wa: 'Ask on WhatsApp', barche: 'Boats and prices', dopo: 'Next place', nota: 'Approximate route from the dock. You decide the tour: you can also get here from another place.', carta: 'Chart of the coast with the route from the dock', chiudi: 'Close', scegli: 'Choose your boat', altri: 'Other places nearby', vedi: 'What to see', banchina: 'Dock', zone: 'Where to go', minuti: '{m} min by boat', prec: 'Previous photo', succ: 'Next photo', di: '{i} of {n}', msg: 'Hi! I would like to go to: {p}.\nDate: \nPeople: \nMorning, afternoon or full day: ' },
-        es: { dati: '{m} minutos desde el muelle', mezza: 'Medio día', intera: 'Día completo', prezzo: '{d} desde {e}, más combustible', wa: 'Pregunta por WhatsApp', barche: 'Barcos y precios', dopo: 'Próximo lugar', nota: 'Ruta orientativa desde el muelle. El recorrido lo decides tú: también puedes llegar desde otro lugar.', carta: 'Mapa de la costa con la ruta desde el muelle', chiudi: 'Cerrar', scegli: 'Elige tu barco', altri: 'Otros lugares en la zona', vedi: 'Qué ver', banchina: 'Muelle', zone: 'Adónde ir', minuti: '{m} min en barco', prec: 'Foto anterior', succ: 'Foto siguiente', di: '{i} de {n}', msg: '¡Hola! Quisiera ir a: {p}.\nFecha: \nPersonas: \nMañana, tarde o día completo: ' }
+        it: { dati: '{m} minuti dalla banchina', mezza: 'Mezza giornata', intera: 'Giornata intera', prezzo: '{d} da {e}, più carburante', wa: 'Chiedi su WhatsApp', barche: 'Barche e prezzi', dopo: 'Prossimo posto', nota: 'Rotta indicativa dalla banchina. Il giro lo decidi tu: puoi passarci anche da un altro posto.', carta: 'Carta della costa con la rotta dalla banchina', chiudi: 'Chiudi', scegli: 'Scegli la barca', altri: 'Altri posti in zona', vedi: 'Cosa vedere', mostra: 'Mappa e posti da vedere', banchina: 'Banchina', zone: 'Dove si va', minuti: '{m} min in barca', prec: 'Foto precedente', succ: 'Foto successiva', di: '{i} di {n}', msg: 'Ciao! Vorrei andare a: {p}.\nData: \nPersone: \nMattina, pomeriggio o giornata intera: ' },
+        en: { dati: '{m} minutes from the dock', mezza: 'Half day', intera: 'Full day', prezzo: '{d} from {e}, plus fuel', wa: 'Ask on WhatsApp', barche: 'Boats and prices', dopo: 'Next place', nota: 'Approximate route from the dock. You decide the tour: you can also get here from another place.', carta: 'Chart of the coast with the route from the dock', chiudi: 'Close', scegli: 'Choose your boat', altri: 'Other places nearby', vedi: 'What to see', mostra: 'Map and places to see', banchina: 'Dock', zone: 'Where to go', minuti: '{m} min by boat', prec: 'Previous photo', succ: 'Next photo', di: '{i} of {n}', msg: 'Hi! I would like to go to: {p}.\nDate: \nPeople: \nMorning, afternoon or full day: ' },
+        es: { dati: '{m} minutos desde el muelle', mezza: 'Medio día', intera: 'Día completo', prezzo: '{d} desde {e}, más combustible', wa: 'Pregunta por WhatsApp', barche: 'Barcos y precios', dopo: 'Próximo lugar', nota: 'Ruta orientativa desde el muelle. El recorrido lo decides tú: también puedes llegar desde otro lugar.', carta: 'Mapa de la costa con la ruta desde el muelle', chiudi: 'Cerrar', scegli: 'Elige tu barco', altri: 'Otros lugares en la zona', vedi: 'Qué ver', mostra: 'Mapa y lugares para ver', banchina: 'Muelle', zone: 'Adónde ir', minuti: '{m} min en barco', prec: 'Foto anterior', succ: 'Foto siguiente', di: '{i} de {n}', msg: '¡Hola! Quisiera ir a: {p}.\nFecha: \nPersonas: \nMañana, tarde o día completo: ' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
     const ZONE = [
@@ -52,27 +52,34 @@
     function disegna() {
         const cima = $('striscia-zone'); cima.innerHTML = striscia(ZONE); cima.setAttribute('aria-label', tt('zone'));
         $('zone').innerHTML = ZONE.map((z, i) => {
-            // Ogni zona ha lo stesso ordine: foto grande con il nome, cosa si fa, costo, carta, posti da vedere
-            const vedi = principali(z), senza = z.posti.filter(p => !vedi.includes(p));
-            return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}"><div class="stretto"><div class="copertina"><img src="${esc(fotoZona(z))}" alt="" ${i ? 'loading="lazy"' : ''}><div><p class="verso">${esc(testo(z, 0))}</p><h2 id="t-${z.id}">${esc(nomeZona(z))}</h2><p>${esc(tt('dati', { m: z.min }))}</p></div></div>
-                <p class="frase">${esc(testo(z, 1))}</p>${costo(z)}
-                <h3 class="vedi">${esc(tt('vedi'))}</h3><div class="vista"><div class="mappa-zona" data-carta="${i}"></div>
-                <ul class="posti">${vedi.map((p, j) => { const f = fotoRiquadro(z, p); return `<li${vedi.length % 2 && j === vedi.length - 1 ? ' class="largo"' : ''}><h4><button type="button" class="posto${f ? '' : ' senza'}" aria-haspopup="dialog" data-z="${i}" data-p="${z.posti.indexOf(p)}">${f ? `<img src="${esc(f)}" alt="" loading="lazy">` : ''}${p.carta ? `<i class="numero" aria-hidden="true">${j + 1}</i>` : ''}<span>${esc(testo(p, 0))}${p.mare ? `<small>${esc(p.mare[L()])}</small>` : ''}</span></button></h4></li>`; }).join('')}</ul></div>
-                ${senza.length ? `<details class="altri-posti"><summary><span><b>${esc(tt('altri'))}</b>${esc(senza.map(p => testo(p, 0).replace(/\s*\(.*\)/, '')).join(', '))}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><ul class="altri">${senza.map(p => `<li><b>${esc(testo(p, 0))}</b>${esc(testo(p, 1))}</li>`).join('')}</ul></details>` : ''}
-                <a class="tasto scegli" href="catalogo.html?giro=${z.id}">${esc(tt('scegli'))} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></section>`;
+            // Nella pagina una scheda per zona, tutte uguali; carta e posti si aprono al tocco (apriZona)
+            return `<section class="zona" id="${z.id}"><button type="button" class="apri-zona" aria-haspopup="dialog" data-zona="${i}"><span class="copertina"><img src="${esc(fotoZona(z))}" alt="" ${i ? 'loading="lazy"' : ''}><span><small>${esc(testo(z, 0))}</small><b role="heading" aria-level="2">${esc(nomeZona(z))}</b><small>${esc(tt('dati', { m: z.min }))}</small></span></span>
+                <span class="frase">${esc(testo(z, 1))}</span>${prezzo(z.id) ? `<span class="costo">${esc(prezzo(z.id))}</span>` : ''}<span class="mostra"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> ${esc(tt('mostra'))}<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span></button></section>`;
         }).join('');
-        // Sulla carta i posti di cui si conosce il punto, con lo stesso numero del riquadro
-        document.querySelectorAll('[data-carta]').forEach(b => { const z = ZONE[b.dataset.carta]; Giri.cartaZona(b, principali(z).map((p, j) => ({ p, n: j + 1 })).filter(x => x.p.carta).map(({ p, n }) => ({ lat: Giri.POSTI[p.carta].lat, lng: Giri.POSTI[p.carta].lng, n, nome: esc(testo(p, 0)), dati: `aria-haspopup="dialog" data-z="${b.dataset.carta}" data-p="${z.posti.indexOf(p)}"` })), esc(tt('banchina'))); });
         const c = prezzo('completo'); $('tutti-costo').hidden = !c; $('tutti-costo').textContent = c;
         $('tappe').innerHTML = ZONE.map(z => `<li><img src="${esc(fotoZona(z))}" alt="" loading="lazy">${esc(nomeZona(z))}</li>`).join('');
+    }
+
+    const mostra = () => { const s = $('scheda'); if (!s.open) s.showModal(); s.scrollTop = 0; }, titoloVivo = () => { const h = $('s-nome'); h.tabIndex = -1; h.focus({ preventScroll: true }); };
+    const chiudi = () => `<button type="button" class="tondo chiudi-s" aria-label="${esc(tt('chiudi'))}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>`;
+    // La zona: carta con i posti numerati e gli stessi posti da scorrere di lato
+    function apriZona(z) {
+        const i = ZONE.indexOf(z), vedi = principali(z), senza = z.posti.filter(p => !vedi.includes(p));
+        $('scheda').innerHTML = `${chiudi()}<div class="s-testo nuda"><div><p class="verso">${esc(testo(z, 0))}</p><h2 id="s-nome">${esc(nomeZona(z))}</h2></div><p class="dati">${dati(z)}</p><div class="mappa-zona"></div>
+                <ul class="posti">${vedi.map((p, j) => { const f = fotoRiquadro(z, p); return `<li><button type="button" class="posto${f ? '' : ' senza'}" data-z="${i}" data-p="${z.posti.indexOf(p)}">${f ? `<img src="${esc(f)}" alt="">` : ''}${p.carta ? `<i class="numero" aria-hidden="true">${j + 1}</i>` : ''}<span>${esc(testo(p, 0))}${p.mare ? `<small>${esc(p.mare[L()])}</small>` : ''}</span></button></li>`; }).join('')}</ul>
+                <a class="tasto" href="catalogo.html?giro=${z.id}">${esc(tt('scegli'))} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                ${senza.length ? `<details class="altri-posti"><summary><span><b>${esc(tt('altri'))}</b>${esc(senza.map(p => testo(p, 0).replace(/\s*\(.*\)/, '')).join(', '))}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><ul class="altri">${senza.map(p => `<li><b>${esc(testo(p, 0))}</b>${esc(testo(p, 1))}</li>`).join('')}</ul></details>` : ''}</div>`;
+        mostra();
+        // Sulla carta i posti di cui si conosce il punto, con lo stesso numero del riquadro
+        Giri.cartaZona($('scheda').querySelector('.mappa-zona'), vedi.map((p, j) => ({ p, n: j + 1 })).filter(x => x.p.carta).map(({ p, n }) => ({ lat: Giri.POSTI[p.carta].lat, lng: Giri.POSTI[p.carta].lng, n, nome: esc(testo(p, 0)), dati: `data-z="${i}" data-p="${z.posti.indexOf(p)}"` })), esc(tt('banchina')));
     }
 
     function apri(z, p) {
         const s = $('scheda'), nome = testo(p, 0), foto = p.foto || [], n = foto.length;
         const giro = ZONE.flatMap(q => principali(q).map(x => ({ z: q, p: x }))), dopo = giro[(giro.findIndex(x => x.p === p) + 1) % giro.length];
-        s.innerHTML = `<button type="button" class="tondo chiudi-s" aria-label="${esc(tt('chiudi'))}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        s.innerHTML = `${chiudi()}
             ${n ? `<div class="s-foto"><div class="s-nastro">${foto.map((f, i) => `<img src="${esc(f)}" alt="${esc(nome)}${n > 1 ? ', ' + esc(tt('di', { i: i + 1, n })) : ''}">`).join('')}</div>${n > 1 ? `<div class="s-giro"><output aria-live="polite">${esc(tt('di', { i: 1, n }))}</output><button type="button" class="tondo" data-vai="-1" aria-label="${esc(tt('prec'))}"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="tondo" data-vai="1" aria-label="${esc(tt('succ'))}"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>` : ''}</div>` : ''}
-            <div class="s-testo${n ? '' : ' nuda'}"><h2 id="s-nome">${esc(nome)}</h2><p>${esc(testo(p, 1))}</p>${p.min ? `<p class="dati">${dati(z)}</p>` : ''}
+            <div class="s-testo${n ? '' : ' nuda'}"><button type="button" class="s-zona" data-zona="${ZONE.indexOf(z)}"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> ${esc(nomeZona(z))}</button><h2 id="s-nome">${esc(nome)}</h2><p>${esc(testo(p, 1))}</p>${p.min ? `<p class="dati">${dati(z)}</p>` : ''}
                 <a class="tasto" href="catalogo.html?giro=${z.id}">${esc(tt('scegli'))} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 ${p.carta ? `<figure class="s-carta"><div class="carta" role="img" aria-label="${esc(tt('carta'))}"></div><figcaption>${esc(tt('nota'))}</figcaption></figure>` : ''}
                 <a class="tasto linea" href="https://wa.me/393484364498?text=${encodeURIComponent(tt('msg', { p: nome }))}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ${esc(tt('wa'))}</a>
@@ -80,12 +87,16 @@
         const nastro = s.querySelector('.s-nastro'), pos = () => Math.round(nastro.scrollLeft / nastro.clientWidth);
         if (n > 1) nastro.addEventListener('scroll', () => { const t = tt('di', { i: pos() + 1, n }), o = s.querySelector('output'); if (o.textContent !== t) o.textContent = t; }, { passive: true });
         s.querySelectorAll('[data-vai]').forEach(b => b.addEventListener('click', () => nastro.scrollTo({ left: ((pos() + +b.dataset.vai + n) % n) * nastro.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
-        s.querySelector('.s-dopo').addEventListener('click', () => { apri(dopo.z, dopo.p); const h = $('s-nome'); h.tabIndex = -1; h.focus({ preventScroll: true }); });
-        if (!s.open) s.showModal(); s.scrollTop = 0;
+        s.querySelector('.s-dopo').addEventListener('click', () => { apri(dopo.z, dopo.p); titoloVivo(); });
+        mostra();
         if (p.carta) Giri.carta(s.querySelector('.carta'), z.id, p.carta);
     }
-    $('scheda').addEventListener('click', e => { if (e.target === $('scheda') || e.target.closest('.chiudi-s')) $('scheda').close(); });
-    $('zone').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) apri(ZONE[b.dataset.z], ZONE[b.dataset.z].posti[b.dataset.p]); });
+    document.addEventListener('click', e => {
+        if (e.target === $('scheda') || e.target.closest('.chiudi-s')) return $('scheda').close();
+        const v = e.target.closest('.striscia-zone a'), z = v ? ZONE.find(x => '#' + x.id === v.getAttribute('href')) : e.target.closest('[data-zona]') && ZONE[e.target.closest('[data-zona]').dataset.zona], b = e.target.closest('[data-p]'), dentro = $('scheda').open;
+        if (z) { e.preventDefault(); apriZona(z); } else if (b) apri(ZONE[b.dataset.z], ZONE[b.dataset.z].posti[b.dataset.p]); else return;
+        if (dentro) titoloVivo();
+    });
 
     // Dal gestionale: "destinazioni" (portale) dà solo una foto a chi non l'ha; "guida_destinazione" comanda su foto e testo
     function unisci(righe) {
@@ -110,5 +121,7 @@
     }
     const mira = () => { if (!mosso && location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); };
     let mosso = false; for (const ev of ['touchmove', 'wheel', 'keydown']) addEventListener(ev, () => mosso = true, { once: true, passive: true });
-    disegna(); mira(); document.addEventListener('lingua', disegna); carica();
+    // Chi arriva dalla home su una zona la trova già aperta, appena ci sono foto e prezzi
+    const zonaScelta = ZONE.find(z => '#' + z.id === location.hash);
+    disegna(); mira(); document.addEventListener('lingua', disegna); carica().then(() => { if (zonaScelta && !mosso && !$('scheda').open) apriZona(zonaScelta); });
 })();
