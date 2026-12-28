@@ -57,16 +57,15 @@
         .nd-num { font: 900 calc(var(--u) * 56)/1 "Big Shoulders Display", sans-serif; white-space: nowrap; margin-block: calc(var(--u) * 3); } .nd-num small { font-size: calc(var(--u) * 26); margin-left: calc(var(--u) * 4); } .nd-num i { font-style: normal; font-size: calc(var(--u) * 26); color: #8599A0; margin-inline: calc(var(--u) * 7); }
         .nd-lato { right: calc(var(--u) * 14); top: calc(var(--u) * 160); display: grid; gap: calc(var(--u) * 10); } .nd-lato span { display: grid; place-content: center; justify-items: center; width: calc(var(--u) * 60); height: calc(var(--u) * 60); border-radius: 50%; background: var(--onda); color: var(--abisso); font-size: calc(var(--u) * 20); font-weight: 800; box-shadow: 0 6px 14px rgba(5,24,32,.3); } .nd-lato small { font-size: calc(var(--u) * 13); }
         .nd-basso { inset: auto calc(var(--u) * 12) calc(var(--u) * 14); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: calc(var(--u) * 8); padding: calc(var(--u) * 8); border-radius: 99px; background: rgba(10,36,48,.95); font-size: calc(var(--u) * 17); } .nd-basso span { display: grid; place-items: center; height: calc(var(--u) * 56); border-radius: 99px; background: rgba(255,255,255,.1); } .nd-basso span:nth-child(2) { background: #0C6779; } .nd-basso span:nth-child(3) { background: #B91C1C; font-weight: 900; }
-        /* La storia come si vede sul telefono di chi la guarda: barrette, profilo, risposta. 1 --u = 1 px su uno schermo largo 390 */
-        .storia-demo { position: absolute; right: 3px; bottom: 3px; width: 48%; }
-        .sd-schermo { container-type: inline-size; position: relative; aspect-ratio: 594 / 1056; overflow: hidden; border-radius: 1.4rem; border: 5px solid var(--abisso); background: var(--abisso); box-shadow: 0 0 0 3px #fff, 0 20px 44px rgba(5,24,32,.45); }
-        .sd-schermo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        .sd-schermo > div { --u: calc(100cqw / 390); position: absolute; inset-inline: 0; padding: calc(var(--u) * 14); color: #fff; font-weight: 700; font-size: calc(var(--u) * 24); line-height: 1; }
-        .sd-alto { top: 0; padding-bottom: calc(var(--u) * 30) !important; background: linear-gradient(rgba(5,24,32,.72), rgba(5,24,32,0)); }
-        .sd-barre { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 6); margin-bottom: calc(var(--u) * 13); } .sd-barre i { height: calc(var(--u) * 6); border-radius: 9px; background: rgba(255,255,255,.4); } .sd-barre i:first-child { background: #fff; } .sd-barre i:nth-child(2) { background: linear-gradient(90deg, #fff 60%, rgba(255,255,255,.4) 60%); }
-        .sd-chi { display: flex; align-items: center; gap: calc(var(--u) * 10); } .sd-chi b { display: grid; place-items: center; width: calc(var(--u) * 50); height: calc(var(--u) * 50); border-radius: 50%; border: calc(var(--u) * 3) solid #fff; background: #0C6779; box-shadow: 0 0 0 calc(var(--u) * 4) #E1306C; margin: calc(var(--u) * 4); } .sd-chi small { font-size: 1em; font-weight: 500; opacity: .85; } .sd-chi .fa-xmark { margin-left: auto; font-size: 1.3em; }
-        .sd-basso { bottom: 0; display: flex; align-items: center; gap: calc(var(--u) * 16); background: linear-gradient(rgba(5,24,32,0), rgba(5,24,32,.8)); } .sd-basso span { flex: 1; padding: calc(var(--u) * 15) calc(var(--u) * 20); border: calc(var(--u) * 2.5) solid rgba(255,255,255,.8); border-radius: 99px; font-weight: 500; white-space: nowrap; } .sd-basso i { font-size: 1.5em; }
-        .sd-nome { position: absolute; z-index: 1; left: 50%; bottom: 100%; transform: translate(-50%, -8px); display: flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 99px; background: var(--onda); color: var(--abisso); font-weight: 800; font-size: 15px; line-height: 1.2; white-space: nowrap; box-shadow: 0 6px 16px rgba(5,24,32,.35); }
+        /* La storia come si vede in Instagram: fondo nero, storia 9:16 arrotondata, risposta sotto. 1 --u = 1 px su uno schermo largo 390 */
+        .storia-demo { container-type: inline-size; position: absolute; right: 3px; bottom: 3px; width: 46%; overflow: hidden; border-radius: 1.5rem; border: 5px solid #000; background: #000; color: #fff; box-shadow: 0 0 0 3px #fff, 0 20px 44px rgba(5,24,32,.45); }
+        .storia-demo > div { --u: calc(100cqw / 390); font-size: calc(var(--u) * 20); line-height: 1; }
+        .sd-ora { display: flex; justify-content: space-between; align-items: center; padding: calc(var(--u) * 10) calc(var(--u) * 26) calc(var(--u) * 11); font-weight: 700; } .sd-ora span { display: flex; gap: calc(var(--u) * 7); font-size: .85em; }
+        .sd-foto { position: relative; } .sd-foto > img { display: block; width: 100%; height: auto; border-radius: calc(var(--u) * 16); }
+        .sd-alto { position: absolute; inset: 0 0 auto; padding: calc(var(--u) * 11) calc(var(--u) * 13) calc(var(--u) * 34); border-radius: calc(var(--u) * 16) calc(var(--u) * 16) 0 0; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0)); }
+        .sd-barre { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 5); margin-bottom: calc(var(--u) * 12); } .sd-barre i { height: calc(var(--u) * 4); min-height: 1.5px; border-radius: 9px; background: rgba(255,255,255,.4); } .sd-barre i:first-child { background: #fff; } .sd-barre i:nth-child(2) { background: linear-gradient(90deg, #fff 60%, rgba(255,255,255,.4) 60%); }
+        .sd-chi { display: flex; align-items: center; gap: calc(var(--u) * 10); font-size: calc(var(--u) * 21); } .sd-chi img { width: calc(var(--u) * 46); height: calc(var(--u) * 46); border-radius: 50%; object-fit: cover; } .sd-chi b { font-weight: 700; } .sd-chi small { font-size: 1em; opacity: .75; } .sd-chi i { font-size: 1.15em; } .sd-chi i:first-of-type { margin-left: auto; margin-right: calc(var(--u) * 6); }
+        .sd-basso { display: flex; align-items: center; gap: calc(var(--u) * 16); padding: calc(var(--u) * 13) calc(var(--u) * 15) calc(var(--u) * 20); } .sd-basso span { flex: 1; padding: calc(var(--u) * 14) calc(var(--u) * 20); border: 1px solid rgba(255,255,255,.55); border-radius: 99px; white-space: nowrap; } .sd-basso i { font-size: 1.45em; }
         @media (min-width: 768px) { .app-giornata { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 3.5rem; } }
         /* Tablet e computer: le sezioni di testo restano a misura di lettura, quelle con .largo usano tutta la larghezza */
         @media (min-width: 768px) {
@@ -253,12 +252,12 @@
                     <div class="nd-basso" aria-hidden="true"><span data-n="fine">Fine</span><span data-n="rientro">Rientro</span><span>SOS</span></div>
                 </div>
                 <div class="storia-demo">
-                    <p class="sd-nome"><i class="fa-brands fa-instagram text-lg" aria-hidden="true"></i><span data-i18n="storia_tua">La tua storia</span></p>
-                    <div class="sd-schermo">
+                    <div class="sd-ora" aria-hidden="true">18:24<span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+                    <div class="sd-foto">
                         <img src="sito/storia-mappa-it.webp" data-img-lingua="sito/storia-mappa-{l}.webp" width="594" height="1056" loading="lazy" alt="Esempio di storia Instagram creata dal diario di bordo: la mappa con la rotta, le tappe e le foto della giornata" data-i18n-alt="app_alt2">
-                        <div class="sd-alto" aria-hidden="true"><div class="sd-barre"><i></i><i></i><i></i></div><div class="sd-chi"><b>G</b>Giulia <small>2 h</small><i class="fa-solid fa-xmark"></i></div></div>
-                        <div class="sd-basso" aria-hidden="true"><span data-i18n="storia_rispondi">Rispondi…</span><i class="fa-regular fa-heart"></i><i class="fa-regular fa-paper-plane"></i></div>
+                        <div class="sd-alto" aria-hidden="true"><div class="sd-barre"><i></i><i></i><i></i></div><div class="sd-chi"><img src="sito/pin-azzurra.webp" alt="" loading="lazy"><b>giulia</b><small>2 h</small><i class="fa-solid fa-ellipsis"></i><i class="fa-solid fa-xmark"></i></div></div>
                     </div>
+                    <div class="sd-basso" aria-hidden="true"><span data-i18n="storia_rispondi">Invia messaggio…</span><i class="fa-regular fa-heart"></i><i class="fa-regular fa-paper-plane"></i></div>
                 </div>
             </div>
         </section>
@@ -479,7 +478,7 @@
                 app_t: "Il navigatore ti porta, il diario racconta",
                 app_p: "Scegli dove andare e segui la rotta: ti avvisa vicino alle zone vietate e quando è ora di rientrare. Se serve aiuto, ci mandi la posizione su WhatsApp. A fine giornata hai la tua storia per Instagram.",
                 scorri: "Scorri",
-                storia_tua: "La tua storia", storia_rispondi: "Rispondi…",
+                storia_rispondi: "Invia messaggio…",
                 app_alt1: "Il navigatore sul telefono: la barca segue la rotta verso le grotte dell'Isola di Dino, con distanza, minuti e indicazioni",
                 app_alt2: "Esempio di storia Instagram creata dal diario di bordo: la mappa con la rotta, le tappe e le foto della giornata",
                 skip_link: "Salta al contenuto",
@@ -537,7 +536,7 @@
                 app_t: "The navigator guides you, the logbook tells the story",
                 app_p: "Choose where to go and follow the route: it warns you near restricted areas and when it is time to head back. If you need help, send us your position on WhatsApp. At the end of the day you have your Instagram story.",
                 scorri: "Scroll down",
-                storia_tua: "Your story", storia_rispondi: "Reply…",
+                storia_rispondi: "Send message…",
                 app_alt1: "The navigator on a phone: the boat follows the route to the caves of Dino Island, with distance, minutes and directions",
                 app_alt2: "Example of an Instagram story made by the logbook: the map with the route, stops and photos of the day",
                 skip_link: "Skip to content",
@@ -595,7 +594,7 @@
                 app_t: "El navegador te guía, el diario lo cuenta",
                 app_p: "Elige adónde ir y sigue el rumbo: te avisa cerca de las zonas prohibidas y cuando es hora de volver. Si necesitas ayuda, nos envías tu posición por WhatsApp. Al final del día tienes tu historia para Instagram.",
                 scorri: "Desliza",
-                storia_tua: "Tu historia", storia_rispondi: "Responde…",
+                storia_rispondi: "Enviar mensaje…",
                 app_alt1: "El navegador en el teléfono: el barco sigue la ruta hacia las cuevas de la Isla de Dino, con distancia, minutos e indicaciones",
                 app_alt2: "Ejemplo de historia de Instagram creada por el diario de a bordo: el mapa con la ruta, las paradas y las fotos del día",
                 skip_link: "Saltar al contenido",
