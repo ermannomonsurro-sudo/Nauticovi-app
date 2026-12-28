@@ -43,3 +43,5 @@ main { display: grid; gap: 4.5rem; padding-block: 3.5rem 4rem; } main > section 
 }
 footer { text-align: center; padding: 2rem 1rem 1.25rem; font-size: 15px; color: #46595F; } footer a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .carta-qui .onda-giro { animation: none; } .righe summary i { transition: none; } }
+/* Aprendo un indirizzo come #dino la testata resta visibile */
+.mostra > article { scroll-margin-top: 12rem; }
