@@ -1,5 +1,5 @@
 // Pagina Destinazioni: si scorre in giù, una zona dopo l'altra (Isola di Dino, Arco Magno, Maratea); i posti di ogni zona si sfogliano di lato, con tutte le loro foto.
-// Niente rotte, mappe o prezzi: qui si guardano i posti. "Scegli la barca" c'è una volta sola, in fondo (destinazioni.html).
+// Niente rotte o mappe: qui si guardano i posti. In fondo "Tutti e tre in un giorno", con l'unico prezzo (giornata intera, barca più economica) e l'unico "Scegli la barca".
 // Gestionale: CMS › Destinazioni › "Scheda destinazione". Se il titolo è quello di un posto qui sotto, foto e testo prendono il suo posto; se è nuovo, si aggiunge.
 // Il Comune decide la zona: Praia = Isola di Dino, Maratea = Maratea, tutti gli altri = Arco Magno. Senza foto un posto è solo nominato.
 // "Isola di Dino" e "Costa di Maratea" sono zone, non posti: le loro foto (le prime sono la miniatura in apertura) stanno grandi in testa alla zona. Per la zona Arco Magno il titolo è "Zona Arco Magno". Più di 3 foto: una seconda scheda con lo stesso titolo.
@@ -8,9 +8,9 @@
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { anche: 'Da vedere anche', foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', minuti: '{m} min in barca' },
-        en: { anche: 'Also worth seeing', foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', minuti: '{m} min by boat' },
-        es: { anche: 'También para ver', foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', minuti: '{m} min en barco' }
+        it: { anche: 'Da vedere anche', foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', costo: 'Giornata intera da {e}, più carburante', minuti: '{m} min in barca' },
+        en: { anche: 'Also worth seeing', foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', costo: 'Full day from {e}, plus fuel', minuti: '{m} min by boat' },
+        es: { anche: 'También para ver', foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', costo: 'Día completo desde {e}, más combustible', minuti: '{m} min en barco' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
     const ZONE = [
@@ -36,6 +36,7 @@
     const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const solo = h => new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent.trim(); // i testi del gestionale possono avere grassetti
     const testo = (p, i) => (p[L()] || p.it)[i] || p.it[i];
+    let flotta = [];
     const haFoto = p => !!(p.foto && p.foto.length);
     const nomeZona = z => z.nome[['it', 'en', 'es'].indexOf(L())];
     const fotoZona = z => (z.foto || (z.posti.find(p => p.foto && p.foto.length) || { foto: [''] }).foto)[0];
@@ -59,6 +60,8 @@
                 ${posti.length ? `<div class="fila${posti.length > 3 ? ' tante' : ''}"${piu ? gruppo('foto') : ''}>${posti.map(p => `<article class="posto"><div class="foto nome">${quadro(p.foto, testo(p, 0))}<h3>${esc(testo(p, 0))}</h3></div><p>${esc(testo(p, 1))}</p></article>`).join('')}</div>` : ''}
                 ${senza.length ? `<p class="stretto anche"><b>${esc(tt('anche'))}:</b> ${esc(senza.map(p => testo(p, 0)).join(', '))}.</p>` : ''}</section>`;
         }).join('');
+        $('tappe').innerHTML = ZONE.map(z => `<li><img src="${esc(fotoZona(z))}" alt="" loading="lazy">${esc(nomeZona(z))}</li>`).join('');
+        const p = flotta.map(b => Giri.prezzo(b, Giri.alta, Giri.GIRI.completo.durata)).filter(Boolean), e = Math.min(...p); $('costo').hidden = !p.length; if (p.length) $('costo').textContent = tt('costo', { e: L() === 'en' ? '€' + e : e + '\u00a0€' });
     }
     // I trattini seguono la foto in vista (lo scroll non risale: si ascolta in cattura)
     document.addEventListener('scroll', e => { const r = e.target; if (!r.classList || !r.classList.contains('rullo')) return; const k = Math.round(r.scrollLeft / r.clientWidth); r.parentNode.querySelectorAll('.punti i').forEach((x, j) => x.classList.toggle('qui', j === k)); }, { capture: true, passive: true });
@@ -80,8 +83,8 @@
     }
     async function carica() {
         try {
-            const r = await fetch(URL_DB + '?select=*&categoria=in.(guida_destinazione,destinazioni)&order=ordine.asc,created_at.asc', { headers: { apikey: CHIAVE } }); if (!r.ok) return;
-            unisci(await r.json()); disegna(); mira();
+            const r = await fetch(URL_DB + '?select=*&categoria=in.(guida_destinazione,destinazioni,flotta)&order=ordine.asc,created_at.asc', { headers: { apikey: CHIAVE } }); if (!r.ok) return;
+            const righe = await r.json(); flotta = righe.filter(x => x.categoria === 'flotta' && !x.ritirata); unisci(righe); disegna(); mira();
         } catch (e) { /* senza rete restano i posti scritti qui */ }
     }
     // Arrivando da un indirizzo come #maratea si va alla zona, a meno che il visitatore abbia già cominciato a scorrere

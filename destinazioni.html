@@ -37,7 +37,8 @@
         /* Più foto dello stesso posto: tutte insieme. Due divise a metà; tre, due piccole sopra e la prima grande sotto, col nome */
         .f2, .f3 { display: grid; gap: 4px; background: var(--schiuma); } .f2 { grid-template-rows: 2fr 3fr; } .f2 > :first-child { grid-row: 2; } .f3 { grid-template: 2fr 3fr / 1fr 1fr; } .f3 > :first-child { grid-area: 2 / 1 / 3 / 3; } .manca { display: grid; place-items: center; min-height: 0; text-align: center; background: #0C4B5A; color: #fff; font-size: 15px; font-weight: 700; padding: .5rem; }
         .anche { margin-top: 1.1rem; line-height: 1.5; } .anche b { color: var(--abisso); }
-        .chiusura { margin-top: 0; } .chiusura h2 { font-size: clamp(56px, 17vw, 84px); line-height: .86; text-transform: uppercase; } .chiusura p { margin: 1rem 0 1.6rem; max-width: 34rem; font-size: 18px; line-height: 1.5; } .chiusura .tasto { width: 100%; max-width: 24rem; }
+        .chiusura { margin-top: 0; } .chiusura h2 { font-size: clamp(56px, 17vw, 84px); line-height: .86; text-transform: uppercase; } .chiusura p { margin: 1rem 0 1.6rem; max-width: 34rem; font-size: 18px; line-height: 1.5; } .chiusura .costo { margin: 0; font-weight: 800; font-size: 19px; color: var(--onda); } .chiusura .meta { margin: .25rem 0 1.6rem; font-size: 17px; } .chiusura .tasto { width: 100%; max-width: 24rem; }
+        .tappe { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.75rem 0 1.5rem; max-width: 32rem; text-align: center; font-weight: 700; font-size: 15px; color: #fff; } .tappe::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 46px; border-top: 4px dashed var(--onda); } .tappe li { position: relative; } .tappe img { display: block; width: 96px; height: 96px; margin: 0 auto .6rem; border-radius: 50%; object-fit: cover; border: 4px solid var(--onda); background: #0C6779; }
         /* Scorrendo, le foto si allargano appena: solo dove il telefono lo fa da sé, senza script */
         @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { :is(.quadro, .rullo) { animation: respiro linear both; animation-timeline: --zona; } } } @keyframes respiro { from { transform: scale(1.14); } to { transform: scale(1); } }
         @media (min-width: 768px) {
@@ -61,13 +62,17 @@
     <main id="contenuto">
         <div id="zone"></div>
         <section class="scuro chiusura" aria-labelledby="fine-t"><div class="stretto">
-            <h2 id="fine-t" data-t="fine_t">Ti manca solo la barca</h2>
-            <p data-t="fine_p">In mezza giornata vedi l’Isola di Dino e l’Arco Magno. Per Maratea prenditi la giornata intera.</p>
-            <a class="tasto" href="catalogo.html" data-t="scegli">Scegli la barca</a>
+            <h2 id="fine-t" data-t="fine_t">Tutti e tre in un giorno</h2>
+            <p data-t="fine_p">In una giornata intera ci stanno l’Isola di Dino, l’Arco Magno e la Secca di Castrocucco, a Maratea. L’ordine lo scegli tu.</p>
+            <ul id="tappe" class="tappe"></ul>
+            <p id="costo" class="costo" hidden></p>
+            <p data-t="fine_m" class="meta">Hai solo mezza giornata? Basta per l’Isola di Dino e l’Arco Magno.</p>
+            <a class="tasto" href="catalogo.html?giro=completo" data-t="scegli">Scegli la barca</a>
         </div></section>
     </main>
     <footer><strong>NAUTICOVI, Praia a Mare (CS)</strong><br><a href="privacy.html" data-link-privacy>Privacy e cookie</a></footer>
-    <script type="application/json" id="testi">{"en": {"titolo": "Dino Island, Arco Magno and Maratea by boat | Nauticovi", "salta": "Skip to content", "h1": "This coast is best seen by boat", "sopra": "Destinations", "sotto": "From land you see part of it. By boat you see it all.", "fine_t": "All you need is the boat", "fine_p": "Half a day is enough for Dino Island and Arco Magno. For Maratea, take the full day.", "scegli": "Choose your boat"}, "es": {"titolo": "Isla de Dino, Arco Magno y Maratea en barco | Nauticovi", "salta": "Saltar al contenido", "h1": "La costa se visita desde el mar", "sopra": "Destinos", "sotto": "Desde tierra ves una parte. En barco la ves entera.", "fine_t": "Solo te falta el barco", "fine_p": "En medio día ves la Isla de Dino y el Arco Magno. Para Maratea, reserva el día completo.", "scegli": "Elige tu barco"}}</script>
+    <script type="application/json" id="testi">{"en": {"titolo": "Dino Island, Arco Magno and Maratea by boat | Nauticovi", "salta": "Skip to content", "h1": "This coast is best seen by boat", "sopra": "Destinations", "sotto": "From land you see part of it. By boat you see it all.", "fine_t": "All three in one day", "fine_p": "A full day is enough for Dino Island, Arco Magno and the Castrocucco Shoal, in Maratea. You choose the order.", "scegli": "Choose your boat", "fine_m": "Only half a day? That is enough for Dino Island and Arco Magno."}, "es": {"titolo": "Isla de Dino, Arco Magno y Maratea en barco | Nauticovi", "salta": "Saltar al contenido", "h1": "La costa se visita desde el mar", "sopra": "Destinos", "sotto": "Desde tierra ves una parte. En barco la ves entera.", "fine_t": "Los tres en un día", "fine_p": "En un día completo caben la Isla de Dino, el Arco Magno y el Bajo de Castrocucco, en Maratea. El orden lo eliges tú.", "scegli": "Elige tu barco", "fine_m": "¿Solo medio día? Basta para la Isla de Dino y el Arco Magno."}}</script>
+    <script src="giri.js"></script>
     <script src="posti.js"></script>
     <script src="pagina.js"></script>
 </body>
