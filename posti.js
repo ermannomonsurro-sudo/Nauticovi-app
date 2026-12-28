@@ -7,9 +7,9 @@
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { dati: '{m} minuti dalla banchina', mezza: 'Mezza giornata', intera: 'Giornata intera', prezzo: '{d} da {e}, più carburante', chiudi: 'Chiudi', scegli: 'Scegli la barca', altri: 'Altri posti in zona', vedi: 'Cosa vedere', mappa: 'Mappa', foto: 'Foto: {p}', da: 'da {e}', tocca: 'Tocca un posto per vedere la rotta.', banchina: 'Banchina', zone: 'Dove si va', minuti: '{m} min in barca' },
-        en: { dati: '{m} minutes from the dock', mezza: 'Half day', intera: 'Full day', prezzo: '{d} from {e}, plus fuel', chiudi: 'Close', scegli: 'Choose your boat', altri: 'Other places nearby', vedi: 'What to see', mappa: 'Map', foto: 'Photos: {p}', da: 'from {e}', tocca: 'Tap a place to see the route.', banchina: 'Dock', zone: 'Where to go', minuti: '{m} min by boat' },
-        es: { dati: '{m} minutos desde el muelle', mezza: 'Medio día', intera: 'Día completo', prezzo: '{d} desde {e}, más combustible', chiudi: 'Cerrar', scegli: 'Elige tu barco', altri: 'Otros lugares en la zona', vedi: 'Qué ver', mappa: 'Mapa', foto: 'Fotos: {p}', da: 'desde {e}', tocca: 'Toca un lugar para ver la ruta.', banchina: 'Muelle', zone: 'Adónde ir', minuti: '{m} min en barco' }
+        it: { dati: '{m} minuti dalla banchina', mezza: 'Mezza giornata', intera: 'Giornata intera', prezzo: '{d} da {e}, più carburante', chiudi: 'Chiudi', scegli: 'Scegli la barca', altri: 'Altri posti in zona', corto: '{m} min', vedi: 'Cosa vedere', mappa: 'Mappa', foto: 'Foto: {p}', da: 'da {e}', tocca: 'Tocca un posto per vedere la rotta.', banchina: 'Banchina', zone: 'La rotta: vai a una zona' },
+        en: { dati: '{m} minutes from the dock', mezza: 'Half day', intera: 'Full day', prezzo: '{d} from {e}, plus fuel', chiudi: 'Close', scegli: 'Choose your boat', altri: 'Other places nearby', corto: '{m} min', vedi: 'What to see', mappa: 'Map', foto: 'Photos: {p}', da: 'from {e}', tocca: 'Tap a place to see the route.', banchina: 'Dock', zone: 'The route: jump to an area' },
+        es: { dati: '{m} minutos desde el muelle', mezza: 'Medio día', intera: 'Día completo', prezzo: '{d} desde {e}, más combustible', chiudi: 'Cerrar', scegli: 'Elige tu barco', altri: 'Otros lugares en la zona', corto: '{m} min', vedi: 'Qué ver', mappa: 'Mapa', foto: 'Fotos: {p}', da: 'desde {e}', tocca: 'Toca un lugar para ver la ruta.', banchina: 'Muelle', zone: 'La ruta: ve a una zona' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
     const ZONE = [
@@ -46,23 +46,36 @@
     const principali = z => z.posti.filter(p => haFoto(p) || !p.altro).sort((a, b) => haFoto(b) - haFoto(a));
     // Nel riquadro la prima foto diversa da quella grande della zona: la stessa foto due volte di fila non si mette
     const fotoRiquadro = (z, p) => (p.foto || []).find(f => f !== fotoZona(z));
-    const striscia = zone => zone.map(z => `<a href="#${z.id}"><img src="${esc(fotoZona(z))}" alt=""><b>${esc(nomeZona(z))}</b><span>${esc(tt('minuti', { m: z.min }))}</span></a>`).join('');
 
     // Le foto di una zona: la grande, poi una per posto. scelta = posto acceso (-1: si parla della zona)
     const rullo = z => [{ f: fotoZona(z), p: -1 }].concat(principali(z).map((p, j) => ({ f: fotoRiquadro(z, p), p: j })).filter(x => x.f));
-    const fermo = matchMedia('(prefers-reduced-motion: reduce)');
+    const fermo = matchMedia('(prefers-reduced-motion: reduce)'), DOVE = [.3, .64, 1]; // DOVE: posto delle tre zone sulla barra
+    const BARCA = '<svg viewBox="-42 -26 94 52" aria-hidden="true"><path d="M46 0Q22-22-30-19Q-36 0-30 19Q22 22 46 0Z"/></svg>';
 
     function disegna() {
-        const cima = $('striscia-zone'); cima.innerHTML = striscia(ZONE); cima.setAttribute('aria-label', tt('zone'));
+        $('rotta').setAttribute('aria-label', tt('zone'));
+        $('rotta').innerHTML = `<div class="linea-mare" aria-hidden="true"><i class="fa-solid fa-anchor"></i><b></b>${BARCA}</div>${ZONE.map((z, i) => `<a href="#${z.id}" style="--dove:${DOVE[i]}">${esc(nomeZona(z))}<small>${esc(tt('corto', { m: z.min }))}</small></a>`).join('')}`;
         $('zone').innerHTML = ZONE.map((z, i) => { const foto = rullo(z); return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}">
                 <div class="quadro"><div class="rullo"${foto.length > 1 ? ' tabindex="0"' : ''} role="group" aria-label="${esc(tt('foto', { p: nomeZona(z) }))}">${foto.map((x, j) => `<img src="${esc(x.f)}" alt="${esc(x.p < 0 ? nomeZona(z) : testo(principali(z)[x.p], 0))}" ${i || j ? 'loading="lazy"' : ''}>`).join('')}</div>
-                    <div class="titolo-zona"><h2 id="t-${z.id}">${esc(nomeZona(z))}</h2><p>${esc(tt('dati', { m: z.min }))}</p></div>${foto.length > 1 ? `<span class="punti" aria-hidden="true">${foto.map((x, j) => `<i${j ? '' : ' class="qui"'}></i>`).join('')}</span>` : ''}</div>
+                    <div class="titolo-zona"><h2 id="t-${z.id}">${esc(nomeZona(z))}</h2></div>${foto.length > 1 ? `<span class="punti" aria-hidden="true">${foto.map((x, j) => `<i${j ? '' : ' class="qui"'}></i>`).join('')}</span>` : ''}</div>
+                <p class="racconto" aria-live="polite">${esc(testo(z, 1))}</p>
                 <ul class="soste" aria-label="${esc(tt('vedi'))}">${principali(z).map((p, j) => `<li><button type="button" aria-pressed="false" data-sosta="${j}">${esc(testo(p, 0))}</button></li>`).join('')}</ul>
-                <p class="racconto" aria-live="polite">${esc(testo(z, 1))}</p>${prezzo(z.id) ? `<p class="costo">${esc(prezzo(z.id))}</p>` : ''}
+                <p class="costo">${esc(tt('dati', { m: z.min }))}${prezzo(z.id) ? `<span>${esc(prezzo(z.id))}</span>` : ''}</p>
                 <div class="tasti"><a class="tasto" href="catalogo.html?giro=${z.id}">${esc(tt('scegli'))}<span class="solo-voce">: ${esc(nomeZona(z))}</span></a><button type="button" class="tasto linea" aria-haspopup="dialog" data-zona="${i}"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> ${esc(tt('mappa'))}<span class="solo-voce">: ${esc(nomeZona(z))}</span></button></div></section>`; }).join('');
         [['c-mezza', 'arcomagno'], ['c-intera', 'completo']].forEach(([id, g]) => { const e = cifra(g); $(id).textContent = e && tt('da', { e }); });
-        document.querySelectorAll('.zona').forEach((x, i) => prepara(x, ZONE[i]));
+        document.querySelectorAll('.zona').forEach((x, i) => prepara(x, ZONE[i])); naviga();
     }
+    // La barchetta sulla barra segue la pagina: ferma all'ancora in cima, alla fine della linea a Maratea
+    function naviga() {
+        const sez = [...document.querySelectorAll('.zona')], barra = $('rotta'); if (!sez.length) return;
+        const cime = [0, ...sez.map(x => x.getBoundingClientRect().top + scrollY)], posti = [0, ...DOVE], y = scrollY; let i = 0; while (i < cime.length - 1 && y >= cime[i + 1]) i++;
+        const p = i === cime.length - 1 ? 1 : posti[i] + (posti[i + 1] - posti[i]) * (y - cime[i]) / Math.max(1, cime[i + 1] - cime[i]); barra.style.setProperty('--qui', Math.max(0, p).toFixed(4));
+        const ora = cime.filter((c, k) => k && y >= c - innerHeight * .45).length; barra.querySelectorAll('a').forEach((a, k) => { if (k === ora - 1) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+        barra.classList.toggle('via', sez[sez.length - 1].getBoundingClientRect().bottom < innerHeight * .75);
+    }
+    let atteso = 0; const poi = () => { if (!atteso) atteso = requestAnimationFrame(() => { atteso = 0; naviga(); }); };
+    addEventListener('scroll', poi, { passive: true }); addEventListener('resize', poi);
+
     // Un tocco su un nome, o una foto fatta scorrere: cambiano insieme foto, nome acceso e testo
     function prepara(sez, z) {
         const r = sez.querySelector('.rullo'), nomi = [...sez.querySelectorAll('.soste button')], lista = sez.querySelector('.soste'), punti = [...sez.querySelectorAll('.punti i')], foto = rullo(z); let scelta = -1, qui = 0, daTocco = 0;
