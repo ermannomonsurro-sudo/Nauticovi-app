@@ -34,6 +34,7 @@
         main { display: block; padding: 0; }
         /* Cosa c'è a bordo: parole grandi sull'acqua */
         .bordo { padding-block: 4.5rem; color: #fff; background: linear-gradient(rgba(6,40,52,.62), rgba(6,40,52,.62)), #0C6779 url(storie/acqua-nv.webp) center / cover; } .bordo h2 { color: #fff; font-size: 44px; } #compresi { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.5rem; } #compresi li { display: flex; align-items: center; gap: .55rem; font: 900 clamp(36px, 10.6vw, 64px)/1.05 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } #compresi :is(i, svg) { font-size: .62em; width: 1.35em; height: auto; text-align: center; color: var(--onda); } #compresi svg { width: 32px; }
+        .piu { margin-top: .55rem; font-size: 15px; line-height: 1.35; }
         .portale { display: flex; gap: .7rem; align-items: baseline; margin-top: 1.4rem; max-width: 34rem; font-size: 18px; line-height: 1.4; } .portale i { color: var(--onda); }
         /* Gruppi numerosi: una riga subito sotto le barche */
         .tanti { display: block; background: var(--abisso); color: #D6E0E2; text-decoration: none; } .tanti .stretto { display: flex; align-items: center; gap: 1rem; padding-block: 1.1rem 1.4rem; line-height: 1.35; } .tanti .stretto > span { flex: 1; } .tanti b { display: block; font-size: 19px; color: #fff; } .tanti i { font-size: 22px; color: var(--onda); }
@@ -258,7 +259,7 @@ document.getElementById('carb-p').innerHTML = `<ul class="litri">${['dino', 'arc
                     return `<article id="barca-${esc(item.id)}" data-id="${esc(item.id)}" class="barca scheda-barca" aria-labelledby="nome-${idx}">
                         <div class="scafo"><img src="${esc(foto[0])}" alt="${esc(nome)}"${idx > 1 ? ' loading="lazy"' : ''}>${foto.length > 1 ? `<button type="button" class="altra" data-k="0" data-foto="${esc(JSON.stringify(foto))}"><i class="fa-regular fa-images" aria-hidden="true"></i> ${esc(tt('altra'))}</button>` : ''}</div>
                         <div class="stretto dati"><h2 id="nome-${idx}">${esc(nome)}</h2><p class="frase">${esc(frasi || (item.tipo_barca && translations.it['ideale_' + item.tipo_barca] ? tt('ideale_' + item.tipo_barca) : desc))}</p><p class="misure">${esc(dati.charAt(0).toUpperCase() + dati.slice(1))}</p>
-                            ${mezza ? `<dl class="cifre">${cifra('mezza_g', 'mezza')}${cifra('intera_g', 'intera')}</dl>` : `<p class="frase">${esc(tt('chiedi_prezzo'))}</p>`}
+                            ${mezza ? `<dl class="cifre">${cifra('mezza_g', 'mezza')}${cifra('intera_g', 'intera')}</dl><p class="piu">${esc(tt('a_parte'))}</p>` : `<p class="frase">${esc(tt('chiedi_prezzo'))}</p>`}
                             <a class="tasto" href="${esc(linkBarca(item))}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>${esc(tt('chiedi'))}<span class="solo-voce">: ${esc(nome)}</span></span></a></div></article>`;
                 }).join('');
                 salone.pronto(tt('fleet_title'), !soloDisegno);
