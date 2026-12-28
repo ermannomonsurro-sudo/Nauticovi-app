@@ -13,6 +13,14 @@
     <meta property="og:description" content="Gommoni, scafi e lance senza patente a Praia a Mare: prezzi di mezza e intera giornata, garanzia meteo.">
     <meta property="og:image" content="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://cbvpixcfhmedbapnvfmw.supabase.co" crossorigin>
+    <script>
+        // La flotta si chiede subito, mentre la pagina si carica
+        const SUPABASE_URL = "https://cbvpixcfhmedbapnvfmw.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo";
+        const chiediFlotta = () => fetch(SUPABASE_URL + '/rest/v1/cms_contenuti?select=*&categoria=eq.flotta&ritirata=eq.false', { headers: { apikey: SUPABASE_ANON_KEY } }).then(r => r.ok ? r.json().then(data => ({ data, error: null })) : { data: null, error: r.status }).catch(error => ({ data: null, error }));
+        let primaFlotta = chiediFlotta();
+    </script>
     <script src="contatti.js" defer></script>
     <script src="giri.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -65,12 +73,12 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         .testa-flotta { position: relative; background: linear-gradient(to top, rgba(5,24,32,.86), rgba(5,24,32,.6) 60%, rgba(5,24,32,.38)), var(--abisso) url('https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587480109_gxspp.jpg') center 42% / cover; } .testa-flotta p, .testa-flotta h1 { text-shadow: 0 1px 10px rgba(5,24,32,.5); }
-        .striscia { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(62px, 1fr); gap: .5rem; min-height: 106px; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: 0 -3px; } .striscia[hidden] { display: none; } .striscia::-webkit-scrollbar { display: none; }
+        .striscia { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(62px, 1fr); gap: .5rem; min-height: 106px; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: 0 -3px; } .striscia .vuoto { height: 62px; border-radius: 1rem; background: #B5C4C8; } @media (min-width: 768px) { .striscia .vuoto { height: 110px; } } .striscia[hidden] { display: none; } .striscia::-webkit-scrollbar { display: none; }
         .striscia a { display: block; text-align: center; font-size: 13px; line-height: 1.15; font-weight: 700; color: #0A2430; } .striscia img { display: block; width: 100%; height: 62px; object-fit: cover; border-radius: 1rem; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(5,24,32,.22); margin-bottom: .3rem; background: #B5C4C8; } .striscia a:active img { border-color: var(--onda); } @media (min-width: 768px) { .striscia { gap: 1rem; } .striscia a { font-size: 16px; } .striscia img { height: 110px; } }
         .foto-barca { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .foto-barca::-webkit-scrollbar { display: none; } .foto-barca > div { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
         .punti { position: absolute; bottom: .75rem; left: 50%; transform: translateX(-50%); display: flex; gap: .4rem; padding: .4rem .55rem; border-radius: 99px; background: rgba(10,36,48,.65); pointer-events: none; } .punti i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.55); } .punti i.qui { background: #fff; width: 20px; border-radius: 99px; }
         .freccia { display: none; position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(10,36,48,.8); color: #fff; align-items: center; justify-content: center; } @media (hover: hover) and (min-width: 768px) { .freccia { display: flex; } }
-        .dotazioni { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1rem; padding: .9rem 0 .6rem; border-top: 1px solid #B5C4C8; font-size: 15px; font-weight: 700; color: #0A2430; } .dotazioni li { display: flex; align-items: center; } .dotazioni i { flex: none; width: 1.6rem; text-align: center; margin-right: .35rem; color: #0C6779; font-size: 1.1em; }
+        .dotazioni { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: .5rem; padding: .9rem .25rem .6rem; border-top: 1px solid #B5C4C8; font-size: 15px; line-height: 1.2; font-weight: 700; color: #0A2430; text-align: center; } .dotazioni i, .dotazioni svg { display: block; height: 24px; margin: 0 auto .35rem; color: #0C6779; font-size: 20px; line-height: 24px; }
         .condizione > div { padding: 0 0 1rem 2.4rem; } .tasto-riga { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; margin-top: .7rem; padding: 0 1.2rem; border-radius: 99px; background: #0A2430; color: #fff; font-weight: 700; } .tasto-riga i { color: var(--onda); font-size: 1.15em; }
         .condizione { border-top: 1px solid #C9D6DA; } .condizione summary { display: flex; align-items: center; gap: .8rem; min-height: 64px; padding: .5rem 0; cursor: pointer; list-style: none; line-height: 1.3; } .condizione summary::-webkit-details-marker { display: none; } .condizione summary > i:first-child { width: 1.6rem; text-align: center; color: #0C6779; font-size: 1.15em; } .condizione summary b { display: block; color: #0A2430; font-weight: 800; } .condizione summary .fa-chevron-down { margin-left: auto; font-size: .8em; color: #0C6779; } .condizione[open] summary .fa-chevron-down { transform: rotate(180deg); } .condizione > p { padding: 0 0 1rem 2.4rem; }
         .scheda-barca:target { box-shadow: 0 0 0 4px var(--onda), 0 10px 20px rgba(5,24,32,.15); }
@@ -78,8 +86,6 @@
         .litri li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; line-height: 1.3; padding: .5rem 0; border-top: 1px solid #C9D6DA; } .litri li:first-child { border-top: 0; } .litri b { flex: none; font: 900 26px/1 "Big Shoulders Display", sans-serif; color: #0A2430; }
         .tutti-prezzi summary { list-style: none; cursor: pointer; } .tutti-prezzi summary::-webkit-details-marker { display: none; } .tutti-prezzi[open] summary i { transform: rotate(180deg); }
     </style>
-    <!-- Supabase Client JS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans">
     <a href="#contenuto" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-slate-900 focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl" data-i18n="skip_link">Salta al contenuto</a>
@@ -97,12 +103,11 @@
         </div>
     </header>
 
-    <main id="contenuto" class="pagina max-w-md md:max-w-6xl mx-auto px-4 pt-1.5 md:px-6 space-y-8 pb-5">
+    <main id="contenuto" class="pagina max-w-md md:max-w-6xl mx-auto px-4 pt-4 md:px-6 space-y-8 pb-5">
 
         <!-- Tutte le barche in vista: un tocco porta alla scheda. Riempita da disegnaStriscia -->
         <div class="largo">
-            <p class="flex flex-wrap items-center justify-between gap-x-4 text-[15px] text-slate-700"><span data-i18n="orari_mezza">Mezza giornata: 9–13 o 14–18</span><a href="#info-caparra" class="inline-flex items-center min-h-[44px] font-bold text-cyan-800 underline underline-offset-4" data-i18n="condizioni">Condizioni</a></p>
-            <nav id="striscia-flotta" class="striscia" aria-label="Le nostre barche" data-i18n-attr="aria-label:fleet_title"></nav>
+            <nav id="striscia-flotta" class="striscia" aria-label="Le nostre barche" data-i18n-attr="aria-label:fleet_title"><span class="vuoto" aria-hidden="true"></span><span class="vuoto" aria-hidden="true"></span><span class="vuoto" aria-hidden="true"></span><span class="vuoto" aria-hidden="true"></span><span class="vuoto" aria-hidden="true"></span></nav>
         </div>
 
         <!-- 1. LE BARCHE -->
@@ -123,9 +128,10 @@
 
         <!-- 3. IL PREZZO, SPIEGATO -->
         <section id="info-caparra" class="largo scroll-mt-24 bg-white rounded-[2rem] p-6 md:p-8 shadow-lg" aria-labelledby="prezzo-t">
-            <h2 id="prezzo-t" class="font-display font-black text-[34px] md:text-5xl leading-none text-slate-900" data-i18n="info_deposit_title">Prima di prenotare</h2>
+            <h2 id="prezzo-t" class="font-display font-black text-[34px] md:text-5xl leading-none text-slate-900" data-i18n="info_deposit_title">Condizioni di noleggio</h2>
             <div class="mt-5 md:grid md:grid-cols-2 md:gap-12 text-[16px] leading-relaxed text-slate-700">
-                <div><details id="carburante" class="condizione"><summary><i class="fa-solid fa-gas-pump" aria-hidden="true"></i><span><b data-i18n="carb_t">Carburante</b><span data-i18n="carb_p"></span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div id="carb-p"></div></details></div>
+                <div><details id="carburante" class="condizione"><summary><i class="fa-solid fa-gas-pump" aria-hidden="true"></i><span><b data-i18n="carb_t">Carburante</b><span data-i18n="carb_p"></span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div id="carb-p"></div></details>
+                    <p class="flex items-center gap-[.8rem] min-h-[64px] py-2 border-t border-[#C9D6DA] leading-[1.3]"><i class="fa-regular fa-clock w-[1.6rem] text-center text-[1.15em] text-[#0C6779]" aria-hidden="true"></i><span><b class="block font-extrabold text-slate-900" data-i18n="orari_t">Mezza giornata</b><span data-i18n="orari_mezza">9–13 o 14–18</span></span></p></div>
                 <div>
                     <details class="condizione"><summary><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i><span><b data-i18n="cap_r"></b><span data-i18n="cap_s"></span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p data-i18n="cap_p"></p></details>
                     <details class="condizione"><summary><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span><b data-i18n="ass_r"></b><span data-i18n="ass_s"></span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p data-i18n="ass_p"></p></details>
@@ -160,18 +166,15 @@
 
     <!-- TRADUZIONI MULTILINGUA CATALOGO & SUPABASE JS -->
     <script>
-        const SUPABASE_URL = "https://cbvpixcfhmedbapnvfmw.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo";
-        let _supabase;
-        try {
-            _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        } catch(e) {}
 
         // Testo del CMS nella lingua scelta; se manca la traduzione resta l'italiano
         function trCMS(o, k) {
             const v = o && o.traduzioni && o.traduzioni[currentLang] && o.traduzioni[currentLang][k];
             return (v != null && String(v).trim() !== '') ? v : (o ? o[k] : '');
         }
+        // Miniatura leggera fatta da Vercel; se non è disponibile resta la foto intera
+        const mini = u => /^https:\/\/cbvpixcfhmedbapnvfmw\.supabase\.co\//.test(u) ? '/_vercel/image?w=256&q=75&url=' + encodeURIComponent(u) : u;
+        const TENDALINO = '<svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6C10 1.8 22 1.8 27 6Z" fill="currentColor"/><path d="M8.5 6v10M23.5 6v10"/><path d="M2.5 16.5h27L26 22.5H7Z" fill="currentColor"/></svg>';
         const euro = v => currentLang === 'en' ? '€' + v : v + '\u00a0€';
         const tt = k => (translations[currentLang] && translations[currentLang][k]) || translations.it[k] || k;
         function esc(v) {
@@ -185,8 +188,8 @@
                 posti: "fino a {n} persone",
                 a_prev: "Foto precedente", a_next: "Foto successiva", err_flotta: "Non riusciamo a caricare la flotta in questo momento.", vuota_flotta: "La flotta è in aggiornamento.", cta_wa_dispo: "Scrivici su WhatsApp per disponibilità e prezzi.", btn_wa_chiedi: "Chiedi su WhatsApp",
                 nav_sub: "NOLEGGIO BARCHE & SUP",
-                d_tenda: "Tendalino", d_stereo: "Stereo Bluetooth", cap_r: "Caparra 50%", cap_s: "Nessuna cauzione", ass_r: "Assicurazione compresa", ass_s: "Danni alla barca a carico tuo", met_r: "Garanzia meteo", met_s: "Altra data o rimborso", chi_r: "Dai 18 anni", chi_s: "Con documento d'identità", mesi_t: "A maggio o a ottobre?", mesi: "Si esce su richiesta: scrivici la data e ti diciamo il prezzo.",
-                b_prezzo: "Prezzo più basso", carb_nota: "* Spesa indicativa, varia con il prezzo della benzina.", banner_sopra: "Noleggio barche a Praia a Mare", banner_title: "Barche e prezzi", orari_mezza: "Mezza giornata: 9–13 o 14–18",
+                d_tenda: "Tendalino", d_stereo: "Stereo", cap_r: "Caparra 50%", cap_s: "Nessuna cauzione", ass_r: "Assicurazione compresa", ass_s: "Danni alla barca a carico tuo", met_r: "Garanzia meteo", met_s: "Altra data o rimborso", chi_r: "Dai 18 anni", chi_s: "Con documento d'identità", mesi_t: "A maggio o a ottobre?", mesi: "Si esce su richiesta: scrivici la data e ti diciamo il prezzo.",
+                b_prezzo: "Prezzo più basso", carb_nota: "* Spesa indicativa, varia con il prezzo della benzina.", banner_sopra: "Noleggio barche a Praia a Mare", banner_title: "Barche e prezzi", orari_mezza: "9–13 o 14–18", orari_t: "Mezza giornata",
                 fleet_title: "Le nostre barche",
                 low_season: "Bassa stagione",
                 half_day: "Mezza",
@@ -197,7 +200,7 @@
                
                 page_title: "Barche senza patente a Praia a Mare: prezzi | Nauticovi", ideale_gommone: "Agile e veloce: ideale per coppie e gruppi di amici.", ideale_scafo: "Più stabile e asciutto: ideale per famiglie con bambini.", ideale_lancia: "Ampio prendisole e prezzo più basso: ideale per una giornata tranquilla.",
                 weather_title: "Garanzia meteo",
-                banner_desc: "Tutte senza patente. Il prezzo è della barca intera.", tanti_t: "Siete più di {n}?", tanti: "Scrivici quanti siete: vi aiutiamo a dividervi su due barche.", oggi_t: "Vuoi uscire oggi?", oggi: "Chiamaci e vediamo quale barca è libera.", opt_dino: "Isola di Dino", opt_arcomagno: "Isola di Dino e Arco Magno", opt_maratea: "Costa di Maratea", opt_completo: "Giro completo con Maratea", incluso_t: "Compresi:", incluso: "assicurazione, giubbotti, doccia e portale con navigatore.", carico: "Carico le barche…", attesa_lenta: "La rete è lenta. Se vuoi, intanto scrivici.", mezza_bassa: "Mezza giornata in bassa stagione", mezza_alta: "Mezza giornata a luglio e agosto", altro_alta: "{e} a luglio e agosto", altro_bassa: "{e} in bassa stagione", tutti: "Tutti i prezzi e i dettagli", lungh: "Lunghezza", motore: "Motore", chiedi: "Chiedi questa barca", chiedi_prezzo: "Prezzo su richiesta", info_deposit_title: "Prima di prenotare", carb_t: "Carburante", da: "Da", carb_p: "Al rientro, solo quello che usi", carb_l: "{l} litri", carb_dino: "Isola di Dino", carb_arcomagno: "Con l'Arco Magno", carb_maratea: "Fino a Castrocucco (Maratea)", cap_t: "Caparra e saldo", condizioni: "Condizioni", mezza_g: "Mezza giornata", intera_g: "Giornata intera", chi_t: "Chi può noleggiare", chi_p: "Chi ha almeno 18 anni. Il documento d'identità è obbligatorio al check-in.", piu_carb: "più carburante", cap_p: "Il 50% del totale entro il giorno prima: bonifico istantaneo, PayPal o contanti in banchina. Il resto prima o dopo l'uscita, in contanti, con bonifico istantaneo o carta. Nessuna cauzione.", ass_t: "Assicurazione e danni", ass_p: "L'assicurazione è compresa: copre i danni alle persone e gli incidenti con altri scafi. I danni alla barca sono a carico di chi noleggia.", weather_body: "Se il mare è mosso o piove forte, scegli tu: altra data o rimborso di tutta la caparra.", wa: "Ciao! Vorrei noleggiare {b}.{g}\nData: \nPersone: \nMattina, pomeriggio o giornata intera: ", wa_g: "\nGiro: {g}"
+                banner_desc: "Tutte senza patente. Il prezzo è della barca intera.", tanti_t: "Siete più di {n}?", tanti: "Scrivici quanti siete: vi aiutiamo a dividervi su due barche.", oggi_t: "Vuoi uscire oggi?", oggi: "Chiamaci e vediamo quale barca è libera.", opt_dino: "Isola di Dino", opt_arcomagno: "Isola di Dino e Arco Magno", opt_maratea: "Costa di Maratea", opt_completo: "Giro completo con Maratea", incluso_t: "Compresi:", incluso: "assicurazione, giubbotti, doccia e portale con navigatore.", carico: "Carico le barche…", attesa_lenta: "La rete è lenta. Se vuoi, intanto scrivici.", mezza_bassa: "Mezza giornata in bassa stagione", mezza_alta: "Mezza giornata a luglio e agosto", altro_alta: "{e} a luglio e agosto", altro_bassa: "{e} in bassa stagione", tutti: "Tutti i prezzi e i dettagli", lungh: "Lunghezza", motore: "Motore", chiedi: "Chiedi questa barca", chiedi_prezzo: "Prezzo su richiesta", info_deposit_title: "Condizioni di noleggio", carb_t: "Carburante", da: "Da", carb_p: "Al rientro, solo quello che usi", carb_l: "{l} litri", carb_dino: "Isola di Dino", carb_arcomagno: "Con l'Arco Magno", carb_maratea: "Fino a Castrocucco (Maratea)", cap_t: "Caparra e saldo", mezza_g: "Mezza giornata", intera_g: "Giornata intera", chi_t: "Chi può noleggiare", chi_p: "Chi ha almeno 18 anni. Il documento d'identità è obbligatorio al check-in.", piu_carb: "più carburante", cap_p: "Il 50% del totale entro il giorno prima: bonifico istantaneo, PayPal o contanti in banchina. Il resto prima o dopo l'uscita, in contanti, con bonifico istantaneo o carta. Nessuna cauzione.", ass_t: "Assicurazione e danni", ass_p: "L'assicurazione è compresa: copre i danni alle persone e gli incidenti con altri scafi. I danni alla barca sono a carico di chi noleggia.", weather_body: "Se il mare è mosso o piove forte, scegli tu: altra data o rimborso di tutta la caparra.", wa: "Ciao! Vorrei noleggiare {b}.{g}\nData: \nPersone: \nMattina, pomeriggio o giornata intera: ", wa_g: "\nGiro: {g}"
             },
             en: {
                 skip_link: "Skip to content",
@@ -205,8 +208,8 @@
                 posti: "up to {n} people",
                 a_prev: "Previous photo", a_next: "Next photo", err_flotta: "We can't load the fleet right now.", vuota_flotta: "The fleet is being updated.", cta_wa_dispo: "Message us on WhatsApp for availability and prices.", btn_wa_chiedi: "Ask on WhatsApp",
                 nav_sub: "BOAT & SUP RENTAL",
-                d_tenda: "Sunshade", d_stereo: "Bluetooth stereo", cap_r: "50% deposit", cap_s: "No damage deposit", ass_r: "Insurance included", ass_s: "You pay for damage to the boat", met_r: "Weather guarantee", met_s: "Another date or a refund", chi_r: "18 and over", chi_s: "With an identity document", mesi_t: "In May or October?", mesi: "Trips are on request: send us the date and we will tell you the price.",
-                b_prezzo: "Lowest price", carb_nota: "* Approximate cost, it varies with the price of petrol.", banner_sopra: "Boat rental in Praia a Mare", banner_title: "Boats and prices", orari_mezza: "Half day: 9am–1pm or 2pm–6pm",
+                d_tenda: "Sunshade", d_stereo: "Stereo", cap_r: "50% deposit", cap_s: "No damage deposit", ass_r: "Insurance included", ass_s: "You pay for damage to the boat", met_r: "Weather guarantee", met_s: "Another date or a refund", chi_r: "18 and over", chi_s: "With an identity document", mesi_t: "In May or October?", mesi: "Trips are on request: send us the date and we will tell you the price.",
+                b_prezzo: "Lowest price", carb_nota: "* Approximate cost, it varies with the price of petrol.", banner_sopra: "Boat rental in Praia a Mare", banner_title: "Boats and prices", orari_mezza: "9am–1pm or 2pm–6pm", orari_t: "Half day",
                 fleet_title: "Our boats",
                 low_season: "Low season",
                 half_day: "Half day",
@@ -217,7 +220,7 @@
                
                 page_title: "No-licence boats in Praia a Mare: prices | Nauticovi", ideale_gommone: "Nimble and quick: great for couples and groups of friends.", ideale_scafo: "More stable and drier: great for families with children.", ideale_lancia: "Large sunbathing area and the lowest price: great for a relaxed day.",
                 weather_title: "Weather guarantee",
-                banner_desc: "No licence needed. The price is for the whole boat.", tanti_t: "More than {n} of you?", tanti: "Tell us how many you are: we will help you split across two boats.", oggi_t: "Want to go out today?", oggi: "Call us and we will see which boat is free.", opt_dino: "Dino Island", opt_arcomagno: "Dino Island and Arco Magno", opt_maratea: "Maratea coast", opt_completo: "Full tour with Maratea", incluso_t: "Included:", incluso: "insurance, life jackets, shower and on-board portal with navigator.", carico: "Loading the boats…", attesa_lenta: "The connection is slow. You can message us in the meantime.", mezza_bassa: "Half day in low season", mezza_alta: "Half day in July and August", altro_alta: "{e} in July and August", altro_bassa: "{e} in low season", tutti: "All prices and details", lungh: "Length", motore: "Engine", chiedi: "Ask for this boat", chiedi_prezzo: "Price on request", info_deposit_title: "Before you book", carb_t: "Fuel", da: "From", carb_p: "On your return, only what you use", carb_l: "{l} litres", carb_dino: "Dino Island", carb_arcomagno: "With Arco Magno", carb_maratea: "To Castrocucco (Maratea)", cap_t: "Deposit and balance", condizioni: "Terms", mezza_g: "Half day", intera_g: "Full day", chi_t: "Who can rent", chi_p: "Anyone aged 18 or over. An identity document is required at check-in.", piu_carb: "plus fuel", cap_p: "50% of the total by the day before: instant bank transfer, PayPal or cash at the dock. The rest before or after the trip, in cash, by instant bank transfer or by card. No damage deposit.", ass_t: "Insurance and damage", ass_p: "Insurance is included: it covers injury to people and accidents with other vessels. Damage to the boat is paid by the person renting.", weather_body: "If the sea is rough or it rains heavily, you choose: another date or a full refund of your deposit.", wa: "Hi! I would like to rent {b}.{g}\nDate: \nPeople: \nMorning, afternoon or full day: ", wa_g: "\nTrip: {g}"
+                banner_desc: "No licence needed. The price is for the whole boat.", tanti_t: "More than {n} of you?", tanti: "Tell us how many you are: we will help you split across two boats.", oggi_t: "Want to go out today?", oggi: "Call us and we will see which boat is free.", opt_dino: "Dino Island", opt_arcomagno: "Dino Island and Arco Magno", opt_maratea: "Maratea coast", opt_completo: "Full tour with Maratea", incluso_t: "Included:", incluso: "insurance, life jackets, shower and on-board portal with navigator.", carico: "Loading the boats…", attesa_lenta: "The connection is slow. You can message us in the meantime.", mezza_bassa: "Half day in low season", mezza_alta: "Half day in July and August", altro_alta: "{e} in July and August", altro_bassa: "{e} in low season", tutti: "All prices and details", lungh: "Length", motore: "Engine", chiedi: "Ask for this boat", chiedi_prezzo: "Price on request", info_deposit_title: "Rental terms", carb_t: "Fuel", da: "From", carb_p: "On your return, only what you use", carb_l: "{l} litres", carb_dino: "Dino Island", carb_arcomagno: "With Arco Magno", carb_maratea: "To Castrocucco (Maratea)", cap_t: "Deposit and balance", mezza_g: "Half day", intera_g: "Full day", chi_t: "Who can rent", chi_p: "Anyone aged 18 or over. An identity document is required at check-in.", piu_carb: "plus fuel", cap_p: "50% of the total by the day before: instant bank transfer, PayPal or cash at the dock. The rest before or after the trip, in cash, by instant bank transfer or by card. No damage deposit.", ass_t: "Insurance and damage", ass_p: "Insurance is included: it covers injury to people and accidents with other vessels. Damage to the boat is paid by the person renting.", weather_body: "If the sea is rough or it rains heavily, you choose: another date or a full refund of your deposit.", wa: "Hi! I would like to rent {b}.{g}\nDate: \nPeople: \nMorning, afternoon or full day: ", wa_g: "\nTrip: {g}"
             },
             es: {
                 skip_link: "Saltar al contenido",
@@ -225,8 +228,8 @@
                 posti: "hasta {n} personas",
                 a_prev: "Foto anterior", a_next: "Foto siguiente", err_flotta: "No podemos cargar la flota en este momento.", vuota_flotta: "La flota se está actualizando.", cta_wa_dispo: "Escríbenos por WhatsApp para disponibilidad y precios.", btn_wa_chiedi: "Pregunta por WhatsApp",
                 nav_sub: "ALQUILER DE BARCOS & SUP",
-                d_tenda: "Toldo", d_stereo: "Estéreo Bluetooth", cap_r: "Señal del 50%", cap_s: "Sin fianza", ass_r: "Seguro incluido", ass_s: "Los daños al barco corren a tu cargo", met_r: "Garantía meteorológica", met_s: "Otra fecha o devolución", chi_r: "Desde los 18 años", chi_s: "Con documento de identidad", mesi_t: "¿En mayo o en octubre?", mesi: "Se sale bajo petición: escríbenos la fecha y te decimos el precio.",
-                b_prezzo: "El más barato", carb_nota: "* Gasto orientativo, varía con el precio de la gasolina.", banner_sopra: "Alquiler de barcos en Praia a Mare", banner_title: "Barcos y precios", orari_mezza: "Medio día: 9–13 o 14–18",
+                d_tenda: "Toldo", d_stereo: "Estéreo", cap_r: "Señal del 50%", cap_s: "Sin fianza", ass_r: "Seguro incluido", ass_s: "Los daños al barco corren a tu cargo", met_r: "Garantía meteorológica", met_s: "Otra fecha o devolución", chi_r: "Desde los 18 años", chi_s: "Con documento de identidad", mesi_t: "¿En mayo o en octubre?", mesi: "Se sale bajo petición: escríbenos la fecha y te decimos el precio.",
+                b_prezzo: "El más barato", carb_nota: "* Gasto orientativo, varía con el precio de la gasolina.", banner_sopra: "Alquiler de barcos en Praia a Mare", banner_title: "Barcos y precios", orari_mezza: "9–13 o 14–18", orari_t: "Medio día",
                 fleet_title: "Nuestros barcos",
                 low_season: "Temporada baja",
                 half_day: "Medio día",
@@ -237,7 +240,7 @@
                
                 page_title: "Barcos sin licencia en Praia a Mare: precios | Nauticovi", ideale_gommone: "Ágil y rápida: ideal para parejas y grupos de amigos.", ideale_scafo: "Más estable y seca: ideal para familias con niños.", ideale_lancia: "Amplio solárium y el precio más bajo: ideal para un día tranquilo.",
                 weather_title: "Garantía meteorológica",
-                banner_desc: "Todos sin licencia. El precio es del barco completo.", tanti_t: "¿Sois más de {n}?", tanti: "Dinos cuántos sois: os ayudamos a repartiros en dos barcos.", oggi_t: "¿Quieres salir hoy?", oggi: "Llámanos y vemos qué barco está libre.", opt_dino: "Isla de Dino", opt_arcomagno: "Isla de Dino y Arco Magno", opt_maratea: "Costa de Maratea", opt_completo: "Ruta completa con Maratea", incluso_t: "Incluido:", incluso: "seguro, chalecos, ducha y portal con navegador.", carico: "Cargando los barcos…", attesa_lenta: "La conexión es lenta. Si quieres, escríbenos mientras tanto.", mezza_bassa: "Medio día en temporada baja", mezza_alta: "Medio día en julio y agosto", altro_alta: "{e} en julio y agosto", altro_bassa: "{e} en temporada baja", tutti: "Todos los precios y detalles", lungh: "Eslora", motore: "Motor", chiedi: "Pregunta por este barco", chiedi_prezzo: "Precio a consultar", info_deposit_title: "Antes de reservar", carb_t: "Combustible", da: "Desde", carb_p: "Al regresar, solo el que uses", carb_l: "{l} litros", carb_dino: "Isla de Dino", carb_arcomagno: "Con el Arco Magno", carb_maratea: "Hasta Castrocucco (Maratea)", cap_t: "Señal y saldo", condizioni: "Condiciones", mezza_g: "Medio día", intera_g: "Día completo", chi_t: "Quién puede alquilar", chi_p: "Mayores de 18 años. El documento de identidad es obligatorio en el check-in.", piu_carb: "más combustible", cap_p: "El 50% del total hasta el día anterior: transferencia inmediata, PayPal o efectivo en el muelle. El resto antes o después de la salida, en efectivo, por transferencia inmediata o con tarjeta. Sin fianza.", ass_t: "Seguro y daños", ass_p: "El seguro está incluido: cubre los daños a personas y los accidentes con otras embarcaciones. Los daños al barco corren a cargo de quien alquila.", weather_body: "Si el mar está agitado o llueve fuerte, tú eliges: otra fecha o la devolución de toda la señal.", wa: "¡Hola! Quisiera alquilar {b}.{g}\nFecha: \nPersonas: \nMañana, tarde o día completo: ", wa_g: "\nRuta: {g}"
+                banner_desc: "Todos sin licencia. El precio es del barco completo.", tanti_t: "¿Sois más de {n}?", tanti: "Dinos cuántos sois: os ayudamos a repartiros en dos barcos.", oggi_t: "¿Quieres salir hoy?", oggi: "Llámanos y vemos qué barco está libre.", opt_dino: "Isla de Dino", opt_arcomagno: "Isla de Dino y Arco Magno", opt_maratea: "Costa de Maratea", opt_completo: "Ruta completa con Maratea", incluso_t: "Incluido:", incluso: "seguro, chalecos, ducha y portal con navegador.", carico: "Cargando los barcos…", attesa_lenta: "La conexión es lenta. Si quieres, escríbenos mientras tanto.", mezza_bassa: "Medio día en temporada baja", mezza_alta: "Medio día en julio y agosto", altro_alta: "{e} en julio y agosto", altro_bassa: "{e} en temporada baja", tutti: "Todos los precios y detalles", lungh: "Eslora", motore: "Motor", chiedi: "Pregunta por este barco", chiedi_prezzo: "Precio a consultar", info_deposit_title: "Condiciones de alquiler", carb_t: "Combustible", da: "Desde", carb_p: "Al regresar, solo el que uses", carb_l: "{l} litros", carb_dino: "Isla de Dino", carb_arcomagno: "Con el Arco Magno", carb_maratea: "Hasta Castrocucco (Maratea)", cap_t: "Señal y saldo", mezza_g: "Medio día", intera_g: "Día completo", chi_t: "Quién puede alquilar", chi_p: "Mayores de 18 años. El documento de identidad es obligatorio en el check-in.", piu_carb: "más combustible", cap_p: "El 50% del total hasta el día anterior: transferencia inmediata, PayPal o efectivo en el muelle. El resto antes o después de la salida, en efectivo, por transferencia inmediata o con tarjeta. Sin fianza.", ass_t: "Seguro y daños", ass_p: "El seguro está incluido: cubre los daños a personas y los accidentes con otras embarcaciones. Los daños al barco corren a cargo de quien alquila.", weather_body: "Si el mar está agitado o llueve fuerte, tú eliges: otra fecha o la devolución de toda la señal.", wa: "¡Hola! Quisiera alquilar {b}.{g}\nFecha: \nPersonas: \nMañana, tarde o día completo: ", wa_g: "\nRuta: {g}"
             }
         };
 
@@ -285,7 +288,7 @@ document.getElementById('carb-p').innerHTML = `<ul class="litri">${['dino', 'arc
 
         // Striscia sotto la testata: miniatura e nome di ogni barca, nello stesso ordine delle schede
         function disegnaStriscia(barche) {
-            const nav = document.getElementById('striscia-flotta'); nav.hidden = false; nav.innerHTML = barche.map(b => `<a href="#barca-${esc(b.id)}"><img src="${esc(b.immagine_url || 'storie/posto-azzurra.webp')}" alt="">${esc(String(trCMS(b, 'titolo') || '').replace(/\s*\d+\s*CV\s*$/i, '').replace(/\s*\d+'\s*$/, '').toLowerCase().replace(/(^|\s)\S/g, x => x.toUpperCase()))}</a>`).join('');
+            const nav = document.getElementById('striscia-flotta'); nav.hidden = false; nav.innerHTML = barche.map(b => `<a href="#barca-${esc(b.id)}"><img src="${esc(mini(b.immagine_url || 'storie/posto-azzurra.webp'))}" data-intera="${esc(b.immagine_url || '')}" onerror="this.onerror=null;if(this.dataset.intera)this.src=this.dataset.intera" alt="">${esc(String(trCMS(b, 'titolo') || '').replace(/\s*\d+\s*CV\s*$/i, '').replace(/\s*\d+'\s*$/, '').toLowerCase().replace(/(^|\s)\S/g, x => x.toUpperCase()))}</a>`).join('');
         }
 
         // CARICAMENTO DINAMICO FLOTTA DAL CMS SUPABASE CON PREZZI PERSONALIZZATI O DEFAULT
@@ -301,13 +304,12 @@ document.getElementById('carb-p').innerHTML = `<ul class="litri">${['dino', 'arc
         }
 
         async function caricaFlottaDinamica(soloDisegno) {
-            if (typeof _supabase === 'undefined') { avvisoFlotta('err_flotta'); return; }
             if (!flottaCache) setTimeout(() => { if (!flottaCache) avvisoFlotta('attesa_lenta', true); }, 6000);
 
             try {
                 let flottaRaw = flottaCache, error = null;
                 if (!soloDisegno || !flottaCache) {
-                    ({ data: flottaRaw, error } = await _supabase.from('cms_contenuti').select('*').eq('categoria', 'flotta').eq('ritirata', false));
+                    ({ data: flottaRaw, error } = await (primaFlotta || chiediFlotta())); primaFlotta = null;
                     if (!error) flottaCache = flottaRaw;
                 }
                 const flottaData = Giri.ordina(flottaRaw || [], '');
@@ -352,7 +354,7 @@ document.getElementById('carb-p').innerHTML = `<ul class="litri">${['dino', 'arc
                                     <a href="${esc(linkBarca(item))}" target="_blank" rel="noopener" class="mt-3 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-full flex justify-center items-center gap-2 text-[17px] min-h-[56px]"><i class="fa-brands fa-whatsapp text-xl text-onda" aria-hidden="true"></i> ${esc(tt('chiedi'))}<span class="sr-only">: ${esc(titolo)}</span></a>
                                     <details class="tutti-prezzi mt-1"><summary class="min-h-[48px] flex items-center justify-center gap-2 font-bold text-[15px] text-slate-700">${esc(tt('tutti'))} <i class="fa-solid fa-chevron-down text-[13px] transition-transform" aria-hidden="true"></i></summary>
                                         <table class="w-full text-[15px] text-slate-700"><thead><tr><td></td><th scope="col" class="text-right font-bold pb-1">${esc(tt('half_day'))}</th><th scope="col" class="text-right font-bold pb-1">${esc(tt('full_day'))}</th></tr></thead><tbody>${Giri.alta ? riga('high_season', true) + riga('low_season', false) : riga('low_season', false) + riga('high_season', true)}</tbody></table>
-                                        <ul class="dotazioni">${[['ruler-horizontal', metri && (currentLang === 'en' ? metri.replace(',', '.') : metri) + ' m'], ['gauge-high', cv && cv + (currentLang === 'en' ? ' hp' : ' CV')], ['umbrella-beach', tt('d_tenda')], ['stereo', tt('d_stereo')]].filter(d => d[1]).map(([i, t]) => `<li><i class="${i === 'stereo' ? 'fa-brands fa-bluetooth' : 'fa-solid fa-' + i}" aria-hidden="true"></i>${i === 'ruler-horizontal' ? `<span class="sr-only">${esc(tt('lungh'))}: </span>` : i === 'gauge-high' ? `<span class="sr-only">${esc(tt('motore'))}: </span>` : ''}${esc(t)}</li>`).join('')}</ul>${frasi ? '' : `<p class="text-[15px] text-slate-700 leading-relaxed whitespace-pre-line pb-2">${esc(desc)}</p>`}</details>
+                                        <ul class="dotazioni">${[['ruler-horizontal', metri && (currentLang === 'en' ? metri.replace(',', '.') : metri) + ' m'], ['gauge-high', cv && cv + (currentLang === 'en' ? ' hp' : ' CV')], ['tenda', tt('d_tenda')], ['stereo', tt('d_stereo')]].filter(d => d[1]).map(([i, t]) => `<li>${i === 'tenda' ? TENDALINO : `<i class="${i === 'stereo' ? 'fa-brands fa-bluetooth' : 'fa-solid fa-' + i}" aria-hidden="true"></i>`}${i === 'ruler-horizontal' ? `<span class="sr-only">${esc(tt('lungh'))}: </span>` : i === 'gauge-high' ? `<span class="sr-only">${esc(tt('motore'))}: </span>` : ''}${esc(t)}</li>`).join('')}</ul>${frasi ? '' : `<p class="text-[15px] text-slate-700 leading-relaxed whitespace-pre-line pb-2">${esc(desc)}</p>`}</details>
                                 </div>
                             </div>
                         </article>`;
