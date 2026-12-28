@@ -1,15 +1,16 @@
-// Pagina Destinazioni: tre zone, una schermata ciascuna, tutte a un tocco dalle miniature (salone.js). I posti sono scritti, non si toccano; "Mappa" apre l'unico pannello, la carta con la rotta.
+// Pagina Destinazioni: si sfoglia di lato. Prima l'apertura, poi ogni zona con i suoi posti: una scheda per posto, con tutte le sue foto insieme (fino a tre).
+// Le miniature in basso portano subito a una zona (salone.js). Un posto diventa scheda appena ha una foto sua; senza, è nominato in "Cosa vedere" e sulla carta.
 // Gestionale: CMS › Destinazioni › "Scheda destinazione". Se il titolo è quello di un posto qui sotto, foto e testo prendono il suo posto;
-// se è nuovo, si aggiunge. Il Comune decide la zona: Praia = Isola di Dino, Maratea = Maratea, tutti gli altri = Arco Magno. Le foto dei posti qui non si vedono: conta quella della zona.
+// se è nuovo, si aggiunge. Il Comune decide la zona: Praia = Isola di Dino, Maratea = Maratea, tutti gli altri = Arco Magno. Con almeno una foto diventa una scheda.
 // "Isola di Dino" e "Costa di Maratea" sono zone, non posti: le loro foto fanno da miniatura della zona.
 (function () {
     'use strict';
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { scegli: 'Scegli la barca', scegliDa: 'Scegli la barca, da {e}', foto: 'Foto: {p}', da: 'da {e}', zone: 'Dove si va', minuti: '{m} min in barca', via: '{m} minuti dalla banchina', vedi: 'Cosa vedere', mappa: 'Mappa', chiudi: 'Chiudi', rotta: '{p}: la rotta', mezza: 'mezza giornata', intera: 'giornata intera' },
-        en: { scegli: 'Choose your boat', scegliDa: 'Choose your boat, from {e}', foto: 'Photos: {p}', da: 'from {e}', zone: 'Where to go', minuti: '{m} min by boat', via: '{m} minutes from the dock', vedi: 'What to see', mappa: 'Map', chiudi: 'Close', rotta: '{p}: the route', mezza: 'half a day', intera: 'a full day' },
-        es: { scegli: 'Elige tu barco', scegliDa: 'Elige tu barco, desde {e}', foto: 'Fotos: {p}', da: 'desde {e}', zone: 'Adónde ir', minuti: '{m} min en barco', via: '{m} minutos desde el muelle', vedi: 'Qué ver', mappa: 'Mapa', chiudi: 'Cerrar', rotta: '{p}: la ruta', mezza: 'medio día', intera: 'día completo' }
+        it: { scegli: 'Scegli la barca', scegliDa: 'Scegli la barca, da {e}', foto: 'Foto: {p}', da: 'da {e}', zone: 'Dove si va', minuti: '{m} min in barca', via: '{m} minuti dalla banchina', titolo: 'La costa si visita dal mare', sotto: 'Grotte, archi di roccia e spiagge.', conta: '{a} di {b}', prima: 'Posto precedente', dopo: 'Posto successivo', vedi: 'Cosa vedere', mappa: 'Vedi la rotta sulla mappa', chiudi: 'Chiudi', rotta: '{p}: la rotta', mezza: 'mezza giornata', intera: 'giornata intera' },
+        en: { scegli: 'Choose your boat', scegliDa: 'Choose your boat, from {e}', foto: 'Photos: {p}', da: 'from {e}', zone: 'Where to go', minuti: '{m} min by boat', via: '{m} minutes from the dock', titolo: 'This coast is best seen by boat', sotto: 'Caves, rock arches and beaches.', conta: '{a} of {b}', prima: 'Previous place', dopo: 'Next place', vedi: 'What to see', mappa: 'See the route on the map', chiudi: 'Close', rotta: '{p}: the route', mezza: 'half a day', intera: 'a full day' },
+        es: { scegli: 'Elige tu barco', scegliDa: 'Elige tu barco, desde {e}', foto: 'Fotos: {p}', da: 'desde {e}', zone: 'Adónde ir', minuti: '{m} min en barco', via: '{m} minutos desde el muelle', titolo: 'La costa se visita desde el mar', sotto: 'Cuevas, arcos de roca y playas.', conta: '{a} de {b}', prima: 'Lugar anterior', dopo: 'Lugar siguiente', vedi: 'Qué ver', mappa: 'Ver la ruta en el mapa', chiudi: 'Cerrar', rotta: '{p}: la ruta', mezza: 'medio día', intera: 'día completo' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
     const ZONE = [
@@ -45,15 +46,24 @@
     const principali = z => z.posti.filter(p => haFoto(p) || !p.altro).sort((a, b) => haFoto(b) - haFoto(a));
     const sullaCarta = z => principali(z).filter(p => p.carta).sort((a, b) => ORDINE.indexOf(a.carta) - ORDINE.indexOf(b.carta)), ORDINE = ['leone', 'azzurra', 'cascate', 'sardine', 'arco', 'castrocucco', 'janni', 'vranne']; // come si incontrano partendo dalla banchina
     const salone = Salone($('zone'), $('striscia-zone')), bottone = z => { const e = cifra(z.id); return e ? tt('scegliDa', { e }) : tt('scegli'); };
+    // Foto di una zona: quelle della zona nel gestionale, o quelle del posto che ha lo stesso nome (Arco Magno), o la prima di un suo posto
+    const omonimo = z => z.posti.find(p => p.it[0] === z.nome[0]), fotiZona = z => z.foto && z.foto.length ? z.foto : omonimo(z) && haFoto(omonimo(z)) ? omonimo(z).foto : [fotoZona(z)];
+    // PROVA (da togliere prima della pubblicazione): ?prova=foto mostra come sarà con tutte le foto, con riquadri "Foto da aggiungere"
+    const PROVA = /[?&]prova=foto/.test(location.search), MANCA = '#manca';
+    // Una scheda per ogni posto con foto; non si ripete da sola la foto già vista nella zona
+    const schedePosti = z => principali(z).filter(p => p !== omonimo(z) && (PROVA ? p.carta : haFoto(p) && p.foto.some(f => !fotiZona(z).includes(f)))).sort((a, b) => (ORDINE.indexOf(a.carta) + 99) % 99 - (ORDINE.indexOf(b.carta) + 99) % 99).map(p => PROVA ? Object.assign({}, p, { foto: (p.foto || []).concat(MANCA, MANCA, MANCA).slice(0, 3) }) : p);
+    const mosaico = (foto, nome) => { const f = foto.slice(0, 3); return `<div class="scafo${f.length > 1 ? ' mosaico f' + f.length : ''}">${f.map((u, k) => u === MANCA ? '<div class="manca">Foto da aggiungere</div>' : `<img src="${esc(u)}" alt="${esc(nome)}${k ? ', ' + (k + 1) : ''}" loading="lazy">`).join('')}</div>`; };
     let primo = true;
     function disegna() {
         const nav = $('striscia-zone'); nav.setAttribute('aria-label', tt('zone')); nav.style.setProperty('--n', ZONE.length);
         nav.innerHTML = ZONE.map(z => `<a href="#${z.id}"><img src="${esc(fotoZona(z))}" alt="">${esc(nomeZona(z))}<span>${esc(tt('minuti', { m: z.min }))}</span></a>`).join('');
-        $('zone').innerHTML = ZONE.map((z, i) => { const nome = nomeZona(z); return `<article class="barca" id="${z.id}" aria-labelledby="t-${z.id}"><div class="scafo"><img src="${esc(fotoZona(z))}" alt="${esc(nome)}"></div>
-                <div class="stretto dati"><h2 id="t-${z.id}">${esc(nome)}</h2><p class="frase">${esc(tt('via', { m: z.min }))}</p><p class="perche">${esc(testo(z, 1))}</p><p class="vedi"><b>${esc(tt('vedi'))}:</b> ${esc(sullaCarta(z).map(p => testo(p, 0)).join(', '))}</p>
-                <div class="tasti"><a class="tasto" href="catalogo.html?giro=${z.id}">${esc(bottone(z))}<span class="solo-voce">: ${esc(nome)}</span></a><button type="button" class="tasto linea" aria-haspopup="dialog" data-zona="${i}">${esc(tt('mappa'))}<span class="solo-voce">: ${esc(nome)}</span></button></div></div></article>`; }).join('');
+        $('zone').innerHTML = `<article class="barca apre" id="costa" data-gruppo="-1"><div class="scafo"><img src="${F}uploads/1796846849119_kwifa.jpg" alt=""></div><div class="stretto titolo"><h1 id="titolo">${esc(tt('titolo'))}</h1><p>${esc(tt('sotto'))}</p></div></article>` + ZONE.map((z, i) => {
+            const nome = nomeZona(z), posti = schedePosti(z), n = posti.length;
+            return `<article class="barca" id="${z.id}" data-gruppo="${i}" aria-labelledby="t-${z.id}">${mosaico(fotiZona(z), nome)}<div class="stretto dati"><h2 id="t-${z.id}">${esc(nome)}</h2><p class="frase">${esc(tt('via', { m: z.min }))}</p><p class="perche">${esc(testo(z, 1))}</p><p class="vedi"><b>${esc(tt('vedi'))}:</b> ${esc(sullaCarta(z).map(p => testo(p, 0)).join(', '))}</p><button type="button" class="tasto linea" aria-haspopup="dialog" data-zona="${i}">${esc(tt('mappa'))}<span class="solo-voce">: ${esc(nome)}</span></button></div></article>` +
+                posti.map((p, k) => `<article class="barca posto" id="${z.id}-${k + 1}" data-gruppo="${i}" aria-labelledby="t-${z.id}-${k}">${mosaico(p.foto, testo(p, 0))}<div class="stretto dati"><p class="zona-di">${esc(nome)}<span>${esc(tt('conta', { a: k + 1, b: n }))}</span></p><h2 id="t-${z.id}-${k}">${esc(testo(p, 0))}</h2><p class="perche">${esc(testo(p, 1))}</p></div></article>`).join('');
+        }).join('');
         [['c-mezza', 'arcomagno'], ['c-intera', 'completo']].forEach(([id, g]) => { const e = cifra(g); $(id).textContent = e && tt('da', { e }); });
-        salone.pronto(tt('zone'), primo); primo = false; if ($('mappa').open) $('mappa').close();
+        salone.pronto(tt('zone'), tt('prima'), tt('dopo'), primo); primo = false; if ($('mappa').open) $('mappa').close();
     }
     function apriMappa(z) {
         const m = $('mappa'), posti = sullaCarta(z);
