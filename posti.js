@@ -1,16 +1,15 @@
-// Pagina Destinazioni: il giro a tutto schermo. Per ogni zona lo schermo resta fermo e, scorrendo, passano la zona, i posti con una foto e la carta del mare con la rotta.
-// Un posto senza foto non ne prende una d'altri: sta solo sulla carta, con il suo numero.
+// Pagina Destinazioni: tre zone, una schermata ciascuna, tutte a un tocco dalle miniature (salone.js). I posti sono scritti, non si toccano; "Mappa" apre l'unico pannello, la carta con la rotta.
 // Gestionale: CMS › Destinazioni › "Scheda destinazione". Se il titolo è quello di un posto qui sotto, foto e testo prendono il suo posto;
-// se è nuovo, si aggiunge. Il Comune decide la zona: Praia = Isola di Dino, Maratea = Maratea, tutti gli altri = Arco Magno. Con almeno una foto diventa un passo del giro.
+// se è nuovo, si aggiunge. Il Comune decide la zona: Praia = Isola di Dino, Maratea = Maratea, tutti gli altri = Arco Magno. Le foto dei posti qui non si vedono: conta quella della zona.
 // "Isola di Dino" e "Costa di Maratea" sono zone, non posti: le loro foto fanno da miniatura della zona.
 (function () {
     'use strict';
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { scegli: 'Scegli la barca', scegliDa: 'Scegli la barca, da {e}', foto: 'Foto: {p}', da: 'da {e}', zone: 'Dove si va', minuti: '{m} min in barca', via: '{m} minuti dalla banchina', ancora: 'La rotta dalla banchina', mezza: 'mezza giornata', intera: 'giornata intera' },
-        en: { scegli: 'Choose your boat', scegliDa: 'Choose your boat, from {e}', foto: 'Photos: {p}', da: 'from {e}', zone: 'Where to go', minuti: '{m} min by boat', via: '{m} minutes from the dock', ancora: 'The route from the dock', mezza: 'half a day', intera: 'a full day' },
-        es: { scegli: 'Elige tu barco', scegliDa: 'Elige tu barco, desde {e}', foto: 'Fotos: {p}', da: 'desde {e}', zone: 'Adónde ir', minuti: '{m} min en barco', via: '{m} minutos desde el muelle', ancora: 'La ruta desde el muelle', mezza: 'medio día', intera: 'día completo' }
+        it: { scegli: 'Scegli la barca', scegliDa: 'Scegli la barca, da {e}', foto: 'Foto: {p}', da: 'da {e}', zone: 'Dove si va', minuti: '{m} min in barca', via: '{m} minuti dalla banchina', vedi: 'Cosa vedere', mappa: 'Mappa', chiudi: 'Chiudi', rotta: '{p}: la rotta', mezza: 'mezza giornata', intera: 'giornata intera' },
+        en: { scegli: 'Choose your boat', scegliDa: 'Choose your boat, from {e}', foto: 'Photos: {p}', da: 'from {e}', zone: 'Where to go', minuti: '{m} min by boat', via: '{m} minutes from the dock', vedi: 'What to see', mappa: 'Map', chiudi: 'Close', rotta: '{p}: the route', mezza: 'half a day', intera: 'a full day' },
+        es: { scegli: 'Elige tu barco', scegliDa: 'Elige tu barco, desde {e}', foto: 'Fotos: {p}', da: 'desde {e}', zone: 'Adónde ir', minuti: '{m} min en barco', via: '{m} minutos desde el muelle', vedi: 'Qué ver', mappa: 'Mapa', chiudi: 'Cerrar', rotta: '{p}: la ruta', mezza: 'medio día', intera: 'día completo' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
     const ZONE = [
@@ -44,34 +43,24 @@
     const nomeZona = z => z.nome[['it', 'en', 'es'].indexOf(L())];
     const fotoZona = z => (z.foto || (z.posti.find(p => p.foto && p.foto.length) || { foto: [''] }).foto)[0];
     const principali = z => z.posti.filter(p => haFoto(p) || !p.altro).sort((a, b) => haFoto(b) - haFoto(a));
-    // Nel riquadro la prima foto diversa da quella grande della zona: la stessa foto due volte di fila non si mette
-    const fotoRiquadro = (z, p) => (p.foto || []).find(f => f !== fotoZona(z));
-    const striscia = zone => zone.map(z => `<a href="#${z.id}"><img src="${esc(fotoZona(z))}" alt=""><b>${esc(nomeZona(z))}</b><span>${esc(tt('minuti', { m: z.min }))}</span></a>`).join('');
-
-    const ORDINE = ['leone', 'azzurra', 'cascate', 'sardine', 'arco', 'castrocucco', 'janni', 'vranne']; // come si incontrano partendo dalla banchina
-    // I passi di una zona: la zona, un passo per ogni posto con una foto sua, la carta
-    const passi = z => [{ foto: fotoZona(z), b: tt('via', { m: z.min }), t: testo(z, 1) }].concat(principali(z).filter(p => testo(p, 0) !== nomeZona(z) && fotoRiquadro(z, p)).map(p => ({ foto: fotoRiquadro(z, p), b: testo(p, 0), t: testo(p, 1) })), [{ carta: principali(z).filter(p => p.carta).sort((a, b) => ORDINE.indexOf(a.carta) - ORDINE.indexOf(b.carta)) }]);
+    const sullaCarta = z => principali(z).filter(p => p.carta).sort((a, b) => ORDINE.indexOf(a.carta) - ORDINE.indexOf(b.carta)), ORDINE = ['leone', 'azzurra', 'cascate', 'sardine', 'arco', 'castrocucco', 'janni', 'vranne']; // come si incontrano partendo dalla banchina
+    const salone = Salone($('zone'), $('striscia-zone')), bottone = z => { const e = cifra(z.id); return e ? tt('scegliDa', { e }) : tt('scegli'); };
+    let primo = true;
     function disegna() {
-        const cima = $('striscia-zone'); cima.innerHTML = striscia(ZONE); cima.setAttribute('aria-label', tt('zone'));
-        $('zone').innerHTML = ZONE.map((z, i) => { const ps = passi(z), e = cifra(z.id), nome = nomeZona(z); return `<section class="zona" id="${z.id}" style="--n:${ps.length}" aria-labelledby="t-${z.id}"><div class="schermo">
-                ${ps.map((x, j) => x.foto ? `<div class="vista${j ? '' : ' qui'}"><img src="${esc(x.foto)}" alt="${esc(j ? x.b : nome)}"${i || j > 1 ? ' loading="lazy"' : ''}></div>` : `<div class="vista carta-giro" aria-hidden="true"></div>`).join('')}
-                <div class="stretto sopra"><div class="passi" aria-hidden="true">${ps.map((x, j) => `<i${j ? '' : ' class="fatto"'}></i>`).join('')}</div>
-                    <h2 id="t-${z.id}">${esc(nome)}</h2>
-                    <ul class="righe-posto">${ps.map((x, j) => `<li${j ? '' : ' class="qui"'}>${x.carta ? `<b>${esc(tt('ancora'))}</b><span class="numeri">${x.carta.map((p, k) => `<span><em>${k + 1}</em>${esc(testo(p, 0))}</span>`).join('')}</span>` : `<b>${esc(x.b)}</b>${esc(x.t)}`}</li>`).join('')}</ul>
-                    <a class="tasto" href="catalogo.html?giro=${z.id}">${esc(e ? tt('scegliDa', { e }) : tt('scegli'))}<span class="solo-voce">: ${esc(nome)}</span></a></div></div></section>`; }).join('');
+        const nav = $('striscia-zone'); nav.setAttribute('aria-label', tt('zone')); nav.style.setProperty('--n', ZONE.length);
+        nav.innerHTML = ZONE.map(z => `<a href="#${z.id}"><img src="${esc(fotoZona(z))}" alt="">${esc(nomeZona(z))}<span>${esc(tt('minuti', { m: z.min }))}</span></a>`).join('');
+        $('zone').innerHTML = ZONE.map((z, i) => { const nome = nomeZona(z); return `<article class="barca" id="${z.id}" aria-labelledby="t-${z.id}"><div class="scafo"><img src="${esc(fotoZona(z))}" alt="${esc(nome)}"></div>
+                <div class="stretto dati"><h2 id="t-${z.id}">${esc(nome)}</h2><p class="frase">${esc(tt('via', { m: z.min }))}</p><p class="perche">${esc(testo(z, 1))}</p><p class="vedi"><b>${esc(tt('vedi'))}:</b> ${esc(sullaCarta(z).map(p => testo(p, 0)).join(', '))}</p>
+                <div class="tasti"><a class="tasto" href="catalogo.html?giro=${z.id}">${esc(bottone(z))}<span class="solo-voce">: ${esc(nome)}</span></a><button type="button" class="tasto linea" aria-haspopup="dialog" data-zona="${i}">${esc(tt('mappa'))}<span class="solo-voce">: ${esc(nome)}</span></button></div></div></article>`; }).join('');
         [['c-mezza', 'arcomagno'], ['c-intera', 'completo']].forEach(([id, g]) => { const e = cifra(g); $(id).textContent = e && tt('da', { e }); });
-        document.querySelectorAll('.carta-giro').forEach((box, i) => Giri.cartaGiro(box, passi(ZONE[i]).pop().carta.map(p => Giri.POSTI[p.carta])));
-        segui();
+        salone.pronto(tt('zone'), primo); primo = false; if ($('mappa').open) $('mappa').close();
     }
-    // Lo scorrimento decide il passo: foto, testo e barrette cambiano insieme
-    function segui() {
-        document.querySelectorAll('.zona').forEach(z => {
-            const n = +z.style.getPropertyValue('--n'), r = z.getBoundingClientRect(), k = Math.max(0, Math.min(n - 1, Math.round(-r.top / ((r.height - z.firstElementChild.offsetHeight) / (n - 1 + .35) || 1)))); if (z.dataset.k === String(k)) return; z.dataset.k = k;
-            ['.vista', '.righe-posto li'].forEach(q => z.querySelectorAll(q).forEach((x, j) => x.classList.toggle('qui', j === k))); z.querySelectorAll('.passi i').forEach((x, j) => x.classList.toggle('fatto', j <= k));
-        });
+    function apriMappa(z) {
+        const m = $('mappa'), posti = sullaCarta(z);
+        m.innerHTML = `<button type="button" class="chiudi" aria-label="${esc(tt('chiudi'))}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><div class="carta-giro" aria-hidden="true"></div><div class="legenda"><h2 id="mappa-t">${esc(tt('rotta', { p: nomeZona(z) }))}</h2><ol>${posti.map((p, k) => `<li><b>${k + 1}</b>${esc(testo(p, 0))}</li>`).join('')}</ol><a class="tasto" href="catalogo.html?giro=${z.id}">${esc(bottone(z))}</a></div>`;
+        m.showModal(); Giri.cartaGiro(m.querySelector('.carta-giro'), posti.map(p => Giri.POSTI[p.carta]));
     }
-    let atteso = 0; addEventListener('scroll', () => { if (!atteso) atteso = requestAnimationFrame(() => { atteso = 0; segui(); }); }, { passive: true });
-    let largo = innerWidth; addEventListener('resize', () => { if (innerWidth !== largo) { largo = innerWidth; disegna(); } });
+    document.addEventListener('click', e => { if (e.target === $('mappa') || e.target.closest('.chiudi')) return $('mappa').close(); const b = e.target.closest('[data-zona]'); if (b) apriMappa(ZONE[b.dataset.zona]); });
 
     // Dal gestionale: "destinazioni" (portale) dà solo una foto a chi non l'ha; "guida_destinazione" comanda su foto e testo
     function unisci(righe) {
@@ -91,10 +80,8 @@
     async function carica() {
         try {
             const r = await fetch(URL_DB + '?select=*&categoria=in.(guida_destinazione,destinazioni,flotta)&order=ordine.asc,created_at.asc', { headers: { apikey: CHIAVE } }); if (!r.ok) return;
-            const righe = await r.json(); flotta = righe.filter(x => x.categoria === 'flotta' && !x.ritirata); unisci(righe); disegna(); mira();
+            const righe = await r.json(); flotta = righe.filter(x => x.categoria === 'flotta' && !x.ritirata); unisci(righe); disegna();
         } catch (e) { /* senza rete restano i posti scritti qui */ }
     }
-    const mira = () => { if (!mosso && location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); };
-    let mosso = false; for (const ev of ['touchmove', 'wheel', 'keydown']) addEventListener(ev, () => mosso = true, { once: true, passive: true });
-    disegna(); mira(); document.addEventListener('lingua', disegna); carica();
+    disegna(); document.addEventListener('lingua', disegna); carica();
 })();

@@ -21,53 +21,29 @@
     <link rel="stylesheet" href="pagine.css">
     <script src="contatti.js" defer></script>
     <style>
-        body { background: var(--abisso); } main { display: block; padding: 0; }
-        /* Apertura: foto piena, titolo in alto, le tre zone in basso */
-        .testata { min-height: 100vh; min-height: 100svh; background-position: 62% 50%; border: 0; } .testata::before { background: linear-gradient(to bottom, rgba(5,24,32,.64) 0, rgba(5,24,32,.6) 360px, rgba(5,24,32,0) 430px), linear-gradient(to top, #0A2430 0, rgba(5,24,32,.74) 178px, rgba(5,24,32,0) 243px); }
-        .testata .titolo { margin-top: 0; padding-top: .75rem; padding-bottom: 1.1rem; } .testata .titolo :is(p, h1) { text-shadow: 0 1px 10px rgba(5,24,32,.45); } .testata h1 { margin-bottom: .9rem; } .testata .titolo p { text-wrap: balance; }
-        .striscia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: auto; padding-bottom: 1.75rem; } .striscia a { text-decoration: none; line-height: 1.2; font-size: 14px; color: #EAF0F1; } .striscia img { display: block; width: 100%; height: 72px; object-fit: cover; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,.85); margin-bottom: .45rem; background: var(--abisso); } .striscia b { display: block; font-size: 15px; font-weight: 800; color: #fff; }
-        @media (min-width: 900px) { .testata::before { background: linear-gradient(to top, #0A2430, rgba(5,24,32,.5) 55%, rgba(5,24,32,.3)); } .testata .titolo { margin-top: auto; } .striscia { margin-top: 0; grid-template-columns: repeat(3, 11rem); justify-content: start; padding-bottom: 3rem; } .striscia img { height: 110px; } }
-        .stretto { max-width: 76rem; } .solo-voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-        /* Il giro: lo schermo resta fermo mentre si scorre, cambiano foto e posto. --n = quanti passi ha la zona */
-        .zona { position: relative; height: calc(100vh + (var(--n) - 1) * 88vh); height: calc(100lvh + (var(--n) - 1) * 88svh); } .schermo { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--abisso); color: #fff; }
-        .vista { position: absolute; inset: 0; opacity: 0; transition: opacity .55s; } .vista.qui { opacity: 1; } .vista > img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.09); transition: transform 1.8s cubic-bezier(.2,.7,.2,1); } .vista.qui > img { transform: none; }
-        .schermo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #0A2430 0, rgba(6,26,35,.93) 34%, rgba(6,26,35,.55) 50%, rgba(6,26,35,0) 68%), linear-gradient(to bottom, rgba(5,24,32,.5), rgba(5,24,32,0) 90px); }
-        .sopra { position: absolute; z-index: 2; inset: 0 0 auto; height: 100vh; height: 100svh; display: flex; flex-direction: column; padding-block: 1rem 1.4rem; }
-        .passi { display: flex; gap: 5px; } .passi i { flex: 1; height: 4px; border-radius: 9px; background: rgba(255,255,255,.4); } .passi i.fatto { background: #fff; }
-        .zona h2 { margin-top: auto; font-size: clamp(56px, 19.5vw, 88px); line-height: .88; text-transform: uppercase; color: #fff; transition: font-size .4s; } .righe-posto { display: grid; margin-top: .85rem; } .righe-posto li { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .45s; font-size: 18px; line-height: 1.42; color: #E3ECEE; text-wrap: pretty; min-height: 6.6rem; } .righe-posto li.qui { opacity: 1; transform: none; } .righe-posto b { display: block; font-size: 20px; line-height: 1.3; color: var(--onda); }
-        .numeri { display: grid; grid-template-columns: 1fr 1fr; gap: .15rem .75rem; font-size: 16px; line-height: 1.35; margin-top: .2rem; } .numeri span { display: flex; gap: .45rem; } .numeri em { font-style: normal; font-weight: 800; color: var(--onda); }
-        .zona .tasto { width: 100%; margin-top: 1rem; }
-        /* La carta del mare: la rotta si disegna quando ci arrivi */
-        .carta-giro svg { width: 100%; height: 100%; display: block; } .carta-giro path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .carta-giro .scia { stroke: rgba(10,36,48,.45); stroke-width: 10; opacity: 0; } .carta-giro .rotta { stroke: #fff; stroke-width: 5; stroke-dasharray: 1; stroke-dashoffset: 1; } .carta-giro.qui .scia { opacity: 1; transition: opacity .8s 1s; } .carta-giro.qui .rotta { stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s cubic-bezier(.45,.05,.3,1) .25s; }
+        main { display: block; padding: 0; } .salone .frase { color: var(--onda); font-size: 20px; } .salone .perche { margin-top: .3rem; font-size: 18px; line-height: 1.4; color: #EAF0F1; text-wrap: pretty; } .salone .vedi { margin-top: .7rem; font-size: 16px; line-height: 1.45; text-wrap: pretty; } .vedi b { color: #fff; }
+        .salone .tasti { flex-direction: row; flex-wrap: nowrap; gap: .6rem; margin-top: 1rem; } .salone .tasti .tasto { width: auto; margin: 0; padding: 0 1.2rem; font-family: Figtree, system-ui, sans-serif; cursor: pointer; } .salone .tasti a { flex: 1; } .salone .tasto.linea { color: #fff; }
+        .miniature a { font-size: 15px; line-height: 1.2; } .miniature span { display: block; font-size: 13.5px; font-weight: 400; } .miniature img { height: 52px; }
+        @media (min-width: 900px) { .salone .tasti a { flex: none; } .salone .perche, .salone .vedi { max-width: 32rem; } .miniature { grid-template-columns: repeat(3, 12rem); } .miniature img { height: 84px; } }
+        /* La carta con la rotta: a tutto schermo sul telefono, al centro sul computer */
+        #mappa { width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--abisso); color: #D6E0E2; } #mappa[open] { display: flex; flex-direction: column; animation: su .25s ease-out; } html:has(#mappa[open]) { overflow: hidden; } @keyframes su { from { transform: translateY(40px); opacity: 0; } } #mappa::backdrop { background: rgba(5,24,32,.7); } @media (min-width: 768px) { #mappa { width: 29rem; height: min(92vh, 54rem); margin: auto; border-radius: 2rem; } }
+        .carta-giro { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0C6779; } .carta-giro svg { width: 100%; height: 100%; display: block; } .carta-giro path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .carta-giro .scia { stroke: rgba(10,36,48,.45); stroke-width: 10; } .carta-giro .rotta { stroke: #fff; stroke-width: 5; stroke-dasharray: 1; stroke-dashoffset: 0; animation: salpa 1.8s cubic-bezier(.45,.05,.3,1); } @keyframes salpa { from { stroke-dashoffset: 1; } }
         .segno { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; display: grid; place-items: center; background: var(--onda); border: 3px solid var(--abisso); color: var(--abisso); font: 900 20px/1 "Big Shoulders Display", Impact, sans-serif; } .segno.molo { background: var(--abisso); border-color: #fff; color: #fff; font: 900 15px/1 "Font Awesome 6 Free"; }
-        /* Telefono: la foto occupa solo la parte che si vede sopra il testo, così mostra più panorama e resta nitida */
-        @media (max-width: 899px) { .vista:not(.carta-giro) { bottom: auto; height: 64%; overflow: hidden; } .schermo::after { background: linear-gradient(to top, #0A2430 0, #0A2430 36%, rgba(10,36,48,.72) 45%, rgba(10,36,48,0) 62%), linear-gradient(to bottom, rgba(5,24,32,.5), rgba(5,24,32,0) 90px); } }
-        /* Sulla carta il nome si fa piccolo: lo spazio va alla rotta */
-        @media (max-width: 899px) { .schermo:has(.carta-giro.qui) h2 { font-size: 42px; } .schermo:has(.carta-giro.qui)::after { background: linear-gradient(to top, #0A2430 0, #0A2430 26%, rgba(10,36,48,0) 40%), linear-gradient(to bottom, rgba(5,24,32,.75), rgba(5,24,32,0) 60px); } }
-        @media (min-width: 900px) {
-            .schermo::after { background: linear-gradient(to right, rgba(6,26,35,.93), rgba(6,26,35,.7) 34%, rgba(6,26,35,0) 66%), linear-gradient(to top, rgba(6,26,35,.6), rgba(6,26,35,0) 40%); } .sopra { padding-block: 2rem 4rem; } .zona h2 { font-size: min(150px, 17vh); } .righe-posto { max-width: 30rem; } .righe-posto li { font-size: 20px; } .righe-posto b { font-size: 24px; } .zona .tasto { width: auto; align-self: flex-start; } .passi { max-width: 30rem; } .carta-giro { left: 42%; } .schermo:has(.carta-giro.qui) h2 { font-size: 84px; } .schermo:has(.carta-giro.qui)::after { background: linear-gradient(to right, #0A2430 42%, rgba(10,36,48,0) 56%); }
-        }
-        @media (max-height: 640px) and (max-width: 899px) { .zona h2 { font-size: 50px; } .righe-posto li { font-size: 16px; min-height: 5.6rem; } .righe-posto b { font-size: 18px; } }
+        .chiudi { position: absolute; z-index: 2; top: 1rem; right: 1rem; width: 48px; height: 48px; border: 2px solid rgba(255,255,255,.75); border-radius: 50%; background: var(--abisso); color: #fff; font-size: 17px; cursor: pointer; } .legenda { padding: 1.1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); } .legenda h2 { color: #fff; font-size: 32px; } .legenda ol { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .75rem; margin-top: .6rem; font-size: 16px; line-height: 1.3; } .legenda li { display: flex; gap: .45rem; } .legenda li b { color: var(--onda); } .legenda .tasto { width: 100%; margin-top: 1rem; }
         /* Fine: quanto tempo hai */
         .tempo { padding-block: 5rem 4.5rem; } .tempo h2 { font-size: clamp(56px, 17vw, 104px); line-height: .86; text-transform: uppercase; } .scelta { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .35rem 1rem; padding: 1.5rem 0; border-top: 1px solid rgba(255,255,255,.3); color: #D6E0E2; text-decoration: none; font-size: 17px; line-height: 1.45; } .tempo h2 + .scelta { margin-top: 2rem; } .scelta b { font: 900 34px/.95 "Big Shoulders Display", Impact, sans-serif; color: #fff; white-space: nowrap; } .scelta .cifra { font: 900 34px/.95 "Big Shoulders Display", Impact, sans-serif; color: var(--onda); white-space: nowrap; } .scelta span:nth-of-type(2) { max-width: 26rem; } .scelta i { justify-self: end; align-self: center; color: var(--onda); } .tempo .tasto { margin-top: 1.25rem; padding-inline: 1.4rem; } .nota-prezzi { margin-top: 1.5rem; font-size: 14px; line-height: 1.45; color: #C9D6DA; max-width: 40rem; }
         @media (max-width: 380px) { .scelta b, .scelta .cifra { font-size: 29px; } }
-        footer { background: var(--schiuma); }
-        @media (prefers-reduced-motion: reduce) { .vista, .vista > img, .righe-posto li, .zona h2, .carta-giro path { transition: none !important; } .vista > img { transform: none; } }
+        @media (prefers-reduced-motion: reduce) { #mappa[open], .carta-giro .rotta { animation: none; } }
     </style>
 </head>
-<body>
+<body class="con-salone">
     <a class="salta" href="#contenuto" data-t="salta">Salta al contenuto</a>
-    <header class="testata" id="testata" style="background-image:url(https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796846849119_kwifa.jpg)">
-        <div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><div data-barra="menu"></div><script src="menu.js"></script></div>
-        <div class="stretto titolo">
-            <p data-t="sopra">Destinazioni</p>
-            <h1 data-t="h1">La costa si visita dal mare</h1>
-            <p data-t="sotto">Da terra ne vedi un pezzo. In barca la vedi tutta.</p>
-        </div>
-        <nav id="striscia-zone" class="stretto striscia" aria-label="Dove si va"></nav>
-    </header>
     <main id="contenuto">
-        <div id="zone"></div>
+        <section class="salone" aria-labelledby="titolo">
+            <div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><h1 id="titolo" data-t="sopra">Destinazioni</h1><div data-barra="menu"></div><script src="menu.js"></script></div>
+            <div id="zone" class="mostra"></div>
+            <nav id="striscia-zone" class="stretto miniature" aria-label="Dove si va"></nav>
+        </section>
         <section class="scuro tempo" aria-labelledby="tempo-t"><div class="stretto">
             <h2 id="tempo-t" data-t="tempo_t">Quanto tempo hai?</h2>
             <a class="scelta" href="catalogo.html?giro=arcomagno"><b data-t="mezza_t">Mezza giornata</b><span id="c-mezza" class="cifra"></span><span data-t="mezza_p">Isola di Dino, Arco Magno e un bagno.</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
@@ -77,9 +53,11 @@
         </div></section>
     </main>
     <footer><strong>NAUTICOVI, Praia a Mare (CS)</strong><br><a href="privacy.html" data-link-privacy>Privacy e cookie</a></footer>
-    <script type="application/json" id="testi">{"en": {"titolo": "Dino Island, Arco Magno and Maratea by boat | Nauticovi", "salta": "Skip to content", "h1": "This coast is best seen by boat", "sopra": "Destinations", "sotto": "From land you see part of it. By boat you see it all.", "wa": "Get advice on WhatsApp", "nota": "Prices plus fuel: they depend on the boat you choose. North of Castrocucco you use more.", "tempo_t": "How long do you have?", "mezza_t": "Half a day", "mezza_p": "Dino Island, Arco Magno and a swim.", "intera_t": "A full day", "intera_p": "You get as far as Maratea, with time for the island and Arco Magno too."}, "es": {"titolo": "Isla de Dino, Arco Magno y Maratea en barco | Nauticovi", "salta": "Saltar al contenido", "h1": "La costa se visita desde el mar", "sopra": "Destinos", "sotto": "Desde tierra ves una parte. En barco la ves entera.", "wa": "Pide consejo por WhatsApp", "nota": "Precios más combustible: cambian según el barco que elijas. Al norte de Castrocucco se consume más.", "tempo_t": "¿Cuánto tiempo tienes?", "mezza_t": "Medio día", "mezza_p": "Isla de Dino, Arco Magno y un baño.", "intera_t": "Día completo", "intera_p": "Llegas hasta Maratea. Y también caben la isla y el Arco Magno."}}</script>
+    <dialog id="mappa" aria-labelledby="mappa-t"></dialog>
+    <script type="application/json" id="testi">{"en": {"titolo": "Dino Island, Arco Magno and Maratea by boat | Nauticovi", "salta": "Skip to content", "sopra": "Destinations", "wa": "Get advice on WhatsApp", "nota": "Prices plus fuel: they depend on the boat you choose. North of Castrocucco you use more.", "tempo_t": "How long do you have?", "mezza_t": "Half a day", "mezza_p": "Dino Island, Arco Magno and a swim.", "intera_t": "A full day", "intera_p": "You get as far as Maratea, with time for the island and Arco Magno too."}, "es": {"titolo": "Isla de Dino, Arco Magno y Maratea en barco | Nauticovi", "salta": "Saltar al contenido", "sopra": "Destinos", "wa": "Pide consejo por WhatsApp", "nota": "Precios más combustible: cambian según el barco que elijas. Al norte de Castrocucco se consume más.", "tempo_t": "¿Cuánto tiempo tienes?", "mezza_t": "Medio día", "mezza_p": "Isla de Dino, Arco Magno y un baño.", "intera_t": "Día completo", "intera_p": "Llegas hasta Maratea. Y también caben la isla y el Arco Magno."}}</script>
     <script src="storie.js"></script>
     <script src="giri.js"></script>
+    <script src="salone.js"></script>
     <script src="posti.js"></script>
     <script src="pagina.js"></script>
 </body>

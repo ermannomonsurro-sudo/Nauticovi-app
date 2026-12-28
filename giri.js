@@ -54,15 +54,14 @@
     }
 
     const tratto = (c, punti) => { const p = punti.map(x => c.punto(x[0], x[1])); let d = `M${p[0].map(n => n.toFixed(1))}`; for (let i = 1; i < p.length - 1; i++) d += `Q${p[i].map(n => n.toFixed(1))} ${(p[i][0] + p[i + 1][0]) / 2} ${(p[i][1] + p[i + 1][1]) / 2}`; return d + `L${p[p.length - 1].map(n => n.toFixed(1))}`; };
-    // Carta a tutto schermo di Destinazioni: banchina, posti numerati e la rotta che li unisce. Il disegno riempie il riquadro; i posti stanno nella parte alta, sopra il testo
+    // Carta di Destinazioni: banchina, posti numerati e la rotta che li unisce. Il disegno riempie il riquadro
     async function cartaGiro(box, luoghi) {
         const c = luoghi.length && window.Storie && Storie.carta(BANCHINA, luoghi, true), W = box.clientWidth, H = box.clientHeight; if (!c || !W || !H) return;
         // Sola andata: dalla banchina all'ultimo posto, fermandosi a 200 metri
         let rotta = []; try { const r = await Storie.rottaStimata(BANCHINA, luoghi, true), fine = luoghi[luoghi.length - 1], km = x => Math.hypot((x[0] - fine.lat) * 111.03, (x[1] - fine.lng) * 85.44); if (r) { let k = 0; r.punti.forEach((x, i) => { if (km(x) < km(r.punti[k]) - .001) k = i; }); rotta = r.punti.slice(0, k + 1); while (rotta.length > 3 && km(rotta[rotta.length - 1]) < .2) rotta.pop(); } } catch (e) { /* senza rotta restano i segnaposto */ }
         const veri = luoghi.map(p => c.punto(p.lat, p.lng)), m = c.punto(BANCHINA.lat, BANCHINA.lng), tutti = veri.concat([m], rotta.map(p => c.punto(p[0], p[1]))), xs = tutti.map(p => p[0]), ys = tutti.map(p => p[1]), sta = (v, a, b) => Math.max(a, Math.min(b, v));
-        // Telefono: la rotta sta sopra il testo (dal 9% al 60% dello schermo). Computer: al centro del riquadro
-        const a = W / H, tel = innerWidth < 900, [su, giu] = tel ? [.09, .6] : [.12, .88], h = Math.min(Math.max((Math.max(...xs) - Math.min(...xs)) / (tel ? .78 : .62) / a, (Math.max(...ys) - Math.min(...ys)) / (giu - su), 900), 1080 / a), w = h * a;
-        const x0 = sta((Math.min(...xs) + Math.max(...xs)) / 2 - w * (tel ? .5 : .54), tel ? 0 : -w * .28, 1080 - w), y0 = Math.max(0, (Math.min(...ys) + Math.max(...ys)) / 2 - h * (su + giu) / 2), u = h / H, dove = p => `left:${((p[0] - x0) / w * 100).toFixed(1)}%;top:${((p[1] - y0) / h * 100).toFixed(1)}%`;
+        const a = W / H, su = .12, giu = .9, h = Math.min(Math.max((Math.max(...xs) - Math.min(...xs)) / .78 / a, (Math.max(...ys) - Math.min(...ys)) / (giu - su), 900), 1080 / a), w = h * a;
+        const x0 = sta((Math.min(...xs) + Math.max(...xs)) / 2 - w / 2, 0, 1080 - w), y0 = sta((Math.min(...ys) + Math.max(...ys)) / 2 - h * (su + giu) / 2, 0, 1920 - h), u = h / H, dove = p => `left:${((p[0] - x0) / w * 100).toFixed(1)}%;top:${((p[1] - y0) / h * 100).toFixed(1)}%`;
         box.innerHTML = `<svg viewBox="${[x0, y0, w, h].map(n => n.toFixed(1)).join(' ')}" preserveAspectRatio="none"><image href="storie/${c.sc}-nv.webp" width="1080" height="1920"/><path class="scia"/><path class="rotta" pathLength="1"/></svg><i class="segno molo fa-solid fa-anchor" style="${dove(m)}"></i>${distanzia(veri, m, 42 * u).map((p, i) => `<span class="segno" style="${dove(p)}">${i + 1}</span>`).join('')}`;
         if (rotta.length > 1) { const d = tratto({ punto: (la, ln) => { const p = c.punto(la, ln); return [Math.max(p[0], x0 + 12 * u), p[1]]; } }, rotta); box.querySelectorAll('path').forEach(e => e.setAttribute('d', d)); }
     }
