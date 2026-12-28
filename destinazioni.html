@@ -22,15 +22,19 @@
     <script src="contatti.js" defer></script>
     <style>
         /* Apertura: foto piena, ma sotto si vede già l'inizio dei posti */
-        .testata { min-height: 80vh; min-height: 80svh; background-position: 62% 50%; } .testata .titolo { padding-bottom: 2.75rem; }
-        main { padding-top: 2.25rem; gap: 4rem; } .nota-prezzi { font-size: 16px; color: #46595F; }
+        .testata { min-height: 80vh; min-height: 80svh; background-position: 62% 50%; } .testata .titolo { padding-bottom: 1.1rem; } .testata h1 { margin-bottom: .9rem; }
+        .striscia-zone { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; } .striscia-zone a { display: block; text-decoration: none; line-height: 1.2; font-size: 13px; } .striscia-zone img { display: block; width: 100%; height: 72px; object-fit: cover; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,.85); margin-bottom: .45rem; background: var(--abisso); } .striscia-zone b { display: block; font-size: 15px; font-weight: 800; } .testata .striscia-zone { padding-bottom: 1.5rem; } .testata .striscia-zone span { color: #EAF0F1; } @media (min-width: 768px) { .striscia-zone, .anche .striscia-zone { grid-template-columns: repeat(auto-fill, 11.5rem); } .striscia-zone img { height: 110px; } }
+        .scegli { width: 100%; margin-top: 1.5rem; background: var(--abisso); color: #fff; } .scegli i { color: var(--onda); } @media (min-width: 768px) { .scegli { width: auto; } }
+        .anche { margin-top: 1.75rem; } .anche p { font-weight: 800; color: var(--abisso); margin-bottom: .6rem; } .anche .striscia-zone { grid-template-columns: 1fr 1fr; } .anche a { color: #33444A; } .anche b { color: var(--abisso); } .anche img { border-color: #fff; box-shadow: 0 2px 8px rgba(5,24,32,.2); }
+        .altri-posti { margin-top: 1.25rem; border-block: 1px solid #B5C4C8; } .altri-posti summary { display: flex; align-items: center; gap: 1rem; min-height: 64px; padding: .7rem 0; cursor: pointer; list-style: none; font-size: 16px; line-height: 1.35; } .altri-posti summary::-webkit-details-marker { display: none; } .altri-posti summary b { display: block; color: var(--abisso); } .altri-posti summary i { margin-left: auto; color: #0C6779; transition: transform .2s; } .altri-posti[open] summary i { transform: rotate(180deg); } .altri-posti .altri { margin-top: 0; } .altri-posti .altri li:last-child { border-bottom: 0; }
+        main { padding-top: 2.25rem; gap: 4rem; } .nota-prezzi { font-size: 14px; line-height: 1.4; color: #46595F; }
         .zona { scroll-margin-top: 1rem; } .zona h2 { font-size: clamp(40px, 12.5vw, 60px); } .zona .frase { margin-top: .6rem; } .zona .dati { margin-top: .35rem; font-weight: 700; color: var(--abisso); }
         .dati span { display: block; font-weight: 500; font-size: 16px; }
         /* Posti con foto: riquadri da toccare. Il primo di ogni direzione è grande */
         .posti { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1.25rem; } .posti li { display: flex; } .posti li:first-child, .posti li.largo { grid-column: 1 / -1; } .posti h3 { display: flex; width: 100%; font: inherit; }
         .posto { position: relative; width: 100%; min-height: 190px; border: 0; padding: 0; border-radius: 1.5rem; overflow: hidden; cursor: pointer; background: var(--abisso); color: #fff; display: flex; align-items: flex-end; text-align: left; }
         .posto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.3,1); } .posto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,24,32,.9), rgba(5,24,32,.45) 32%, rgba(5,24,32,0) 62%); } .posto:active img { transform: scale(1.04); } @media (hover: hover) { .posto:hover img { transform: scale(1.04); } }
-        .posto span { position: relative; z-index: 1; padding: 1rem; font: 900 27px/.92 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; text-wrap: balance; } .posti li:first-child .posto { aspect-ratio: 1 / 1.05; border-radius: 2rem; } .posti li:first-child span { font-size: clamp(42px, 13.4vw, 60px); line-height: .86; padding: 1.35rem; }
+        .posto span { position: relative; z-index: 1; padding: 1rem; font: 900 27px/.92 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; text-wrap: balance; } .posto small { display: block; margin-top: .45rem; font: 600 14px/1.25 Figtree, system-ui, sans-serif; text-transform: none; } .posti li:first-child small { font-size: 17px; margin-top: .6rem; } .posti li:first-child .posto { aspect-ratio: 1 / 1.05; border-radius: 2rem; } .posti li:first-child span { font-size: clamp(42px, 13.4vw, 60px); line-height: .86; padding: 1.35rem; }
         .divieto { display: flex; gap: .75rem; margin-top: 1rem; font-weight: 700; color: var(--abisso); line-height: 1.4; } .divieto i { flex: none; width: 1.3rem; margin-top: .22rem; text-align: center; color: #B91C1C; } .divieto.nuoto i { color: #0C6779; }
         /* Posti senza foto: si leggono e basta. Con una foto dal gestionale diventano riquadri */
         .altri { margin-top: 1.25rem; border-top: 1px solid #B5C4C8; } .altri li { padding: .85rem 0; border-bottom: 1px solid #B5C4C8; line-height: 1.45; } .altri b { display: block; font-size: 18px; color: var(--abisso); }
@@ -57,6 +61,7 @@
             <h1 data-t="h1">La costa si visita dal mare</h1>
             <p data-t="sotto">Grotte, archi di roccia e spiagge. Tocca una foto per scoprire il posto.</p>
         </div>
+        <nav id="striscia-zone" class="stretto striscia-zone" aria-label="Dove si va"></nav>
     </header>
     <main id="contenuto">
         <div id="zone" style="display:contents"></div>
