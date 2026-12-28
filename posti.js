@@ -1,16 +1,16 @@
 // Pagina Destinazioni: si scorre in giù, una zona dopo l'altra (Isola di Dino, Arco Magno, Maratea); i posti di ogni zona si sfogliano di lato, con tutte le loro foto.
 // Niente rotte o mappe: qui si guardano i posti. In fondo "Tutti e tre in un giorno", con l'unico prezzo (giornata intera, barca più economica) e l'unico "Scegli la barca".
 // Gestionale: CMS › Destinazioni › "Scheda destinazione". Se il titolo è quello di un posto qui sotto, foto e testo prendono il suo posto; se è nuovo, si aggiunge.
-// Il Comune decide la zona: Praia = Isola di Dino, Maratea = Maratea, tutti gli altri = Arco Magno. Senza foto un posto è solo nominato.
+// Il Comune decide la zona: Praia = Isola di Dino, Maratea = Maratea, tutti gli altri = Arco Magno. Senza foto un posto sta nell'elenco "Da vedere anche", con una riga che dice perché.
 // "Isola di Dino" e "Costa di Maratea" sono zone, non posti: le loro foto (le prime sono la miniatura in apertura) stanno grandi in testa alla zona. Per la zona Arco Magno il titolo è "Zona Arco Magno". Più di 3 foto: una seconda scheda con lo stesso titolo.
 (function () {
     'use strict';
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { anche: 'Da vedere anche', foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', costo: 'Giornata intera da {e}, più carburante', minuti: '{m} min in barca' },
-        en: { anche: 'Also worth seeing', foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', costo: 'Full day from {e}, plus fuel', minuti: '{m} min by boat' },
-        es: { anche: 'También para ver', foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', costo: 'Día completo desde {e}, más combustible', minuti: '{m} min en barco' }
+        it: { anche: 'Da vedere anche', foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', costo: 'Giornata intera da {e}, più carburante', minuti: '{m} min in barca', via: 'A {m} minuti dalla banchina.' },
+        en: { anche: 'Also worth seeing', foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', costo: 'Full day from {e}, plus fuel', minuti: '{m} min by boat', via: '{m} minutes from the dock.' },
+        es: { anche: 'También para ver', foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', costo: 'Día completo desde {e}, más combustible', minuti: '{m} min en barco', via: 'A {m} minutos del muelle.' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
     const ZONE = [
@@ -37,30 +37,35 @@
     const solo = h => new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent.trim(); // i testi del gestionale possono avere grassetti
     const testo = (p, i) => (p[L()] || p.it)[i] || p.it[i];
     let flotta = [];
+    // Miniatura leggera fatta da Vercel (come in catalogo.html)
+    const mini = u => /^https:\/\/cbvpixcfhmedbapnvfmw\.supabase\.co\//.test(u) ? '/_vercel/image?w=256&q=75&url=' + encodeURIComponent(u) : u;
     const haFoto = p => !!(p.foto && p.foto.length);
     const nomeZona = z => z.nome[['it', 'en', 'es'].indexOf(L())];
     const fotoZona = z => (z.foto || (z.posti.find(p => p.foto && p.foto.length) || { foto: [''] }).foto)[0];
     const principali = z => z.posti.filter(p => haFoto(p) || !p.altro).sort((a, b) => haFoto(b) - haFoto(a));
     const ORDINE = ['leone', 'azzurra', 'cascate', 'sardine', 'arco', 'castrocucco', 'janni', 'vranne'], posto = p => (ORDINE.indexOf(p.carta) + 99) % 99; // come si incontrano partendo dalla banchina; i nuovi in fondo
-    // PROVA (da togliere prima della pubblicazione): ?prova=foto mostra come sarà con tutte le foto, con riquadri "Foto da aggiungere"
-    const PROVA = /[?&]prova=foto/.test(location.search), MANCA = '#manca';
+    const APERTURA = '1796846849119_kwifa.jpg'; // la foto della testata (destinazioni.html): non si ripete nella sua zona
+    // Le foto vecchie (cartella migrazione/) sono piccole: a tutto schermo sgranano, quindi la zona resta più bassa finché non se ne carica una nuova
+    const piccola = u => /\/migrazione\//.test(u);
+    // Una riga per posto: il testo del gestionale se c'è, altrimenti la frase corta
+    const riga = p => !p.scritto && p.mare ? p.mare[L()] : testo(p, 1);
     // Foto della zona: quelle caricate per lei (anche con più schede dallo stesso titolo), o quelle del posto con lo stesso nome (Arco Magno), o la prima di un suo posto
-    const omonimo = z => z.posti.find(p => p.it[0] === z.nome[0]), fotiZona = z => { const f = z.foto && z.foto.length ? z.foto : omonimo(z) && haFoto(omonimo(z)) ? omonimo(z).foto : [fotoZona(z)].filter(Boolean); return PROVA ? f.concat(MANCA, MANCA, MANCA).slice(0, Math.max(3, f.length)) : f; };
+    const omonimo = z => z.posti.find(p => p.it[0] === z.nome[0]), fotiZona = z => { const f = z.foto && z.foto.length ? (z.foto.length > 1 ? z.foto.filter(u => !u.endsWith(APERTURA)) : z.foto) : omonimo(z) && haFoto(omonimo(z)) ? omonimo(z).foto : [fotoZona(z)].filter(Boolean); return f; };
     // I posti: una scheda ciascuno, se hanno una foto che non è già quella della zona
-    const conFoto = z => principali(z).filter(p => p !== omonimo(z) && (PROVA ? p.carta : haFoto(p) && p.foto.some(f => !fotiZona(z).includes(f)))).sort((a, b) => posto(a) - posto(b)).map(p => haFoto(p) ? p : Object.assign({}, p, { foto: [MANCA] }));
-    const una = (u, nome, k) => u === MANCA ? '<div class="manca">Foto da aggiungere</div>' : `<img src="${esc(u)}" alt="${esc(nome)}${k ? ', ' + (k + 1) : ''}" loading="lazy">`;
+    const conFoto = z => principali(z).filter(p => p !== omonimo(z) && haFoto(p) && p.foto.some(f => !fotiZona(z).includes(f))).sort((a, b) => posto(a) - posto(b));
+    const una = (u, nome, k) => `<img src="${esc(u)}" alt="${esc(nome)}${k ? ', ' + (k + 1) : ''}" loading="lazy">`;
     const quadro = (foto, nome) => { const f = foto.slice(0, 3); return `<div class="quadro f${f.length}">${f.map((u, k) => una(u, nome, k)).join('')}</div>`; };
     function disegna() {
         const nav = $('striscia-zone'); nav.setAttribute('aria-label', tt('zone'));
-        nav.innerHTML = ZONE.map(z => `<a href="#${z.id}"><img src="${esc(fotoZona(z))}" alt=""><b>${esc(nomeZona(z))}</b>${esc(tt('minuti', { m: z.min }))}</a>`).join('');
+        nav.innerHTML = ZONE.map(z => `<a href="#${z.id}"><img src="${esc(mini(fotoZona(z)))}" alt=""><b>${esc(nomeZona(z))}</b>${esc(tt('minuti', { m: z.min }))}</a>`).join('');
         $('zone').innerHTML = ZONE.map(z => {
             const nome = nomeZona(z), foto = fotiZona(z), posti = conFoto(z), senza = principali(z).filter(p => p !== omonimo(z) && !posti.some(x => x.it === p.it)), piu = posti.length > 1, gruppo = k => ` tabindex="0" role="group" aria-label="${esc(tt(k, { p: nome }))}"`;
-            return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}"><div class="cop${foto.length > 1 ? ' piu' : ''}"><div class="rullo"${foto.length > 1 ? gruppo('fotoZona') : ''}>${foto.map((u, k) => una(u, nome, k)).join('')}</div><h2 id="t-${z.id}" class="stretto">${esc(nome)}</h2>${foto.length > 1 ? `<div class="punti" aria-hidden="true">${foto.map((u, k) => `<i${k ? '' : ' class="qui"'}></i>`).join('')}</div>` : ''}</div>
-                <div class="stretto"><p class="perche">${esc(testo(z, 1))}</p></div>
-                ${posti.length ? `<div class="fila${posti.length > 3 ? ' tante' : ''}"${piu ? gruppo('foto') : ''}>${posti.map(p => `<article class="posto"><div class="foto nome">${quadro(p.foto, testo(p, 0))}<h3>${esc(testo(p, 0))}</h3></div><p>${esc(testo(p, 1))}</p></article>`).join('')}</div>` : ''}
-                ${senza.length ? `<p class="stretto anche"><b>${esc(tt('anche'))}:</b> ${esc(senza.map(p => testo(p, 0)).join(', '))}.</p>` : ''}</section>`;
+            return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}"><div class="cop${foto.length > 1 ? ' piu' : ''}${piccola(foto[0]) ? ' bassa' : ''}"><div class="rullo"${foto.length > 1 ? gruppo('fotoZona') : ''}>${foto.map((u, k) => una(u, nome, k)).join('')}</div><h2 id="t-${z.id}" class="stretto">${esc(nome)}</h2>${foto.length > 1 ? `<div class="punti" aria-hidden="true">${foto.map((u, k) => `<i${k ? '' : ' class="qui"'}></i>`).join('')}</div>` : ''}</div>
+                <div class="stretto"><p class="perche"><b>${esc(tt('via', { m: z.min }))}</b> ${esc(testo(z, 1))}</p></div>
+                ${posti.length ? `<div class="fila${posti.length > 3 ? ' tante' : ''}"${piu ? gruppo('foto') : ''}>${posti.map(p => `<article class="posto"><div class="foto nome">${quadro(p.foto, testo(p, 0))}<h3>${esc(testo(p, 0))}</h3></div><p>${esc(riga(p))}</p></article>`).join('')}</div>` : ''}
+                ${senza.length ? `<div class="stretto anche"><h3>${esc(tt('anche'))}</h3><ul>${senza.map(p => `<li><b>${esc(testo(p, 0))}</b>${esc(riga(p))}</li>`).join('')}</ul></div>` : ''}</section>`;
         }).join('');
-        $('tappe').innerHTML = ZONE.map(z => `<li><img src="${esc(fotoZona(z))}" alt="" loading="lazy">${esc(nomeZona(z))}</li>`).join('');
+        $('tappe').innerHTML = ZONE.map(z => `<li><img src="${esc(mini(fotoZona(z)))}" alt="" loading="lazy">${esc(nomeZona(z))}</li>`).join('');
         const p = flotta.map(b => Giri.prezzo(b, Giri.alta, Giri.GIRI.completo.durata)).filter(Boolean), e = Math.min(...p); $('costo').hidden = !p.length; if (p.length) $('costo').textContent = tt('costo', { e: L() === 'en' ? '€' + e : e + '\u00a0€' });
     }
     // I trattini seguono la foto in vista (lo scroll non risale: si ascolta in cattura)
@@ -78,7 +83,7 @@
             if (f.length) p.foto = f;
             if (/arco magno/i.test(titolo)) return; // il testo del gestionale cita la Grotta della Pecora, che qui ha la sua voce
             const tr = r.traduzioni || {}, d = solo(r.descrizione), v = l => [solo(tr[l] && tr[l].titolo) || (p[l] || [])[0] || titolo, solo(tr[l] && tr[l].descrizione) || (p[l] || [])[1] || d];
-            p.en = v('en'); p.es = v('es'); p.it = [titolo, d || (p.it || [])[1] || ''];
+            p.en = v('en'); p.es = v('es'); p.it = [titolo, d || (p.it || [])[1] || '']; p.scritto = !!d;
         });
     }
     async function carica() {
