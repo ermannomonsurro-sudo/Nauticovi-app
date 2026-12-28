@@ -6,7 +6,7 @@
     const BARCHE = [
         // In cima le due che si propongono per prime anche al telefono (gestore, 28/12/2026). Ogni barca ha il suo motivo per essere scelta.
         { k: /coverline/i, maratea: true, it: "La più grande: fino a 6 persone", en: "The biggest: up to 6 people", es: "El más grande: hasta 6 personas" },
-        { k: /canaia/i, maratea: true, generica: true, it: "Gommone per cinque, comodo per tutta la giornata", en: "Inflatable for five, comfortable all day long", es: "Neumática para cinco, cómoda para todo el día" },
+        { k: /canaia/i, maratea: true, generica: true, it: "Gommone comodo, anche in cinque", en: "Comfortable, even for five", es: "Neumática cómoda para cinco" },
         { k: /lancia/i, lenta: true, it: "Prendisole ampio e prezzo più basso", en: "Large sunbathing area and the lowest price", es: "Solárium grande y el precio más bajo"},
         { k: /bosun/i, it: "Il più compatto, facile da manovrare", en: "The most compact, easy to handle", es: "La más compacta, fácil de manejar" },
         { k: /fiart|brezza/i, it: "Scafo rigido, su misura per due o quattro", en: "Rigid hull, just right for two to four", es: "Casco rígido, a la medida de dos a cuatro" }
