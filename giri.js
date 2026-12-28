@@ -23,7 +23,12 @@
         leone: { k: /leone/i, lat: 39.8724, lng: 15.7799, it: 'Grotta del Leone', en: 'Lion\'s Cave', es: 'Gruta del León' },
         azzurra: { k: /azzurra/i, lat: 39.8716, lng: 15.7712, it: 'Grotta Azzurra', en: 'Blue Grotto', es: 'Gruta Azul' },
         arco: { k: /magno/i, lat: 39.8552, lng: 15.791, it: 'Arco Magno', en: 'Arco Magno', es: 'Arco Magno' },
-        castrocucco: { k: /castrocucco/i, lat: 39.9381, lng: 15.7385, it: 'Secca di Castrocucco', en: 'Castrocucco Shoal', es: 'Bajo de Castrocucco' }
+        castrocucco: { k: /castrocucco/i, lat: 39.9381, lng: 15.7385, it: 'Secca di Castrocucco', en: 'Castrocucco Shoal', es: 'Bajo de Castrocucco' },
+        // Posizioni date dal gestore il 28/12/2026 (solo per la pagina Destinazioni)
+        cascate: { k: /cascat/i, lat: 39.871389, lng: 15.770207, it: 'Grotta delle Cascate', en: 'Waterfall Cave', es: 'Gruta de las Cascadas' },
+        sardine: { k: /sardin/i, lat: 39.875655, lng: 15.776593, it: 'Baia delle Sardine', en: 'Sardine Bay', es: 'Bahía de las Sardinas' },
+        janni: { k: /janni/i, lat: 39.967289, lng: 15.715867, it: 'Isolotto di Santo Janni', en: 'Santo Janni islet', es: 'Islote de Santo Janni' },
+        vranne: { k: /vranne/i, lat: 39.975966, lng: 15.720556, it: 'Spiaggia d’i Vranne', en: 'Vranne beach', es: 'Playa d’i Vranne' }
     };
     const BANCHINA = { lat: 39.8691, lng: 15.7887 };
 
@@ -38,8 +43,8 @@
     const ordina = (lista, giro) => lista.slice().sort((a, b) => { const x = barca(a), y = barca(b); return (GIRI[giro] && GIRI[giro].lontano ? !!x.lenta - !!y.lenta : 0) || x.ordine - y.ordine || String(a.titolo).localeCompare(String(b.titolo), 'it', { numeric: true }); });
 
     // Numeri troppo vicini sulla carta: si allontanano quel tanto che basta per leggerli tutti (la rotta non cambia)
-    function distanzia(punti, molo) {
-        const p = punti.map(x => x.slice()), MIN = 84;
+    function distanzia(punti, molo, MIN = 84) {
+        const p = punti.map((x, i) => [x[0], x[1] + i]); // un punto più in basso: due posti nello stesso punto si separano
         for (let giro = 0; giro < 12; giro++) for (let i = 0; i < p.length; i++) for (let j = i + 1; j <= p.length; j++) {
             const fermo = j === p.length, a = p[i], b = fermo ? molo : p[j], dx = a[0] - b[0], dy = a[1] - b[1], d = Math.hypot(dx, dy) || 1, s = (MIN - d) / (fermo ? 1 : 2);
             if (d >= MIN) continue;
@@ -50,16 +55,17 @@
 
     // Carta illustrata con la rotta (serve storie.js). La linea si disegna quando la carta entra nello schermo.
     async function carta(box, giro, posto) {
-        if (posto ? posto === 'arco' : giro === 'arcomagno' || giro === 'completo') box.style.aspectRatio = giro === 'completo' ? '1 / 1.1' : '1'; // giri alti: la carta si allunga, le tappe restano dentro
-        const g = GIRI[giro], luoghi = (posto ? [posto] : g.posti).map((p, i) => ({ id: p, lat: POSTI[p].lat, lng: POSTI[p].lng, t: i + 1 })), c = window.Storie && Storie.carta(BANCHINA, luoghi);
+        if (!posto && (giro === 'arcomagno' || giro === 'completo')) box.style.aspectRatio = giro === 'completo' ? '1 / 1.1' : '1'; // giri alti: la carta si allunga, le tappe restano dentro
+        const g = GIRI[giro], luoghi = (posto ? [posto] : g.posti).map((p, i) => ({ id: p, lat: POSTI[p].lat, lng: POSTI[p].lng, t: i + 1 })), c = window.Storie && Storie.carta(BANCHINA, luoghi, !!posto);
         if (!c) { box.hidden = true; return; }
-        const pt = distanzia(luoghi.map(p => c.punto(p.lat, p.lng)), c.punto(BANCHINA.lat, BANCHINA.lng)), m = c.punto(BANCHINA.lat, BANCHINA.lng), ys = pt.concat([m]).map(p => p[1]), h = 1080 * box.clientHeight / box.clientWidth || 800;
+        const pt = distanzia(luoghi.map(p => c.punto(p.lat, p.lng)), c.punto(BANCHINA.lat, BANCHINA.lng)), m = c.punto(BANCHINA.lat, BANCHINA.lng), ys = pt.concat([m]).map(p => p[1]), alto = Math.max(...ys) - Math.min(...ys) + 260; if (posto && alto > 864) box.style.aspectRatio = `1080 / ${alto.toFixed(0)}`;
+        const h = 1080 * box.clientHeight / box.clientWidth || 800;
         const y0 = Math.max(0, Math.min(1920 - h, (Math.min(...ys) + Math.max(...ys)) / 2 - h / 2));
         const palla = (p, dentro, cls) => `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})" class="${cls}">${dentro}</g>`;
         box.innerHTML = `<svg viewBox="0 ${y0.toFixed(0)} 1080 ${h.toFixed(0)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="storie/${c.sc}-nv.webp" width="1080" height="1920"/><path class="scia"/><path class="rotta" pathLength="1"/>
             ${palla(m, '<circle r="36"/><text dy="13">\uf13d</text>', 'molo')}${pt.map((p, i) => palla(p, posto ? '<circle r="38"/><text dy="13">\uf3c5</text>' : `<circle r="38"/><text dy="17">${i + 1}</text>`, posto ? 'tappa meta' : 'tappa')).join('')}</svg>`;
         try {
-            const r = await Storie.rottaStimata(BANCHINA, luoghi); if (!r) return;
+            const r = await Storie.rottaStimata(BANCHINA, luoghi, !!posto); if (!r) return;
             if (posto) { // solo andata: si taglia nel punto più vicino al posto e ci si ferma a 200 metri
                 const km = x => Math.hypot((x[0] - luoghi[0].lat) * 111.03, (x[1] - luoghi[0].lng) * 85.44); let k = 0; r.punti.forEach((x, i) => { if (km(x) < km(r.punti[k]) - .001) k = i; });
                 r.punti = r.punti.slice(0, k + 1); while (r.punti.length > 3 && km(r.punti[r.punti.length - 1]) < .2) r.punti.pop();
@@ -71,5 +77,14 @@
             const o = new IntersectionObserver(v => { if (v.some(x => x.isIntersecting)) { o.disconnect(); viva(); } }, { threshold: .35 }); o.observe(box);
         } catch (e) { /* senza rotta restano le tappe numerate */ }
     }
-    window.Giri = { GIRI, POSTI, barca, persone, prezzo, benzina, ordina, carta, alta: STAGIONE };
+    // Carta di una zona: la banchina e i posti numerati, da toccare. punti: [{ lat, lng, n, nome, dati }] (dati = attributi del pulsante)
+    function cartaZona(box, punti, banchina) {
+        const c = punti.length && window.Storie && Storie.carta(BANCHINA, punti, true); if (!c) { box.hidden = true; return; }
+        const veri = punti.map(p => c.punto(p.lat, p.lng)), m = c.punto(BANCHINA.lat, BANCHINA.lng), xs = veri.concat([m]).map(p => p[0]), ys = veri.concat([m]).map(p => p[1]), sta = (v, a, b) => Math.max(a, Math.min(b, v));
+        const dx = Math.max(...xs) - Math.min(...xs), dy = Math.max(...ys) - Math.min(...ys), w = sta(Math.max(dx / .66, dy / .62), 620, 1080), h = Math.max(w, dy + 270); if (h > w) box.style.aspectRatio = `${w.toFixed(0)} / ${h.toFixed(0)}`;
+        const x0 = sta((Math.min(...xs) + Math.max(...xs)) / 2 - w / 2, 0, 1080 - w), y0 = sta((Math.min(...ys) + Math.max(...ys)) / 2 - h * .46, 0, 1920 - h), u = w / (box.clientWidth || 344), dentro = l => l.map(p => [sta(p[0], x0 + 30 * u, x0 + w - 30 * u), sta(p[1], y0 + 30 * u, y0 + h - 30 * u)]); let pt = veri; for (let k = 0; k < 6; k++) pt = dentro(distanzia(pt, m, 46 * u));
+        const dove = p => `left:${((p[0] - x0) / w * 100).toFixed(1)}%;top:${((p[1] - y0) / h * 100).toFixed(1)}%`;
+        box.innerHTML = `<svg viewBox="${[x0, y0, w, h].map(n => n.toFixed(0)).join(' ')}" preserveAspectRatio="none" aria-hidden="true"><image href="storie/${c.sc}-nv.webp" width="1080" height="1920"/></svg><span class="punto molo" style="${dove(m)}"><i class="fa-solid fa-anchor" aria-hidden="true"></i><b>${banchina}</b></span>${punti.map((p, i) => `<button type="button" class="punto" ${p.dati} aria-label="${p.nome}" style="${dove(pt[i])}"><i>${p.n}</i></button>`).join('')}`;
+    }
+    window.Giri = { GIRI, POSTI, barca, persone, prezzo, benzina, ordina, carta, cartaZona, alta: STAGIONE };
 })();
