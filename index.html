@@ -194,8 +194,8 @@
         <!-- LE BARCHE: foto, posti e prezzo di partenza dal CMS; ogni scheda apre la sua barca nel catalogo -->
         <section id="home-barche" class="largo pt-6 md:pt-10" aria-labelledby="barche-t">
             <h2 id="barche-t" class="font-display font-black text-[44px] md:text-6xl leading-[0.9] text-slate-900" data-i18n="barche_t">Scegli la tua barca</h2>
-            <p class="text-[17px] text-slate-700 leading-relaxed mt-3 max-w-2xl" data-i18n="barche_p"></p>
             <ul id="home-flotta" class="mt-5 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pb-4 md:grid md:grid-cols-5 md:mx-0 md:px-0 md:overflow-visible scrollbar-nascosta"></ul>
+            <p class="text-[13px] leading-snug text-slate-600" data-i18n="barche_p"></p>
         </section>
 
         <!-- DESTINAZIONI: archi da scorrere col dito (gestite dal CMS › Home Page › Slot vetrina) -->
@@ -399,9 +399,9 @@
         function disegnaFlottaHome() {
             const ul = document.getElementById('home-flotta'), tr = k => (translations[currentLang] || {})[k] || translations.it[k], eu = v => currentLang === 'en' ? '€' + v : v + ' €';
             document.getElementById('home-barche').hidden = !flottaHome.length;
-            document.querySelector('[data-i18n="barche_p"]').textContent = tr(Giri.alta ? 'barche_p_alta' : 'barche_p');
+            document.querySelector('[data-i18n="barche_p"]').textContent = '* ' + tr(Giri.alta ? 'barche_p_alta' : 'barche_p');
             ul.innerHTML = Giri.ordina(flottaHome, '').sort((a, b) => (Giri.prezzo(a, Giri.alta, 'mezza') || 1e9) - (Giri.prezzo(b, Giri.alta, 'mezza') || 1e9)).map(b => { const n = Giri.persone(b), p = Giri.prezzo(b, Giri.alta, 'mezza'), nome = esc(String(b.titolo || '').replace(/\s*\d+\s*CV\s*$/i, ''));
-                return `<li class="snap-start shrink-0 w-[46%] sm:w-[32%] md:w-auto"><a href="catalogo.html#barca-${esc(b.id)}" class="block h-full bg-white rounded-[1.6rem] p-2 pb-4 shadow-lg"><span class="block aspect-[4/3] rounded-[1.2rem] overflow-hidden bg-slate-300"><img src="${esc(b.immagine_url || 'storie/posto-azzurra.webp')}" alt="" loading="lazy" class="w-full h-full object-cover"></span><b class="block font-display font-black uppercase text-[21px] leading-none text-slate-900 mt-3 px-2">${nome}</b><span class="block text-[15px] text-slate-700 px-2 mt-1.5">${n ? esc(tr('barca_posti').replace('{n}', n)) : ''}</span>${p ? `<span class="block text-[15px] text-slate-700 px-2 mt-0.5">${esc(tr('barca_da')).replace('{e}', '<b class="text-slate-900">' + eu(p).replace(' ', '&nbsp;') + '</b>')}</span>` : ''}</a></li>`; }).join('');
+                return `<li class="snap-start shrink-0 w-[46%] sm:w-[32%] md:w-auto"><a href="catalogo.html#barca-${esc(b.id)}" class="block h-full bg-white rounded-[1.6rem] p-2 pb-4 shadow-lg"><span class="block aspect-[4/3] rounded-[1.2rem] overflow-hidden bg-slate-300"><img src="${esc(b.immagine_url || 'storie/posto-azzurra.webp')}" alt="" loading="lazy" class="w-full h-full object-cover"></span><b class="block font-display font-black uppercase text-[21px] leading-none text-slate-900 mt-3 px-2">${nome}</b><span class="block text-[15px] text-slate-700 px-2 mt-1.5">${n ? esc(tr('barca_posti').replace('{n}', n)) : ''}</span>${p ? `<span class="block text-[15px] text-slate-700 px-2 mt-0.5">${esc(tr('barca_da')).replace('{e}', '<b class="text-slate-900">' + eu(p).replace(' ', '&nbsp;') + '</b>')}*</span>` : ''}</a></li>`; }).join('');
         }
         // Slot vetrina e FAQ del CMS nella lingua scelta (richiamata anche da setLanguage)
         function disegnaTestiCMSIndex() {
