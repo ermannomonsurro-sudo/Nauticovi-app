@@ -11,11 +11,12 @@
         { k: /bosun/i, it: "Il più compatto, facile da manovrare", en: "The most compact, easy to handle", es: "La más compacta, fácil de manejar" },
         { k: /fiart|brezza/i, it: "Scafo rigido, su misura per due o quattro", en: "Rigid hull, just right for two to four", es: "Casco rígido, a la medida de dos a cuatro" }
     ];
+    // euro: spesa indicativa di carburante decisa dal gestore il 28/12/2026 (a mano: cambia con il prezzo della benzina)
     // Litri e durata: gli stessi del vecchio calcolatore, confermati dal gestore il 26/12/2026
     const GIRI = {
-        dino: { litri: [4, 7], durata: 'mezza', posti: ['leone', 'azzurra'] },
-        arcomagno: { litri: [10, 15], durata: 'mezza', posti: ['leone', 'azzurra', 'arco'] },
-        maratea: { litri: [15, 20], durata: 'intera', posti: ['castrocucco'], lontano: true },
+        dino: { litri: [4, 7], euro: [10, 20], durata: 'mezza', posti: ['leone', 'azzurra'] },
+        arcomagno: { litri: [10, 15], euro: [25, 40], durata: 'mezza', posti: ['leone', 'azzurra', 'arco'] },
+        maratea: { litri: [15, 20], euro: [40, 60], durata: 'intera', posti: ['castrocucco'], lontano: true },
         completo: { litri: [22, 30], durata: 'intera', posti: ['arco', 'leone', 'azzurra', 'castrocucco'], lontano: true }
     };
     const POSTI = {
@@ -32,7 +33,7 @@
     // Alta stagione: luglio e agosto, ora italiana (gestore, 28/12/2026). Decide quale prezzo si vede per primo in home, flotta e destinazioni.
     // Per provarla in altri mesi: ?stagione=alta (o bassa) in fondo all'indirizzo
     const STAGIONE = (() => { const q = new URLSearchParams(location.search).get('stagione'); if (q === 'alta' || q === 'bassa') return q === 'alta'; let m = new Date().getMonth() + 1; try { m = +new Intl.DateTimeFormat('en', { month: 'numeric', timeZone: 'Europe/Rome' }).format(new Date()); } catch (e) {} return m === 7 || m === 8; })();
-    const benzina = giro => GIRI[giro].litri.map(l => l * EURO_L);
+    const benzina = giro => GIRI[giro].euro || GIRI[giro].litri.map(l => l * EURO_L);
     // Prima le barche consigliate; per i giri lunghi quella lenta va in fondo
     const ordina = (lista, giro) => lista.slice().sort((a, b) => { const x = barca(a), y = barca(b); return (GIRI[giro] && GIRI[giro].lontano ? !!x.lenta - !!y.lenta : 0) || x.ordine - y.ordine || String(a.titolo).localeCompare(String(b.titolo), 'it', { numeric: true }); });
 
