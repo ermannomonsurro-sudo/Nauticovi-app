@@ -7,7 +7,7 @@
         // In cima le due che si propongono per prime anche al telefono (gestore, 28/12/2026). Ogni barca ha il suo motivo per essere scelta.
         { k: /coverline/i, maratea: true, it: "La più grande: fino a 6 persone", en: "The biggest: up to 6 people", es: "El más grande: hasta 6 personas" },
         { k: /canaia/i, maratea: true, generica: true, it: "Gommone per cinque, comodo per tutta la giornata", en: "Inflatable for five, comfortable all day long", es: "Neumática para cinco, cómoda para todo el día" },
-        { k: /lancia/i, lenta: true, it: "Prendisole grande e prezzo più basso", en: "Large sunbathing area and the lowest price", es: "Solárium grande y el precio más bajo", nota: { it: "Con 30 CV va più piano delle altre e non plana: è l'ideale per l'Isola di Dino, senza fretta.", en: "With 30 hp it is slower than the others and does not plane: ideal for Dino Island, at an easy pace.", es: "Con 30 CV va más despacio que los demás y no planea: ideal para la Isla de Dino, sin prisa." } },
+        { k: /lancia/i, lenta: true, it: "Prendisole ampio e prezzo più basso", en: "Large sunbathing area and the lowest price", es: "Solárium grande y el precio más bajo"},
         { k: /bosun/i, it: "Il più compatto, facile da manovrare", en: "The most compact, easy to handle", es: "La más compacta, fácil de manejar" },
         { k: /fiart|brezza/i, it: "Scafo rigido, su misura per due o quattro", en: "Rigid hull, just right for two to four", es: "Casco rígido, a la medida de dos a cuatro" }
     ];
@@ -29,6 +29,9 @@
     const barca = b => { const i = BARCHE.findIndex(x => x.k.test(b.titolo || '')); return i < 0 ? { ordine: 99 } : Object.assign({ ordine: i }, BARCHE[i]); };
     const persone = b => +((/m[aá]x\.?\s*(\d+)/i.exec(b.sottotitolo || '') || [])[1] || 0);
     const prezzo = (b, alta, durata) => Number(b['prezzo_' + (alta ? 'alta' : 'bassa') + '_' + durata]) || null;
+    // Alta stagione: luglio e agosto, ora italiana (gestore, 28/12/2026). Decide quale prezzo si vede per primo in home, flotta e destinazioni.
+    // Per provarla in altri mesi: ?stagione=alta (o bassa) in fondo all'indirizzo
+    const STAGIONE = (() => { const q = new URLSearchParams(location.search).get('stagione'); if (q === 'alta' || q === 'bassa') return q === 'alta'; let m = new Date().getMonth() + 1; try { m = +new Intl.DateTimeFormat('en', { month: 'numeric', timeZone: 'Europe/Rome' }).format(new Date()); } catch (e) {} return m === 7 || m === 8; })();
     const benzina = giro => GIRI[giro].litri.map(l => l * EURO_L);
     // Prima le barche consigliate; per i giri lunghi quella lenta va in fondo
     const ordina = (lista, giro) => lista.slice().sort((a, b) => { const x = barca(a), y = barca(b); return (GIRI[giro] && GIRI[giro].lontano ? !!x.lenta - !!y.lenta : 0) || x.ordine - y.ordine || String(a.titolo).localeCompare(String(b.titolo), 'it', { numeric: true }); });
@@ -63,5 +66,5 @@
             const o = new IntersectionObserver(v => { if (v.some(x => x.isIntersecting)) { o.disconnect(); viva(); } }, { threshold: .35 }); o.observe(box);
         } catch (e) { /* senza rotta restano le tappe numerate */ }
     }
-    window.Giri = { GIRI, POSTI, barca, persone, prezzo, benzina, ordina, carta };
+    window.Giri = { GIRI, POSTI, barca, persone, prezzo, benzina, ordina, carta, alta: STAGIONE };
 })();
