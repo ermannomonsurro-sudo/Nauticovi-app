@@ -49,13 +49,35 @@
     const fotoRiquadro = (z, p) => (p.foto || []).find(f => f !== fotoZona(z));
     const striscia = zone => zone.map(z => `<a href="#${z.id}"><img src="${esc(fotoZona(z))}" alt=""><b>${esc(nomeZona(z))}</b><span>${esc(tt('minuti', { m: z.min }))}</span></a>`).join('');
 
+    // Sulla foto della zona passano, in dissolvenza, le foto dei suoi posti con il nome. Un giro solo, quando la scheda è in vista, poi torna la foto della zona
+    const scatti = z => principali(z).map(p => ({ f: fotoRiquadro(z, p), nome: testo(p, 0) })).filter(x => x.f);
+    let guarda = null, giri = [];
+    function sfila() {
+        if (guarda) guarda.disconnect(); giri.forEach(clearTimeout); giri = [];
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        guarda = new IntersectionObserver(v => v.forEach(x => { if (x.isIntersecting) { guarda.unobserve(x.target); gira(x.target, scatti(ZONE[x.target.dataset.zona])); } }), { threshold: .6 });
+        document.querySelectorAll('.apri-zona').forEach(b => { if (scatti(ZONE[b.dataset.zona]).length) guarda.observe(b); });
+    }
+    function gira(b, lista) {
+        const c = b.querySelector('.copertina'), nome = c.querySelector('.scatto'), base = c.querySelector('img'); let prima = null;
+        const passo = i => {
+            if (!b.isConnected) return;
+            const via = () => { if (prima) { const v = prima; v.classList.remove('su'); setTimeout(() => v.remove(), 900); } };
+            if (i === lista.length) { via(); nome.classList.remove('su'); return; }
+            const im = new Image(); im.alt = ''; im.className = 'passa'; im.src = lista[i].f;
+            im.decode().then(() => { if (!b.isConnected) return; (prima || base).after(im); im.offsetWidth; im.classList.add('su'); const v = prima; if (v) setTimeout(() => v.remove(), 900); prima = im; nome.textContent = lista[i].nome; nome.classList.add('su'); giri.push(setTimeout(() => passo(i + 1), 2800)); }).catch(() => passo(i + 1));
+        };
+        giri.push(setTimeout(() => passo(0), 1600));
+    }
+
     function disegna() {
         const cima = $('striscia-zone'); cima.innerHTML = striscia(ZONE); cima.setAttribute('aria-label', tt('zone'));
         $('zone').innerHTML = ZONE.map((z, i) => {
             // Nella pagina una scheda per zona, tutte uguali; carta e posti si aprono al tocco (apriZona)
-            return `<section class="zona" id="${z.id}"><button type="button" class="apri-zona" aria-haspopup="dialog" data-zona="${i}"><span class="copertina"><img src="${esc(fotoZona(z))}" alt="" ${i ? 'loading="lazy"' : ''}><span><small>${esc(testo(z, 0))}</small><b role="heading" aria-level="2">${esc(nomeZona(z))}</b><small>${esc(tt('dati', { m: z.min }))}</small></span></span>
+            return `<section class="zona" id="${z.id}"><button type="button" class="apri-zona" aria-haspopup="dialog" data-zona="${i}"><span class="copertina"><img src="${esc(fotoZona(z))}" alt="" ${i ? 'loading="lazy"' : ''}><em class="scatto" aria-hidden="true"></em><span><small>${esc(testo(z, 0))}</small><b role="heading" aria-level="2">${esc(nomeZona(z))}</b><small>${esc(tt('dati', { m: z.min }))}</small></span></span>
                 <span class="frase">${esc(testo(z, 1))}</span>${prezzo(z.id) ? `<span class="costo">${esc(prezzo(z.id))}</span>` : ''}<span class="mostra"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> ${esc(tt('mostra'))}<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span></button></section>`;
         }).join('');
+        sfila();
         const c = prezzo('completo'); $('tutti-costo').hidden = !c; $('tutti-costo').textContent = c;
         $('tappe').innerHTML = ZONE.map(z => `<li><img src="${esc(fotoZona(z))}" alt="" loading="lazy">${esc(nomeZona(z))}</li>`).join('');
     }
