@@ -53,7 +53,7 @@
 
     function disegna() {
         const cima = $('striscia-zone'); cima.innerHTML = striscia(ZONE); cima.setAttribute('aria-label', tt('zone')); const aperto = $('scheda'); if (aperto.open) aperto.close();
-        $('zone').innerHTML = ZONE.map((z, i) => { const nome = nomeZona(z), carte = rullo(z), senza = principali(z).filter(p => !haFoto(p)), e = cifra(z.id); return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}">
+        $('zone').innerHTML = ZONE.map((z, i) => { const nome = nomeZona(z), carte = rullo(z), senza = principali(z).filter((p, j) => testo(p, 0) !== nome && !carte.some(x => x.p === j)), e = cifra(z.id); return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}">
                 <h2 id="t-${z.id}">${esc(nome)}</h2><p>${esc(testo(z, 1))}</p>
                 <div class="fila"${carte.length > 1 ? ` tabindex="0" role="group" aria-label="${esc(tt('foto', { p: nome }))}"` : ''}>${carte.map((x, j) => { const p = principali(z)[x.p]; return `<article class="cartolina"><img src="${esc(x.f)}" alt="${p ? '' : esc(nome)}"${i || j ? ' loading="lazy"' : ''}><div>${p ? `<h3>${esc(testo(p, 0))}</h3>${esc(testo(p, 1))}` : `<b>${esc(tt('min1', { m: z.min }))}</b>${esc(tt('min2'))}`}</div></article>`; }).join('')}</div>
                 ${senza.length ? `<p class="anche"><b>${esc(tt('anche'))}:</b> ${esc(senza.map(p => testo(p, 0)).join(', '))}.</p>` : ''}
