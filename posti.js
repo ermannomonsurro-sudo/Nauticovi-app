@@ -2,15 +2,15 @@
 // Niente rotte, mappe o prezzi: qui si guardano i posti. "Scegli la barca" c'è una volta sola, in fondo (destinazioni.html).
 // Gestionale: CMS › Destinazioni › "Scheda destinazione". Se il titolo è quello di un posto qui sotto, foto e testo prendono il suo posto; se è nuovo, si aggiunge.
 // Il Comune decide la zona: Praia = Isola di Dino, Maratea = Maratea, tutti gli altri = Arco Magno. Senza foto un posto è solo nominato.
-// "Isola di Dino" e "Costa di Maratea" sono zone, non posti: la loro foto fa da miniatura in apertura.
+// "Isola di Dino" e "Costa di Maratea" sono zone, non posti: le loro foto (le prime sono la miniatura in apertura) stanno grandi in testa alla zona. Per la zona Arco Magno il titolo è "Zona Arco Magno". Più di 3 foto: una seconda scheda con lo stesso titolo.
 (function () {
     'use strict';
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { anche: 'Da vedere anche', foto: 'Posti: {p}', zone: 'Dove si va', minuti: '{m} min in barca' },
-        en: { anche: 'Also worth seeing', foto: 'Places: {p}', zone: 'Where to go', minuti: '{m} min by boat' },
-        es: { anche: 'También para ver', foto: 'Lugares: {p}', zone: 'Adónde ir', minuti: '{m} min en barco' }
+        it: { anche: 'Da vedere anche', foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', minuti: '{m} min in barca' },
+        en: { anche: 'Also worth seeing', foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', minuti: '{m} min by boat' },
+        es: { anche: 'También para ver', foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', minuti: '{m} min en barco' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
     const ZONE = [
@@ -19,7 +19,7 @@
             { k: /leone/i, carta: 'leone', mare: { it: 'Cerca il leone nella roccia', en: 'Spot the lion in the rock', es: 'Busca el león en la roca' }, min: 1, rotta: 1, foto: [F + 'uploads/1796846759887_yv3cl.jpg'], it: ['Grotta del Leone', 'Prende il nome dalla roccia a forma di leone sdraiato.'], en: ['Lion’s Cave', 'Named after the rock shaped like a lying lion.'], es: ['Gruta del León', 'Debe su nombre a la roca con forma de león tumbado.'] },
             { k: /cascat/i, carta: 'cascate', mare: { it: 'Dentro senti l’acqua che scorre', en: 'Inside you hear running water', es: 'Dentro se oye correr el agua' }, it: ['Grotta delle Cascate', 'Prende il nome dal suono dell’acqua che si sente all’interno.'], en: ['Waterfall Cave', 'Named after the sound of water you hear inside.'], es: ['Gruta de las Cascadas', 'Debe su nombre al sonido del agua que se oye dentro.'] },
             { k: /sardin/i, carta: 'sardine', mare: { it: 'Sull’altro versante dell’isola', en: 'On the other side of the island', es: 'Al otro lado de la isla' }, it: ['Baia delle Sardine', 'Una baia sull’altro versante dell’isola, quello che dalla spiaggia non si vede.'], en: ['Sardine Bay', 'A bay on the other side of the island, the one you cannot see from the beach.'], es: ['Bahía de las Sardinas', 'Una bahía al otro lado de la isla, el que no se ve desde la playa.'] }] },
-        { id: 'arcomagno', min: 12, nome: ['Arco Magno', 'Arco Magno', 'Arco Magno'], it: ['Verso sud, fino a Scalea', 'Due archi di roccia scavati dal mare, uno accanto all’altro. Dalla barca li vedi interi.'], en: ['Heading south, to Scalea', 'Two rock arches carved by the sea, side by side. From the boat you see all of both.'], es: ['Hacia el sur, hasta Scalea', 'Dos arcos de roca excavados por el mar, uno junto al otro. Desde el barco los ves enteros.'], posti: [
+        { id: 'arcomagno', min: 12, k: /^(costa|zona) (di |dell['’])?arco magno/i, nome: ['Arco Magno', 'Arco Magno', 'Arco Magno'], it: ['Verso sud, fino a Scalea', 'Due archi di roccia scavati dal mare, uno accanto all’altro. Dalla barca li vedi interi.'], en: ['Heading south, to Scalea', 'Two rock arches carved by the sea, side by side. From the boat you see all of both.'], es: ['Hacia el sur, hasta Scalea', 'Dos arcos de roca excavados por el mar, uno junto al otro. Desde el barco los ves enteros.'], posti: [
             { k: /arco magno/i, carta: 'arco', mare: { it: 'Dalla barca lo vedi intero', en: 'From the boat you see all of it', es: 'Desde el barco lo ves entero' }, min: 1, rotta: 1, foto: [F + 'migrazione/bf93f552-7880-4757-b961-53df232562c1_immagine_url.jpg'], it: ['Arco Magno', 'Un arco di roccia scavato dal mare. Dalla barca lo vedi intero, con il cielo dentro.'], en: ['Arco Magno', 'A rock arch carved by the sea. From the boat you see all of it, with the sky inside.'], es: ['Arco Magno', 'Un arco de roca excavado por el mar. Desde el barco lo ves entero, con el cielo dentro.'] },
             { k: /enea/i, carta: 'arco', mare: { it: 'Attaccato all’Arco Magno', en: 'Right next to Arco Magno', es: 'Pegado al Arco Magno' }, it: ['Arco di Enea', 'Un altro arco di roccia, attaccato all’Arco Magno.'], en: ['Aeneas’ Arch', 'Another rock arch, right next to Arco Magno.'], es: ['Arco de Eneas', 'Otro arco de roca, pegado al Arco Magno.'] },
             { k: /crawford/i, altro: 1, it: ['Torre Crawford', 'La torre di guardia di San Nicola Arcella, legata allo scrittore Francis Marion Crawford.'], en: ['Crawford Tower', 'The watchtower of San Nicola Arcella, linked to the writer Francis Marion Crawford.'], es: ['Torre Crawford', 'La torre de vigilancia de San Nicola Arcella, ligada al escritor Francis Marion Crawford.'] },
@@ -43,27 +43,33 @@
     const ORDINE = ['leone', 'azzurra', 'cascate', 'sardine', 'arco', 'castrocucco', 'janni', 'vranne'], posto = p => (ORDINE.indexOf(p.carta) + 99) % 99; // come si incontrano partendo dalla banchina; i nuovi in fondo
     // PROVA (da togliere prima della pubblicazione): ?prova=foto mostra come sarà con tutte le foto, con riquadri "Foto da aggiungere"
     const PROVA = /[?&]prova=foto/.test(location.search), MANCA = '#manca';
-    const conFoto = z => principali(z).filter(p => PROVA ? p.carta : haFoto(p)).sort((a, b) => posto(a) - posto(b)).map(p => PROVA ? Object.assign({}, p, { foto: (p.foto || []).concat(MANCA, MANCA, MANCA).slice(0, 3) }) : p);
-    const quadro = (foto, nome) => { const f = foto.slice(0, 3); return `<div class="quadro f${f.length}">${f.map((u, k) => u === MANCA ? '<div class="manca">Foto da aggiungere</div>' : `<img src="${esc(u)}" alt="${esc(nome)}${k ? ', ' + (k + 1) : ''}" loading="lazy">`).join('')}</div>`; };
+    // Foto della zona: quelle caricate per lei (anche con più schede dallo stesso titolo), o quelle del posto con lo stesso nome (Arco Magno), o la prima di un suo posto
+    const omonimo = z => z.posti.find(p => p.it[0] === z.nome[0]), fotiZona = z => { const f = z.foto && z.foto.length ? z.foto : omonimo(z) && haFoto(omonimo(z)) ? omonimo(z).foto : [fotoZona(z)].filter(Boolean); return PROVA ? f.concat(MANCA, MANCA, MANCA).slice(0, Math.max(3, f.length)) : f; };
+    // I posti: una scheda ciascuno, se hanno una foto che non è già quella della zona
+    const conFoto = z => principali(z).filter(p => p !== omonimo(z) && (PROVA ? p.carta : haFoto(p) && p.foto.some(f => !fotiZona(z).includes(f)))).sort((a, b) => posto(a) - posto(b)).map(p => haFoto(p) ? p : Object.assign({}, p, { foto: [MANCA] }));
+    const una = (u, nome, k) => u === MANCA ? '<div class="manca">Foto da aggiungere</div>' : `<img src="${esc(u)}" alt="${esc(nome)}${k ? ', ' + (k + 1) : ''}" loading="lazy">`;
+    const quadro = (foto, nome) => { const f = foto.slice(0, 3); return `<div class="quadro f${f.length}">${f.map((u, k) => una(u, nome, k)).join('')}</div>`; };
     function disegna() {
         const nav = $('striscia-zone'); nav.setAttribute('aria-label', tt('zone'));
         nav.innerHTML = ZONE.map(z => `<a href="#${z.id}"><img src="${esc(fotoZona(z))}" alt=""><b>${esc(nomeZona(z))}</b>${esc(tt('minuti', { m: z.min }))}</a>`).join('');
         $('zone').innerHTML = ZONE.map(z => {
-            const nome = nomeZona(z), posti = conFoto(z), senza = principali(z).filter(p => !posti.some(x => x.it === p.it)), piu = posti.length > 1;
-            const stesso = p => !piu && testo(p, 0) === nome; // Arco Magno da solo: nome e testo sono già quelli della zona
-            return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}"><div class="stretto"><h2 id="t-${z.id}">${esc(nome)}</h2><p>${esc(testo(z, 1))}</p></div>
-                ${posti.length ? `<div class="fila${posti.length > 2 ? ' tante' : ''}"${piu ? ` tabindex="0" role="group" aria-label="${esc(tt('foto', { p: nome }))}"` : ''}>${posti.map(p => `<article class="posto"><div class="foto${stesso(p) ? '' : ' nome'}">${quadro(p.foto, testo(p, 0))}${stesso(p) ? '' : `<h3>${esc(testo(p, 0))}</h3>`}</div>${stesso(p) ? '' : `<p>${esc(testo(p, 1))}</p>`}</article>`).join('')}</div>` : ''}
+            const nome = nomeZona(z), foto = fotiZona(z), posti = conFoto(z), senza = principali(z).filter(p => p !== omonimo(z) && !posti.some(x => x.it === p.it)), piu = posti.length > 1, gruppo = k => ` tabindex="0" role="group" aria-label="${esc(tt(k, { p: nome }))}"`;
+            return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}"><div class="cop${foto.length > 1 ? ' piu' : ''}"><div class="rullo"${foto.length > 1 ? gruppo('fotoZona') : ''}>${foto.map((u, k) => una(u, nome, k)).join('')}</div><h2 id="t-${z.id}" class="stretto">${esc(nome)}</h2>${foto.length > 1 ? `<div class="punti" aria-hidden="true">${foto.map((u, k) => `<i${k ? '' : ' class="qui"'}></i>`).join('')}</div>` : ''}</div>
+                <div class="stretto"><p class="perche">${esc(testo(z, 1))}</p></div>
+                ${posti.length ? `<div class="fila${posti.length > 3 ? ' tante' : ''}"${piu ? gruppo('foto') : ''}>${posti.map(p => `<article class="posto"><div class="foto nome">${quadro(p.foto, testo(p, 0))}<h3>${esc(testo(p, 0))}</h3></div><p>${esc(testo(p, 1))}</p></article>`).join('')}</div>` : ''}
                 ${senza.length ? `<p class="stretto anche"><b>${esc(tt('anche'))}:</b> ${esc(senza.map(p => testo(p, 0)).join(', '))}.</p>` : ''}</section>`;
         }).join('');
     }
+    // I trattini seguono la foto in vista (lo scroll non risale: si ascolta in cattura)
+    document.addEventListener('scroll', e => { const r = e.target; if (!r.classList || !r.classList.contains('rullo')) return; const k = Math.round(r.scrollLeft / r.clientWidth); r.parentNode.querySelectorAll('.punti i').forEach((x, j) => x.classList.toggle('qui', j === k)); }, { capture: true, passive: true });
 
     // Dal gestionale: "destinazioni" (portale) dà solo una foto a chi non l'ha; "guida_destinazione" comanda su foto e testo
     function unisci(righe) {
-        const foto = r => [r.immagine_url, r.foto_2, r.foto_3].filter(u => /^https:/.test(u || '') && !/images\.unsplash\.com/.test(u)), tutti = ZONE.flatMap(z => z.posti);
+        const foto = r => [r.immagine_url, r.foto_2, r.foto_3].filter(u => /^https:/.test(u || '') && !/images\.unsplash\.com/.test(u)), tutti = ZONE.flatMap(z => z.posti), viste = new Set();
         righe.filter(r => r.categoria === 'destinazioni').forEach(r => { const p = tutti.find(x => x.k && x.k.test(r.titolo || '')), f = foto(r); if (p && f.length && !(p.foto && p.foto.length > 1)) p.foto = f; });
         righe.filter(r => r.categoria === 'guida_destinazione').forEach(r => {
             const titolo = solo(r.titolo), comune = titolo + ' ' + (r.sottotitolo || ''), f = foto(r); if (!titolo) return;
-            const zona = ZONE.find(z => z.k && z.k.test(titolo)); if (zona) { if (f.length) zona.foto = f; return; }
+            const zona = ZONE.find(z => z.k && z.k.test(titolo)); if (zona) { if (f.length) zona.foto = (viste.has(zona) ? zona.foto : []).concat(f); viste.add(zona); return; }
             let p = tutti.find(x => x.k && x.k.test(titolo));
             if (!p) { p = { altro: 1 }; (/maratea/i.test(comune) ? ZONE[2] : /praia|dino/i.test(comune) ? ZONE[0] : ZONE[1]).posti.push(p); tutti.push(p); }
             if (f.length) p.foto = f;
