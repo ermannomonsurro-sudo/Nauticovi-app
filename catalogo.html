@@ -23,7 +23,6 @@
     </script>
     <script src="contatti.js" defer></script>
     <script src="giri.js"></script>
-    <script src="scorri.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
@@ -31,42 +30,48 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="pagine.css">
     <style>
-        /* Foto della testata più bassa di Destinazioni: qui contano barche e prezzi, e la prima barca spunta già sotto */
-        .testata { --giu: 190px; min-height: 84vh; min-height: 84svh; background-position: center 42%; }
-        #striscia-flotta { min-height: 142px; gap: .45rem; } #striscia-flotta a { font-size: 14px; } #striscia-flotta img { height: 56px; border-radius: .9rem; } #striscia-flotta b { font-size: 13px; line-height: 1.15; min-height: 2.3em; } @media (min-width: 768px) { #striscia-flotta { grid-template-columns: repeat(var(--n, 5), minmax(0, 11rem)); gap: .9rem; } #striscia-flotta img { height: 110px; } #striscia-flotta b { font-size: 16px; min-height: 0; } }
-        .barche { display: grid; gap: 1.25rem; align-items: start; } @media (min-width: 700px) { .barche { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 1050px) { .barche { grid-template-columns: repeat(3, minmax(0, 1fr)); } } .attesa { height: 32rem; }
-        /* La stessa scheda della home, in grande */
-        .scheda-barca { padding: .6rem .6rem 1.1rem; border-radius: 2rem; scroll-margin-top: 1rem; } .scheda-barca > .dati { padding: 1.1rem .75rem 0; } .scheda-barca h2 { font-size: 40px; text-transform: uppercase; } .scheda-barca .frase { margin-top: .45rem; font-size: 18px; line-height: 1.35; font-weight: 700; color: var(--abisso); text-wrap: pretty; } .scheda-barca .misure { margin-top: .2rem; font-size: 16px; } .scheda-barca .tasto { width: 100%; }
-        .compresi li { padding: .5rem .3rem !important; } .compresi b { font-size: 15px; margin: 0; } .compresi li:nth-child(4) { border-left: 0; } @media (min-width: 768px) { .compresi { grid-template-columns: repeat(6, 1fr); } .compresi li:nth-child(4) { border-left: 1px solid #C9D6DA; } }
-        /* I quattro prezzi, tutti in vista */
-        .prezzi { width: 100%; border-collapse: collapse; margin-top: .9rem; } .prezzi th { font-weight: 700; color: var(--abisso); text-align: left; padding: .55rem 0; line-height: 1.25; } .prezzi thead th { font-size: 15px; color: #33444A; padding-bottom: .2rem; } .prezzi :is(td, thead th) { text-align: right; } .prezzi td { font: 900 31px/1 "Big Shoulders Display", Impact, sans-serif; color: var(--abisso); padding: .7rem 0 .7rem .9rem; white-space: nowrap; } .prezzi tbody tr { border-top: 1px solid #B5C4C8; } .prezzi tbody tr:last-child { border-bottom: 1px solid #B5C4C8; }
-        .a-parte { margin-top: .7rem; font-size: 15px; } .senza-prezzo { margin-top: 1.25rem; font: 900 34px/1 "Big Shoulders Display", Impact, sans-serif; color: var(--abisso); } .scheda-barca .tasti { margin-top: 1.1rem; }
-        .righe summary b, .righe summary span span { display: block; } .righe summary b { font-size: 19px; font-weight: 800; } .righe summary span span { font-weight: 400; color: #33444A; } .righe summary { min-height: 68px; } .righe details > div { padding-bottom: 1.1rem; } .righe details > div p { padding-bottom: .6rem; } .righe details a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 700; color: #0B5262; text-underline-offset: 4px; }
+        main { display: block; padding: 0; } .stretto { max-width: 76rem; } .solo-voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        /* Il salone: una barca per volta a tutto schermo, si cambia scorrendo di lato o dalle miniature */
+        .salone { position: relative; height: 100vh; height: 100svh; min-height: 620px; max-height: 1000px; display: flex; flex-direction: column; background: var(--abisso); color: #D6E0E2; }
+        .salone .cima { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; } .cima h1 { white-space: nowrap; font: 900 min(25px, 6.3vw)/1 "Big Shoulders Display", Impact, sans-serif; text-transform: none; color: #fff; margin: 0 auto 0 .7rem; text-shadow: 0 1px 8px rgba(5,24,32,.7); }
+        .mostra { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .mostra::-webkit-scrollbar { display: none; } .mostra:focus-visible { outline: 4px solid var(--onda); outline-offset: -6px; }
+        .barca { position: relative; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; } .scafo { position: relative; flex: 1; min-height: 0; margin-bottom: -2.1rem; } .scafo img { width: 100%; height: 100%; object-fit: cover; display: block; } .scafo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #0A2430 0, rgba(10,36,48,.55) 3.6rem, rgba(10,36,48,0) 7.5rem), linear-gradient(to bottom, rgba(5,24,32,.6), rgba(5,24,32,0) 6.5rem); pointer-events: none; }
+        .altra { position: absolute; z-index: 2; right: 1.25rem; bottom: 3rem; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 99px; background: rgba(10,36,48,.82); color: #fff; font: 700 15px Figtree, system-ui, sans-serif; cursor: pointer; }
+        .dati { position: relative; z-index: 1; padding-bottom: .9rem; } .dati h2 { font-size: clamp(46px, 14.8vw, 76px); line-height: .84; text-transform: uppercase; color: #fff; white-space: nowrap; } .frase { margin-top: .55rem; font-size: 18px; line-height: 1.3; font-weight: 700; color: #fff; } .misure { font-size: 16px; line-height: 1.4; margin-top: .15rem; }
+        .cifre { display: grid; grid-template-columns: 1fr 1fr; margin-top: .85rem; } .cifre > div + div { border-left: 1px solid rgba(255,255,255,.28); padding-left: 1.1rem; } .cifre dt { font-size: 15px; line-height: 1.2; } .cifre dd b { display: block; font: 900 46px/1 "Big Shoulders Display", Impact, sans-serif; color: var(--onda); } .cifre dd { font-size: 14px; line-height: 1.25; } .testa { margin-top: .6rem; font-size: 15px; line-height: 1.35; } .testa b { color: #fff; } .barca .tasto { width: 100%; margin-top: .8rem; }
+        .miniature { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: .45rem; min-height: 88px; padding-block: .1rem .8rem; } .miniature a { text-align: center; text-decoration: none; font-size: 12.5px; line-height: 1.1; font-weight: 700; color: #D6E0E2; } .miniature img { display: block; width: 100%; height: 44px; object-fit: cover; border-radius: .8rem; margin-bottom: .3rem; opacity: .6; outline: 0 solid var(--onda); } .miniature [aria-current] { color: #fff; } .miniature [aria-current] img { opacity: 1; outline-width: 3px; }
+        @media (max-height: 700px) and (max-width: 899px) { .dati h2 { font-size: 46px; } .cifre dd b { font-size: 38px; } .cifre { margin-top: .6rem; } }
+        @media (min-width: 900px) {
+            .barca { display: block; } .scafo { position: absolute; inset: 0; margin: 0; } .scafo::after { background: linear-gradient(to right, rgba(6,26,35,.95), rgba(6,26,35,.78) 32%, rgba(6,26,35,0) 62%), linear-gradient(to top, #0A2430, rgba(10,36,48,0) 25%); } .dati { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 5rem; } .dati h2 { font-size: min(140px, 17vh); } .frase { font-size: 22px; } .cifre { width: 25rem; } .cifre dd b { font-size: 64px; } .barca .tasto { width: 25rem; } .cima h1 { font-size: 30px; }
+            .miniature { justify-content: start; grid-template-columns: repeat(var(--n, 5), 9rem); gap: 1rem; padding-bottom: 1.5rem; } .miniature a { font-size: 15px; } .miniature img { height: 76px; }
+        }
+        /* Cosa c'è a bordo: parole grandi sull'acqua */
+        .bordo { padding-block: 4.5rem; color: #fff; background: linear-gradient(rgba(6,40,52,.62), rgba(6,40,52,.62)), #0C6779 url(storie/acqua-nv.webp) center / cover; } .bordo h2 { color: #fff; font-size: 44px; } #compresi { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.5rem; } #compresi li { display: flex; align-items: center; gap: .55rem; font: 900 clamp(36px, 10.6vw, 64px)/1.05 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } #compresi :is(i, svg) { font-size: .62em; width: 1.35em; height: auto; text-align: center; color: var(--onda); } #compresi svg { width: 32px; }
+        .bordo .voto { display: inline-flex; margin-top: 2rem; color: #fff; } .bordo .voto b { color: #fff; } .carta { padding-block: 4.5rem; }
+        .righe summary b, .righe summary span span { display: block; } .righe summary b { font-size: 19px; font-weight: 800; } .righe summary span span { font-weight: 400; color: #33444A; } .righe summary { min-height: 68px; } .righe details > div { padding-bottom: 1.1rem; } .righe details > div p { padding-bottom: .6rem; } .righe details a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: #0B5262; text-underline-offset: 4px; }
         .litri li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; line-height: 1.35; padding: .5rem 0; } .litri li b { flex: none; font: 900 28px/1 "Big Shoulders Display", Impact, sans-serif; color: var(--abisso); } .litri span span { font-weight: 700; color: var(--abisso); } .litri + p { font-size: 14px; line-height: 1.4; margin-top: .4rem; }
-        .avviso { padding: 1.5rem 1.25rem; text-align: center; } .avviso .tasto { margin-top: 1rem; }
+        /* Verso Destinazioni */
+        .verso { position: relative; display: flex; align-items: flex-end; min-height: 74vh; color: #fff; text-decoration: none; background: linear-gradient(to top, #0A2430, rgba(5,24,32,.5) 38%, rgba(5,24,32,0) 70%), var(--abisso) url(https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796846849119_kwifa.jpg) 62% 50% / cover; } .verso .stretto { padding-bottom: 1rem; } .verso h2 { color: #fff; font-size: clamp(54px, 16vw, 104px); line-height: .86; text-transform: uppercase; } .verso span { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; margin-top: .5rem; font-weight: 700; font-size: 18px; text-decoration: underline; text-underline-offset: 5px; }
+        .avviso { margin: auto; padding: 7rem 1.25rem 2rem; text-align: center; color: #fff; } .avviso .tasto { margin-top: 1rem; }
+        @media (prefers-reduced-motion: no-preference) { .miniature img { transition: opacity .25s; } }
     </style>
 </head>
 <body>
     <a class="salta" href="#contenuto" data-i18n="skip_link">Salta al contenuto</a>
-    <header class="testata apertura" style="background-image:url(https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587480109_gxspp.jpg)">
-        <div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><div data-barra="menu"></div><script src="menu.js"></script></div>
-        <div class="stretto titolo">
-            <p data-i18n="banner_sopra">Noleggio barche a Praia a Mare</p>
-            <h1 data-i18n="banner_title">Barche e prezzi</h1>
-            <p data-i18n="banner_desc">Tutte senza patente. Il prezzo è della barca intera.</p>
-        </div>
-        <!-- Tutte le barche con il prezzo: un tocco porta alla barca. Riempita da disegnaStriscia -->
-        <nav id="striscia-flotta" class="stretto striscia" aria-label="Le nostre barche" data-i18n-attr="aria-label:fleet_title"></nav>
-    </header>
-    <main id="contenuto" class="pagina-guida">
-        <div id="flotta-dinamica-cms" class="largo barche"><p class="solo-voce" role="status" data-i18n="carico">Carico le barche…</p><div class="attesa bianca" aria-hidden="true"></div><div class="attesa bianca" aria-hidden="true"></div></div>
-
-        <section class="largo" aria-labelledby="compresi-t">
-            <h2 id="compresi-t" data-i18n="compresi_t">Su ogni barca trovi</h2>
-            <ul id="compresi" class="bianca motivi compresi" style="margin-top:1.25rem"></ul>
+    <main id="contenuto">
+        <section class="salone" aria-labelledby="titolo">
+            <div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><h1 id="titolo" data-i18n="banner_title">Barche e prezzi</h1><div data-barra="menu"></div><script src="menu.js"></script></div>
+            <div id="flotta-dinamica-cms" class="mostra"><p class="avviso" role="status" data-i18n="carico">Carico le barche…</p></div>
+            <nav id="striscia-flotta" class="stretto miniature" aria-label="Le nostre barche" data-i18n-attr="aria-label:fleet_title"></nav>
         </section>
 
-        <section id="info-caparra" class="largo" aria-labelledby="prezzo-t">
+        <section class="bordo" aria-labelledby="compresi-t"><div class="stretto">
+            <h2 id="compresi-t" data-i18n="compresi_t">Già a bordo, già nel prezzo</h2>
+            <ul id="compresi"></ul>
+            <a class="voto" href="https://share.google/x81whRHwldPZQKUrw" target="_blank" rel="noopener"><b data-i18n="voto_n">4,9</b><span data-i18n="voto">136 recensioni su Google</span></a>
+        </div></section>
+
+        <section id="info-caparra" class="carta" aria-labelledby="prezzo-t"><div class="stretto">
             <h2 id="prezzo-t" data-i18n="info_deposit_title">Condizioni di noleggio</h2>
             <div class="righe">
                 <details id="carburante"><summary><span><b data-i18n="carb_t"></b><span data-i18n="carb_p"></span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div id="carb-p"></div></details>
@@ -74,26 +79,22 @@
                 <details><summary><span><b data-i18n="ass_r"></b><span data-i18n="ass_s"></span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p data-i18n="ass_p"></p></details>
                 <details><summary><span><b data-i18n="met_r"></b><span data-i18n="met_s"></span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p data-i18n="weather_body"></p></details>
                 <details><summary><span><b data-i18n="chi_r"></b><span data-i18n="chi_s"></span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p data-i18n="chi_p"></p></details>
-            </div>
-        </section>
-
-        <section class="largo" aria-labelledby="dubbi-t">
-            <h2 id="dubbi-t" data-i18n="dubbi_t">Altre domande</h2>
-            <div class="righe">
                 <details><summary><span><b id="tanti-t"></b></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div><p data-i18n="tanti"></p><a href="https://wa.me/393484364498" data-wa="generico" target="_blank" rel="noopener"><span data-i18n="btn_wa_chiedi">Chiedi su WhatsApp</span></a></div></details>
                 <details><summary><span><b data-i18n="oggi_t"></b></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div><p data-i18n="oggi"></p><a href="tel:+393484364498"><span data-chiama>Chiama 348 436 4498</span></a></div></details>
                 <details><summary><span><b data-i18n="mesi_t"></b></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div><p data-i18n="mesi"></p><a href="https://wa.me/393484364498" data-wa="generico" target="_blank" rel="noopener"><span data-i18n="btn_wa_chiedi">Chiedi su WhatsApp</span></a></div></details>
             </div>
-        </section>
+        </div></section>
 
-        <section class="largo chiusura" aria-labelledby="fine-t">
+        <a class="verso" href="destinazioni.html"><div class="stretto"><h2 data-i18n="verso_t">E poi, dove si va?</h2><span data-i18n="verso_p">Scopri i posti da vedere in barca</span></div></a>
+
+        <section class="scuro" aria-labelledby="fine-t"><div class="stretto">
             <h2 id="fine-t" data-i18n="closing_title">Ci vediamo in banchina</h2>
             <div data-blocco-banchina></div>
             <div class="tasti">
                 <a class="tasto" data-wa="generico" href="https://wa.me/393484364498" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-i18n="btn_wa_scrivi">Scrivici su WhatsApp</span></a>
                 <a class="tasto linea" href="tel:+393484364498"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-chiama>Chiama 348 436 4498</span></a>
             </div>
-        </section>
+        </div></section>
     </main>
     <footer><strong>NAUTICOVI, Praia a Mare (CS)</strong><br><a href="privacy.html" data-link-privacy>Privacy e cookie</a></footer>
 
@@ -116,7 +117,7 @@
 
         const translations = {
             it: {
-                compresi_t: "Su ogni barca trovi", dubbi_t: "Altre domande", strip_da: "da {e}", btn_wa_scrivi: "Scrivici su WhatsApp", lug_ago: "Luglio e agosto", a_parte: "Più carburante, solo quello che usi.", foto_di: "Foto: {b}", compresi: ["Tendalino", "Stereo", "Doccia", "Giubbotti", "Assicurazione", "Navigatore"],
+                compresi_t: "Già a bordo, già nel prezzo", a_testa: "Mezza giornata in {n}: {e} a testa, più carburante", verso_t: "E poi, dove si va?", verso_p: "Scopri i posti da vedere in barca", voto_n: "4,9", voto: "136 recensioni su Google", altra: "Altra foto", dubbi_t: "Altre domande", strip_da: "da {e}", btn_wa_scrivi: "Scrivici su WhatsApp", lug_ago: "Luglio e agosto", a_parte: "Più carburante, solo quello che usi.", foto_di: "Foto: {b}", compresi: ["Tendalino", "Stereo", "Doccia", "Giubbotti", "Assicurazione", "Navigatore"],
                 skip_link: "Salta al contenuto",
                 nav_home: "Home",
                 posti: "fino a {n} persone",
@@ -137,7 +138,7 @@
                 banner_desc: "Tutte senza patente. Il prezzo è della barca intera.", tanti_t: "Siete più di {n}?", tanti: "Scrivici quanti siete: vi aiutiamo a dividervi su due barche.", oggi_t: "Vuoi uscire oggi?", oggi: "Chiamaci e vediamo quale barca è libera.", opt_dino: "Isola di Dino", opt_arcomagno: "Isola di Dino e Arco Magno", opt_maratea: "Costa di Maratea", opt_completo: "Giro completo con Maratea", incluso_t: "Compresi:", incluso: "assicurazione, giubbotti, doccia e portale con navigatore.", carico: "Carico le barche…", attesa_lenta: "La rete è lenta. Se vuoi, intanto scrivici.", mezza_bassa: "Mezza giornata in bassa stagione", mezza_alta: "Mezza giornata a luglio e agosto", altro_alta: "{e} a luglio e agosto", altro_bassa: "{e} in bassa stagione", tutti: "Tutti i prezzi e i dettagli", lungh: "Lunghezza", motore: "Motore", chiedi: "Chiedi questa barca", chiedi_prezzo: "Prezzo su richiesta", info_deposit_title: "Condizioni di noleggio", carb_t: "Carburante", da: "Da", carb_p: "Al rientro, solo quello che usi", carb_l: "{l} litri", carb_dino: "Isola di Dino", carb_arcomagno: "Con l'Arco Magno", carb_maratea: "Fino a Castrocucco (Maratea)", cap_t: "Caparra e saldo", mezza_g: "Mezza giornata", intera_g: "Giornata intera", chi_t: "Chi può noleggiare", chi_p: "Chi ha almeno 18 anni. Il documento d'identità è obbligatorio al check-in.", piu_carb: "più carburante", cap_p: "Il 50% del totale entro il giorno prima: bonifico istantaneo, PayPal o contanti in banchina. Il resto prima o dopo l'uscita, in contanti, con bonifico istantaneo o carta. Nessuna cauzione.", ass_t: "Assicurazione e danni", ass_p: "L'assicurazione è compresa: copre i danni alle persone e gli incidenti con altri scafi. I danni alla barca sono a carico di chi noleggia.", weather_body: "Se il mare è mosso o piove forte, scegli tu: altra data o rimborso di tutta la caparra.", wa: "Ciao! Vorrei noleggiare {b}.{g}\nData: \nPersone: \nMattina, pomeriggio o giornata intera: ", wa_g: "\nGiro: {g}"
             },
             en: {
-                compresi_t: "On every boat", dubbi_t: "More questions", strip_da: "from {e}", btn_wa_scrivi: "Message us on WhatsApp", lug_ago: "July and August", a_parte: "Plus fuel, only what you use.", foto_di: "Photos: {b}", compresi: ["Sunshade", "Stereo", "Shower", "Life jackets", "Insurance", "Navigator"],
+                compresi_t: "On board and in the price", a_testa: "Half a day for {n}: {e} each, plus fuel", verso_t: "So, where to?", verso_p: "See the places to visit by boat", voto_n: "4.9", voto: "136 reviews on Google", altra: "Next photo", dubbi_t: "More questions", strip_da: "from {e}", btn_wa_scrivi: "Message us on WhatsApp", lug_ago: "July and August", a_parte: "Plus fuel, only what you use.", foto_di: "Photos: {b}", compresi: ["Sunshade", "Stereo", "Shower", "Life jackets", "Insurance", "Navigator"],
                 skip_link: "Skip to content",
                 nav_home: "Home",
                 posti: "up to {n} people",
@@ -158,7 +159,7 @@
                 banner_desc: "No licence needed. The price is for the whole boat.", tanti_t: "More than {n} of you?", tanti: "Tell us how many you are: we will help you split across two boats.", oggi_t: "Want to go out today?", oggi: "Call us and we will see which boat is free.", opt_dino: "Dino Island", opt_arcomagno: "Dino Island and Arco Magno", opt_maratea: "Maratea coast", opt_completo: "Full tour with Maratea", incluso_t: "Included:", incluso: "insurance, life jackets, shower and on-board portal with navigator.", carico: "Loading the boats…", attesa_lenta: "The connection is slow. You can message us in the meantime.", mezza_bassa: "Half day in low season", mezza_alta: "Half day in July and August", altro_alta: "{e} in July and August", altro_bassa: "{e} in low season", tutti: "All prices and details", lungh: "Length", motore: "Engine", chiedi: "Ask for this boat", chiedi_prezzo: "Price on request", info_deposit_title: "Rental terms", carb_t: "Fuel", da: "From", carb_p: "On your return, only what you use", carb_l: "{l} litres", carb_dino: "Dino Island", carb_arcomagno: "With Arco Magno", carb_maratea: "To Castrocucco (Maratea)", cap_t: "Deposit and balance", mezza_g: "Half day", intera_g: "Full day", chi_t: "Who can rent", chi_p: "Anyone aged 18 or over. An identity document is required at check-in.", piu_carb: "plus fuel", cap_p: "50% of the total by the day before: instant bank transfer, PayPal or cash at the dock. The rest before or after the trip, in cash, by instant bank transfer or by card. No damage deposit.", ass_t: "Insurance and damage", ass_p: "Insurance is included: it covers injury to people and accidents with other vessels. Damage to the boat is paid by the person renting.", weather_body: "If the sea is rough or it rains heavily, you choose: another date or a full refund of your deposit.", wa: "Hi! I would like to rent {b}.{g}\nDate: \nPeople: \nMorning, afternoon or full day: ", wa_g: "\nTrip: {g}"
             },
             es: {
-                compresi_t: "En cada barco tienes", dubbi_t: "Más preguntas", strip_da: "desde {e}", btn_wa_scrivi: "Escríbenos por WhatsApp", lug_ago: "Julio y agosto", a_parte: "Más combustible, solo el que uses.", foto_di: "Fotos: {b}", compresi: ["Toldo", "Estéreo", "Ducha", "Chalecos", "Seguro", "Navegador"],
+                compresi_t: "Ya a bordo, ya en el precio", a_testa: "Medio día para {n}: {e} por persona, más combustible", verso_t: "Y ahora, ¿adónde vamos?", verso_p: "Descubre los lugares para ver en barco", voto_n: "4,9", voto: "136 reseñas en Google", altra: "Otra foto", dubbi_t: "Más preguntas", strip_da: "desde {e}", btn_wa_scrivi: "Escríbenos por WhatsApp", lug_ago: "Julio y agosto", a_parte: "Más combustible, solo el que uses.", foto_di: "Fotos: {b}", compresi: ["Toldo", "Estéreo", "Ducha", "Chalecos", "Seguro", "Navegador"],
                 skip_link: "Saltar al contenido",
                 nav_home: "Inicio",
                 posti: "hasta {n} personas",
@@ -214,7 +215,7 @@ document.getElementById('carb-p').innerHTML = `<ul class="litri">${['dino', 'arc
             // Ridisegna le schede barca con i testi del CMS nella nuova lingua
             if (flottaCache && !ridisegnoFlotta) caricaFlottaDinamica(true);
             disegnaCarburante();
-            document.getElementById('compresi').innerHTML = tt('compresi').map((t, i) => `<li>${['', 'fa-brands fa-bluetooth', 'fa-solid fa-shower', 'fa-solid fa-life-ring', 'fa-solid fa-shield-halved', 'fa-solid fa-location-arrow'].map(c => c ? `<i class="${c}" aria-hidden="true"></i>` : TENDALINO)[i]}<b>${t}</b></li>`).join('');
+            document.getElementById('compresi').innerHTML = tt('compresi').map((t, i) => `<li>${['', 'fa-brands fa-bluetooth', 'fa-solid fa-shower', 'fa-solid fa-life-ring', 'fa-solid fa-shield-halved', 'fa-solid fa-location-arrow'].map(c => c ? `<i class="${c}" aria-hidden="true"></i>` : TENDALINO)[i]}${t}</li>`).join('');
             // Capienza massima dalle barche del CMS; 6 finché non sono arrivate
             document.getElementById('tanti-t').textContent = riempi('tanti_t', { n: Math.max(0, ...(flottaCache || []).map(Giri.persone)) || 6 });
         }
@@ -223,10 +224,17 @@ document.getElementById('carb-p').innerHTML = `<ul class="litri">${['dino', 'arc
         const nomeBarca = b => String(trCMS(b, 'titolo') || '').replace(/\s*\d+\s*CV\s*$/i, '').replace(/\s*\d+'\s*$/, '').toLowerCase().replace(/(^|\s)\S/g, x => x.toUpperCase());
         const prezzoMezza = b => Giri.prezzo(b, Giri.alta, 'mezza');
 
-        // In testata: miniatura, nome e prezzo di ogni barca, nello stesso ordine della pagina
+        // Miniature sotto il salone: stesso ordine delle barche, accesa quella in vista
         function disegnaStriscia(barche) {
-            const nav = document.getElementById('striscia-flotta'); nav.hidden = false; nav.style.setProperty('--n', barche.length); nav.innerHTML = barche.map(b => `<a href="#barca-${esc(b.id)}"><img src="${esc(mini(b.immagine_url || 'storie/posto-azzurra.webp'))}" data-intera="${esc(b.immagine_url || '')}" onerror="this.onerror=null;if(this.dataset.intera)this.src=this.dataset.intera" alt=""><b>${esc(nomeBarca(b))}</b>${prezzoMezza(b) ? `<span>${esc(riempi('strip_da', { e: euro(prezzoMezza(b)) }))}</span>` : ''}</a>`).join('');
+            const nav = document.getElementById('striscia-flotta'); nav.hidden = false; nav.style.setProperty('--n', barche.length); nav.innerHTML = barche.map(b => `<a href="#barca-${esc(b.id)}"><img src="${esc(mini(b.immagine_url || 'storie/posto-azzurra.webp'))}" data-intera="${esc(b.immagine_url || '')}" onerror="this.onerror=null;if(this.dataset.intera)this.src=this.dataset.intera" alt="">${esc(nomeBarca(b))}</a>`).join('');
         }
+        const salone = document.getElementById('flotta-dinamica-cms'); let inVista = 0;
+        const accendi = () => { inVista = Math.round(salone.scrollLeft / (salone.clientWidth || 1)); [...document.getElementById('striscia-flotta').children].forEach((a, i) => { if (i === inVista) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+        const vaiA = (i, subito) => salone.scrollTo({ left: i * salone.clientWidth, behavior: subito || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        salone.addEventListener('scroll', accendi, { passive: true });
+        let largo = innerWidth; addEventListener('resize', () => { if (innerWidth !== largo) { largo = innerWidth; vaiA(inVista, true); } });
+        document.getElementById('striscia-flotta').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); vaiA([...a.parentNode.children].indexOf(a)); } });
+        salone.addEventListener('click', e => { const b = e.target.closest('.altra'); if (!b) return; const foto = JSON.parse(b.dataset.foto), k = (+b.dataset.k + 1) % foto.length; b.dataset.k = k; b.parentNode.querySelector('img').src = foto[k]; });
 
         // CARICAMENTO DINAMICO FLOTTA DAL CMS SUPABASE CON PREZZI PERSONALIZZATI O DEFAULT
         let flottaCache = null, ridisegnoFlotta = false;
@@ -259,23 +267,24 @@ document.getElementById('carb-p').innerHTML = `<ul class="litri">${['dino', 'arc
                 disegnaStriscia(flottaData);
                 container.innerHTML = flottaData.map((item, idx) => {
                     const foto = [item.immagine_url, item.foto_2, item.foto_3].filter(Boolean); if (!foto.length) foto.push('storie/posto-azzurra.webp');
-                    const c = Giri.barca(item), frasi = c[currentLang] || c.it, posti = Giri.persone(item), nome = nomeBarca(item), desc = trCMS(item, 'descrizione') || '';
+                    const c = Giri.barca(item), frasi = c[currentLang] || c.it, posti = Giri.persone(item), nome = nomeBarca(item), desc = trCMS(item, 'descrizione') || '', mezza = prezzoMezza(item);
                     const metri = (/(\d+[,.]\d+)\s*m\b/.exec(item.descrizione || '') || [])[1], cv = (/(\d+)\s*CV/i.exec(item.titolo || '') || [])[1];
-                    const riga = (k, alta) => `<tr><th scope="row">${esc(tt(k))}</th>${['mezza', 'intera'].map(d => { const p = Giri.prezzo(item, alta, d); return `<td>${p ? esc(euro(p)) : '–'}</td>`; }).join('')}</tr>`;
-                    const righe = [riga('low_season', false), riga('lug_ago', true)]; if (Giri.alta) righe.reverse();
+                    const cifra = (k, d) => { const p = Giri.prezzo(item, Giri.alta, d), q = Giri.prezzo(item, !Giri.alta, d); return `<div><dt>${esc(tt(k))}</dt><dd><b>${p ? esc(euro(p)) : '–'}</b>${q && q !== p ? esc(riempi(Giri.alta ? 'altro_bassa' : 'altro_alta', { e: euro(q) })) : ''}</dd></div>`; };
+                    const testa = mezza && posti ? mezza / posti : 0, soldi = testa.toLocaleString(currentLang === 'en' ? 'en-GB' : currentLang, { minimumFractionDigits: testa % 1 ? 2 : 0, maximumFractionDigits: 2 });
                     const dati = [posti && tt('posti').replace('{n}', posti), cv && cv + (currentLang === 'en' ? ' hp' : ' CV'), metri && (currentLang === 'en' ? metri.replace(',', '.') : metri) + ' m'].filter(Boolean).join(', ');
-                    return `<article id="barca-${esc(item.id)}" data-id="${esc(item.id)}" class="scheda-barca bianca" aria-labelledby="nome-${idx}">
-                        ${Scorri.foto(foto.map(f => ({ f, alt: nome })), { gruppo: riempi('foto_di', { b: nome }), prima: tt('a_prev'), dopo: tt('a_next'), subito: !idx })}
-                        <div class="dati"><h2 id="nome-${idx}">${esc(nome)}</h2><p class="frase">${esc(frasi || (item.tipo_barca && translations.it['ideale_' + item.tipo_barca] ? tt('ideale_' + item.tipo_barca) : desc))}</p><p class="misure">${esc(dati.charAt(0).toUpperCase() + dati.slice(1))}</p>
-                            ${prezzoMezza(item) ? `<table class="prezzi"><thead><tr><td></td><th scope="col">${esc(tt('half_day'))}</th><th scope="col">${esc(tt('full_day'))}</th></tr></thead><tbody>${righe.join('')}</tbody></table><p class="a-parte">${esc(tt('a_parte'))}</p>` : `<p class="senza-prezzo">${esc(tt('chiedi_prezzo'))}</p>`}
-                            <div class="tasti"><a class="tasto" href="${esc(linkBarca(item))}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>${esc(tt('chiedi'))}<span class="solo-voce">: ${esc(nome)}</span></span></a></div></div></article>`;
+                    return `<article id="barca-${esc(item.id)}" data-id="${esc(item.id)}" class="barca scheda-barca" aria-labelledby="nome-${idx}">
+                        <div class="scafo"><img src="${esc(foto[0])}" alt="${esc(nome)}"${idx > 1 ? ' loading="lazy"' : ''}>${foto.length > 1 ? `<button type="button" class="altra" data-k="0" data-foto="${esc(JSON.stringify(foto))}"><i class="fa-regular fa-images" aria-hidden="true"></i> ${esc(tt('altra'))}</button>` : ''}</div>
+                        <div class="stretto dati"><h2 id="nome-${idx}">${esc(nome)}</h2><p class="frase">${esc(frasi || (item.tipo_barca && translations.it['ideale_' + item.tipo_barca] ? tt('ideale_' + item.tipo_barca) : desc))}</p><p class="misure">${esc(dati.charAt(0).toUpperCase() + dati.slice(1))}</p>
+                            ${mezza ? `<dl class="cifre">${cifra('mezza_g', 'mezza')}${cifra('intera_g', 'intera')}</dl>${testa ? `<p class="testa">${esc(riempi('a_testa', { n: posti, e: euro(soldi) }))}</p>` : ''}` : `<p class="frase">${esc(tt('chiedi_prezzo'))}</p>`}
+                            <a class="tasto" href="${esc(linkBarca(item))}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>${esc(tt('chiedi'))}<span class="solo-voce">: ${esc(nome)}</span></span></a></div></article>`;
                 }).join('');
+                container.tabIndex = 0; container.setAttribute('role', 'group'); container.setAttribute('aria-label', tt('fleet_title')); vaiA(inVista, true); accendi();
 
                 // Applica la lingua scelta anche alle schede appena create
                 ridisegnoFlotta = true;
                 setLanguage(currentLang);
                 ridisegnoFlotta = false;
-                if (!soloDisegno && /^#barca-/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+                if (!soloDisegno && /^#barca-/.test(location.hash)) vaiA(Math.max(0, flottaData.findIndex(b => '#barca-' + b.id === location.hash)), true);
             } catch (err) {
                 console.error("Errore caricamento flotta dinamica:", err);
                 if (!flottaCache) avvisoFlotta('err_flotta');

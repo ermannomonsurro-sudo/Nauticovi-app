@@ -54,24 +54,17 @@
     }
 
     const tratto = (c, punti) => { const p = punti.map(x => c.punto(x[0], x[1])); let d = `M${p[0].map(n => n.toFixed(1))}`; for (let i = 1; i < p.length - 1; i++) d += `Q${p[i].map(n => n.toFixed(1))} ${(p[i][0] + p[i + 1][0]) / 2} ${(p[i][1] + p[i + 1][1]) / 2}`; return d + `L${p[p.length - 1].map(n => n.toFixed(1))}`; };
-    // Carta di una zona: la banchina e i posti numerati, da toccare. punti: [{ lat, lng, n, nome, dati }] (dati = attributi del pulsante)
-    function cartaZona(box, punti, banchina) {
-        const c = punti.length && window.Storie && Storie.carta(BANCHINA, punti, true); if (!c) { box.hidden = true; return; } box.carta = c;
-        const veri = punti.map(p => c.punto(p.lat, p.lng)), m = c.punto(BANCHINA.lat, BANCHINA.lng), xs = veri.concat([m]).map(p => p[0]), ys = veri.concat([m]).map(p => p[1]), sta = (v, a, b) => Math.max(a, Math.min(b, v));
-        const dx = Math.max(...xs) - Math.min(...xs), dy = Math.max(...ys) - Math.min(...ys), w = sta(Math.max(dx / .66, dy / .62), 620, 1080), h = Math.max(w * .8, dy + 270); box.style.aspectRatio = `${w.toFixed(0)} / ${h.toFixed(0)}`;
-        const x0 = sta((Math.min(...xs) + Math.max(...xs)) / 2 - w / 2, 0, 1080 - w), y0 = sta((Math.min(...ys) + Math.max(...ys)) / 2 - h * .46, 0, 1920 - h), u = w / (box.clientWidth || 344), dentro = l => l.map(p => [sta(p[0], x0 + 30 * u, x0 + w - 30 * u), sta(p[1], y0 + 30 * u, y0 + h - 30 * u)]); let pt = veri; for (let k = 0; k < 6; k++) pt = dentro(distanzia(pt, m, 46 * u));
-        const dove = p => `left:${((p[0] - x0) / w * 100).toFixed(1)}%;top:${((p[1] - y0) / h * 100).toFixed(1)}%`;
-        box.innerHTML = `<svg viewBox="${[x0, y0, w, h].map(n => n.toFixed(0)).join(' ')}" preserveAspectRatio="none" aria-hidden="true"><image href="storie/${c.sc}-nv.webp" width="1080" height="1920"/><path class="scia"/><path class="rotta" pathLength="1"/></svg><span class="punto molo" style="${dove(m)}"><i class="fa-solid fa-anchor" aria-hidden="true"></i><b>${banchina}</b></span>${punti.map((p, i) => `<button type="button" class="punto" ${p.dati} aria-label="${p.n} ${p.nome}" style="${dove(pt[i])}"><i>${p.n}</i></button>`).join('')}`;
+    // Carta a tutto schermo di Destinazioni: banchina, posti numerati e la rotta che li unisce. Il disegno riempie il riquadro; i posti stanno nella parte alta, sopra il testo
+    async function cartaGiro(box, luoghi) {
+        const c = luoghi.length && window.Storie && Storie.carta(BANCHINA, luoghi, true), W = box.clientWidth, H = box.clientHeight; if (!c || !W || !H) return;
+        // Sola andata: dalla banchina all'ultimo posto, fermandosi a 200 metri
+        let rotta = []; try { const r = await Storie.rottaStimata(BANCHINA, luoghi, true), fine = luoghi[luoghi.length - 1], km = x => Math.hypot((x[0] - fine.lat) * 111.03, (x[1] - fine.lng) * 85.44); if (r) { let k = 0; r.punti.forEach((x, i) => { if (km(x) < km(r.punti[k]) - .001) k = i; }); rotta = r.punti.slice(0, k + 1); while (rotta.length > 3 && km(rotta[rotta.length - 1]) < .2) rotta.pop(); } } catch (e) { /* senza rotta restano i segnaposto */ }
+        const veri = luoghi.map(p => c.punto(p.lat, p.lng)), m = c.punto(BANCHINA.lat, BANCHINA.lng), tutti = veri.concat([m], rotta.map(p => c.punto(p[0], p[1]))), xs = tutti.map(p => p[0]), ys = tutti.map(p => p[1]), sta = (v, a, b) => Math.max(a, Math.min(b, v));
+        // Telefono: la rotta sta sopra il testo (dal 9% al 60% dello schermo). Computer: al centro del riquadro
+        const a = W / H, tel = innerWidth < 900, [su, giu] = tel ? [.09, .6] : [.12, .88], h = Math.min(Math.max((Math.max(...xs) - Math.min(...xs)) / (tel ? .78 : .62) / a, (Math.max(...ys) - Math.min(...ys)) / (giu - su), 900), 1080 / a), w = h * a;
+        const x0 = sta((Math.min(...xs) + Math.max(...xs)) / 2 - w * (tel ? .5 : .54), tel ? 0 : -w * .28, 1080 - w), y0 = Math.max(0, (Math.min(...ys) + Math.max(...ys)) / 2 - h * (su + giu) / 2), u = h / H, dove = p => `left:${((p[0] - x0) / w * 100).toFixed(1)}%;top:${((p[1] - y0) / h * 100).toFixed(1)}%`;
+        box.innerHTML = `<svg viewBox="${[x0, y0, w, h].map(n => n.toFixed(1)).join(' ')}" preserveAspectRatio="none"><image href="storie/${c.sc}-nv.webp" width="1080" height="1920"/><path class="scia"/><path class="rotta" pathLength="1"/></svg><i class="segno molo fa-solid fa-anchor" style="${dove(m)}"></i>${distanzia(veri, m, 42 * u).map((p, i) => `<span class="segno" style="${dove(p)}">${i + 1}</span>`).join('')}`;
+        if (rotta.length > 1) { const d = tratto({ punto: (la, ln) => { const p = c.punto(la, ln); return [Math.max(p[0], x0 + 12 * u), p[1]]; } }, rotta); box.querySelectorAll('path').forEach(e => e.setAttribute('d', d)); }
     }
-    // Sulla carta della zona: una rotta sola, dalla banchina al posto scelto. Si ferma a 200 metri
-    async function versoPosto(box, luogo) {
-        const svg = box.querySelector('svg'), c = Storie.carta(BANCHINA, [luogo], true); if (!svg || !c) return; svg.classList.remove('viva'); const giro = box.dataset.giro = String(+(box.dataset.giro || 0) + 1);
-        try {
-            const r = await Storie.rottaStimata(BANCHINA, [luogo], true); if (!r || box.dataset.giro !== giro) return;
-            const km = x => Math.hypot((x[0] - luogo.lat) * 111.03, (x[1] - luogo.lng) * 85.44); let k = 0; r.punti.forEach((x, i) => { if (km(x) < km(r.punti[k]) - .001) k = i; });
-            const punti = r.punti.slice(0, k + 1); while (punti.length > 3 && km(punti[punti.length - 1]) < .2) punti.pop();
-            const d = tratto(box.carta, punti); svg.querySelectorAll('path').forEach(e => e.setAttribute('d', d)); svg.getBoundingClientRect(); svg.classList.add('viva');
-        } catch (e) { /* senza rotta restano i segnaposto */ }
-    }
-    window.Giri = { GIRI, POSTI, barca, persone, prezzo, benzina, ordina, cartaZona, versoPosto, alta: STAGIONE };
+    window.Giri = { GIRI, POSTI, barca, persone, prezzo, benzina, ordina, cartaGiro, alta: STAGIONE };
 })();
