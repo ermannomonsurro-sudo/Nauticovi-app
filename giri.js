@@ -4,11 +4,12 @@
     'use strict';
     const EURO_L = 2.5; // costo medio indicativo della benzina al litro
     const BARCHE = [
-        { k: /canaia/i, maratea: true, generica: true, it: "La nostra scelta se siete indecisi", en: "Our pick if you are not sure", es: "Nuestra elección si tenéis dudas" },
-        { k: /coverline/i, maratea: true, it: "La più capiente, per gruppi e famiglie", en: "The roomiest, for groups and families", es: "El de mayor capacidad, para grupos y familias" },
-        { k: /lancia/i, lenta: true, it: "Ampio prendisole, va più piano, costa meno", en: "Large sunbathing area, slower, costs less", es: "Amplio solárium, va más despacio, cuesta menos" },
-        { k: /bosun/i, it: "Compatto: cinque metri", en: "Compact: five metres", es: "Compacto: cinco metros" },
-        { k: /fiart|brezza/i, it: "Per coppie e piccole famiglie", en: "For couples and small families", es: "Para parejas y familias pequeñas" }
+        // In cima le due che si propongono per prime anche al telefono (gestore, 28/12/2026). Ogni barca ha il suo motivo per essere scelta.
+        { k: /coverline/i, maratea: true, it: "La più grande: fino a 6 persone", en: "The biggest: up to 6 people", es: "El más grande: hasta 6 personas" },
+        { k: /canaia/i, maratea: true, generica: true, it: "Gommone per cinque, comodo per tutta la giornata", en: "Inflatable for five, comfortable all day long", es: "Neumática para cinco, cómoda para todo el día" },
+        { k: /lancia/i, lenta: true, it: "Prendisole grande e prezzo più basso", en: "Large sunbathing area and the lowest price", es: "Solárium grande y el precio más bajo", nota: { it: "Con 30 CV va più piano delle altre e non plana: è l'ideale per l'Isola di Dino, senza fretta.", en: "With 30 hp it is slower than the others and does not plane: ideal for Dino Island, at an easy pace.", es: "Con 30 CV va más despacio que los demás y no planea: ideal para la Isla de Dino, sin prisa." } },
+        { k: /bosun/i, it: "Il più compatto, facile da manovrare", en: "The most compact, easy to handle", es: "La más compacta, fácil de manejar" },
+        { k: /fiart|brezza/i, it: "Scafo rigido, su misura per due o quattro", en: "Rigid hull, just right for two to four", es: "Casco rígido, a la medida de dos a cuatro" }
     ];
     // Litri e durata: gli stessi del vecchio calcolatore, confermati dal gestore il 26/12/2026
     const GIRI = {
