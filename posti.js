@@ -13,9 +13,9 @@
         es: { foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', scorri: 'Desliza', mappa: 'Ver en el mapa', prima: 'Foto anterior', dopo: 'Foto siguiente', costo: 'Día completo desde {e}, más combustible', alta: '{e} en julio y agosto', bassa: '{e} en los demás meses', minuti: '{m} min en barco', via: 'A {m} minutos del muelle.' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
-    const DRONE = 'sito/isola-dino.webp'; // dal video col drone (29/12/2026): prima foto dell'Isola di Dino, seguono quelle del gestionale
+    const DRONE = 'sito/isola-dino.webp'; // dal video col drone (29/12/2026): seconda foto dell'Isola di Dino, dopo la prima del gestionale
     const ZONE = [
-        { id: 'dino', min: 5, k: /^isola di dino/i, foto: [DRONE, F + 'uploads/1796846840524_nvv0e.jpg'], nome: ['Isola di Dino', 'Dino Island', 'Isla de Dino'], it: ['Di fronte a Praia', 'Dalla spiaggia la guardi. In barca le giri intorno ed entri nelle grotte a nuoto.'], en: ['Right in front of Praia', 'From the beach you look at it. By boat you go around it and swim into its caves.'], es: ['Enfrente de Praia', 'Desde la playa la miras. En barco la rodeas y entras a nado en sus cuevas.'], posti: [
+        { id: 'dino', min: 5, k: /^isola di dino/i, foto: [F + 'uploads/1796846840524_nvv0e.jpg', DRONE], nome: ['Isola di Dino', 'Dino Island', 'Isla de Dino'], it: ['Di fronte a Praia', 'Dalla spiaggia la guardi. In barca le giri intorno ed entri nelle grotte a nuoto.'], en: ['Right in front of Praia', 'From the beach you look at it. By boat you go around it and swim into its caves.'], es: ['Enfrente de Praia', 'Desde la playa la miras. En barco la rodeas y entras a nado en sus cuevas.'], posti: [
             { k: /azzurra/i, carta: 'azzurra', mare: { it: 'Dentro, il mare è blu cobalto', en: 'Inside, the sea is cobalt blue', es: 'Dentro, el mar es azul cobalto' }, rotta: 1, foto: [F + 'migrazione/4fc83b6a-251f-41c8-9bcf-ed7852cf930d_immagine_url.webp'], it: ['Grotta Azzurra', 'La più famosa dell’isola, per i riflessi cobalto del mare.'], en: ['Blue Grotto', 'The most famous cave on the island, for the cobalt reflections of the sea.'], es: ['Gruta Azul', 'La más famosa de la isla, por los reflejos cobalto del mar.'] },
             { k: /leone/i, carta: 'leone', mare: { it: 'Cerca il leone nella roccia', en: 'Spot the lion in the rock', es: 'Busca el león en la roca' }, min: 1, rotta: 1, foto: [F + 'uploads/1796846759887_yv3cl.jpg'], it: ['Grotta del Leone', 'Prende il nome dalla roccia a forma di leone sdraiato.'], en: ['Lion’s Cave', 'Named after the rock shaped like a lying lion.'], es: ['Gruta del León', 'Debe su nombre a la roca con forma de león tumbado.'] },
             { k: /cascat/i, carta: 'cascate', mare: { it: 'Dentro senti l’acqua che scorre', en: 'Inside you hear running water', es: 'Dentro se oye correr el agua' }, it: ['Grotta delle Cascate', 'Prende il nome dal suono dell’acqua che si sente all’interno.'], en: ['Waterfall Cave', 'Named after the sound of water you hear inside.'], es: ['Gruta de las Cascadas', 'Debe su nombre al sonido del agua que se oye dentro.'] }] },
@@ -37,7 +37,7 @@
     const testo = (p, i) => (p[L()] || p.it)[i] || p.it[i];
     let flotta = [];
     // Miniatura leggera fatta da Vercel (come in catalogo.html)
-    const mini = u => u === DRONE ? 'sito/isola-dino-mini.webp' : /^https:\/\/cbvpixcfhmedbapnvfmw\.supabase\.co\//.test(u) ? '/_vercel/image?w=256&q=75&url=' + encodeURIComponent(u) : u;
+    const mini = u => /^https:\/\/cbvpixcfhmedbapnvfmw\.supabase\.co\//.test(u) ? '/_vercel/image?w=256&q=75&url=' + encodeURIComponent(u) : u;
     const haFoto = p => !!(p.foto && p.foto.length);
     const nomeZona = z => z.nome[['it', 'en', 'es'].indexOf(L())];
     const fotoZona = z => (z.foto || (z.posti.find(p => p.foto && p.foto.length) || { foto: [''] }).foto)[0];
@@ -116,7 +116,7 @@
         righe.filter(r => r.categoria === 'destinazioni').forEach(r => { const p = tutti.find(x => x.k && x.k.test(r.titolo || '')), f = foto(r); if (p) p.nav = true; if (p && f.length && !(p.foto && p.foto.length > 1)) p.foto = f; });
         righe.filter(r => r.categoria === 'guida_destinazione').forEach(r => {
             const titolo = solo(r.titolo), comune = titolo + ' ' + (r.sottotitolo || ''), f = foto(r); if (!titolo) return;
-            const zona = ZONE.find(z => z.k && z.k.test(titolo)); if (zona) { if (f.length) zona.foto = (viste.has(zona) ? zona.foto : zona.id === 'dino' ? [DRONE] : []).concat(f); viste.add(zona); return; }
+            const zona = ZONE.find(z => z.k && z.k.test(titolo)); if (zona) { if (f.length) zona.foto = (viste.has(zona) ? zona.foto : []).concat(f[0], zona.id === 'dino' && !viste.has(zona) ? DRONE : [], f.slice(1)); viste.add(zona); return; }
             let p = tutti.find(x => x.k && x.k.test(titolo));
             if (!p) { p = { altro: 1 }; (/maratea/i.test(comune) ? ZONE[2] : /praia|dino/i.test(comune) ? ZONE[0] : ZONE[1]).posti.push(p); tutti.push(p); }
             if (f.length) p.foto = f;
