@@ -13,17 +13,17 @@
         arco: { x: 755, y: 1320, lato: 'd', ex: 830, ey: 1330, rotta: 'M738 1184Q720 1186 712 1194Q704 1202 704 1243Q704 1284 736 1314', nuoto: 'M736 1314L755 1320' }
     };
     const T = {
-        it: { banchina: 'Banchina', rotta: 'Rotta indicativa dalla banchina', carta: 'Posti sulla carta del navigatore' },
-        en: { banchina: 'Dock', rotta: 'Approximate route from the dock', carta: 'Places on the navigator chart' },
-        es: { banchina: 'Muelle', rotta: 'Ruta orientativa desde el muelle', carta: 'Lugares en la carta del navegador' }
+        it: { banchina: 'Banchina', foto: 'Foto', rotta: 'Rotta indicativa dalla banchina', carta: 'Posti sulla carta del navigatore' },
+        en: { banchina: 'Dock', foto: 'Photos', rotta: 'Approximate route from the dock', carta: 'Places on the navigator chart' },
+        es: { banchina: 'Muelle', foto: 'Fotos', rotta: 'Ruta orientativa desde el muelle', carta: 'Lugares en la carta del navegador' }
     };
     const pc = (v, t) => (v / t * 100).toFixed(2) + '%', fermo = matchMedia('(prefers-reduced-motion: reduce)');
-    let scelto = 'castrocucco', visto = false;
-    // posti: [{ id, nome, frase }] nella lingua in uso; box: dove disegnare
+    let scelto = 'castrocucco', visto = false, aggiorna = null;
+    // posti: [{ id, nome, frase, foto }] nella lingua in uso; box: dove disegnare
     window.CartaNavigatore = function (box, posti) {
         const t = T[document.documentElement.lang] || T.it, suCarta = posti.filter(p => POSTI[p.id]); if (!suCarta.length) return;
         if (!suCarta.some(p => p.id === scelto)) scelto = suCarta[0].id;
-        box.innerHTML = `<p class="cn-guida" aria-live="polite"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span><b></b><span></span></span></p>
+        box.innerHTML = `<div class="cn-guida"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span aria-live="polite"><b></b><span></span></span><button type="button" class="cn-foto" hidden>${t.foto}</button></div>
             <div class="cn-carta"><svg viewBox="0 0 ${LARGA} ${ALTA}" aria-hidden="true"><path class="cn-terra" d="${TERRA}"/><rect fill="#F3EFE6" x="1050" y="-10" width="170" height="1420"/>
                 <text class="cn-luogo" x="1150" y="330" text-anchor="end">Maratea</text><text class="cn-luogo" x="1150" y="860" text-anchor="end">Praia a Mare</text>
                 ${suCarta.map(({ id }) => { const p = POSTI[id]; return `<path class="cn-filo" d="M${p.x} ${p.y}L${p.ex} ${p.ey}"/>`; }).join('')}
@@ -39,12 +39,16 @@
         function mostra(anima) {
             const p = POSTI[scelto], x = suCarta.find(q => q.id === scelto), g = box.querySelector('.cn-guida span');
             g.children[0].textContent = x.nome; g.children[1].textContent = x.frase;
-            box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === scelto)); box.querySelectorAll('circle').forEach(c => c.classList.toggle('qui', c.dataset.id === scelto));
+            box.querySelector('.cn-foto').hidden = !x.foto; ul.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === scelto)); box.querySelectorAll('circle').forEach(c => c.classList.toggle('qui', c.dataset.id === scelto));
             box.querySelector('.cn-nuoto').setAttribute('d', p.nuoto);
             box.querySelectorAll('.cn-bordo, .cn-rotta').forEach(r => { r.setAttribute('d', p.rotta); if (anima && !fermo.matches && r.animate) r.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1100, easing: 'cubic-bezier(.3,0,.2,1)' }); });
         }
+        box.querySelector('.cn-foto').onclick = () => document.dispatchEvent(new CustomEvent('carta-foto', { detail: scelto }));
+        aggiorna = id => { if (!suCarta.some(p => p.id === id)) return; scelto = id; visto = true; mostra(true); };
         mostra(false);
         // la prima volta la rotta si disegna quando la carta entra nello schermo
         if (!visto && window.IntersectionObserver) { const o = new IntersectionObserver(v => { if (!v[0].isIntersecting) return; o.disconnect(); if (!visto && box.contains(ul)) { visto = true; mostra(true); } }, { threshold: .55 }); o.observe(box.querySelector('.cn-carta')); }
     };
+    window.CartaNavigatore.ha = id => !!POSTI[id];
+    window.CartaNavigatore.scegli = id => aggiorna && aggiorna(id); // da un posto della pagina
 })();

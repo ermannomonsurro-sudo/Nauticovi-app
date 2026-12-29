@@ -15,5 +15,5 @@
     const s = document.createElement('style');
     s.textContent = 'img[src$="#a"]{object-position:22% 50%}img[src$="#b"]{object-position:88% 50%}.finta::before{content:"Foto di prova";position:absolute;z-index:2;top:.9rem;left:1.1rem;padding:.25rem .6rem;border-radius:99px;background:rgba(10,36,48,.85);color:#fff;font:700 13px/1.3 Figtree,sans-serif}';
     document.head.append(s);
-    new MutationObserver(() => document.querySelectorAll('.foto, .cop').forEach(e => { if (e.querySelector('img[src*="wikimedia"]')) e.classList.add('finta'); })).observe(document.getElementById('zone'), { childList: true });
+    new MutationObserver(() => document.querySelectorAll('.scatto').forEach(e => { if (e.querySelector('img[src*="wikimedia"]')) e.classList.add('finta'); })).observe(document.getElementById('zone'), { childList: true });
 })();
