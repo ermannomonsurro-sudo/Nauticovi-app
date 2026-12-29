@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="contorno.css">
     <script src="contatti.js" defer></script>
     <style>
-        .testata { background-position: 72% 60%; } .testata .titolo { flex: 1; display: flex; flex-direction: column; padding-bottom: 1.6rem; } .testata .biglietto { margin-top: auto; } .testata { min-height: 66vh; min-height: 66svh; }
+        .testata { background-image: url(sito/sup-mare.webp); background-position: 50% 60%; } @media (min-width: 768px) { .testata { background-image: url(sito/sup-mare-largo.webp); background-position: 50% 50%; } } .testata .titolo { flex: 1; display: flex; flex-direction: column; padding-bottom: 1.6rem; } .testata .biglietto { margin-top: auto; } .testata { min-height: 66vh; min-height: 66svh; }
         /* Le pose, disegnate con i colori del navigatore */
         .pose { display: grid; gap: .9rem; margin-top: 1.4rem; } .pose li { display: grid; grid-template-columns: 104px 1fr; gap: 1rem; align-items: center; } .pose svg { display: block; width: 104px; height: 104px; border-radius: 1.3rem; background: #A9E3E8; fill: none; stroke-linecap: round; stroke-linejoin: round; } .pose h3 { font: 900 28px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } .pose p { margin-top: .25rem; line-height: 1.4; text-wrap: pretty; }
         @media (min-width: 768px) { .pose { grid-template-columns: repeat(4, 1fr); gap: 1.75rem; margin-top: 2.25rem; } .pose li { grid-template-columns: 1fr; align-content: start; } .pose svg { width: 100%; height: auto; } .testata .biglietto { margin-top: 1.75rem; } .testata .titolo { flex: none; } }
@@ -30,7 +30,7 @@
 </head>
 <body>
     <a href="#contenuto" class="salta" data-t="salta">Salta al contenuto</a>
-    <header class="testata" style="background-image:url(https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/migrazione/4fc83b6a-251f-41c8-9bcf-ed7852cf930d_immagine_url.webp)">
+    <header class="testata">
         <div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><div class="insegna"><b data-t="sopra">In SUP</b><span data-t="sopra2">A Praia a Mare</span></div><div data-barra="menu"></div><script src="menu.js"></script></div>
         <div class="stretto titolo">
             <h1 data-t="h1">In piedi sul mare</h1>
