@@ -71,6 +71,7 @@
         }).join('');
         // Sulla carta del navigatore: nome, minuti dove sono certi, e perché andarci
         window.CartaNavigatore?.($('carta-nav'), ZONE.flatMap(z => z.posti.filter(suCarta).map(p => ({ id: p.carta, nome: testo(p, 0).replace(/ \(.*\)$/, ''), foto: haFoto(p), frase: (p.min ? tt('minuti', { m: z.min }) + '. ' : '') + p.mare[L()] + '.' }))));
+        misuraTutte();
         $('tappe').innerHTML = ZONE.map(z => `<li><img src="${esc(mini(fotoZona(z)))}" alt="" loading="lazy">${esc(nomeZona(z))}</li>`).join('');
         const minimo = alta => Math.min(...flotta.map(b => Giri.prezzo(b, alta, Giri.GIRI.completo.durata)).filter(Boolean)), eu = v => L() === 'en' ? '€' + v : v + '\u00a0€', e = minimo(Giri.alta), q = minimo(!Giri.alta); $('costo').hidden = !isFinite(e);
         if (isFinite(e)) $('costo').innerHTML = esc(tt('costo', { e: eu(e) })) + (isFinite(q) && q !== e ? `<span>${esc(tt(Giri.alta ? 'bassa' : 'alta', { e: eu(q) }))}</span>` : '');
@@ -87,11 +88,14 @@
         e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); el.tabIndex = -1; el.style.outline = 'none'; el.focus({ preventScroll: true }); scendi(el);
     });
     const dolce = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    // Al telefono lo spazio sotto la foto segue il testo in vista: se è corto, la zona dopo sale. Sul computer testo e foto sono affiancati e l'altezza resta ferma
+    const misura = zona => { const d = zona.querySelector('.detto'), q = d.querySelector('.qui'); d.style.height = innerWidth < 768 && q ? q.offsetHeight + 'px' : ''; }, misuraTutte = () => document.querySelectorAll('.zona').forEach(misura);
+    addEventListener('resize', misuraTutte); if (document.fonts && document.fonts.ready) document.fonts.ready.then(misuraTutte);
     // La foto in vista comanda: trattini, nome, testo e posto acceso la seguono
     function segui(zona, n) {
         const s = zona.querySelectorAll('.scatto')[n]; if (!s || zona.dataset.n === String(n)) return; zona.dataset.n = n;
         zona.querySelectorAll('.punti i').forEach((x, j) => x.classList.toggle('qui', j === n)); zona.querySelectorAll('.cambia').forEach(x => x.classList.toggle('qui', x.dataset.k === s.dataset.k));
-        zona.classList.toggle('dentro', s.dataset.k !== '0');
+        zona.classList.toggle('dentro', s.dataset.k !== '0'); misura(zona);
         const b = [...zona.querySelectorAll('[data-a]')], q = b.filter(x => +x.dataset.a <= n).pop(); b.forEach(x => x.setAttribute('aria-pressed', x === q));
         const f = zona.querySelectorAll('.freccia'); if (f[0]) { f[0].hidden = !n; f[1].hidden = n === zona.querySelectorAll('.scatto').length - 1; }
     }
