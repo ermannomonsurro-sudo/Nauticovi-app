@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>La scia (anteprima) | Nauticovi</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="tema.css">
+    <link rel="stylesheet" href="pagine.css">
+    <script src="contatti.js" defer></script>
+    <style>
+        body { background: var(--abisso); } main { display: block; padding: 0; }
+        #giro { position: relative; height: 760vh; height: 760svh; } #palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; color: #fff; } #mare { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .via { visibility: hidden; }
+        #testa { position: absolute; inset: 0; display: flex; flex-direction: column; background: linear-gradient(to bottom, rgba(5,24,32,.82), rgba(5,24,32,.6) 38%, rgba(5,24,32,0) 60%), linear-gradient(to top, rgba(5,24,32,.9), rgba(5,24,32,.7) 26%, rgba(5,24,32,0) 44%); }
+        .cima { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; position: relative; z-index: 5; } #testa h1 { margin: 1rem 0 .8rem; } #testa .stretto > p { font-size: 18px; max-width: 24rem; }
+        .mete { margin-top: auto; padding-bottom: .25rem; } .mete p { font-weight: 700; margin-bottom: .6rem; } .mete ul { display: flex; flex-wrap: wrap; gap: .6rem; } .mete button { min-height: 48px; padding: 0 1.1rem; border-radius: 99px; border: 2px solid rgba(255,255,255,.75); background: rgba(5,24,32,.5); color: #fff; font: 700 16px Figtree, sans-serif; cursor: pointer; }
+        .giu { display: grid; place-items: center; height: 52px; font-size: 18px; color: #fff; } @media (prefers-reduced-motion: no-preference) { .giu i { animation: giu 1.8s ease-in-out infinite; } } @keyframes giu { 50% { transform: translateY(7px); } }
+        .scheda { position: absolute; inset: 0; display: flex; align-items: flex-end; background: var(--abisso); clip-path: circle(0 at 50% 50%); } .scheda img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.25 - .25 * var(--k, 1))); } .scheda::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(to top, rgba(5,24,32,.94), rgba(5,24,32,.72) 48%, rgba(5,24,32,0)); }
+        .scheda .stretto { position: relative; z-index: 1; padding-bottom: 5.5rem; opacity: 0; transform: translateY(20px); transition: opacity .35s, transform .35s; } .scheda.aperta .stretto { opacity: 1; transform: none; } .scheda h2, #fine h2 { font-size: clamp(60px, 18vw, 120px); line-height: .84; text-transform: uppercase; color: #fff; } .scheda h2:focus { outline: none; box-shadow: none; } .scheda p { margin: .9rem 0 .5rem; max-width: 34rem; font-size: 18px; line-height: 1.45; } .scheda a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; font-size: 17px; text-underline-offset: 5px; }
+        #fine { position: absolute; inset: auto 0 0; padding: 4rem 0 4.75rem; background: linear-gradient(to top, #0A2430 62%, rgba(10,36,48,0)); } #fine h2 { font-size: clamp(52px, 15.5vw, 104px); } #fine p { margin: .8rem 0 1.2rem; max-width: 30rem; font-size: 18px; line-height: 1.45; } #fine .tasto { width: 100%; max-width: 24rem; }
+        #moto { position: absolute; z-index: 6; left: 1.25rem; bottom: .9rem; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .95rem; border: 0; border-radius: 99px; background: rgba(5,24,32,.72); color: #fff; font: 700 14px Figtree, sans-serif; cursor: pointer; }
+        #testa .mete { margin-bottom: 0; } #testa .giu { margin-bottom: .6rem; } #palco :focus-visible { outline: 3px solid var(--onda); outline-offset: 3px; box-shadow: none; } footer { color: #D6E0E2; }
+        @media (min-width: 700px) { #fine { inset: 0 0 0 auto; width: 46%; display: grid; align-items: center; padding: 0; background: linear-gradient(to left, rgba(10,36,48,.96) 70%, rgba(10,36,48,0)); } #fine .stretto { padding-left: 5rem; } #fine .tasto { width: auto; } }
+    </style>
+</head>
+<body>
+    <a class="salta" href="#fine-t">Salta al contenuto</a>
+    <main id="contenuto"><div id="giro"><div id="palco">
+            <canvas id="mare" aria-hidden="true"></canvas>
+            <article id="p-maratea" class="scheda" aria-labelledby="t-maratea"><img src="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/migrazione/38f14fdf-441f-4fff-8d9e-a1ce965675a3_immagine_url.jpg" alt=""><div class="stretto"><h2 id="t-maratea" tabindex="-1">Maratea</h2><p><b>A 30 minuti dalla banchina.</b> Una baia dopo l’altra, con la maschera e il pranzo a bordo.</p><a href="destinazioni.html#maratea">Guarda i posti</a></div></article>
+            <article id="p-dino" class="scheda" aria-labelledby="t-dino"><img src="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796846840524_nvv0e.jpg" alt=""><div class="stretto"><h2 id="t-dino" tabindex="-1">Isola di Dino</h2><p><b>A 5 minuti dalla banchina.</b> Dalla spiaggia la guardi. In barca le giri intorno ed entri nelle grotte a nuoto.</p><a href="destinazioni.html#dino">Guarda i posti</a></div></article>
+            <article id="p-arco" class="scheda" aria-labelledby="t-arco"><img src="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/migrazione/bf93f552-7880-4757-b961-53df232562c1_immagine_url.jpg" alt=""><div class="stretto"><h2 id="t-arco" tabindex="-1">Arco Magno</h2><p><b>A 12 minuti dalla banchina.</b> Un arco di roccia scavato dal mare. Dalla barca lo vedi intero, con il cielo dentro.</p><a href="destinazioni.html#arcomagno">Guarda i posti</a></div></article>
+            <section id="fine" class="via" aria-labelledby="fine-t"><div class="stretto"><h2 id="fine-t">Questa è la tua scia</h2><p>Circa <b id="km">17</b> km di costa, da Maratea all’Arco Magno. Dal vero la guidi tu, senza patente.</p><a class="tasto" href="catalogo.html?giro=completo">Scegli la barca</a></div></section>
+            <header id="testa"><div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><div data-barra="menu"></div><script src="menu.js"></script></div>
+                <div class="stretto"><h1>Scendi lungo la costa</h1><p>Scorri: la barca la guidi tu.</p></div>
+                <div class="stretto mete"><p id="mete-t">Oppure vai dritto a</p><ul aria-labelledby="mete-t"><li><button type="button" data-vai="0">Maratea</button></li><li><button type="button" data-vai="1">Isola di Dino</button></li><li><button type="button" data-vai="2">Arco Magno</button></li></ul></div>
+                <div class="giu" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></div></header>
+            <button type="button" id="moto" aria-pressed="false"><i class="fa-solid fa-water" aria-hidden="true"></i><span>Ferma il mare</span></button>
+    </div></div></main>
+    <footer><strong>NAUTICOVI, Praia a Mare (CS)</strong><br><a href="privacy.html" data-link-privacy>Privacy e cookie</a></footer>
+    <script type="application/json" id="testi">{"en": {}, "es": {}}</script>
+    <script src="scia.js"></script>
+    <script src="pagina.js"></script>
+</body>
+</html>
