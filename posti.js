@@ -75,6 +75,17 @@
         const minimo = alta => Math.min(...flotta.map(b => Giri.prezzo(b, alta, Giri.GIRI.completo.durata)).filter(Boolean)), eu = v => L() === 'en' ? '€' + v : v + '\u00a0€', e = minimo(Giri.alta), q = minimo(!Giri.alta); $('costo').hidden = !isFinite(e);
         if (isFinite(e)) $('costo').innerHTML = esc(tt('costo', { e: eu(e) })) + (isFinite(q) && q !== e ? `<span>${esc(tt(Giri.alta ? 'bassa' : 'alta', { e: eu(q) }))}</span>` : '');
     }
+    // Dai tre riquadri (e dalla freccetta) si scende scorrendo, non con un salto: si vede che la pagina continua. Più è lontana la zona, più dura (al massimo 1,8 s). Un tocco o la rotella lo ferma
+    function scendi(el) {
+        const da = scrollY, metri = el.getBoundingClientRect().top, durata = Math.min(1800, 800 + Math.abs(metri) * .25), t0 = performance.now(); let via = true;
+        const ferma = () => { via = false; ['wheel', 'touchstart', 'keydown'].forEach(x => removeEventListener(x, ferma)); }; ['wheel', 'touchstart', 'keydown'].forEach(x => addEventListener(x, ferma, { passive: true }));
+        const passo = ora => { if (!via) return; const t = Math.min(1, Math.max(0, (ora - t0) / durata)), k = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; scrollTo({ top: da + (t < 1 ? metri * k : el.getBoundingClientRect().top + scrollY - da), behavior: 'instant' }); if (t < 1) requestAnimationFrame(passo); else ferma(); };
+        requestAnimationFrame(passo);
+    }
+    $('testata').addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#"]'), el = a && $(a.getAttribute('href').slice(1)); if (!el || e.ctrlKey || e.metaKey || e.shiftKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); el.tabIndex = -1; el.style.outline = 'none'; el.focus({ preventScroll: true }); scendi(el);
+    });
     const dolce = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
     // La foto in vista comanda: trattini, nome, testo e posto acceso la seguono
     function segui(zona, n) {
