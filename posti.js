@@ -110,11 +110,11 @@
     async function carica() {
         try {
             const r = await fetch(URL_DB + '?select=*&categoria=in.(guida_destinazione,destinazioni,flotta)&order=ordine.asc,created_at.asc', { headers: { apikey: CHIAVE } }); if (!r.ok) return;
-            const righe = await r.json(); flotta = righe.filter(x => x.categoria === 'flotta' && !x.ritirata); unisci(righe); disegna(); mira();
+            const righe = await r.json(); flotta = righe.filter(x => x.categoria === 'flotta' && !x.ritirata); unisci(righe); window.provaFoto?.(ZONE); disegna(); mira();
         } catch (e) { /* senza rete restano i posti scritti qui */ }
     }
     // Arrivando da un indirizzo come #maratea si va alla zona, a meno che il visitatore abbia già cominciato a scorrere
     const mira = () => { if (!mosso && location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); };
     let mosso = false; for (const ev of ['touchmove', 'wheel', 'keydown']) addEventListener(ev, () => mosso = true, { once: true, passive: true });
-    disegna(); mira(); document.fonts?.ready.then(mira); document.addEventListener('lingua', disegna); carica();
+    window.provaFoto?.(ZONE); disegna(); mira(); document.fonts?.ready.then(mira); document.addEventListener('lingua', disegna); carica();
 })();
