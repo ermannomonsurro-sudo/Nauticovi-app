@@ -1,4 +1,4 @@
-// Pagina Destinazioni: si scorre in giù, una zona dopo l'altra (Isola di Dino, Arco Magno, Maratea). Ogni zona ha una sola foto grande: sotto ci sono i suoi posti da toccare, e foto, nome e testo cambiano insieme. In alto restano le tappe (#tappe-su). "Vedi sulla mappa" porta alla carta col posto già scelto, "Foto" riporta indietro.
+// Pagina Destinazioni: si scorre in giù, una zona dopo l'altra (Isola di Dino, Arco Magno, Maratea). Ogni zona ha una sola foto grande: sotto ci sono i suoi posti da toccare, e foto, nome e testo cambiano insieme. "Vedi sulla mappa" porta alla carta col posto già scelto, "Foto" riporta indietro.
 // Le rotte non stanno accanto ai posti: c'è una sola carta, quella del navigatore (carta-navigatore.js), con i posti principali da toccare. Vale se quei posti hanno una riga con le coordinate in CMS › destinazioni; gli altri stanno solo nel navigatore. In fondo "Tutti e tre in un giorno", con l'unico prezzo (giornata intera, barca più economica) e l'unico "Scegli la barca".
 // Gestionale: CMS › Destinazioni › "Scheda destinazione". Se il titolo è quello di un posto qui sotto, foto e testo prendono il suo posto; se è nuovo, si aggiunge.
 // Il Comune decide la zona: Praia = Isola di Dino, Maratea = Maratea, tutti gli altri = Arco Magno. Un posto compare con la sua scheda solo quando ha una foto.
@@ -8,9 +8,9 @@
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', mappa: 'Vedi sulla mappa', breve: 'Mappa', prima: 'Foto precedente', dopo: 'Foto successiva', costo: 'Giornata intera da {e}, più carburante', minuti: '{m} min in barca', via: 'A {m} minuti dalla banchina.' },
-        en: { foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', mappa: 'See it on the map', breve: 'Map', prima: 'Previous photo', dopo: 'Next photo', costo: 'Full day from {e}, plus fuel', minuti: '{m} min by boat', via: '{m} minutes from the dock.' },
-        es: { foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', mappa: 'Ver en el mapa', breve: 'Mapa', prima: 'Foto anterior', dopo: 'Foto siguiente', costo: 'Día completo desde {e}, más combustible', minuti: '{m} min en barco', via: 'A {m} minutos del muelle.' }
+        it: { foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', mappa: 'Vedi sulla mappa', prima: 'Foto precedente', dopo: 'Foto successiva', costo: 'Giornata intera da {e}, più carburante', minuti: '{m} min in barca', via: 'A {m} minuti dalla banchina.' },
+        en: { foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', mappa: 'See it on the map', prima: 'Previous photo', dopo: 'Next photo', costo: 'Full day from {e}, plus fuel', minuti: '{m} min by boat', via: '{m} minutes from the dock.' },
+        es: { foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', mappa: 'Ver en el mapa', prima: 'Foto anterior', dopo: 'Foto siguiente', costo: 'Día completo desde {e}, más combustible', minuti: '{m} min en barco', via: 'A {m} minutos del muelle.' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
     const ZONE = [
@@ -65,7 +65,6 @@
                 <div class="stretto scelta">${piu ? `<ul class="${tocca.length < 4 ? 'tre' : ''}" aria-label="${esc(tt('foto', { p: nome }))}">${tocca.map(v => `<li><button type="button" data-a="${v.a}" aria-pressed="false"><img src="${esc(mini(v.u))}" alt="" loading="lazy"><span>${esc(v.nome)}</span></button></li>`).join('')}</ul>` : ''}
                 <div class="detto" aria-live="polite">${voci.map((v, k) => `<div class="cambia${k ? '' : ' qui'}" data-k="${k}" data-carta="${esc(v.carta || '')}"><p class="perche">${v.testo}</p>${window.CartaNavigatore?.ha(v.carta) ? `<button type="button" class="va"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${esc(tt('mappa'))}</button>` : ''}</div>`).join('')}</div></div></div></section>`;
         }).join('');
-        const su = $('tappe-su'); su.setAttribute('aria-label', tt('zone')); su.innerHTML = `<ul>${ZONE.map(z => [z.id, nomeZona(z)]).concat([['mappa', tt('breve')]]).map(([id, n]) => `<li><a href="#${id}">${esc(n)}</a></li>`).join('')}</ul>`; dove();
         // Sulla carta del navigatore: nome, minuti dove sono certi, e perché andarci
         window.CartaNavigatore?.($('carta-nav'), ZONE.flatMap(z => z.posti.filter(p => p.carta).map(p => ({ id: p.carta, nome: testo(p, 0).replace(/ \(.*\)$/, ''), foto: haFoto(p), frase: (p.min ? tt('minuti', { m: z.min }) + '. ' : '') + p.mare[L()] + '.' }))));
         $('tappe').innerHTML = ZONE.map(z => `<li><img src="${esc(mini(fotoZona(z)))}" alt="" loading="lazy">${esc(nomeZona(z))}</li>`).join('');
@@ -89,17 +88,6 @@
     });
     // Dalla carta alle foto dello stesso posto
     document.addEventListener('carta-foto', e => { const t = document.querySelector(`.detto [data-carta="${e.detail}"]:not([data-k="0"])`) || document.querySelector(`.detto [data-carta="${e.detail}"]`); if (!t) return; const zona = t.closest('.zona'), s = [...zona.querySelectorAll('.scatto')].findIndex(x => x.dataset.k === t.dataset.k); porta(zona, s, 'instant'); zona.scrollIntoView({ behavior: dolce() }); });
-    // Le tappe in alto: acceso il nome della zona in vista
-    let attesa = 0;
-    function dove() {
-        attesa = 0; const a = [...document.querySelectorAll('#tappe-su a')], alto = a.map(x => $(x.hash.slice(1)).getBoundingClientRect().top - innerHeight * .4); let k = -1; alto.forEach((y, i) => { if (y <= 0) k = i; });
-        a.forEach((x, i) => { i === k ? x.setAttribute('aria-current', 'location') : x.removeAttribute('aria-current'); });
-        // La linea arriva sotto il nome della zona aperta e da lì va verso il prossimo; sulla mappa è piena
-        const L0 = $('tappe-su'), fine = i => i === 3 ? L0.offsetWidth : a[i].getBoundingClientRect().right, tra = k >= 0 && k < 3 ? Math.min(1, -alto[k] / (alto[k + 1] - alto[k])) : 0;
-        L0.style.setProperty('--p', k < 0 ? 0 : (fine(k) + (k < 3 ? (fine(k + 1) - fine(k)) * tra : 0)) / L0.offsetWidth);
-    }
-    addEventListener('scroll', () => { attesa = attesa || requestAnimationFrame(dove); }, { passive: true }); addEventListener('resize', dove);
-
     // Dal gestionale: "destinazioni" (portale) dà solo una foto a chi non l'ha; "guida_destinazione" comanda su foto e testo
     function unisci(righe) {
         const foto = r => [r.immagine_url, r.foto_2, r.foto_3].filter(u => /^https:/.test(u || '') && !/images\.unsplash\.com/.test(u)), tutti = ZONE.flatMap(z => z.posti), viste = new Set();
