@@ -19,43 +19,102 @@
     <link rel="stylesheet" href="tema.css">
     <link rel="stylesheet" href="pagine.css">
     <script src="contatti.js" defer></script>
+    <style>
+        /* Pagina di contorno: corta, stessi pezzi delle tre principali (foto con titolo in alto, colori del navigatore, fondo marino, scheda bianca) */
+        main { display: block; padding: 0; }
+        .testata { min-height: 58vh; min-height: 58svh; background-position: 88% 50%; } .testata::before { background: linear-gradient(to bottom, rgba(5,24,32,.66) 0, rgba(5,24,32,.6) 225px, rgba(5,24,32,0) 320px); } @media (max-width: 599px) { .testata { background-size: auto 114%; background-position: 86% 0; } } .testata .titolo { margin-top: 0; padding-top: .75rem; padding-bottom: 11rem; } .testata .titolo :is(p, h1) { text-shadow: 0 1px 10px rgba(5,24,32,.45); } .testata h1 { margin-bottom: .9rem; } .titolo p { text-wrap: balance; }
+        main h2 { font-size: clamp(42px, 12.4vw, 72px); line-height: .86; text-transform: uppercase; }
+        /* Come va: le tappe della giornata lungo la rotta */
+        .come { padding-block: 2.25rem 1.5rem; } .rotta-passi { margin-top: 1.4rem; } .rotta-passi li { padding: 0 0 1.15rem 2.9rem; } .rotta-passi h3 { font: 900 30px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } .rotta-passi p { margin-top: .25rem; line-height: 1.45; text-wrap: pretty; }
+        /* Tre regole: un disegno con i colori del navigatore, poi tre righe corte */
+        .regole { background: #fff; padding-top: 2.25rem; scroll-margin-top: 0 !important; } .mare { display: block; width: 100%; height: auto; margin-top: 1.1rem; background: #A9E3E8; } .mare text { font: 800 14px Figtree, system-ui, sans-serif; fill: #0A2430; } .mare .grande { font: 900 38px "Big Shoulders Display", Impact, sans-serif; } .mare .su-terra { fill: #5C5544; }
+        .mare .nuoto { stroke-dasharray: .5 9; animation: nuota 1.6s linear infinite; } @keyframes nuota { to { stroke-dashoffset: -19; } } .mare .barca-su { animation: dondola 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } @keyframes dondola { 50% { transform: rotate(3deg) translateY(-1.5px); } } @media (prefers-reduced-motion: reduce) { .mare * { animation: none !important; } }
+        .tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 1.1rem 1.4rem; text-align: center; } .tre li { padding-inline: .55rem; font-size: 15px; line-height: 1.3; } .tre li + li { border-left: 1px solid #D5DEE1; } .tre li:first-child { padding-left: 0; } .tre li:last-child { padding-right: 0; } .tre i { display: block; margin-bottom: .45rem; font-size: 22px; color: #0C6779; } .tre .no { color: #B91C1C; } .tre b { display: block; color: var(--abisso); font-size: 16px; line-height: 1.15; margin-bottom: .2rem; }
+        /* Cosa portare: sott'acqua, come "A bordo trovi" nella flotta */
+        .borsa { padding-block: 3.4rem 2rem; color: #fff; background: linear-gradient(rgba(6,40,52,.6), rgba(6,40,52,.6)), #0C6779 url(storie/acqua-nv.webp) center top / cover; } .borsa h2 { color: #fff; } .borsa ul { display: grid; gap: .95rem; margin-top: 1.3rem; } .borsa li { display: grid; grid-template-columns: 34px 1fr; column-gap: 1rem; align-items: center; } .borsa li > i { font-size: 27px; text-align: center; color: var(--onda); } .borsa li b { display: block; font: 900 clamp(32px, 9.4vw, 46px)/.95 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } .borsa li span { display: block; margin-top: .1rem; font-size: 16px; line-height: 1.3; color: #E6F1F2; } .borsa > .stretto > p { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.3); font-size: 17px; line-height: 1.45; }
+        .dubbi { padding-block: 1.5rem; }
+        .via { padding-block: 2.25rem; } .via h2 { margin-bottom: .3rem; } .via .tasti { margin-top: 1.4rem; }
+        @media (max-width: 359px) { .insegna :is(h1, b) { font-size: 19px; } .insegna span { display: none; } }
+        @media (min-width: 768px) {
+            .testata { background-position: 50% 45%; } .testata::before { background: linear-gradient(to right, rgba(5,24,32,.82), rgba(5,24,32,.45) 48%, rgba(5,24,32,0) 80%); } .testata .titolo { margin-top: auto; padding-bottom: 3.5rem; }
+            .come, .borsa, .dubbi, .via { padding-block: 5rem; } .rotta-passi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.5rem; } .rotta-passi li { padding: 3rem 0 0; } .rotta-passi li::after { left: 14px; right: -24px; top: 13px; bottom: auto; width: auto; height: 4px; } .rotta-passi li::before { left: 0; }
+            .regole { padding-block: 5rem; } .regole .due { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; max-width: 64rem; margin: 2rem auto 0; padding-inline: 1.25rem; } .mare { margin: 0; border-radius: 1.5rem; } .tre { grid-template-columns: 1fr; text-align: left; padding: 0; gap: 1.4rem; } .tre li, .tre li:first-child, .tre li:last-child { display: grid; grid-template-columns: 2.6rem 1fr; padding: 0; font-size: 18px; } .tre li + li { border-left: 0; } .tre i { grid-row: span 2; font-size: 26px; } .tre b { font-size: 21px; }
+            .borsa ul { grid-template-columns: 1fr 1fr; gap: 1.8rem 3rem; }
+        }
+    </style>
 </head>
 <body>
-    <a href="#contenuto" class="salta" data-t="t32">Salta al contenuto</a>
-    <header class="testata " style="background-image:url(https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg)">
-        <div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><div data-barra="menu"></div><script src="menu.js"></script></div>
+    <a href="#contenuto" class="salta" data-t="salta">Salta al contenuto</a>
+    <header class="testata" style="background-image:url(https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587592246_42gx2.jpg)">
+        <div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><div class="insegna"><b data-t="sopra">La tua giornata</b><span data-t="sopra2">In barca, senza patente</span></div><div data-barra="menu"></div><script src="menu.js"></script></div>
         <div class="stretto titolo">
-            <p data-t="t1">La tua giornata in barca</p><h1 data-t="t2">Mai guidato una barca?</h1><p data-t="t3">Fino a 40 CV si guida senza patente. Prima di partire ti spieghiamo tutto in 5 minuti.</p>
+            <h1 data-t="h1">Mai guidato una barca?</h1>
+            <p data-t="sotto">Ti spieghiamo tutto in 5 minuti.</p>
         </div>
     </header>
     <main id="contenuto">
-        <section><div class="stretto">
-            <h2 data-t="t4">Come va</h2><ol class="rotta-passi">
-                <li><h3 data-t="t5">In banchina</h3><p data-t="t6">Ti mostriamo comandi, ancora e dotazioni di sicurezza. I giubbotti ci sono per tutti, bambini compresi. Chiedi tutto quello che vuoi.</p></li>
-                <li><h3 data-t="t7">In mare</h3><p data-t="t8">Il navigatore sul telefono ti guida, ti avvisa vicino alle zone vietate e quando è ora di rientrare.</p></li>
-                <li><h3 data-t="t9">Quando ti fermi</h3><p data-t="t10">Cali l'ancora su sabbia chiara, mai su roccia o posidonia, e fai il bagno.</p></li>
-                <li><h3 data-t="t11">Al rientro</h3><p data-t="t12">Torni all'orario concordato e paghi solo il carburante che hai usato.</p></li>
+        <section class="come" aria-labelledby="come-t"><div class="stretto">
+            <h2 id="come-t" data-t="come">Come va</h2>
+            <ol class="rotta-passi">
+                <li><h3 data-t="p1">15 minuti prima</h3><p data-t="p1d">Ti mostriamo comandi, ancora e sicurezza. Chiedi tutto.</p></li>
+                <li><h3 data-t="p2">In mare</h3><p data-t="p2d">Il navigatore ti guida, segnala le zone vietate e ti dice quando rientrare.</p></li>
+                <li><h3 data-t="p3">Sosta bagno</h3><p data-t="p3d">Ancora sulla sabbia chiara, mai su roccia o posidonia.</p></li>
+                <li><h3 data-t="p4">Al rientro</h3><p data-t="p4d">All’orario concordato. Paghi solo il carburante usato.</p></li>
             </ol>
         </div></section>
-        <section class="scuro" id="regole"><div class="stretto">
-            <h2 data-t="t13">Tre regole</h2><div class="righe">
-                <div><h3 data-t="t14">200 metri dalla costa</h3><p data-t="t15">Vale ovunque, spiagge comprese.</p></div>
-                <div><h3 data-t="t16">Nelle grotte solo a nuoto</h3><p data-t="t17">La barca resta ancorata fuori, a 200 metri.</p></div>
-                <div><h3 data-t="t18">Mai sotto l'Arco Magno</h3><p data-t="t19">Vietato passare sotto l'arco, anche a nuoto. Si guarda dalla barca.</p></div>
+
+        <section class="regole" id="regole" aria-labelledby="regole-t">
+            <div class="stretto"><h2 id="regole-t" data-t="regole">Tre regole</h2></div>
+            <div class="due">
+            <svg class="mare" viewBox="0 0 390 248" aria-hidden="true">
+                <path d="M176 0C160 34 184 58 172 92C160 128 186 150 170 188C158 220 176 244 168 268H400V0Z" fill="#D2F1F2"/>
+                <path d="M176 0C160 34 184 58 172 92C160 128 186 150 170 188C158 220 176 244 168 268" fill="none" stroke="#0A2430" stroke-width="2.5" stroke-dasharray="7 7" opacity=".55"/>
+                <path d="M306 -4C292 26 314 48 302 66L300 74C318 72 338 78 342 92C338 106 318 112 301 109C292 128 312 146 304 160C300 168 296 170 286 170C276 170 268 176 270 184C273 192 288 190 296 194L298 214C288 218 272 214 268 222C266 232 282 238 298 238C308 244 296 258 300 272H394V-4Z" fill="#F3EFE6" stroke="#D9D2C2" stroke-width="3"/>
+                <path d="M300 74C318 72 338 78 342 92C338 106 318 112 301 109C308 98 308 86 300 74Z" fill="#0A2430"/>
+                <path d="M271 178C282 186 290 190 297 191V217C288 218 276 218 269 226C262 214 262 190 271 178Z" fill="#8FD6DD"/>
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 236C52 214 70 128 130 97" stroke="#0A2430" stroke-width="11"/><path d="M-8 236C52 214 70 128 130 97" stroke="#3CD6C6" stroke-width="6"/><path class="nuoto" d="M182 92H312" stroke="#0A2430" stroke-width="5"/></g>
+                <g class="barca-su"><path d="M126 80H152C168 81 178 87 182 92C178 97 168 103 152 104H126C122 98 122 86 126 80Z" fill="#fff" stroke="#0A2430" stroke-width="4" stroke-linejoin="round"/><rect x="134" y="86" width="20" height="12" rx="3" fill="#3CD6C6" stroke="#0A2430" stroke-width="2.5"/></g>
+                <path d="M184 52H298M184 52l8-6M184 52l8 6M298 52l-8-6M298 52l-8 6" stroke="#0A2430" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <text class="grande" x="241" y="41" text-anchor="middle">200 m</text>
+                <text x="247" y="82" text-anchor="middle" data-t="d1">a nuoto</text><text class="su-terra" x="382" y="129" text-anchor="end" data-t="d2">Grotta</text>
+                <g transform="translate(272 204)"><circle r="15" fill="#B91C1C" stroke="#fff" stroke-width="3"/><path d="M-6-6L6 6M6-6L-6 6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><text class="su-terra" x="306" y="203">Arco</text><text class="su-terra" x="306" y="220">Magno</text>
+            </svg>
+            <ul class="tre stretto">
+                <li><i class="fa-solid fa-anchor" aria-hidden="true"></i><b data-t="r1">200 metri dalla costa</b><span data-t="r1d">spiagge comprese</span></li>
+                <li><i class="fa-solid fa-person-swimming" aria-hidden="true"></i><b data-t="r2">Nelle grotte solo a nuoto</b><span data-t="r2d">la barca aspetta fuori</span></li>
+                <li><i class="fa-solid fa-ban no" aria-hidden="true"></i><b data-t="r3">Mai sotto l’Arco Magno</b><span data-t="r3d">neanche a nuoto</span></li>
+            </ul>
             </div>
-        </div></section>
-        <section><div class="stretto">
-            <h2 data-t="t20">Cosa portare</h2><div class="righe">
-                <div><h3 data-t="t21">Documento d'identità</h3><p data-t="t22">Obbligatorio per chi noleggia.</p></div>
-                <div><h3 data-t="t23">Telefono carico</h3><p data-t="t24">Il navigatore consuma batteria: se hai una power bank, portala.</p></div>
-                <div><h3 data-t="t25">Acqua e pranzo</h3><p data-t="t26">A bordo si mangia e si beve. Niente vetro, per sicurezza.</p></div>
-                <div><h3 data-t="t27">Per il bagno</h3><p data-t="t28">Crema solare, cappello, telo, maschera e boccaglio.</p></div>
-            </div><p class="intro" data-t="t29">Tendalino, doccetta e stereo Bluetooth li trovi già a bordo.</p><div class="tasti"><a class="tasto" data-wa="generico" href="https://wa.me/393484364498" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-t="t30">Scrivici su WhatsApp</span></a><a class="tasto linea" href="catalogo.html"><span data-t="t31">Barche e prezzi</span></a></div>
+        </section>
+
+        <section class="borsa" id="portare" aria-labelledby="borsa-t"><div class="stretto">
+            <h2 id="borsa-t" data-t="borsa">Porta con te</h2>
+            <ul>
+                <li><i class="fa-solid fa-id-card" aria-hidden="true"></i><div><b data-t="b1">Documento</b><span data-t="b1d">Obbligatorio per chi noleggia</span></div></li>
+                <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><div><b data-t="b2">Telefono carico</b><span data-t="b2d">È il tuo navigatore: porta una power bank</span></div></li>
+                <li><i class="fa-solid fa-utensils" aria-hidden="true"></i><div><b data-t="b3">Acqua e pranzo</b><span data-t="b3d">A bordo si mangia. Niente vetro</span></div></li>
+                <li><i class="fa-solid fa-sun" aria-hidden="true"></i><div><b data-t="b4">Per il bagno</b><span data-t="b4d">Crema, cappello, telo, maschera</span></div></li>
+            </ul>
+            <p data-t="gia"><b>Già a bordo:</b> giubbotti per tutti, bambini compresi, tendalino, doccetta e stereo Bluetooth.</p>
         </div></section>
 
+        <section class="dubbi" aria-labelledby="dubbi-t"><div class="stretto"><div class="foglio">
+            <h2 id="dubbi-t" data-t="dubbi">E se…</h2>
+            <div class="righe">
+                <details><summary><i class="fa-solid fa-life-ring" aria-hidden="true"></i><b data-t="q1">Mi serve aiuto in mare?</b><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div><p data-t="q1d">Tocca SOS sul navigatore e ci mandi la tua posizione su WhatsApp. Oppure chiamaci.</p></div></details>
+                <details><summary><i class="fa-solid fa-cloud-sun-rain" aria-hidden="true"></i><b data-t="q2">Il mare è mosso?</b><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div><p data-t="q2d">Se il mare è mosso o piove forte, scegli tu: altra data o rimborso di tutta la caparra.</p></div></details>
+                <details><summary><i class="fa-solid fa-child-reaching" aria-hidden="true"></i><b data-t="q3">Ho dei bambini?</b><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div><p data-t="q3d">Certo. I giubbotti ci sono anche per loro. Nel conto dei posti ogni bambino vale come un adulto.</p></div></details>
+                <details><summary><i class="fa-solid fa-paw" aria-hidden="true"></i><b data-t="q4">Porto il cane?</b><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div><p data-t="q4d">Se è di taglia piccola o media può salire su alcune barche. Diccelo quando prenoti.</p></div></details>
+            </div>
+        </div></div></section>
+
+        <section class="scuro via" aria-labelledby="via-t"><div class="stretto">
+            <h2 id="via-t" data-t="via">Pronti a partire?</h2>
+            <div class="tasti"><a class="tasto" href="catalogo.html" data-t="scegli">Scegli la barca</a><a class="tasto linea" data-wa="generico" href="https://wa.me/393484364498" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-t="wa">Scrivici su WhatsApp</span></a></div>
+        </div></section>
     </main>
     <footer><strong>NAUTICOVI, Praia a Mare (CS)</strong><br><a href="privacy.html" data-link-privacy>Privacy e cookie</a></footer>
-    <script type="application/json" id="testi">{"en": {"t1": "Your day on the boat", "t2": "Never driven a boat?", "t3": "Up to 40 hp you can drive without a licence. Before you leave we explain everything in 5 minutes.", "t4": "How it goes", "t5": "At the dock", "t6": "We show you the controls, the anchor and the safety equipment. There are life jackets for everyone, children included. Ask anything you like.", "t7": "At sea", "t8": "The navigator on your phone guides you and warns you near restricted areas and when it is time to head back.", "t9": "When you stop", "t10": "Drop the anchor on light sand, never on rock or seagrass, and go for a swim.", "t11": "Heading back", "t12": "You return at the agreed time and pay only for the fuel you used.", "t13": "Three rules", "t14": "200 metres from the coast", "t15": "Everywhere, beaches included.", "t16": "Caves: swimming only", "t17": "The boat stays anchored outside, 200 metres away.", "t18": "Never under Arco Magno", "t19": "Passing under the arch is forbidden, even swimming. You admire it from the boat.", "t20": "What to bring", "t21": "Identity document", "t22": "Required for the person renting.", "t23": "A charged phone", "t24": "The navigator drains the battery: bring a power bank if you have one.", "t25": "Water and lunch", "t26": "You can eat and drink on board. No glass, for safety.", "t27": "For swimming", "t28": "Sunscreen, hat, towel, mask and snorkel.", "t29": "Sunshade, shower and Bluetooth stereo are already on board.", "t30": "Message us on WhatsApp", "t31": "Boats and prices", "titolo": "Your day on a licence-free boat | Nauticovi", "t32": "Skip to content"}, "es": {"t1": "Tu día en barco", "t2": "¿Nunca has llevado un barco?", "t3": "Hasta 40 CV se conduce sin licencia. Antes de salir te lo explicamos todo en 5 minutos.", "t4": "Cómo es", "t5": "En el muelle", "t6": "Te enseñamos los mandos, el ancla y el equipo de seguridad. Hay chalecos para todos, también para los niños. Pregunta lo que quieras.", "t7": "En el mar", "t8": "El navegador del teléfono te guía y te avisa cerca de las zonas prohibidas y cuando es hora de volver.", "t9": "Cuando paras", "t10": "Echas el ancla sobre arena clara, nunca sobre roca o posidonia, y te bañas.", "t11": "A la vuelta", "t12": "Vuelves a la hora acordada y pagas solo el combustible que has usado.", "t13": "Tres reglas", "t14": "200 metros de la costa", "t15": "En todas partes, playas incluidas.", "t16": "En las cuevas, solo a nado", "t17": "El barco se queda anclado fuera, a 200 metros.", "t18": "Nunca bajo el Arco Magno", "t19": "Está prohibido pasar bajo el arco, también a nado. Se admira desde el barco.", "t20": "Qué llevar", "t21": "Documento de identidad", "t22": "Obligatorio para quien alquila.", "t23": "Teléfono cargado", "t24": "El navegador gasta batería: si tienes una batería externa, tráela.", "t25": "Agua y comida", "t26": "A bordo se come y se bebe. Sin vidrio, por seguridad.", "t27": "Para el baño", "t28": "Crema solar, gorra, toalla, gafas y tubo.", "t29": "Toldo, ducha y estéreo Bluetooth ya están a bordo.", "t30": "Escríbenos por WhatsApp", "t31": "Barcos y precios", "titolo": "Tu día en barco sin licencia | Nauticovi", "t32": "Saltar al contenido"}}</script>
+    <script type="application/json" id="testi">{"en": {"salta": "Skip to content", "sopra": "Your day", "sopra2": "By boat, no licence", "h1": "Never driven a boat?", "sotto": "We explain everything in 5 minutes.", "come": "How it goes", "p1": "15 minutes before", "p1d": "We show you the controls, the anchor and the safety gear. Ask anything.", "p2": "At sea", "p2d": "The navigator guides you, flags restricted areas and tells you when to head back.", "p3": "Swim stop", "p3d": "Anchor on light sand, never on rock or seagrass.", "p4": "Heading back", "p4d": "At the agreed time. You pay only for the fuel you used.", "regole": "Three rules", "d1": "swim", "d2": "Cave", "r1": "200 metres from the coast", "r1d": "beaches included", "r2": "Caves: swimming only", "r2d": "the boat waits outside", "r3": "Never under Arco Magno", "r3d": "not even swimming", "borsa": "Bring with you", "b1": "ID document", "b1d": "Required for the person renting", "b2": "Charged phone", "b2d": "It is your navigator. A power bank helps", "b3": "Water and lunch", "b3d": "You can eat on board. No glass", "b4": "For swimming", "b4d": "Sunscreen, hat, towel, mask", "gia": "<b>Already on board:</b> life jackets for everyone, children included, sunshade, hand shower and Bluetooth stereo.", "dubbi": "What if…", "q1": "I need help at sea?", "q1d": "Tap SOS on the navigator and send us your position on WhatsApp. Or call us.", "q2": "The sea is rough?", "q2d": "If the sea is rough or it rains heavily, you choose: another date or a full refund of your deposit.", "q3": "I have children?", "q3d": "Of course. There are life jackets for them too. When counting seats, each child counts as an adult.", "q4": "I bring my dog?", "q4d": "Small and medium dogs are welcome on some boats. Tell us when you book.", "via": "Ready to go?", "scegli": "Choose your boat", "wa": "Message us on WhatsApp", "titolo": "Your day on a licence-free boat | Nauticovi"}, "es": {"salta": "Saltar al contenido", "sopra": "Tu día", "sopra2": "En barco, sin licencia", "h1": "¿Nunca has llevado un barco?", "sotto": "Te lo explicamos todo en 5 minutos.", "come": "Cómo va", "p1": "15 minutos antes", "p1d": "Te enseñamos los mandos, el ancla y la seguridad. Pregunta lo que quieras.", "p2": "En el mar", "p2d": "El navegador te guía, señala las zonas prohibidas y te dice cuándo volver.", "p3": "Parada para el baño", "p3d": "Ancla sobre arena clara, nunca sobre roca o posidonia.", "p4": "A la vuelta", "p4d": "A la hora acordada. Pagas solo el combustible usado.", "regole": "Tres reglas", "d1": "a nado", "d2": "Cueva", "r1": "200 metros de la costa", "r1d": "playas incluidas", "r2": "En las cuevas, solo a nado", "r2d": "el barco espera fuera", "r3": "Nunca bajo el Arco Magno", "r3d": "tampoco a nado", "borsa": "Trae contigo", "b1": "Documento", "b1d": "Obligatorio para quien alquila", "b2": "Teléfono cargado", "b2d": "Es tu navegador. Mejor con batería", "b3": "Agua y comida", "b3d": "A bordo se come. Sin vidrio", "b4": "Para el baño", "b4d": "Crema, gorra, toalla, gafas", "gia": "<b>Ya a bordo:</b> chalecos para todos, también para los niños, toldo, ducha de mano y estéreo Bluetooth.", "dubbi": "¿Y si…?", "q1": "¿Necesito ayuda en el mar?", "q1d": "Toca SOS en el navegador y nos mandas tu posición por WhatsApp. O llámanos.", "q2": "¿El mar está agitado?", "q2d": "Si el mar está agitado o llueve fuerte, tú eliges: otra fecha o la devolución de toda la señal.", "q3": "¿Tengo niños?", "q3d": "Claro. También hay chalecos para ellos. En el número de plazas, cada niño cuenta como un adulto.", "q4": "¿Llevo al perro?", "q4d": "Si es de tamaño pequeño o mediano, puede subir a algunos barcos. Dínoslo al reservar.", "via": "¿Listos para salir?", "scegli": "Elige tu barco", "wa": "Escríbenos por WhatsApp", "titolo": "Tu día en barco sin licencia | Nauticovi"}}</script>
     <script src="pagina.js"></script>
 </body>
 </html>

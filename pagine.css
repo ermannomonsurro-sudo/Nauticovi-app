@@ -45,3 +45,6 @@ footer { text-align: center; padding: 2rem 1rem 1.25rem; font-size: 15px; color:
 @media (prefers-reduced-motion: reduce) { .carta-qui .onda-giro { animation: none; } .righe summary i { transition: none; } }
 /* Aprendo un indirizzo come #dino la testata resta visibile */
 .mostra > article { scroll-margin-top: 12rem; }
+/* Scheda bianca con voci da aprire (pagine di contorno; in catalogo.html ha le sue misure) */
+.foglio { background: #fff; border-radius: 2rem; padding: 1.9rem 1.4rem .6rem; box-shadow: 0 10px 24px rgba(5,24,32,.09); } .foglio .righe { margin-top: 1.1rem; } .foglio .righe > *:last-child { border-bottom: 0; } .foglio .righe summary { justify-content: flex-start; min-height: 60px; } .foglio summary b { font-size: 18px; font-weight: 800; } .foglio .righe summary > i:first-child { flex: none; width: 1.7rem; text-align: center; font-size: 1.15em; transform: none !important; } .foglio summary > i:last-child { margin-left: auto; font-size: .85em; } .foglio details > div { padding-left: 2.7rem; }
+@media (min-width: 768px) { .foglio { padding: 2.5rem 2.75rem 1.5rem; } }
