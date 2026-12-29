@@ -59,13 +59,13 @@
             const voci = [{ nome, foto: fotiZona(z), testo: `<b>${esc(tt('via', { m: z.min }))}</b> ${esc(testo(z, 1))}`, carta: (z.posti.find(p => p.carta) || {}).carta }].concat(posti.map(p => ({ nome: testo(p, 0), foto: p.foto, testo: esc(riga(p)), carta: p.carta })));
             const scatti = voci.flatMap((v, k) => v.foto.map((u, n) => ({ u, k, n, nome: v.nome }))), tante = scatti.length > 1;
             const tocca = voci.slice(1).map((v, k) => ({ u: v.foto[0], a: scatti.findIndex(s => s.k === k + 1), nome: v.nome }));
-            return `<section class="zona" id="${z.id}" data-z="${z.id}" aria-labelledby="t-${z.id}"><div class="palco"><div class="cop${tante ? ' piu' : ''}"><div class="rullo"${tante ? ` tabindex="0" role="group" aria-label="${esc(tt('fotoZona', { p: nome }))}"` : ''}>${scatti.map(s => `<div class="scatto" data-k="${s.k}">${una(s.u, s.nome, s.n)}</div>`).join('')}</div>
+            return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}"><div class="palco"><div class="cop${tante ? ' piu' : ''}"><div class="rullo"${tante ? ` tabindex="0" role="group" aria-label="${esc(tt('fotoZona', { p: nome }))}"` : ''}>${scatti.map(s => `<div class="scatto" data-k="${s.k}">${una(s.u, s.nome, s.n)}</div>`).join('')}</div>
                 <div class="nomi"><h2 id="t-${z.id}">${esc(nome)}</h2>${piu ? `<div class="sotto"><div>${voci.map((v, k) => k ? `<h3 class="cambia" data-k="${k}">${esc(v.nome)}</h3>` : '').join('')}</div></div>` : ''}</div>
                 ${tante ? `<div class="punti" aria-hidden="true">${scatti.map((s, n) => `<i${n ? '' : ' class="qui"'}></i>`).join('')}</div><button type="button" class="freccia prima" data-passo="-1" aria-label="${esc(tt('prima'))}" hidden><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="freccia dopo" data-passo="1" aria-label="${esc(tt('dopo'))}"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>` : ''}</div>
                 <div class="stretto scelta">${piu ? `<ul class="${tocca.length < 4 ? 'tre' : ''}" aria-label="${esc(tt('foto', { p: nome }))}">${tocca.map(v => `<li><button type="button" data-a="${v.a}" aria-pressed="false"><img src="${esc(mini(v.u))}" alt="" loading="lazy"><span>${esc(v.nome)}</span></button></li>`).join('')}</ul>` : ''}
                 <div class="detto" aria-live="polite">${voci.map((v, k) => `<div class="cambia${k ? '' : ' qui'}" data-k="${k}" data-carta="${esc(v.carta || '')}"><p class="perche">${v.testo}</p>${window.CartaNavigatore?.ha(v.carta) ? `<button type="button" class="va"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${esc(tt('mappa'))}</button>` : ''}</div>`).join('')}</div></div></div></section>`;
         }).join('');
-        const su = $('tappe-su'); su.setAttribute('aria-label', tt('zone')); su.innerHTML = `<ul>${ZONE.map(z => [z.id, nomeZona(z)]).concat([['mappa', tt('breve')]]).map(([id, n]) => `<li><a href="#${id}" data-z="${id}">${esc(n)}</a></li>`).join('')}</ul>`; dove();
+        const su = $('tappe-su'); su.setAttribute('aria-label', tt('zone')); su.innerHTML = `<ul>${ZONE.map(z => [z.id, nomeZona(z)]).concat([['mappa', tt('breve')]]).map(([id, n]) => `<li><a href="#${id}">${esc(n)}</a></li>`).join('')}</ul>`; dove();
         // Sulla carta del navigatore: nome, minuti dove sono certi, e perché andarci
         window.CartaNavigatore?.($('carta-nav'), ZONE.flatMap(z => z.posti.filter(p => p.carta).map(p => ({ id: p.carta, nome: testo(p, 0).replace(/ \(.*\)$/, ''), foto: haFoto(p), frase: (p.min ? tt('minuti', { m: z.min }) + '. ' : '') + p.mare[L()] + '.' }))));
         $('tappe').innerHTML = ZONE.map(z => `<li><img src="${esc(mini(fotoZona(z)))}" alt="" loading="lazy">${esc(nomeZona(z))}</li>`).join('');
@@ -89,12 +89,14 @@
     });
     // Dalla carta alle foto dello stesso posto
     document.addEventListener('carta-foto', e => { const t = document.querySelector(`.detto [data-carta="${e.detail}"]:not([data-k="0"])`) || document.querySelector(`.detto [data-carta="${e.detail}"]`); if (!t) return; const zona = t.closest('.zona'), s = [...zona.querySelectorAll('.scatto')].findIndex(x => x.dataset.k === t.dataset.k); porta(zona, s, 'instant'); zona.scrollIntoView({ behavior: dolce() }); });
-    // Le tappe in alto: accesa la zona in vista, la linea piena fin dove si è arrivati
+    // Le tappe in alto: acceso il nome della zona in vista
     let attesa = 0;
     function dove() {
         attesa = 0; const a = [...document.querySelectorAll('#tappe-su a')], alto = a.map(x => $(x.hash.slice(1)).getBoundingClientRect().top - innerHeight * .4); let k = -1; alto.forEach((y, i) => { if (y <= 0) k = i; });
-        a.forEach((x, i) => { x.classList.toggle('fatta', i < k); i === k ? x.setAttribute('aria-current', 'location') : x.removeAttribute('aria-current'); });
-        const tra = k >= 0 && k < 3 ? -alto[k] / (alto[k + 1] - alto[k]) : 0; $('tappe-su').firstChild.style.setProperty('--p', Math.max(0, Math.min(1, (k + tra) / 3)));
+        a.forEach((x, i) => { i === k ? x.setAttribute('aria-current', 'location') : x.removeAttribute('aria-current'); });
+        // La linea arriva sotto il nome della zona aperta e da lì va verso il prossimo; sulla mappa è piena
+        const L0 = $('tappe-su'), fine = i => i === 3 ? L0.offsetWidth : a[i].getBoundingClientRect().right, tra = k >= 0 && k < 3 ? Math.min(1, -alto[k] / (alto[k + 1] - alto[k])) : 0;
+        L0.style.setProperty('--p', k < 0 ? 0 : (fine(k) + (k < 3 ? (fine(k + 1) - fine(k)) * tra : 0)) / L0.offsetWidth);
     }
     addEventListener('scroll', () => { attesa = attesa || requestAnimationFrame(dove); }, { passive: true }); addEventListener('resize', dove);
 
