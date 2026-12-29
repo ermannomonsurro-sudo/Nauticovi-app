@@ -19,28 +19,9 @@
     <link rel="stylesheet" href="tema.css">
     <link rel="stylesheet" href="pagine.css">
     <script src="contatti.js" defer></script>
+    <link rel="stylesheet" href="contorno.css">
     <style>
-        /* Pagina di contorno: corta, stessi pezzi delle tre principali (foto con titolo in alto, colori del navigatore, fondo marino, scheda bianca) */
-        main { display: block; padding: 0; }
-        .testata { min-height: 58vh; min-height: 58svh; background-position: 88% 50%; } .testata::before { background: linear-gradient(to bottom, rgba(5,24,32,.66) 0, rgba(5,24,32,.6) 225px, rgba(5,24,32,0) 320px); } @media (max-width: 599px) { .testata { background-size: auto 114%; background-position: 86% 0; } } .testata .titolo { margin-top: 0; padding-top: .75rem; padding-bottom: 11rem; } .testata .titolo :is(p, h1) { text-shadow: 0 1px 10px rgba(5,24,32,.45); } .testata h1 { margin-bottom: .9rem; } .titolo p { text-wrap: balance; }
-        main h2 { font-size: clamp(42px, 12.4vw, 72px); line-height: .86; text-transform: uppercase; }
-        /* Come va: le tappe della giornata lungo la rotta */
-        .come { padding-block: 2.25rem 1.5rem; } .rotta-passi { margin-top: 1.4rem; } .rotta-passi li { padding: 0 0 1.15rem 2.9rem; } .rotta-passi h3 { font: 900 30px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } .rotta-passi p { margin-top: .25rem; line-height: 1.45; text-wrap: pretty; }
-        /* Tre regole: un disegno con i colori del navigatore, poi tre righe corte */
-        .regole { background: #fff; padding-top: 2.25rem; scroll-margin-top: 0 !important; } .mare { display: block; width: 100%; height: auto; margin-top: 1.1rem; background: #A9E3E8; } .mare text { font: 800 14px Figtree, system-ui, sans-serif; fill: #0A2430; } .mare .grande { font: 900 38px "Big Shoulders Display", Impact, sans-serif; } .mare .su-terra { fill: #5C5544; }
-        .mare .nuoto { stroke-dasharray: .5 9; animation: nuota 1.6s linear infinite; } @keyframes nuota { to { stroke-dashoffset: -19; } } .mare .barca-su { animation: dondola 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } @keyframes dondola { 50% { transform: rotate(3deg) translateY(-1.5px); } } @media (prefers-reduced-motion: reduce) { .mare * { animation: none !important; } }
-        .tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 1.1rem 1.4rem; text-align: center; } .tre li { padding-inline: .55rem; font-size: 15px; line-height: 1.3; } .tre li + li { border-left: 1px solid #D5DEE1; } .tre li:first-child { padding-left: 0; } .tre li:last-child { padding-right: 0; } .tre i { display: block; margin-bottom: .45rem; font-size: 22px; color: #0C6779; } .tre .no { color: #B91C1C; } .tre b { display: block; color: var(--abisso); font-size: 16px; line-height: 1.15; margin-bottom: .2rem; }
-        /* Cosa portare: sott'acqua, come "A bordo trovi" nella flotta */
-        .borsa { padding-block: 3.4rem 2rem; color: #fff; background: linear-gradient(rgba(6,40,52,.6), rgba(6,40,52,.6)), #0C6779 url(storie/acqua-nv.webp) center top / cover; } .borsa h2 { color: #fff; } .borsa ul { display: grid; gap: .95rem; margin-top: 1.3rem; } .borsa li { display: grid; grid-template-columns: 34px 1fr; column-gap: 1rem; align-items: center; } .borsa li > i { font-size: 27px; text-align: center; color: var(--onda); } .borsa li b { display: block; font: 900 clamp(32px, 9.4vw, 46px)/.95 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } .borsa li span { display: block; margin-top: .1rem; font-size: 16px; line-height: 1.3; color: #E6F1F2; } .borsa > .stretto > p { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.3); font-size: 17px; line-height: 1.45; }
-        .dubbi { padding-block: 1.5rem; }
-        .via { padding-block: 2.25rem; } .via h2 { margin-bottom: .3rem; } .via .tasti { margin-top: 1.4rem; }
-        @media (max-width: 359px) { .insegna :is(h1, b) { font-size: 19px; } .insegna span { display: none; } }
-        @media (min-width: 768px) {
-            .testata { background-position: 50% 45%; } .testata::before { background: linear-gradient(to right, rgba(5,24,32,.82), rgba(5,24,32,.45) 48%, rgba(5,24,32,0) 80%); } .testata .titolo { margin-top: auto; padding-bottom: 3.5rem; }
-            .come, .borsa, .dubbi, .via { padding-block: 5rem; } .rotta-passi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.5rem; } .rotta-passi li { padding: 3rem 0 0; } .rotta-passi li::after { left: 14px; right: -24px; top: 13px; bottom: auto; width: auto; height: 4px; } .rotta-passi li::before { left: 0; }
-            .regole { padding-block: 5rem; } .regole .due { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; max-width: 64rem; margin: 2rem auto 0; padding-inline: 1.25rem; } .mare { margin: 0; border-radius: 1.5rem; } .tre { grid-template-columns: 1fr; text-align: left; padding: 0; gap: 1.4rem; } .tre li, .tre li:first-child, .tre li:last-child { display: grid; grid-template-columns: 2.6rem 1fr; padding: 0; font-size: 18px; } .tre li + li { border-left: 0; } .tre i { grid-row: span 2; font-size: 26px; } .tre b { font-size: 21px; }
-            .borsa ul { grid-template-columns: 1fr 1fr; gap: 1.8rem 3rem; }
-        }
+        .testata { background-position: 50% 45%; } @media (max-width: 599px) { .testata { background-size: auto 114%; background-position: 86% 0; } } @media (min-width: 600px) and (max-width: 767px) { .testata { background-position: 88% 50%; } }
     </style>
 </head>
 <body>

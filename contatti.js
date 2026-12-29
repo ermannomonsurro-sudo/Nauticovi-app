@@ -72,6 +72,7 @@
                 <li class="flex gap-2.5 items-start"><i class="fa-regular fa-clock mt-1 w-4 text-center" aria-hidden="true"></i><span>${esc(t('orari'))}${/dove-siamo/.test(location.pathname) ? '' : '. ' + esc(t('anticipo'))}</span></li>
             </ul>`;
         });
+        document.querySelectorAll('a[data-maps]').forEach(el => { el.href = maps; });
         document.querySelectorAll('[data-orari-uscite]').forEach(el => { el.textContent = t('orari'); });
         document.querySelectorAll('[data-chiama]').forEach(el => { el.textContent = t('chiama'); });
         document.querySelectorAll('[data-link-privacy]').forEach(el => { el.textContent = t('privacy'); });
