@@ -18,6 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preload" as="image" href="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796846849119_kwifa.jpg" fetchpriority="high">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Cosa vedere in barca da Praia a Mare","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"TouristAttraction","name":"Isola di Dino","url":"https://nauticoviapp.vercel.app/destinazioni.html#dino"}},{"@type":"ListItem","position":2,"item":{"@type":"TouristAttraction","name":"Arco Magno","url":"https://nauticoviapp.vercel.app/destinazioni.html#arcomagno"}},{"@type":"ListItem","position":3,"item":{"@type":"TouristAttraction","name":"Costa di Maratea","url":"https://nauticoviapp.vercel.app/destinazioni.html#maratea"}}]}</script>
     <link rel="stylesheet" href="tema.css">
     <link rel="stylesheet" href="pagine.css">
     <script src="contatti.js" defer></script>
@@ -40,11 +41,19 @@
         .perche b { color: var(--abisso); } .anche { margin-top: 1.75rem; } .anche h3 { font-size: 17px; } .anche ul { margin-top: .5rem; border-top: 1px solid #B5C4C8; } .anche li { padding: .7rem 0; border-bottom: 1px solid #B5C4C8; line-height: 1.4; font-size: 16px; } .anche li:last-child { border-bottom: 0; } .anche li b { display: block; font-size: 18px; color: var(--abisso); } @media (max-width: 767px) { .cop.bassa { height: 46vh; height: 46svh; min-height: 300px; max-height: 420px; } }
         .chiusura { margin-top: 0; } .chiusura h2 { font-size: clamp(56px, 17vw, 84px); line-height: .86; text-transform: uppercase; } .chiusura p { text-wrap: pretty; margin: 1rem 0 1.6rem; max-width: 34rem; font-size: 18px; line-height: 1.5; } .chiusura .costo { margin: 0; font-weight: 800; font-size: 19px; color: var(--onda); } .chiusura .meta { margin: .25rem 0 1.6rem; font-size: 17px; } .chiusura .tasto { width: 100%; max-width: 24rem; }
         .tappe { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.75rem 0 1.5rem; max-width: 32rem; text-align: center; font-weight: 700; font-size: 15px; color: #fff; } .tappe::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 46px; border-top: 4px dashed var(--onda); } .tappe li { position: relative; } .tappe img { display: block; width: 96px; height: 96px; margin: 0 auto .6rem; border-radius: 50%; object-fit: cover; border: 4px solid var(--onda); background: #0C6779; }
+        /* La carta del navigatore (carta-navigatore.js): colori di guest.html, etichette da toccare */
+        .nav-posti { background: #fff; padding-top: 3.25rem; } .nav-posti h2 { font-size: clamp(52px, 15.5vw, 80px); line-height: .86; text-transform: uppercase; } .nav-posti p { margin-top: 1.1rem; max-width: 34rem; font-size: 18px; line-height: 1.5; text-wrap: pretty; } .nav-posti .prova { margin-top: .6rem; font-weight: 800; color: var(--abisso); }
+        .cn { margin-top: 1.5rem; background: #A9E3E8; overflow: hidden; } .nav-posti .cn-guida { display: flex; align-items: center; gap: .9rem; margin: 0; max-width: none; min-height: 100px; padding: .7rem 1.25rem; background: var(--abisso); color: #EAF0F1; font-size: 16px; line-height: 1.3; } .cn-guida i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--onda); color: var(--abisso); font-size: 20px; } .cn-guida b { display: block; font: 900 28px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; color: #fff; margin-bottom: .2rem; }
+        .cn-carta { position: relative; } .cn svg { display: block; width: 100%; height: auto; } .cn-terra { fill: #F3EFE6; stroke: #D9D2C2; stroke-width: 3; } .cn-luogo { font: 900 42px "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; fill: #6B6350; } .cn-filo { stroke: #0A2430; stroke-width: 2.5; }
+        .cn-bordo, .cn-rotta, .cn-nuoto { fill: none; stroke-linecap: round; stroke-linejoin: round; } .cn-bordo { stroke: #0A2430; stroke-width: 19; stroke-dasharray: 1; } .cn-rotta { stroke: #3CD6C6; stroke-width: 11; stroke-dasharray: 1; } .cn-nuoto { stroke: #0A2430; stroke-width: 6; stroke-dasharray: 1 12; } .cn circle { fill: #fff; stroke: #0A2430; stroke-width: 6; } .cn circle.qui { fill: #3CD6C6; r: 16px; }
+        .cn-molo { position: absolute; width: 36px; margin: -18px 0 0 -12px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 14px; font-weight: 800; line-height: 1.2; color: var(--abisso); } .cn-molo img { width: 36px; height: 36px; padding: 3px; border-radius: 50%; background: var(--abisso); border: 3px solid var(--onda); } .cn-nota { position: absolute; left: 1.25rem; top: 46%; width: 7.5rem; font-size: 14px; line-height: 1.3; color: var(--abisso); }
+        .cn li { position: absolute; transform: translateY(-50%); } .cn li.sin { transform: translate(-100%, -50%); } .cn button { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; } .cn button span { padding: .4rem .7rem; border-radius: 99px; background: var(--abisso); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; } .cn button[aria-pressed="true"] span { background: var(--onda); color: var(--abisso); box-shadow: 0 0 0 3px var(--abisso); } .cn button:focus-visible { outline: none; } .cn button:focus-visible span { outline: 3px solid var(--abisso); outline-offset: 4px; }
         /* Scorrendo, le foto si allargano appena: solo dove il telefono lo fa da sé, senza script */
         @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { :is(.quadro, .rullo) { animation: respiro linear both; animation-timeline: --zona; } } } @keyframes respiro { from { transform: scale(1.14); } to { transform: scale(1); } }
         @media (min-width: 768px) {
             .testata { min-height: 92vh; min-height: 92svh; } .testata::before { background: linear-gradient(to top, rgba(5,24,32,.94), rgba(5,24,32,.5) 55%, rgba(5,24,32,.35)); } .testata .titolo { margin-top: auto; } .striscia { margin-top: 0; grid-template-columns: repeat(3, 11rem); padding-bottom: 2.25rem; } .striscia img { height: 110px; }
             .zona { padding-bottom: 5rem; } .anche ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; } .anche li { border-bottom: 0; } .zona h2 { font-size: 104px; } .cop { height: 72vh; max-height: 720px; } .cop.piu h2 { bottom: 1.5rem; } .punti { display: none; } .rullo { gap: 4px; } .piu .rullo > * { flex: 1 0 max(33.4%, 20rem); width: 0; } .piu .rullo { scrollbar-width: thin; } .fila { gap: 1rem; } .posto { flex-basis: calc((100% - 2rem) / 3); } .posto:only-child .foto { aspect-ratio: 2.2; } .foto h3 { font-size: 46px; inset: auto 1.5rem 1.5rem; } .fila.tante { scrollbar-width: thin; scrollbar-color: #0C6779 transparent; padding-bottom: 1rem; }
+            .nav-posti { padding-block: 5rem; } .nav-posti h2 { font-size: 84px; } .cn { width: 30rem; margin: 2.5rem auto 0; border-radius: 1.5rem; } @media (min-width: 1000px) { .nav-posti { display: grid; grid-template-columns: 1fr 30rem; gap: 3rem; align-items: center; max-width: 64rem; margin-inline: auto; padding-inline: 1.25rem; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); } .nav-posti .stretto { padding: 0; } .cn { margin: 0; } }
             .chiusura { padding-block: 5rem; } .chiusura .tasto { width: auto; }
         }
     </style>
@@ -52,9 +61,8 @@
 <body>
     <a class="salta" href="#contenuto" data-t="salta">Salta al contenuto</a>
     <header class="testata" id="testata" style="background-image:url(https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796846849119_kwifa.jpg)">
-        <div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><div data-barra="menu"></div><script src="menu.js"></script></div>
+        <div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><div class="insegna"><b data-t="sopra">Destinazioni</b><span data-t="da">In barca da Praia a Mare</span></div><div data-barra="menu"></div><script src="menu.js"></script></div>
         <div class="stretto titolo">
-            <p data-t="sopra">Destinazioni</p>
             <h1 data-t="h1">La costa si visita dal mare</h1>
             <p data-t="sotto">Da terra ne vedi un pezzo. In barca la vedi tutta.</p>
         </div>
@@ -62,9 +70,15 @@
     </header>
     <main id="contenuto">
         <div id="zone"></div>
+        <section class="nav-posti" aria-labelledby="nav-t">
+            <div class="stretto"><h2 id="nav-t" data-t="nav_t">Sono tutti sul navigatore</h2>
+            <p data-t="nav_p">Non serve conoscere la costa. Il navigatore è compreso nel noleggio e si apre sul telefono: tocchi un posto e ti mostra rotta, distanza e minuti.</p>
+            <p class="prova" data-t="nav_x">Provalo qui: tocca un posto.</p></div>
+            <div id="carta-nav" class="cn"></div>
+        </section>
         <section class="scuro chiusura" aria-labelledby="fine-t"><div class="stretto">
             <h2 id="fine-t" data-t="fine_t">Tutti e tre in un giorno</h2>
-            <p data-t="fine_p">In una giornata intera ci stanno l’Isola di Dino, l’Arco Magno e la Secca di Castrocucco, a Maratea. L’ordine lo scegli tu.</p>
+            <p data-t="fine_p">In una giornata intera ci stanno l’Isola di Dino, l’Arco Magno e la Secca di Castrocucco, a Maratea. L’ordine lo scegli tu e non serve la patente.</p>
             <ul id="tappe" class="tappe"></ul>
             <p id="costo" class="costo" hidden></p>
             <p data-t="fine_m" class="meta">Hai solo mezza giornata? Basta per l’Isola di Dino e l’Arco Magno.</p>
@@ -72,8 +86,9 @@
         </div></section>
     </main>
     <footer><strong>NAUTICOVI, Praia a Mare (CS)</strong><br><a href="privacy.html" data-link-privacy>Privacy e cookie</a></footer>
-    <script type="application/json" id="testi">{"en": {"titolo": "Dino Island, Arco Magno and Maratea by boat | Nauticovi", "salta": "Skip to content", "h1": "This coast is best seen by boat", "sopra": "Destinations", "sotto": "From land you see part of it. By boat you see it all.", "fine_t": "All three in one day", "fine_p": "A full day is enough for Dino Island, Arco Magno and the Castrocucco Shoal, in Maratea. You choose the order.", "scegli": "Choose your boat", "fine_m": "Only half a day? That is enough for Dino Island and Arco Magno."}, "es": {"titolo": "Isla de Dino, Arco Magno y Maratea en barco | Nauticovi", "salta": "Saltar al contenido", "h1": "La costa se visita desde el mar", "sopra": "Destinos", "sotto": "Desde tierra ves una parte. En barco la ves entera.", "fine_t": "Los tres en un día", "fine_p": "En un día completo caben la Isla de Dino, el Arco Magno y el Bajo de Castrocucco, en Maratea. El orden lo eliges tú.", "scegli": "Elige tu barco", "fine_m": "¿Solo medio día? Basta para la Isla de Dino y el Arco Magno."}}</script>
+    <script type="application/json" id="testi">{"en": {"da": "By boat from Praia a Mare", "nav_t": "They are all on the navigator", "nav_p": "You do not need to know the coast. The navigator is included in the rental and opens on your phone: tap a place and it shows you the route, the distance and the minutes.", "nav_x": "Try it here: tap a place.", "titolo": "Dino Island, Arco Magno and Maratea by boat | Nauticovi", "salta": "Skip to content", "h1": "This coast is best seen by boat", "sopra": "Destinations", "sotto": "From land you see part of it. By boat you see it all.", "fine_t": "All three in one day", "fine_p": "A full day is enough for Dino Island, Arco Magno and the Castrocucco Shoal, in Maratea. You choose the order, and no licence is needed.", "scegli": "Choose your boat", "fine_m": "Only half a day? That is enough for Dino Island and Arco Magno."}, "es": {"da": "Desde Praia a Mare", "nav_t": "Están todos en el navegador", "nav_p": "No hace falta conocer la costa. El navegador está incluido en el alquiler y se abre en el teléfono: tocas un lugar y te muestra la ruta, la distancia y los minutos.", "nav_x": "Pruébalo aquí: toca un lugar.", "titolo": "Isla de Dino, Arco Magno y Maratea en barco | Nauticovi", "salta": "Saltar al contenido", "h1": "La costa se visita desde el mar", "sopra": "Destinos", "sotto": "Desde tierra ves una parte. En barco la ves entera.", "fine_t": "Los tres en un día", "fine_p": "En un día completo caben la Isla de Dino, el Arco Magno y el Bajo de Castrocucco, en Maratea. El orden lo eliges tú y no hace falta licencia.", "scegli": "Elige tu barco", "fine_m": "¿Solo medio día? Basta para la Isla de Dino y el Arco Magno."}}</script>
     <script src="giri.js"></script>
+    <script src="carta-navigatore.js"></script>
     <script src="posti.js"></script>
     <script src="pagina.js"></script>
 </body>
