@@ -8,9 +8,9 @@
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', mappa: 'Vedi sulla mappa', prima: 'Foto precedente', dopo: 'Foto successiva', costo: 'Giornata intera da {e}, più carburante', minuti: '{m} min in barca', via: 'A {m} minuti dalla banchina.' },
-        en: { foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', mappa: 'See it on the map', prima: 'Previous photo', dopo: 'Next photo', costo: 'Full day from {e}, plus fuel', minuti: '{m} min by boat', via: '{m} minutes from the dock.' },
-        es: { foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', mappa: 'Ver en el mapa', prima: 'Foto anterior', dopo: 'Foto siguiente', costo: 'Día completo desde {e}, más combustible', minuti: '{m} min en barco', via: 'A {m} minutos del muelle.' }
+        it: { foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', scorri: 'Scorri', mappa: 'Vedi sulla mappa', prima: 'Foto precedente', dopo: 'Foto successiva', costo: 'Giornata intera da {e}, più carburante', minuti: '{m} min in barca', via: 'A {m} minuti dalla banchina.' },
+        en: { foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', scorri: 'Scroll down', mappa: 'See it on the map', prima: 'Previous photo', dopo: 'Next photo', costo: 'Full day from {e}, plus fuel', minuti: '{m} min by boat', via: '{m} minutes from the dock.' },
+        es: { foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', scorri: 'Desliza', mappa: 'Ver en el mapa', prima: 'Foto anterior', dopo: 'Foto siguiente', costo: 'Día completo desde {e}, más combustible', minuti: '{m} min en barco', via: 'A {m} minutos del muelle.' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
     const ZONE = [
@@ -50,23 +50,26 @@
     // I posti: una scheda ciascuno, se hanno una foto che non è già quella della zona
     const conFoto = z => principali(z).filter(p => p !== omonimo(z) && haFoto(p) && p.foto.some(f => !fotiZona(z).includes(f))).sort((a, b) => posto(a) - posto(b));
     const una = (u, nome, k) => `<img src="${esc(u)}" alt="${esc(nome)}${k ? ', ' + (k + 1) : ''}" loading="lazy">`;
+    // Sulla carta solo i posti che il navigatore ha davvero (CMS › destinazioni); rotta: 1 = quelli che c'erano già, se manca la rete
+    const suCarta = p => !!(p.carta && window.CartaNavigatore?.ha(p.carta) && (p.nav === undefined ? p.rotta : p.nav));
     function disegna() {
+        document.querySelector('[data-scorri]').setAttribute('aria-label', tt('scorri'));
         const nav = $('striscia-zone'); nav.setAttribute('aria-label', tt('zone'));
         nav.innerHTML = ZONE.map(z => `<a href="#${z.id}"><img src="${esc(mini(fotoZona(z)))}" alt=""><b>${esc(nomeZona(z))}</b>${esc(tt('minuti', { m: z.min }))}</a>`).join('');
         $('zone').innerHTML = ZONE.map(z => {
             const nome = nomeZona(z), posti = conFoto(z), piu = posti.length > 0;
             // Voci: la zona (la foto grande) e i suoi posti, da toccare. Ritoccando il posto acceso si torna alla zona. Arco Magno non ha posti: solo le sue foto da scorrere
-            const voci = [{ nome, foto: fotiZona(z), testo: `<b>${esc(tt('via', { m: z.min }))}</b> ${esc(testo(z, 1))}`, carta: (z.posti.find(p => p.carta) || {}).carta }].concat(posti.map(p => ({ nome: testo(p, 0), foto: p.foto, testo: esc(riga(p)), carta: p.carta })));
+            const voci = [{ nome, foto: fotiZona(z), testo: `<b>${esc(tt('via', { m: z.min }))}</b> ${esc(testo(z, 1))}`, carta: (z.posti.find(suCarta) || {}).carta }].concat(posti.map(p => ({ nome: testo(p, 0), foto: p.foto, testo: esc(riga(p)), carta: suCarta(p) ? p.carta : '' })));
             const scatti = voci.flatMap((v, k) => v.foto.map((u, n) => ({ u, k, n, nome: v.nome }))), tante = scatti.length > 1;
             const tocca = voci.slice(1).map((v, k) => ({ u: v.foto[0], a: scatti.findIndex(s => s.k === k + 1), nome: v.nome }));
             return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}"><div class="palco"><div class="cop${tante ? ' piu' : ''}"><div class="rullo"${tante ? ` tabindex="0" role="group" aria-label="${esc(tt('fotoZona', { p: nome }))}"` : ''}>${scatti.map(s => `<div class="scatto" data-k="${s.k}">${una(s.u, s.nome, s.n)}</div>`).join('')}</div>
                 <div class="nomi"><h2 id="t-${z.id}">${esc(nome)}</h2>${piu ? `<div class="sotto"><div>${voci.map((v, k) => k ? `<h3 class="cambia" data-k="${k}">${esc(v.nome)}</h3>` : '').join('')}</div></div>` : ''}</div>
                 ${tante ? `<div class="punti" aria-hidden="true">${scatti.map((s, n) => `<i${n ? '' : ' class="qui"'}></i>`).join('')}</div><button type="button" class="freccia prima" data-passo="-1" aria-label="${esc(tt('prima'))}" hidden><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="freccia dopo" data-passo="1" aria-label="${esc(tt('dopo'))}"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>` : ''}</div>
-                <div class="stretto scelta">${piu ? `<ul class="${tocca.length < 4 ? 'tre' : ''}" aria-label="${esc(tt('foto', { p: nome }))}">${tocca.map(v => `<li><button type="button" data-a="${v.a}" aria-pressed="false"><img src="${esc(mini(v.u))}" alt="" loading="lazy"><span>${esc(v.nome)}</span></button></li>`).join('')}</ul>` : ''}
-                <div class="detto" aria-live="polite">${voci.map((v, k) => `<div class="cambia${k ? '' : ' qui'}" data-k="${k}" data-carta="${esc(v.carta || '')}"><p class="perche">${v.testo}</p>${window.CartaNavigatore?.ha(v.carta) ? `<button type="button" class="va"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${esc(tt('mappa'))}</button>` : ''}</div>`).join('')}</div></div></div></section>`;
+                <div class="stretto scelta">${piu ? `<ul class="${tocca.length < 4 ? 'tre' : ''}" style="--n:${Math.min(4, tocca.length)}" aria-label="${esc(tt('foto', { p: nome }))}">${tocca.map(v => `<li><button type="button" data-a="${v.a}" aria-pressed="false"><img src="${esc(mini(v.u))}" alt="" loading="lazy"><span>${esc(v.nome)}</span></button></li>`).join('')}</ul>` : ''}
+                <div class="detto" aria-live="polite">${voci.map((v, k) => `<div class="cambia${k ? '' : ' qui'}" data-k="${k}" data-carta="${esc(v.carta || '')}"><p class="perche">${v.testo}</p>${v.carta ? `<button type="button" class="va"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${esc(tt('mappa'))}</button>` : ''}</div>`).join('')}</div></div></div></section>`;
         }).join('');
         // Sulla carta del navigatore: nome, minuti dove sono certi, e perché andarci
-        window.CartaNavigatore?.($('carta-nav'), ZONE.flatMap(z => z.posti.filter(p => p.carta).map(p => ({ id: p.carta, nome: testo(p, 0).replace(/ \(.*\)$/, ''), foto: haFoto(p), frase: (p.min ? tt('minuti', { m: z.min }) + '. ' : '') + p.mare[L()] + '.' }))));
+        window.CartaNavigatore?.($('carta-nav'), ZONE.flatMap(z => z.posti.filter(suCarta).map(p => ({ id: p.carta, nome: testo(p, 0).replace(/ \(.*\)$/, ''), foto: haFoto(p), frase: (p.min ? tt('minuti', { m: z.min }) + '. ' : '') + p.mare[L()] + '.' }))));
         $('tappe').innerHTML = ZONE.map(z => `<li><img src="${esc(mini(fotoZona(z)))}" alt="" loading="lazy">${esc(nomeZona(z))}</li>`).join('');
         const p = flotta.map(b => Giri.prezzo(b, Giri.alta, Giri.GIRI.completo.durata)).filter(Boolean), e = Math.min(...p); $('costo').hidden = !p.length; if (p.length) $('costo').textContent = tt('costo', { e: L() === 'en' ? '€' + e : e + '\u00a0€' });
     }
@@ -91,7 +94,8 @@
     // Dal gestionale: "destinazioni" (portale) dà solo una foto a chi non l'ha; "guida_destinazione" comanda su foto e testo
     function unisci(righe) {
         const foto = r => [r.immagine_url, r.foto_2, r.foto_3].filter(u => /^https:/.test(u || '') && !/images\.unsplash\.com/.test(u)), tutti = ZONE.flatMap(z => z.posti), viste = new Set();
-        righe.filter(r => r.categoria === 'destinazioni').forEach(r => { const p = tutti.find(x => x.k && x.k.test(r.titolo || '')), f = foto(r); if (p && f.length && !(p.foto && p.foto.length > 1)) p.foto = f; });
+        tutti.forEach(p => { p.nav = false; });
+        righe.filter(r => r.categoria === 'destinazioni').forEach(r => { const p = tutti.find(x => x.k && x.k.test(r.titolo || '')), f = foto(r); if (p) p.nav = true; if (p && f.length && !(p.foto && p.foto.length > 1)) p.foto = f; });
         righe.filter(r => r.categoria === 'guida_destinazione').forEach(r => {
             const titolo = solo(r.titolo), comune = titolo + ' ' + (r.sottotitolo || ''), f = foto(r); if (!titolo) return;
             const zona = ZONE.find(z => z.k && z.k.test(titolo)); if (zona) { if (f.length) zona.foto = (viste.has(zona) ? zona.foto : []).concat(f); viste.add(zona); return; }
@@ -106,11 +110,11 @@
     async function carica() {
         try {
             const r = await fetch(URL_DB + '?select=*&categoria=in.(guida_destinazione,destinazioni,flotta)&order=ordine.asc,created_at.asc', { headers: { apikey: CHIAVE } }); if (!r.ok) return;
-            const righe = await r.json(); flotta = righe.filter(x => x.categoria === 'flotta' && !x.ritirata); unisci(righe); window.provaFoto?.(ZONE); disegna(); mira();
+            const righe = await r.json(); flotta = righe.filter(x => x.categoria === 'flotta' && !x.ritirata); unisci(righe); disegna(); mira();
         } catch (e) { /* senza rete restano i posti scritti qui */ }
     }
     // Arrivando da un indirizzo come #maratea si va alla zona, a meno che il visitatore abbia già cominciato a scorrere
     const mira = () => { if (!mosso && location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); };
     let mosso = false; for (const ev of ['touchmove', 'wheel', 'keydown']) addEventListener(ev, () => mosso = true, { once: true, passive: true });
-    window.provaFoto?.(ZONE); disegna(); mira(); document.fonts?.ready.then(mira); document.addEventListener('lingua', disegna); carica();
+    disegna(); mira(); document.fonts?.ready.then(mira); document.addEventListener('lingua', disegna); carica();
 })();
