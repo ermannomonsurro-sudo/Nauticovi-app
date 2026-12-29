@@ -8,9 +8,9 @@
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', scorri: 'Scorri', mappa: 'Vedi sulla mappa', prima: 'Foto precedente', dopo: 'Foto successiva', costo: 'Giornata intera da {e}, più carburante', minuti: '{m} min in barca', via: 'A {m} minuti dalla banchina.' },
-        en: { foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', scorri: 'Scroll down', mappa: 'See it on the map', prima: 'Previous photo', dopo: 'Next photo', costo: 'Full day from {e}, plus fuel', minuti: '{m} min by boat', via: '{m} minutes from the dock.' },
-        es: { foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', scorri: 'Desliza', mappa: 'Ver en el mapa', prima: 'Foto anterior', dopo: 'Foto siguiente', costo: 'Día completo desde {e}, más combustible', minuti: '{m} min en barco', via: 'A {m} minutos del muelle.' }
+        it: { foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', scorri: 'Scorri', mappa: 'Vedi sulla mappa', prima: 'Foto precedente', dopo: 'Foto successiva', costo: 'Giornata intera da {e}, più carburante', alta: '{e} a luglio e agosto', bassa: '{e} negli altri mesi', minuti: '{m} min in barca', via: 'A {m} minuti dalla banchina.' },
+        en: { foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', scorri: 'Scroll down', mappa: 'See it on the map', prima: 'Previous photo', dopo: 'Next photo', costo: 'Full day from {e}, plus fuel', alta: '{e} in July and August', bassa: '{e} in other months', minuti: '{m} min by boat', via: '{m} minutes from the dock.' },
+        es: { foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', scorri: 'Desliza', mappa: 'Ver en el mapa', prima: 'Foto anterior', dopo: 'Foto siguiente', costo: 'Día completo desde {e}, más combustible', alta: '{e} en julio y agosto', bassa: '{e} en los demás meses', minuti: '{m} min en barco', via: 'A {m} minutos del muelle.' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
     const ZONE = [
@@ -42,6 +42,7 @@
     const fotoZona = z => (z.foto || (z.posti.find(p => p.foto && p.foto.length) || { foto: [''] }).foto)[0];
     const principali = z => z.posti.filter(p => haFoto(p) || !p.altro).sort((a, b) => haFoto(b) - haFoto(a));
     const ORDINE = ['leone', 'azzurra', 'cascate', 'arco', 'castrocucco', 'janni', 'vranne'], posto = p => (ORDINE.indexOf(p.carta) + 99) % 99; // come si incontrano partendo dalla banchina; i nuovi in fondo
+    const DOPPIA = '1796846845432_f9pgv.jpg'; // nella scheda "Isola di Dino" è lo stesso scatto della Grotta del Leone: si vede solo lì
     const APERTURA = '1796846849119_kwifa.jpg'; // la foto della testata (destinazioni.html): non si ripete nella sua zona
     // Una riga per posto: il testo del gestionale se c'è, altrimenti la frase corta
     const riga = p => !p.scritto && p.mare ? p.mare[L()] : testo(p, 1);
@@ -71,7 +72,8 @@
         // Sulla carta del navigatore: nome, minuti dove sono certi, e perché andarci
         window.CartaNavigatore?.($('carta-nav'), ZONE.flatMap(z => z.posti.filter(suCarta).map(p => ({ id: p.carta, nome: testo(p, 0).replace(/ \(.*\)$/, ''), foto: haFoto(p), frase: (p.min ? tt('minuti', { m: z.min }) + '. ' : '') + p.mare[L()] + '.' }))));
         $('tappe').innerHTML = ZONE.map(z => `<li><img src="${esc(mini(fotoZona(z)))}" alt="" loading="lazy">${esc(nomeZona(z))}</li>`).join('');
-        const p = flotta.map(b => Giri.prezzo(b, Giri.alta, Giri.GIRI.completo.durata)).filter(Boolean), e = Math.min(...p); $('costo').hidden = !p.length; if (p.length) $('costo').textContent = tt('costo', { e: L() === 'en' ? '€' + e : e + '\u00a0€' });
+        const minimo = alta => Math.min(...flotta.map(b => Giri.prezzo(b, alta, Giri.GIRI.completo.durata)).filter(Boolean)), eu = v => L() === 'en' ? '€' + v : v + '\u00a0€', e = minimo(Giri.alta), q = minimo(!Giri.alta); $('costo').hidden = !isFinite(e);
+        if (isFinite(e)) $('costo').innerHTML = esc(tt('costo', { e: eu(e) })) + (isFinite(q) && q !== e ? `<span>${esc(tt(Giri.alta ? 'bassa' : 'alta', { e: eu(q) }))}</span>` : '');
     }
     const dolce = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
     // La foto in vista comanda: trattini, nome, testo e posto acceso la seguono
@@ -93,7 +95,7 @@
     document.addEventListener('carta-foto', e => { const t = document.querySelector(`.detto [data-carta="${e.detail}"]:not([data-k="0"])`) || document.querySelector(`.detto [data-carta="${e.detail}"]`); if (!t) return; const zona = t.closest('.zona'), s = [...zona.querySelectorAll('.scatto')].findIndex(x => x.dataset.k === t.dataset.k); porta(zona, s, 'instant'); zona.scrollIntoView({ behavior: dolce() }); });
     // Dal gestionale: "destinazioni" (portale) dà solo una foto a chi non l'ha; "guida_destinazione" comanda su foto e testo
     function unisci(righe) {
-        const foto = r => [r.immagine_url, r.foto_2, r.foto_3].filter(u => /^https:/.test(u || '') && !/images\.unsplash\.com/.test(u)), tutti = ZONE.flatMap(z => z.posti), viste = new Set();
+        const foto = r => [r.immagine_url, r.foto_2, r.foto_3].filter(u => /^https:/.test(u || '') && !u.endsWith(DOPPIA) && !/images\.unsplash\.com/.test(u)), tutti = ZONE.flatMap(z => z.posti), viste = new Set();
         tutti.forEach(p => { p.nav = false; });
         righe.filter(r => r.categoria === 'destinazioni').forEach(r => { const p = tutti.find(x => x.k && x.k.test(r.titolo || '')), f = foto(r); if (p) p.nav = true; if (p && f.length && !(p.foto && p.foto.length > 1)) p.foto = f; });
         righe.filter(r => r.categoria === 'guida_destinazione').forEach(r => {

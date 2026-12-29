@@ -5,10 +5,10 @@
     const EURO_L = 2.5; // costo medio indicativo della benzina al litro
     const BARCHE = [
         // In cima le due che si propongono per prime anche al telefono (gestore, 28/12/2026). Ogni barca ha il suo motivo per essere scelta.
-        { k: /coverline/i, maratea: true, it: "La più grande: fino a 6 persone", en: "The biggest: up to 6 people", es: "El más grande: hasta 6 personas" },
+        { k: /coverline/i, maratea: true, it: "Scafo rigido, la più grande: fino a 6", en: "Rigid hull, the biggest: up to 6 people", es: "Casco rígido, el más grande: hasta 6" },
         { k: /canaia/i, maratea: true, generica: true, it: "Gommone comodo, anche in cinque", en: "Comfortable, even for five", es: "Neumática cómoda para cinco" },
         { k: /lancia/i, lenta: true, it: "Prendisole ampio e prezzo più basso", en: "Large sunbathing area and the lowest price", es: "Solárium grande y el precio más bajo"},
-        { k: /bosun/i, it: "Il più compatto, facile da manovrare", en: "The most compact, easy to handle", es: "La más compacta, fácil de manejar" },
+        { k: /bosun/i, it: "Gommone compatto, facile da manovrare", en: "Compact inflatable, easy to handle", es: "Neumática compacta, fácil de manejar" },
         { k: /fiart|brezza/i, it: "Scafo rigido, su misura per due o quattro", en: "Rigid hull, just right for two to four", es: "Casco rígido, a la medida de dos a cuatro" }
     ];
     // euro: spesa indicativa di carburante decisa dal gestore il 28/12/2026 (a mano: cambia con il prezzo della benzina)
