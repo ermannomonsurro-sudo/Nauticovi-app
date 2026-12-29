@@ -8,9 +8,9 @@
     const URL_DB = 'https://cbvpixcfhmedbapnvfmw.supabase.co/rest/v1/cms_contenuti', CHIAVE = 'sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo';
     const F = 'https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
     const T = {
-        it: { foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', mappa: 'Vedi sulla mappa', scatto: 'Foto {n} di {p}', breve: 'Mappa', prima: 'Foto precedente', dopo: 'Foto successiva', costo: 'Giornata intera da {e}, più carburante', minuti: '{m} min in barca', via: 'A {m} minuti dalla banchina.' },
-        en: { foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', mappa: 'See it on the map', scatto: 'Photo {n} of {p}', breve: 'Map', prima: 'Previous photo', dopo: 'Next photo', costo: 'Full day from {e}, plus fuel', minuti: '{m} min by boat', via: '{m} minutes from the dock.' },
-        es: { foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', mappa: 'Ver en el mapa', scatto: 'Foto {n} de {p}', breve: 'Mapa', prima: 'Foto anterior', dopo: 'Foto siguiente', costo: 'Día completo desde {e}, más combustible', minuti: '{m} min en barco', via: 'A {m} minutos del muelle.' }
+        it: { foto: 'Posti: {p}', fotoZona: 'Foto: {p}', zone: 'Dove si va', mappa: 'Vedi sulla mappa', breve: 'Mappa', prima: 'Foto precedente', dopo: 'Foto successiva', costo: 'Giornata intera da {e}, più carburante', minuti: '{m} min in barca', via: 'A {m} minuti dalla banchina.' },
+        en: { foto: 'Places: {p}', fotoZona: 'Photos: {p}', zone: 'Where to go', mappa: 'See it on the map', breve: 'Map', prima: 'Previous photo', dopo: 'Next photo', costo: 'Full day from {e}, plus fuel', minuti: '{m} min by boat', via: '{m} minutes from the dock.' },
+        es: { foto: 'Lugares: {p}', fotoZona: 'Fotos: {p}', zone: 'Adónde ir', mappa: 'Ver en el mapa', breve: 'Mapa', prima: 'Foto anterior', dopo: 'Foto siguiente', costo: 'Día completo desde {e}, más combustible', minuti: '{m} min en barco', via: 'A {m} minutos del muelle.' }
     };
     // k: come si riconosce nel gestionale. min e rotta solo dove sono certi
     const ZONE = [
@@ -55,17 +55,17 @@
         nav.innerHTML = ZONE.map(z => `<a href="#${z.id}"><img src="${esc(mini(fotoZona(z)))}" alt=""><b>${esc(nomeZona(z))}</b>${esc(tt('minuti', { m: z.min }))}</a>`).join('');
         $('zone').innerHTML = ZONE.map(z => {
             const nome = nomeZona(z), posti = conFoto(z), piu = posti.length > 0;
-            // Voci: la zona e i suoi posti. Se c'è solo la zona (Arco Magno), da toccare ci sono le sue foto
+            // Voci: la zona (la foto grande) e i suoi posti, da toccare. Ritoccando il posto acceso si torna alla zona. Arco Magno non ha posti: solo le sue foto da scorrere
             const voci = [{ nome, foto: fotiZona(z), testo: `<b>${esc(tt('via', { m: z.min }))}</b> ${esc(testo(z, 1))}`, carta: (z.posti.find(p => p.carta) || {}).carta }].concat(posti.map(p => ({ nome: testo(p, 0), foto: p.foto, testo: esc(riga(p)), carta: p.carta })));
             const scatti = voci.flatMap((v, k) => v.foto.map((u, n) => ({ u, k, n, nome: v.nome }))), tante = scatti.length > 1;
-            const tocca = piu ? voci.map((v, k) => ({ u: v.foto[0], a: scatti.findIndex(s => s.k === k), nome: v.nome })) : scatti.map((s, n) => ({ u: s.u, a: n, foto: tt('scatto', { n: n + 1, p: nome }) }));
-            return `<section class="zona" id="${z.id}" aria-labelledby="t-${z.id}"><div class="palco"><div class="cop${tante ? ' piu' : ''}"><div class="rullo"${tante ? ` tabindex="0" role="group" aria-label="${esc(tt('fotoZona', { p: nome }))}"` : ''}>${scatti.map(s => `<div class="scatto" data-k="${s.k}">${una(s.u, s.nome, s.n)}</div>`).join('')}</div>
-                ${voci.map((v, k) => k ? `<h3 class="cambia" data-k="${k}">${esc(v.nome)}</h3>` : `<h2 id="t-${z.id}" class="cambia qui" data-k="0">${esc(v.nome)}</h2>`).join('')}
+            const tocca = voci.slice(1).map((v, k) => ({ u: v.foto[0], a: scatti.findIndex(s => s.k === k + 1), nome: v.nome }));
+            return `<section class="zona" id="${z.id}" data-z="${z.id}" aria-labelledby="t-${z.id}"><div class="palco"><div class="cop${tante ? ' piu' : ''}"><div class="rullo"${tante ? ` tabindex="0" role="group" aria-label="${esc(tt('fotoZona', { p: nome }))}"` : ''}>${scatti.map(s => `<div class="scatto" data-k="${s.k}">${una(s.u, s.nome, s.n)}</div>`).join('')}</div>
+                <div class="nomi"><h2 id="t-${z.id}">${esc(nome)}</h2>${piu ? `<div class="sotto"><div>${voci.map((v, k) => k ? `<h3 class="cambia" data-k="${k}">${esc(v.nome)}</h3>` : '').join('')}</div></div>` : ''}</div>
                 ${tante ? `<div class="punti" aria-hidden="true">${scatti.map((s, n) => `<i${n ? '' : ' class="qui"'}></i>`).join('')}</div><button type="button" class="freccia prima" data-passo="-1" aria-label="${esc(tt('prima'))}" hidden><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="freccia dopo" data-passo="1" aria-label="${esc(tt('dopo'))}"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>` : ''}</div>
-                <div class="stretto scelta">${tante ? `<ul class="${tocca.length === 3 ? 'tre' : ''}" aria-label="${esc(tt(piu ? 'foto' : 'fotoZona', { p: nome }))}">${tocca.map((v, k) => `<li><button type="button" data-a="${v.a}" aria-pressed="${!k}"${v.foto ? ` aria-label="${esc(v.foto)}"` : ''}><img src="${esc(mini(v.u))}" alt="" loading="lazy">${v.nome ? `<span>${esc(v.nome)}</span>` : ''}</button></li>`).join('')}</ul>` : ''}
+                <div class="stretto scelta">${piu ? `<ul class="${tocca.length < 4 ? 'tre' : ''}" aria-label="${esc(tt('foto', { p: nome }))}">${tocca.map(v => `<li><button type="button" data-a="${v.a}" aria-pressed="false"><img src="${esc(mini(v.u))}" alt="" loading="lazy"><span>${esc(v.nome)}</span></button></li>`).join('')}</ul>` : ''}
                 <div class="detto" aria-live="polite">${voci.map((v, k) => `<div class="cambia${k ? '' : ' qui'}" data-k="${k}" data-carta="${esc(v.carta || '')}"><p class="perche">${v.testo}</p>${window.CartaNavigatore?.ha(v.carta) ? `<button type="button" class="va"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${esc(tt('mappa'))}</button>` : ''}</div>`).join('')}</div></div></div></section>`;
         }).join('');
-        const su = $('tappe-su'); su.setAttribute('aria-label', tt('zone')); su.innerHTML = `<ul>${ZONE.map(z => [z.id, nomeZona(z)]).concat([['mappa', tt('breve')]]).map(([id, n]) => `<li><a href="#${id}">${esc(n)}</a></li>`).join('')}</ul>`; dove();
+        const su = $('tappe-su'); su.setAttribute('aria-label', tt('zone')); su.innerHTML = `<ul>${ZONE.map(z => [z.id, nomeZona(z)]).concat([['mappa', tt('breve')]]).map(([id, n]) => `<li><a href="#${id}" data-z="${id}">${esc(n)}</a></li>`).join('')}</ul>`; dove();
         // Sulla carta del navigatore: nome, minuti dove sono certi, e perché andarci
         window.CartaNavigatore?.($('carta-nav'), ZONE.flatMap(z => z.posti.filter(p => p.carta).map(p => ({ id: p.carta, nome: testo(p, 0).replace(/ \(.*\)$/, ''), foto: haFoto(p), frase: (p.min ? tt('minuti', { m: z.min }) + '. ' : '') + p.mare[L()] + '.' }))));
         $('tappe').innerHTML = ZONE.map(z => `<li><img src="${esc(mini(fotoZona(z)))}" alt="" loading="lazy">${esc(nomeZona(z))}</li>`).join('');
@@ -76,6 +76,7 @@
     function segui(zona, n) {
         const s = zona.querySelectorAll('.scatto')[n]; if (!s || zona.dataset.n === String(n)) return; zona.dataset.n = n;
         zona.querySelectorAll('.punti i').forEach((x, j) => x.classList.toggle('qui', j === n)); zona.querySelectorAll('.cambia').forEach(x => x.classList.toggle('qui', x.dataset.k === s.dataset.k));
+        zona.classList.toggle('dentro', s.dataset.k !== '0');
         const b = [...zona.querySelectorAll('[data-a]')], q = b.filter(x => +x.dataset.a <= n).pop(); b.forEach(x => x.setAttribute('aria-pressed', x === q));
         const f = zona.querySelectorAll('.freccia'); if (f[0]) { f[0].hidden = !n; f[1].hidden = n === zona.querySelectorAll('.scatto').length - 1; }
     }
@@ -83,7 +84,7 @@
     document.addEventListener('scroll', e => { const r = e.target; if (r.classList && r.classList.contains('rullo')) segui(r.closest('.zona'), inVista(r)); }, { capture: true, passive: true }); // lo scroll non risale: si ascolta in cattura
     $('zone').addEventListener('click', e => {
         const b = e.target.closest('button'), zona = b && b.closest('.zona'); if (!b) return;
-        if (b.dataset.a) porta(zona, +b.dataset.a); else if (b.dataset.passo) porta(zona, inVista(zona.querySelector('.rullo')) + +b.dataset.passo);
+        if (b.dataset.a) porta(zona, b.getAttribute('aria-pressed') === 'true' ? 0 : +b.dataset.a); else if (b.dataset.passo) porta(zona, inVista(zona.querySelector('.rullo')) + +b.dataset.passo);
         else { window.CartaNavigatore?.scegli(zona.querySelector('.detto .qui').dataset.carta); $('carta-nav').scrollIntoView({ behavior: dolce() }); }
     });
     // Dalla carta alle foto dello stesso posto
