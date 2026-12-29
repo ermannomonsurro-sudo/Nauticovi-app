@@ -3,12 +3,12 @@
 (function () {
     'use strict';
     if (location.hostname === 'nauticoviapp.vercel.app') return;
-    const W = (n, l) => 'https://commons.wikimedia.org/wiki/Special:Redirect/file/' + encodeURIComponent(n) + (l === 0 ? '' : '?width=1280');
+    const W = n => 'https://commons.wikimedia.org/wiki/Special:Redirect/file/' + encodeURIComponent(n) + '?width=1280';
     window.provaFoto = function (zone) {
         const [dino, arco, maratea] = zone, posto = (z, k) => z.posti.find(p => p.carta === k), spiaggia = W('Marina-di-maratea-spiaggia.jpg');
         dino.foto = [(dino.foto || [])[0], W('Praia a Mare - Isola di Dino 20160715.jpg'), W('Isola di Dino 1.jpg')].filter(Boolean);
         posto(dino, 'cascate').foto = [W('GROTTA ISOLA DI DINO - panoramio.jpg')];
-        arco.foto = [W('Arco magno 2.jpg', 0), posto(arco, 'arco').foto[0], W('Arco magno.jpg', 0)];
+        arco.foto = ['https://upload.wikimedia.org/wikipedia/commons/7/72/Arco_magno_2.jpg', posto(arco, 'arco').foto[0], 'https://upload.wikimedia.org/wikipedia/commons/b/b4/Arco_magno.jpg'];
         maratea.foto = [W('MarateaMarinaSpiaggia.jpg'), W('MARATEA calabria e oltre.jpg'), W('Maratea - View from Cristo Redentore.jpg')];
         posto(maratea, 'janni').foto = [spiaggia + '#a']; posto(maratea, 'vranne').foto = [spiaggia + '#b'];
     };
