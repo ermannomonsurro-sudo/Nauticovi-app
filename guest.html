@@ -57,7 +57,7 @@
         #scena { position: relative; margin: -5.2rem calc(50% - 50vw) 0 !important; background: var(--abisso); color: #fff; }
         body.in-cima header { background: transparent; border-color: transparent !important; }
         #guest-hero { position: absolute; z-index: 3; inset: 0 0 auto; pointer-events: none; padding-top: calc(4.9rem + env(safe-area-inset-top, 0px)); } #guest-hero .colonna > * { pointer-events: auto; }
-        #rientro-consiglio:not(.hidden):not(.in-ritardo) { width: fit-content; margin-left: -.75rem; padding: .3rem .75rem; border-radius: 9999px; background: rgba(10,36,48,.85); }
+        #rientro-consiglio:not(.hidden) { display: block; width: fit-content; min-height: 44px; margin-left: -.5rem; padding: .4rem 1rem; border-radius: 1.4rem; line-height: 1.25; } #rientro-consiglio:not(.in-ritardo) { background: rgba(10,36,48,.88); border: 1.5px solid rgba(60,214,198,.6); } #rientro-consiglio::before { content: "\f13d"; margin-right: .55rem; font: 900 .95em "Font Awesome 6 Free"; }
         .colonna { width: 100%; max-width: 42rem; margin-inline: auto; padding-inline: 1rem; }
         #punti-esatti-lista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-height: calc(100svh - 13.6rem - env(safe-area-inset-bottom, 0px)); } #punti-esatti-lista::-webkit-scrollbar { display: none; } #punti-esatti-lista > p { margin: auto; padding: 14rem 1rem 6rem; font-weight: 700; color: #fff !important; }
         .posto { position: relative; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: flex; align-items: flex-end; padding-top: var(--testa, 11rem); } .posto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -262,7 +262,7 @@
             <div id="guest-hero"><div class="colonna">
                 <h1 class="font-display font-black text-[32px] leading-none" id="welcome-nome" tabindex="-1">Dove andiamo oggi?</h1>
                 <button type="button" onclick="apriMeteo()" id="meteo-riga" class="hidden min-h-[44px] inline-flex items-center gap-2.5 text-[15px] font-bold text-white"><i class="fa-solid fa-water text-onda" aria-hidden="true"></i><span class="underline decoration-white/40 underline-offset-4"></span></button>
-                <p id="rientro-consiglio" class="hidden text-[15px] font-bold text-onda" aria-live="polite"></p>
+                <button type="button" id="rientro-consiglio" onclick="chiediRientro()" class="hidden text-[15px] font-bold text-onda text-left" aria-live="polite"></button>
                 <p id="return-box" class="hidden text-[15px] text-slate-200"><span data-i18n="return_notice">Rientro obbligatorio in banchina alle:</span> <b id="return-time-val" class="text-white">--:--</b></p>
             </div></div>
             <div id="punti-esatti-lista" role="group" tabindex="-1" aria-label="Posti" data-i18n-attr="aria-label:tab_dest_aria"><p data-i18n="loading_dest">Caricamento destinazioni…</p></div>
@@ -273,7 +273,7 @@
         <nav id="tabs-bar" class="solo-portale" aria-label="Portale di bordo">
             <button type="button" onclick="switchTab('destinazioni')" id="tab-destinazioni" class="tab-btn" aria-pressed="true"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span data-t2="tab_mete">Naviga</span></button>
             <button type="button" onclick="Diario.apri('giro')" id="tab-diario"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-t2="tab_diario">Diario</span></button>
-            <button type="button" onclick="chiediRientro()" class="tab-azione"><i class="fa-solid fa-anchor" aria-hidden="true"></i><span data-t2="banchina">Rientro</span></button>
+            <button type="button" onclick="apriFinestra('contatti-modal')"><i class="fa-solid fa-phone" aria-hidden="true"></i><span data-t2="tab_contatti">Contatti</span></button>
             <button type="button" onclick="switchTab('tips')" id="tab-tips" class="tab-btn" aria-pressed="false"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span data-t2="tab_regole">Info</span></button>
             <button type="button" onclick="apriSOS()" class="tab-sos">SOS</button>
         </nav>
@@ -403,11 +403,7 @@
 
         <!-- INFO: aiuto, regole, consigli, meteo, icona sul telefono, saluti -->
         <section id="sec-tips" class="tab-content hidden">
-            <h1 class="font-display font-black uppercase text-[44px] leading-[0.88] text-slate-900" data-i18n="tab_regole_t">Info e aiuto</h1>
-            <div class="grid grid-cols-2 gap-2 mt-4">
-                <a href="tel:+393484364498" class="border-2 border-slate-900 text-slate-900 rounded-full font-bold text-base inline-flex items-center justify-center gap-2 min-h-[52px] px-4" data-i18n-attr="title:a_chiama"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-i18n="btn_call">Chiama</span></a>
-                <a href="https://wa.me/393484364498?text=Ciao!%20Sono%20in%20mare%20con%20una%20vostra%20barca." target="_blank" rel="noopener" class="bg-emerald-700 text-white rounded-full font-bold text-base inline-flex items-center justify-center gap-2 min-h-[52px]" data-i18n-attr="title:a_wa"><i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> <span>WhatsApp</span></a>
-            </div>
+            <h1 class="font-display font-black uppercase text-[44px] leading-[0.88] text-slate-900" data-i18n="tab_regole_t">Info utili</h1>
             <p class="text-[16px] text-slate-700 flex items-start gap-3 mt-4"><i class="fa-solid fa-mobile-screen mt-1 text-cyan-700" aria-hidden="true"></i> <span data-t2="tieni_aperto">Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.</span></p>
             <p data-video-it ><a href="video/portale-it.mp4" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-[44px] text-[15px] font-bold text-slate-700 underline underline-offset-4"><i class="fa-solid fa-circle-play text-[20px]" style="color:#0A2430" aria-hidden="true"></i>Guarda come si usa il portale (38 secondi)</a></p>
             <div id="icona-portale" class="mt-2"></div>
@@ -511,6 +507,17 @@
         </div>
     </div>
 
+    <!-- CONTATTI: per tutto quello che non è un'emergenza -->
+    <div id="contatti-modal" role="dialog" aria-modal="true" aria-labelledby="contatti-titolo" onclick="if (event.target === this) chiudiFinestra('contatti-modal')" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-3">
+        <div class="bg-white rounded-[2rem] p-5 max-w-sm w-full space-y-2.5 shadow-2xl">
+            <h3 id="contatti-titolo" class="font-display font-black text-[34px] leading-none text-slate-900" data-t2="contatti_t">Come ti aiutiamo?</h3>
+            <p class="text-[16px] text-slate-700 pb-1.5" data-t2="contatti_p">Per un dubbio, un ritardo o un consiglio. Se è urgente usa SOS.</p>
+            <a href="https://wa.me/393484364498?text=Ciao!%20Sono%20in%20mare%20con%20una%20vostra%20barca." target="_blank" rel="noopener" class="w-full min-h-[58px] rounded-full bg-emerald-700 text-white font-bold text-[18px] flex items-center justify-center gap-2.5"><i class="fa-brands fa-whatsapp text-[22px]" aria-hidden="true"></i> <span data-t2="contatti_wa">Scrivi su WhatsApp</span></a>
+            <a href="tel:+393484364498" class="w-full min-h-[58px] rounded-full bg-slate-900 text-white font-bold text-[18px] flex items-center justify-center gap-2.5"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-t2="sos_chiama">Chiama Nauticovi</span></a>
+            <button type="button" onclick="chiudiFinestra('contatti-modal')" class="w-full min-h-[48px] rounded-full font-bold text-[16px] text-slate-700" data-t2="contatti_x">Chiudi</button>
+        </div>
+    </div>
+
     <!-- MODALE DI CONFERMA AVVIO NAVIGATORE -->
     <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-titolo" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-[2rem] p-5 max-w-xs w-full text-center space-y-4 shadow-2xl">
@@ -590,7 +597,7 @@
                 tab_map: "Mappa GPS",
                 tab_tips: "Tips Barca",
                 tab_rules: "Divieti",
-                dest_section_title: "Oppure un posto solo", tab_regole_t: "Info e aiuto", aiuto_t: "Serve una mano?",
+                dest_section_title: "Oppure un posto solo", tab_regole_t: "Info utili", aiuto_t: "Serve una mano?",
                 tips_header: "Consigli di bordo",
                 rules_header: "Regole di navigazione",
                 dest_section_desc: "Scegli una meta per avviare il navigatore GPS.",
@@ -688,7 +695,7 @@
                 tab_map: "GPS Map",
                 tab_tips: "Boat Tips",
                 tab_rules: "Rules",
-                dest_section_title: "Or just one place", tab_regole_t: "Info and help", aiuto_t: "Need a hand?",
+                dest_section_title: "Or just one place", tab_regole_t: "Good to know", aiuto_t: "Need a hand?",
                 tips_header: "On-board tips",
                 rules_header: "Navigation rules",
                 dest_section_desc: "Choose a destination to start the GPS navigator.",
@@ -786,7 +793,7 @@
                 tab_map: "Mapa GPS",
                 tab_tips: "Tips Barco",
                 tab_rules: "Prohibiciones",
-                dest_section_title: "O un solo lugar", tab_regole_t: "Info y ayuda", aiuto_t: "¿Necesitas ayuda?",
+                dest_section_title: "O un solo lugar", tab_regole_t: "Info útil", aiuto_t: "¿Necesitas ayuda?",
                 tips_header: "Consejos a bordo",
                 rules_header: "Reglas de navegación",
                 dest_section_desc: "Elige un destino para iniciar el navegador GPS.",
@@ -2042,9 +2049,9 @@
             focusPrimaFinestra = null;
         }
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') { chiudiFinestra('sos-modal'); chiudiFinestra('confirm-modal'); return; }
+            if (e.key === 'Escape') { ['sos-modal', 'confirm-modal', 'contatti-modal'].forEach(chiudiFinestra); return; }
             if (e.key !== 'Tab') return;
-            const m = ['sos-modal', 'confirm-modal'].map(i => document.getElementById(i)).find(x => x && !x.classList.contains('hidden'));
+            const m = ['sos-modal', 'confirm-modal', 'contatti-modal'].map(i => document.getElementById(i)).find(x => x && !x.classList.contains('hidden'));
             if (!m) return;
             const f = [...m.querySelectorAll('button, a[href]')]; if (!f.length) return;
             if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
@@ -2524,7 +2531,7 @@
         const T2 = {
             it: {
                 banchina_pin: 'Banchina Nauticovi', sosta_via: 'Fermati al limite della zona protetta', mappa_scarico: 'Scarico la mappa per il mare: {p}%', mappa_pronta: 'Mappa pronta anche senza campo ✓',
-                tab_mete: 'Naviga', tab_mappa: 'Mappa', tab_diario: 'Diario', tab_regole: 'Info',
+                tab_mete: 'Naviga', tab_mappa: 'Mappa', tab_diario: 'Diario', tab_regole: 'Info', tab_contatti: 'Contatti', contatti_t: 'Come ti aiutiamo?', contatti_p: 'Per un dubbio, un ritardo o un consiglio. Se è urgente usa SOS.', contatti_wa: 'Scrivi su WhatsApp', contatti_x: 'Chiudi',
                 lento: 'Parti piano: sto calcolando la direzione', dritto: 'Dritto così', destra: 'Gira a destra', sinistra: 'Gira a sinistra', arrivato: 'Sei arrivato!', vicino: 'Quasi arrivato: meno di 200 m',
                 attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', inverti: 'Inverti la rotta', lbl_rotta: 'ROTTA', lbl_nord: 'NORD', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua a navigare', si_termina: 'Termina navigazione', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
                 canale: 'Passaggio tra Dino e la costa chiuso: esci e gira all\'esterno dell\'isola.', fuori_zona: 'Sei fuori dalla zona Nauticovi (Porto di Maratea – Scalea): linea dritta fino alla zona, poi rotta sicura.', fascia: 'Sei a meno di {m} m dalla costa rocciosa: procedi piano e allontanati (dalle spiagge con bagnanti servono 200 m).', sosta: 'Limite della zona protetta: non entrare con il motore.', virata_tra: 'virata tra',
@@ -2538,7 +2545,7 @@
             },
             en: {
                 banchina_pin: 'Nauticovi pier', sosta_via: 'Stop at the edge of the protected zone', mappa_scarico: 'Downloading the sea map: {p}%', mappa_pronta: 'Map ready, even without signal ✓',
-                tab_mete: 'Navigate', tab_mappa: 'Map', tab_diario: 'Logbook', tab_regole: 'Info',
+                tab_mete: 'Navigate', tab_mappa: 'Map', tab_diario: 'Logbook', tab_regole: 'Info', tab_contatti: 'Contact', contatti_t: 'How can we help?', contatti_p: 'For a question, a delay or some advice. If it is urgent, use SOS.', contatti_wa: 'Message on WhatsApp', contatti_x: 'Close',
                 lento: 'Move off slowly: working out your heading', dritto: 'Keep straight', destra: 'Turn right', sinistra: 'Turn left', arrivato: 'You have arrived!', vicino: 'Almost there: under 200 m',
                 attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', inverti: 'Turn around', lbl_rotta: 'COURSE', lbl_nord: 'NORTH', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep navigating', si_termina: 'Stop navigation', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
                 canale: 'The passage between Dino and the coast is closed: go out and round the island on the outside.', fuori_zona: 'You are outside the Nauticovi area (Port of Maratea – Scalea): straight line to the area, then safe route.', fascia: 'You are within {m} m of the rocky coast: go slowly and move away (keep 200 m from beaches with swimmers).', sosta: 'Edge of the protected zone: do not enter under motor.', virata_tra: 'turn in',
@@ -2552,7 +2559,7 @@
             },
             es: {
                 banchina_pin: 'Muelle Nauticovi', sosta_via: 'Detente en el límite de la zona protegida', mappa_scarico: 'Descargando el mapa del mar: {p}%', mappa_pronta: 'Mapa listo, incluso sin cobertura ✓',
-                tab_mete: 'Navegar', tab_mappa: 'Mapa', tab_diario: 'Diario', tab_regole: 'Info',
+                tab_mete: 'Navegar', tab_mappa: 'Mapa', tab_diario: 'Diario', tab_regole: 'Info', tab_contatti: 'Contacto', contatti_t: '¿Cómo te ayudamos?', contatti_p: 'Para una duda, un retraso o un consejo. Si es urgente, usa SOS.', contatti_wa: 'Escribe por WhatsApp', contatti_x: 'Cerrar',
                 lento: 'Avanza despacio: calculando la dirección', dritto: 'Sigue recto', destra: 'Gira a la derecha', sinistra: 'Gira a la izquierda', arrivato: '¡Has llegado!', vicino: 'Casi has llegado: menos de 200 m',
                 attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', inverti: 'Da la vuelta', lbl_rotta: 'RUMBO', lbl_nord: 'NORTE', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir navegando', si_termina: 'Terminar navegación', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
                 canale: 'El paso entre Dino y la costa está cerrado: sal y rodea la isla por fuera.', fuori_zona: 'Estás fuera de la zona Nauticovi (Puerto de Maratea – Scalea): línea recta hasta la zona, luego ruta segura.', fascia: 'Estás a menos de {m} m de la costa rocosa: avanza despacio y aléjate (de las playas con bañistas, 200 m).', sosta: 'Límite de la zona protegida: no entres a motor.', virata_tra: 'giro en',

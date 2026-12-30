@@ -8,19 +8,19 @@
     const T = (k, v) => { let s = TESTI[LING()][k] || TESTI.it[k] || ''; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
     const TESTI = {
         it: {
-            dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', com: 'Com’è andata, {n}?', com0: 'Com’è andata?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', benzina: 'Benzina: {l} litri, circa {e}\u00a0€', stima: 'È una stima, non un consumo certo: cambia con mare, velocità, persone a bordo e soste. Al rientro paghi quella che hai usato davvero, anche se è di più.', carta: 'Carta: {g}, partenza e ritorno in banchina. Tappe: {t}.',
+            dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', com: 'Com’è andata, {n}?', com0: 'Com’è andata?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', benzina: 'Benzina: {l} litri, circa {e}\u00a0€', stima: 'È una stima: più corri, più consumi. Paghi solo quella che usi.', carta: 'Carta: {g}, partenza e ritorno in banchina. Tappe: {t}.',
             meteo: '{m}, vento {v} nodi', meteo_a: '{m}, vento {v} nodi, acqua {a}°', meteo_na: 'Meteo non disponibile',
             tappa: 'Tappa {i} di {n}', salta: 'Vai alla tappa {i}', prossima: 'Prossima tappa: {p}', fine_giro: 'Giro finito: rientra in banchina', salta_fine: 'Salta e rientra',
             ic_b: 'Salva il portale sul telefono', ic_x: 'Non mostrare più', ic_ios: 'Tocca Condividi, poi “Aggiungi alla schermata Home”.', ic_altro: 'Apri il menu del browser e tocca “Aggiungi a schermata Home”.', ic_ok: 'Salvato: cerca l’icona Nauticovi sul telefono.'
         },
         en: {
-            dove: 'Where to today, {n}?', dove0: 'Where to today?', com: 'How was it, {n}?', com0: 'How was it?', scegli: 'Choose your trip', parti: 'Start this trip', benzina: 'Fuel: {l} litres, about €{e}', stima: 'This is an estimate, not a guaranteed figure: it changes with sea, speed, people on board and stops. When you return you pay for what you actually used, even if it is more.', carta: 'Chart: {g}, starting and ending at the dock. Stops: {t}.',
+            dove: 'Where to today, {n}?', dove0: 'Where to today?', com: 'How was it, {n}?', com0: 'How was it?', scegli: 'Choose your trip', parti: 'Start this trip', benzina: 'Fuel: {l} litres, about €{e}', stima: 'Just an estimate: the faster you go, the more you use. Pay only for what you use.', carta: 'Chart: {g}, starting and ending at the dock. Stops: {t}.',
             meteo: '{m}, wind {v} knots', meteo_a: '{m}, wind {v} knots, water {a}°', meteo_na: 'Weather not available',
             tappa: 'Stop {i} of {n}', salta: 'Go to stop {i}', prossima: 'Next stop: {p}', fine_giro: 'Trip complete: back to the dock', salta_fine: 'Skip and head back',
             ic_b: 'Save the portal on your phone', ic_x: 'Don’t show again', ic_ios: 'Tap Share, then “Add to Home Screen”.', ic_altro: 'Open the browser menu and tap “Add to Home screen”.', ic_ok: 'Saved: look for the Nauticovi icon on your phone.'
         },
         es: {
-            dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', com: '¿Qué tal ha ido, {n}?', com0: '¿Qué tal ha ido?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', benzina: 'Gasolina: {l} litros, unos {e}\u00a0€', stima: 'Es una estimación, no un consumo seguro: cambia con el mar, la velocidad, las personas a bordo y las paradas. Al volver pagas la que has usado de verdad, aunque sea más.', carta: 'Carta: {g}, con salida y regreso al muelle. Paradas: {t}.',
+            dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', com: '¿Qué tal ha ido, {n}?', com0: '¿Qué tal ha ido?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', benzina: 'Gasolina: {l} litros, unos {e}\u00a0€', stima: 'Es una estimación: cuanto más corres, más gastas. Pagas solo la que usas.', carta: 'Carta: {g}, con salida y regreso al muelle. Paradas: {t}.',
             meteo: '{m}, viento {v} nudos', meteo_a: '{m}, viento {v} nudos, agua {a}°', meteo_na: 'Tiempo no disponible',
             tappa: 'Parada {i} de {n}', salta: 'Ir a la parada {i}', prossima: 'Próxima parada: {p}', fine_giro: 'Ruta terminada: vuelve al muelle', salta_fine: 'Saltar y volver',
             ic_b: 'Guarda el portal en tu teléfono', ic_x: 'No mostrar más', ic_ios: 'Toca Compartir y luego «Añadir a pantalla de inicio».', ic_altro: 'Abre el menú del navegador y toca «Añadir a pantalla de inicio».', ic_ok: 'Guardado: busca el icono de Nauticovi en tu teléfono.'
