@@ -8,19 +8,19 @@
     const T = (k, v) => { let s = TESTI[LING()][k] || TESTI.it[k] || ''; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
     const TESTI = {
         it: {
-            dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', indicativa: 'Rotta indicativa: in mare segui il navigatore.', carta: 'Carta: {g}, partenza e ritorno in banchina. Tappe: {t}.',
+            dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', com: 'Com’è andata, {n}?', com0: 'Com’è andata?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', indicativa: 'Rotta indicativa: in mare segui il navigatore.', carta: 'Carta: {g}, partenza e ritorno in banchina. Tappe: {t}.',
             meteo: '{m}, vento {v} nodi', meteo_a: '{m}, vento {v} nodi, acqua {a}°', meteo_na: 'Meteo non disponibile',
             tappa: 'Tappa {i} di {n}', salta: 'Vai alla tappa {i}', prossima: 'Prossima tappa: {p}', fine_giro: 'Giro finito: rientra in banchina', salta_fine: 'Salta e rientra',
             ic_b: 'Salva il portale sul telefono', ic_x: 'Non mostrare più', ic_ios: 'Tocca Condividi, poi “Aggiungi alla schermata Home”.', ic_altro: 'Apri il menu del browser e tocca “Aggiungi a schermata Home”.', ic_ok: 'Salvato: cerca l’icona Nauticovi sul telefono.'
         },
         en: {
-            dove: 'Where to today, {n}?', dove0: 'Where to today?', scegli: 'Choose your trip', parti: 'Start this trip', indicativa: 'Approximate route: at sea, follow the navigator.', carta: 'Chart: {g}, starting and ending at the dock. Stops: {t}.',
+            dove: 'Where to today, {n}?', dove0: 'Where to today?', com: 'How was it, {n}?', com0: 'How was it?', scegli: 'Choose your trip', parti: 'Start this trip', indicativa: 'Approximate route: at sea, follow the navigator.', carta: 'Chart: {g}, starting and ending at the dock. Stops: {t}.',
             meteo: '{m}, wind {v} knots', meteo_a: '{m}, wind {v} knots, water {a}°', meteo_na: 'Weather not available',
             tappa: 'Stop {i} of {n}', salta: 'Go to stop {i}', prossima: 'Next stop: {p}', fine_giro: 'Trip complete: back to the dock', salta_fine: 'Skip and head back',
             ic_b: 'Save the portal on your phone', ic_x: 'Don’t show again', ic_ios: 'Tap Share, then “Add to Home Screen”.', ic_altro: 'Open the browser menu and tap “Add to Home screen”.', ic_ok: 'Saved: look for the Nauticovi icon on your phone.'
         },
         es: {
-            dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', indicativa: 'Ruta aproximada: en el mar sigue el navegador.', carta: 'Carta: {g}, con salida y regreso al muelle. Paradas: {t}.',
+            dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', com: '¿Qué tal ha ido, {n}?', com0: '¿Qué tal ha ido?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', indicativa: 'Ruta aproximada: en el mar sigue el navegador.', carta: 'Carta: {g}, con salida y regreso al muelle. Paradas: {t}.',
             meteo: '{m}, viento {v} nudos', meteo_a: '{m}, viento {v} nudos, agua {a}°', meteo_na: 'Tiempo no disponible',
             tappa: 'Parada {i} de {n}', salta: 'Ir a la parada {i}', prossima: 'Próxima parada: {p}', fine_giro: 'Ruta terminada: vuelve al muelle', salta_fine: 'Saltar y volver',
             ic_b: 'Guarda el portal en tu teléfono', ic_x: 'No mostrar más', ic_ios: 'Toca Compartir y luego «Añadir a pantalla de inicio».', ic_altro: 'Abre el menú del navegador y toca «Añadir a pantalla de inicio».', ic_ok: 'Guardado: busca el icono de Nauticovi en tu teléfono.'
@@ -123,7 +123,10 @@
     }
 
     // ================= Testi che cambiano
-    function saluto(nome) { return nome ? T('dove', { n: nome }) : T('dove0'); }
+    let rientrati = false;
+    function saluto(nome) { const k = rientrati ? 'com' : 'dove'; return nome ? T(k, { n: nome }) : T(k + '0'); }
+    // Il diario avvisa quando la giornata è finita: il saluto passa da "Dove andiamo" a "Com'è andata"
+    function finita(si) { if (si === rientrati) return; rientrati = si; const h = $('welcome-nome'); if (h) h.textContent = saluto(typeof nomeClientePersonalizzato !== 'undefined' ? nomeClientePersonalizzato : ''); }
     function meteo(m, mare, livello) {
         const r = $('meteo-riga'); if (!r) return;
         r.querySelector('span').textContent = livello === 'na' || m.vento == null || m.onde == null ? T('meteo_na') : T(m.acqua == null ? 'meteo' : 'meteo_a', { m: mare, v: Math.round(m.vento), a: Math.round(m.acqua || 0) });
@@ -131,5 +134,5 @@
     }
     function lingua() { disegna(); aggiornaProssima(); icona($('icona-portale')); }
     document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-giro]'); if (b) { scelto = b.dataset.giro; disegna(); } });
-    window.Portale = { disegna, parti, avanti, ferma, hud, icona, saluto, meteo, lingua };
+    window.Portale = { disegna, parti, avanti, ferma, hud, icona, finita, saluto, meteo, lingua };
 })();
