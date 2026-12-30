@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
     <title>Nauticovi · Portale di bordo</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tema.js"></script>
@@ -116,16 +117,6 @@
             align-items: center;
             justify-content: center;
         }
-        .flag-btn {
-            cursor: pointer;
-            filter: grayscale(40%);
-            transition: all 0.2s ease;
-        }
-        .flag-btn.active {
-            filter: grayscale(0%);
-            transform: scale(1.15);
-            border-color: #3CD6C6;
-        }
         /* Style per i Marker di Pericolo Rossi */
         .danger-marker-icon {
             background-color: #ef4444;
@@ -203,11 +194,12 @@
         .posto { position: relative; flex: 0 0 8.4rem; height: 8.4rem; border-radius: 1.35rem; overflow: hidden; scroll-snap-align: start; text-align: left; background: #0C6779; }
         .posto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         .posto span { position: absolute; inset: auto 0 0; padding: 2.6rem .75rem .65rem; background: linear-gradient(transparent, rgba(10,36,48,.82) 45%, var(--abisso)); font: 900 20px/.95 "Big Shoulders Display", sans-serif; color: #fff; }
+        .posto small { display: block; margin-top: .25rem; font: 700 14px/1.1 "Figtree", sans-serif; color: var(--onda); }
         .plancia-azioni { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: 0 1.25rem; }
         .plancia-azioni button { min-height: 48px; padding: 0 .75rem; border-radius: 9999px; border: 2px solid rgba(255,255,255,.7); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: .5rem; } .plancia-azioni i { color: var(--onda); } .plancia-azioni:has(#apri-giri[hidden]) { grid-template-columns: 1fr; }
         #btn-diario:not(.hidden) { width: calc(100% - 2.5rem); margin: .9rem 1.25rem 0; min-height: 64px; padding: .6rem 1.1rem; border-radius: 1.5rem; background: var(--onda); color: var(--abisso); display: flex; align-items: center; gap: .9rem; text-align: left; } #btn-diario i { font-size: 24px; } #btn-diario b { display: block; font: 900 24px/1 "Big Shoulders Display", sans-serif; } #btn-diario small { display: block; font-size: 15px; margin-top: .15rem; }
         :is(#plancia, #tabs-bar, #poi-detail-card, #proximity-audio-banner, #testa, #nav-hud) :focus-visible, #b-centra:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: 0 0 0 3px var(--abisso); }
-        #b-centra { position: fixed; z-index: 29; right: .75rem; bottom: calc(var(--plancia) + 1.9rem); } body[data-vista="naviga"]:not(.nav-on) #b-centra { display: flex !important; }
+        #b-centra { position: fixed; z-index: 29; right: .75rem; top: calc(4.5rem + env(safe-area-inset-top, 0px)); } body[data-vista="naviga"]:not(.nav-on) #b-centra { display: flex !important; }
 
         /* Barra */
         #tabs-bar { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--abisso); border-top: 2px solid #33444A; }
@@ -256,7 +248,7 @@
             :root { --barra: calc(60px + env(safe-area-inset-bottom, 0px)); } #tabs-bar button { min-height: 44px; flex-direction: row; } #tabs-bar { padding-top: 5px; padding-bottom: calc(5px + env(safe-area-inset-bottom, 0px)); }
             #plancia, body:not(.nav-on) #poi-detail-card:not(.hidden) { right: auto; width: 24rem; bottom: var(--barra); padding: .8rem 0 .8rem; border-radius: 0 2rem 0 0; max-height: calc(100dvh - var(--barra)); } body:not(.nav-on) #poi-detail-card:not(.hidden) { padding-inline: 1rem; } #testa { left: 24.5rem; max-width: none; }
             #hud-vista { gap: .4rem !important; } #hud-vista button { width: 50px; height: 50px; }
-            #plancia h1 { font-size: 26px; } .posto { flex-basis: 6.4rem; height: 5.6rem; } .posto span { font-size: 17px; } #punti-esatti-lista { padding-block: .6rem; } #b-centra { bottom: calc(var(--barra) + 1rem); } #map .maplibregl-ctrl-bottom-right { bottom: var(--barra); }
+            #plancia h1 { font-size: 26px; } .posto { flex-basis: 6.4rem; height: 5.6rem; } .posto span { font-size: 17px; } #punti-esatti-lista { padding-block: .6rem; } #map .maplibregl-ctrl-bottom-right { bottom: var(--barra); }
             body.nav-on #nav-hud > div:first-child { right: auto; width: 25rem; } #hud-freccia-box { width: 60px; height: 60px; } #hud-guida { padding: .75rem; border-radius: 1.5rem; } #hud-numeri { margin-top: .5rem; padding-top: .4rem; } #hud-numeri b { font-size: 30px; } #hud-msg { font-size: 26px; }
         }
         html.pieno-sole #btn-sole { background: var(--onda); color: var(--abisso); }
@@ -277,7 +269,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Nauticovi">
     <link rel="apple-touch-icon" href="app-icon-192.png">
-    <link rel="icon" type="image/png" href="app-icon.png">
+    <link rel="icon" type="image/png" href="app-icon-192.png">
 
     <script>
       if ('serviceWorker' in navigator) {
@@ -393,7 +385,7 @@
     <section id="poi-detail-card" class="hidden" aria-labelledby="poi-title">
         <div class="posto-testa"><img id="poi-foto" alt=""><div><h2 id="poi-title" tabindex="-1">Posto</h2><p id="poi-strada"></p></div>
             <button type="button" onclick="chiudiPoiCard()" class="chiudi" aria-label="Chiudi" data-i18n-attr="aria-label:a_chiudi"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
-        <p id="poi-nuoto" class="hidden"><i class="fa-solid fa-person-swimming" aria-hidden="true"></i><span data-i18n="solo_nuoto"></span></p>
+        <p id="poi-nuoto" class="hidden"><i class="fa-solid" aria-hidden="true"></i><span></span></p>
         <p id="poi-desc"></p>
         <button type="button" id="btn-avvia-card"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i> <span data-i18n="btn_start_gps">Portami qui</span></button>
     </section>
@@ -520,7 +512,7 @@
 
         const translations = {
             it: {
-                solo_nuoto: "La barca non entra: ancora fuori, a 200 metri, e vai a nuoto.",
+                solo_nuoto: "La barca non entra: ancora fuori, a 200 metri, e vai a nuoto.", solo_sguardo: "Si ammira dalla barca, ad almeno 200 metri. Vietato passare sotto l'arco, anche a nuoto.",
                 giri_t: "Cerchi un'idea?",
                 giri_p: "Tre giri che consigliamo, solo se ti va di seguirne uno.",
                 mappa_libera: "Navigo libero", loading_dest: "Caricamento delle mete…", giri_btn: "Idee per il giro", torna_mappa: "Torna alla mappa", a_mappa: "Mappa", a_lingua: "Cambia lingua", dal_mare: "{km} via mare, circa {m} min",
@@ -595,9 +587,9 @@
                 tip3_p: "Monta il tendalino solo a barca ferma o a velocità bassissima, per non rovinarlo.",
                 rules_title: "Regole tassative di bordo",
                 rule1_h: "Distanza dalla costa",
-                rule1_p: "Resta ad almeno 200 metri dalle spiagge con bagnanti e ad almeno 150 metri dalla costa rocciosa.",
+                rule1_p: "Resta ad almeno 200 metri dalla costa e dalle spiagge.",
                 rule2_h: "Grotte e Arco Magno",
-                rule2_p: "Vietato entrare in barca, anche a motore al minimo. Dai ancora fuori, a 200 metri, ed entra a nuoto.",
+                rule2_p: "Vietato entrare in barca, anche a motore al minimo. Nelle grotte ancora fuori, a 200 metri, ed entra a nuoto. Sotto l'Arco Magno non si passa neanche a nuoto: guardalo dalla barca.",
                 rule3_h: "Protezione dei fondali",
                 rule3_p: "Vietato gettare l'ancora sulle praterie protette di Posidonia oceanica.",
                 share_title: "Scatta e condividi i tuoi momenti",
@@ -618,7 +610,7 @@
                 route_active_prefix: "Rotta attiva verso: "
             },
             en: {
-                solo_nuoto: "Boats cannot go in: anchor 200 metres away and swim.",
+                solo_nuoto: "Boats cannot go in: anchor 200 metres away and swim.", solo_sguardo: "Admire it from the boat, at least 200 metres away. Passing under the arch is forbidden, even swimming.",
                 giri_t: "Looking for an idea?",
                 giri_p: "Three trips we recommend, only if you feel like following one.",
                 mappa_libera: "Explore freely", loading_dest: "Loading places…", giri_btn: "Trip ideas", torna_mappa: "Back to the map", a_mappa: "Map", a_lingua: "Change language", dal_mare: "{km} by sea, about {m} min",
@@ -693,9 +685,9 @@
                 tip3_p: "Secure the canopy only when stationary or moving very slowly to prevent structural damage.",
                 rules_title: "Strict Onboard Rules",
                 rule1_h: "Distance from the coast",
-                rule1_p: "Stay at least 200 metres from beaches with swimmers and at least 150 metres from the rocky coast.",
+                rule1_p: "Stay at least 200 metres from the coast and the beaches.",
                 rule2_h: "Caves and Arco Magno",
-                rule2_p: "No boats inside, not even at idle speed. Anchor 200 metres away and swim in.",
+                rule2_p: "No boats inside, not even at idle speed. At the caves, anchor 200 metres away and swim in. Under Arco Magno even swimming is forbidden: admire it from the boat.",
                 rule3_h: "Seabed Protection",
                 rule3_p: "Do not drop anchor on protected Posidonia oceanica beds.",
                 share_title: "Capture and share your moments",
@@ -716,7 +708,7 @@
                 route_active_prefix: "Active route to: "
             },
             es: {
-                solo_nuoto: "El barco no entra: ancla fuera, a 200 metros, y ve a nado.",
+                solo_nuoto: "El barco no entra: ancla fuera, a 200 metros, y ve a nado.", solo_sguardo: "Se admira desde el barco, a 200 metros como mínimo. Prohibido pasar bajo el arco, también a nado.",
                 giri_t: "¿Buscas una idea?",
                 giri_p: "Tres rutas que recomendamos, solo si te apetece seguir una.",
                 mappa_libera: "Navegar libre", loading_dest: "Cargando destinos…", giri_btn: "Ideas de ruta", torna_mappa: "Volver al mapa", a_mappa: "Mapa", a_lingua: "Cambiar idioma", dal_mare: "{km} por mar, unos {m} min",
@@ -791,9 +783,9 @@
                 tip3_p: "Fijar el toldo solo con el barco parado o navegando a muy baja velocidad para evitar daños.",
                 rules_title: "Reglas Estrictas de Bordo",
                 rule1_h: "Distancia a la costa",
-                rule1_p: "Mantente al menos a 200 metros de las playas con bañistas y a 150 metros de la costa rocosa.",
+                rule1_p: "Mantente al menos a 200 metros de la costa y de las playas.",
                 rule2_h: "Cuevas y Arco Magno",
-                rule2_p: "Prohibido entrar en barco, ni siquiera al ralentí. Ancla fuera, a 200 metros, y entra a nado.",
+                rule2_p: "Prohibido entrar en barco, ni siquiera al ralentí. En las cuevas ancla fuera, a 200 metros, y entra a nado. Bajo el Arco Magno no se pasa ni a nado: míralo desde el barco.",
                 rule3_h: "Protección de Fondos",
                 rule3_p: "Prohibido echar el ancla sobre las praderas protegidas de Posidonia oceanica.",
                 share_title: "Captura y comparte tus momentos",
@@ -962,8 +954,8 @@
             if (apri) l.querySelector('.active')?.focus();
         }
 
-        // Nelle grotte e all'Arco Magno la barca non entra mai: si àncora fuori e si va a nuoto
-        const soloNuoto = p => !!p && /grott|arco/i.test(p.titolo || '');
+        // Nelle grotte la barca non entra mai: si àncora fuori e si va a nuoto. Sotto l'Arco Magno è vietato passare anche a nuoto (ordinanza comunale): si guarda dalla barca
+        const soloNuoto = p => !p ? '' : /magno/i.test(p.titolo || '') ? 'solo_sguardo' : /grott|arco/i.test(p.titolo || '') ? 'solo_nuoto' : '';
 
         function renderPoiCards() {
             const container = document.getElementById('punti-esatti-lista');
@@ -974,8 +966,13 @@
                 return;
             }
 
-            container.innerHTML = poiList.map(poi => `<button type="button" class="posto" data-posto="${escH(poi.id)}" onclick="apriPosto('${escH(poi.id)}')"><img src="${escH(poi.immagine_url || 'storie/posto-leone.webp')}" alt=""><span>${escH(trCMS(poi, 'titolo').split(/\s+\(/)[0])}</span></button>`).join('');
+            container.innerHTML = poiList.map(poi => `<button type="button" class="posto" data-posto="${escH(poi.id)}" onclick="apriPosto('${escH(poi.id)}')"><img src="${escH(poi.immagine_url || 'storie/posto-leone.webp')}" alt=""><span>${escH(trCMS(poi, 'titolo').split(/\s+\(/)[0])}${minutiPosto(poi) ? `<small>${minutiPosto(poi)} min</small>` : ''}</span></button>`).join('');
         }
+
+        // Minuti dalla banchina confermati dal gestore (gli stessi di Destinazioni), finché la barca non è già in mare
+        const MINUTI_POSTO = [[/leone|azzurra/i, 5], [/magno/i, 12], [/castrocucco/i, 30]];
+        const minutiPosto = p => (MINUTI_POSTO.find(x => x[0].test(p.titolo || '')) || [])[1];
+        const inZona = () => !!posBarca && inAreaNauticovi(posBarca[0], posBarca[1]) && calculateDistanceMeters(posBarca[0], posBarca[1], +BANCHINA_PARTENZA.latitudine, +BANCHINA_PARTENZA.longitudine) > 300;
 
         // ---- Il posto scelto: la scheda si apre e la rotta si vede subito sulla mappa, prima di partire
         let postoAperto = null;
@@ -993,16 +990,17 @@
             document.getElementById('poi-foto').src = p.immagine_url || 'storie/posto-leone.webp';
             document.getElementById('poi-title').textContent = trCMS(p, 'titolo');
             document.getElementById('poi-desc').textContent = trCMS(p, 'descrizione');
-            document.getElementById('poi-nuoto').classList.toggle('hidden', !soloNuoto(p));
+            const regola = soloNuoto(p), box = document.getElementById('poi-nuoto'); box.classList.toggle('hidden', !regola);
+            if (regola) { box.querySelector('span').textContent = t[regola]; box.querySelector('i').className = 'fa-solid ' + (regola === 'solo_sguardo' ? 'fa-eye' : 'fa-person-swimming'); }
             const km = v => v.toLocaleString(currentLang === 'en' ? 'en-GB' : currentLang, { maximumFractionDigits: 1 });
-            document.getElementById('poi-strada').textContent = r ? t.dal_mare.replace('{km}', r.distanza > 1000 ? km(r.distanza / 1000) + ' km' : Math.round(r.distanza) + ' m').replace('{m}', Math.ceil(r.distanza / 3.5 / 60)) : p._km && p._km < 900 ? t.km_banchina.replace('{km}', km(p._km)) : '';
+            document.getElementById('poi-strada').textContent = r ? t.dal_mare.replace('{km}', r.distanza > 1000 ? km(r.distanza / 1000) + ' km' : Math.round(r.distanza) + ' m').replace('{m}', (!inZona() && minutiPosto(p)) || Math.ceil(r.distanza / 3.5 / 60)) : p._km && p._km < 900 ? t.km_banchina.replace('{km}', km(p._km)) : '';
             // Con una rotta in corso si chiede conferma prima di cambiarla
             document.getElementById('btn-avvia-card').onclick = () => { if (destinazioneAttiva) return chiediConfermaNavigazione(p.id); destinazioneSelezionata = p; confermaAvvioNavigazione(); };
         }
         // Rotta di sola anteprima (dalla barca, o dalla banchina se il GPS manca o sei lontano): stesso calcolo del navigatore, che riparte da zero
         function rottaDaQui(p) {
             const c = parseSmartCoords(p.latitudine, p.longitudine, p.sottotitolo); if (!c.lat || !c.lng || !G) return null;
-            const s = posBarca && inAreaNauticovi(posBarca[0], posBarca[1]) ? posBarca : [+BANCHINA_PARTENZA.latitudine, +BANCHINA_PARTENZA.longitudine];
+            const s = inZona() ? posBarca : [+BANCHINA_PARTENZA.latitudine, +BANCHINA_PARTENZA.longitudine];
             const tieni = rottaCache; rottaCache = null;
             try { const r = calcolaRotta(s[0], s[1], c.lat, c.lng); return r && r.auto && r.punti && r.punti.length > 1 ? r : null; } catch (e) { return null; } finally { rottaCache = tieni; }
         }
@@ -1626,7 +1624,9 @@
 
             if (!map) {
                 map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/positron', center: [15.7750, 39.8700], zoom: 12.6, attributionControl: { compact: true } });
+                setTimeout(() => { const el = document.getElementById('mappa-offline'); if (!mappaPronta && el) { el.textContent = t2('mappa_no'); el.classList.remove('hidden'); } }, 12000); // rete troppo lenta: si dice cosa fare, posti e SOS restano usabili
                 map.on('load', () => {
+                    document.getElementById('mappa-offline')?.classList.add('hidden');
                     map.getStyle().layers.forEach(l => {
                         if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#F3EFE6');
                         if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', COL_MARE);
@@ -1980,7 +1980,7 @@
         function chiediConfermaNavigazione(idPoi) {
             destinazioneSelezionata = poiList.find(p => String(p.id) === String(idPoi));
             if(destinazioneSelezionata) {
-                testiConferma('modal_title', soloNuoto(destinazioneSelezionata) ? 'solo_nuoto' : 'modal_sub', trCMS(destinazioneSelezionata, 'titolo'));
+                testiConferma('modal_title', soloNuoto(destinazioneSelezionata) || 'modal_sub', trCMS(destinazioneSelezionata, 'titolo'));
                 apriFinestra('confirm-modal');
             }
         }
@@ -3093,7 +3093,7 @@ function calcolaRotta(lat, lng, tLat, tLng) {
                 if (f) { f.className = 'fa-solid fa-arrow-up text-slate-900 text-[40px] transition-transform duration-500'; f.style.transform = `rotate(${(v || 0) < 0.8 ? 0 : angolo}deg)`; }
                 msg = dist <= 200 ? t2('vicino') : ((v || 0) < 0.8 ? t2('lento') : (Math.abs(angolo) <= 25 ? t2('dritto') : (Math.abs(angolo) >= 150 ? t2('inverti') : (angolo > 0 ? t2('destra') : t2('sinistra')))));
             }
-            if (dist <= 300 && soloNuoto(destinazioneAttiva)) msg = (translations[currentLang] || translations.it).solo_nuoto;
+            if (dist <= 300 && soloNuoto(destinazioneAttiva)) msg = (translations[currentLang] || translations.it)[soloNuoto(destinazioneAttiva)];
             if (m) scriviHud(msg);
             document.getElementById('hud-freccia-box')?.setAttribute('aria-label', t2('freccia') + ': ' + msg);
         }

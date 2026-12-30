@@ -11,19 +11,19 @@
             dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', com: 'Com’è andata, {n}?', com0: 'Com’è andata?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', indicativa: 'Rotta indicativa: in mare segui il navigatore.', carta: 'Carta: {g}, partenza e ritorno in banchina. Tappe: {t}.',
             meteo: 'Mare {m}, vento {v} nodi', meteo_na: 'Meteo non disponibile',
             tappa: 'Tappa {i} di {n}', salta: 'Vai alla tappa {i}', prossima: 'Prossima tappa: {p}', fine_giro: 'Giro finito: rientra in banchina', salta_fine: 'Salta e rientra',
-            ic_b: 'Salva il portale sul telefono', ic_p: 'Lo ritrovi con un tocco, senza cercare il messaggio.', ic_ios: 'Tocca Condividi, poi “Aggiungi alla schermata Home”.', ic_altro: 'Apri il menu del browser e tocca “Aggiungi a schermata Home”.', ic_ok: 'Salvato: cerca l’icona Nauticovi sul telefono.'
+            ic_b: 'Salva il portale sul telefono', ic_x: 'Non mostrare più', ic_ios: 'Tocca Condividi, poi “Aggiungi alla schermata Home”.', ic_altro: 'Apri il menu del browser e tocca “Aggiungi a schermata Home”.', ic_ok: 'Salvato: cerca l’icona Nauticovi sul telefono.'
         },
         en: {
             dove: 'Where to today, {n}?', dove0: 'Where to today?', com: 'How was it, {n}?', com0: 'How was it?', scegli: 'Choose your trip', parti: 'Start this trip', indicativa: 'Approximate route: at sea, follow the navigator.', carta: 'Chart: {g}, starting and ending at the dock. Stops: {t}.',
             meteo: 'Sea {m}, wind {v} knots', meteo_na: 'Weather not available',
             tappa: 'Stop {i} of {n}', salta: 'Go to stop {i}', prossima: 'Next stop: {p}', fine_giro: 'Trip complete: back to the dock', salta_fine: 'Skip and head back',
-            ic_b: 'Save the portal on your phone', ic_p: 'Find it in one tap, without looking for the message.', ic_ios: 'Tap Share, then “Add to Home Screen”.', ic_altro: 'Open the browser menu and tap “Add to Home screen”.', ic_ok: 'Saved: look for the Nauticovi icon on your phone.'
+            ic_b: 'Save the portal on your phone', ic_x: 'Don’t show again', ic_ios: 'Tap Share, then “Add to Home Screen”.', ic_altro: 'Open the browser menu and tap “Add to Home screen”.', ic_ok: 'Saved: look for the Nauticovi icon on your phone.'
         },
         es: {
             dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', com: '¿Qué tal ha ido, {n}?', com0: '¿Qué tal ha ido?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', indicativa: 'Ruta aproximada: en el mar sigue el navegador.', carta: 'Carta: {g}, con salida y regreso al muelle. Paradas: {t}.',
             meteo: 'Mar {m}, viento {v} nudos', meteo_na: 'Tiempo no disponible',
             tappa: 'Parada {i} de {n}', salta: 'Ir a la parada {i}', prossima: 'Próxima parada: {p}', fine_giro: 'Ruta terminada: vuelve al muelle', salta_fine: 'Saltar y volver',
-            ic_b: 'Guarda el portal en tu teléfono', ic_p: 'Lo encuentras con un toque, sin buscar el mensaje.', ic_ios: 'Toca Compartir y luego «Añadir a pantalla de inicio».', ic_altro: 'Abre el menú del navegador y toca «Añadir a pantalla de inicio».', ic_ok: 'Guardado: busca el icono de Nauticovi en tu teléfono.'
+            ic_b: 'Guarda el portal en tu teléfono', ic_x: 'No mostrar más', ic_ios: 'Toca Compartir y luego «Añadir a pantalla de inicio».', ic_altro: 'Abre el menú del navegador y toca «Añadir a pantalla de inicio».', ic_ok: 'Guardado: busca el icono de Nauticovi en tu teléfono.'
         }
     };
 
@@ -109,11 +109,14 @@
     let invito = null;
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); invito = e; });
     const installato = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    // Una riga sola: chiusa con la X non torna più su questo telefono
     function icona(dove) {
-        if (!dove) return; if (installato()) { dove.innerHTML = ''; return; }
-        dove.innerHTML = `<button type="button" class="icona-btn"><img src="app-icon-192.png" alt="" width="48" height="48"><span><b>${esc(T('ic_b'))}</b><small aria-live="polite">${esc(T('ic_p'))}</small></span></button>`;
-        dove.firstElementChild.onclick = async () => {
-            const s = dove.querySelector('small');
+        if (!dove) return; let chiusa = false; try { chiusa = !!localStorage.getItem('nauticovi_icona_chiusa'); } catch (e) {}
+        if (chiusa || installato()) { dove.innerHTML = ''; return; }
+        dove.innerHTML = `<div class="icona-riga"><button type="button" class="icona-btn"><img src="app-icon-192.png" alt="" width="36" height="36"><span>${esc(T('ic_b'))}</span></button><button type="button" class="icona-via" aria-label="${esc(T('ic_x'))}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><p class="icona-come" aria-live="polite"></p>`;
+        dove.querySelector('.icona-via').onclick = () => { try { localStorage.setItem('nauticovi_icona_chiusa', '1'); } catch (e) {} dove.innerHTML = ''; };
+        dove.querySelector('.icona-btn').onclick = async () => {
+            const s = dove.querySelector('.icona-come');
             if (invito) { invito.prompt(); const r = await invito.userChoice; invito = null; if (r.outcome === 'accepted') s.textContent = T('ic_ok'); return; }
             s.textContent = T(/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ic_ios' : 'ic_altro');
         };

@@ -24,8 +24,6 @@ main h4 { font-family: "Big Shoulders Display", sans-serif; font-size: 1.5rem; l
 ::selection { background: var(--onda); color: var(--abisso); }
 
 /* Intestazione delle pagine interne (catalogo, destinazioni, check-in): stesso stile della home */
-header a[href="index.html"] { background: transparent !important; border: 1.5px solid rgba(255,255,255,.35) !important; border-radius: 9999px !important; color: #fff !important; padding-left: 1rem !important; padding-right: 1rem !important; box-shadow: none !important; }
-header a[href="index.html"]:hover { background: rgba(255,255,255,.1) !important; }
-header .flag-btn { background: rgba(10,36,48,.6) !important; }
-header .flag-btn.active { border-color: var(--onda) !important; }
+header a[href="index.html"]:not(.logo-home) { background: transparent !important; border: 1.5px solid rgba(255,255,255,.35) !important; border-radius: 9999px !important; color: #fff !important; padding-left: 1rem !important; padding-right: 1rem !important; box-shadow: none !important; }
+header a[href="index.html"]:not(.logo-home):hover { background: rgba(255,255,255,.1) !important; }
 header.bg-slate-900, header.sticky { border-bottom-color: var(--onda) !important; }

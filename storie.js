@@ -186,7 +186,7 @@
     // Usa la terra disegnata sulle nostre mappe (storie/terra-*.png, celle da 4 px; canale di Dino chiuso): funziona anche la sera, senza navigatore.
     const GW = 270, GH = 480, CELLA = 4, terre = {};
     const INVERSA = { vicino: (x, y) => [39.866667 - (y - 881) / (111.03 * 438.3), 15.7887 + (x - 799) / (85.44 * 438.3)], lontano: (x, y) => { const M = 384 * 8192, a = (x / .86 + 1709969.626) / M, b = (y / .86 + 1190917.386) / M; return [Math.atan(Math.sinh(Math.PI * (1 - 2 * b))) * 180 / Math.PI, a * 360 - 180]; } };
-    const PXKM = { vicino: 438.3, lontano: 384 * 8192 * .86 / 360 / 85.44 }, IN = { vicino: [30, 570, 1050, 1570], lontano: [20, 430, 1060, 1600] };
+    const PXKM = { vicino: 438.3, lontano: 384 * 8192 * .86 / 360 / 85.44 }, IN = { vicino: [30, 570, 1050, 1570], lontano: [20, 430, 1060, 1600] }, TUTTA = { vicino: [30, 60, 1050, 1860], lontano: [30, 60, 1050, 1860] }; // IN: spazio libero nelle storie; TUTTA: tutto il disegno, per le carte del sito
     async function terra(sc) {
         if (terre[sc]) return terre[sc];
         const o = document.createElement('canvas'); o.width = GW; o.height = GH; const c = o.getContext('2d', { willReadFrequently: true }); c.drawImage(await pronta('terra-' + sc, 'png'), 0, 0); const p = c.getImageData(0, 0, GW, GH).data, n = GW * GH, dist = new Float32Array(n).fill(1e6);
@@ -212,9 +212,9 @@
         return { g, prima };
     }
     // -> { punti [[lat,lng]], miglia, ordine [id] } oppure null se le tappe non stanno sulle mappe
-    async function rottaStimata(banchina, luoghi) {
+    async function rottaStimata(banchina, luoghi, tutta) {
         if (!luoghi.length || !banchina) return null;
-        const sc = ['vicino', 'lontano'].find(s => { const r = IN[s]; return [banchina, ...luoghi].every(p => { const [x, y] = PRO[s](p.lat, p.lng); return x >= r[0] && y >= r[1] && x <= r[2] && y <= r[3]; }); }); if (!sc) return null;
+        const sc = ['vicino', 'lontano'].find(s => { const r = (tutta ? TUTTA : IN)[s]; return [banchina, ...luoghi].every(p => { const [x, y] = PRO[s](p.lat, p.lng); return x >= r[0] && y >= r[1] && x <= r[2] && y <= r[3]; }); }); if (!sc) return null;
         const dist = await terra(sc), largoC = .15 * PXKM[sc] / CELLA, cella = (p, min) => { const [px, py] = PRO[sc](p.lat, p.lng), cx = px / CELLA, cy = py / CELLA; let b = -1, m = 1e9; for (let i = 0; i < dist.length; i++) if (dist[i] >= min) { const e = Math.hypot(i % GW + .5 - cx, (i / GW | 0) + .5 - cy); if (e < m) { m = e; b = i; } } return b; };
         const N = [cella(banchina, 1), ...luoghi.map(p => cella(p, largoC * .55))], S = N.map(i => strade(dist, i, largoC)), D = (a, b) => S[a].g[N[b]];
         // ordine: quello degli orari; le tappe senza orario dove allungano meno il giro
@@ -397,7 +397,7 @@
     }
     window.Storie = {
         // carta illustrata che contiene tutti i punti: quale sfondo e dove cadono (usata dal portale)
-        carta: (banchina, luoghi) => { const sc = ['vicino', 'lontano'].find(s => { const r = IN[s]; return [banchina, ...luoghi].every(p => { const [x, y] = PRO[s](p.lat, p.lng); return x >= r[0] && y >= r[1] && x <= r[2] && y <= r[3]; }); }); return sc ? { sc, punto: PRO[sc] } : null; },
+        carta: (banchina, luoghi, tutta) => { const sc = ['vicino', 'lontano'].find(s => { const r = (tutta ? TUTTA : IN)[s]; return [banchina, ...luoghi].every(p => { const [x, y] = PRO[s](p.lat, p.lng); return x >= r[0] && y >= r[1] && x <= r[2] && y <= r[3]; }); }); return sc ? { sc, punto: PRO[sc] } : null; },
         disegna, rottaStimata, animata, video, puoVideo: () => modoVideo().then(m => !!m, () => false), PAL, frasi: x => (L[x] || L.it).frasi,
         tipi: d => ['sopra', 'mappa', 'francobolli', 'capitano'].filter(t => t !== 'mappa' || (d.rotta.length > 5 && d.miglia >= .2)) // serve un percorso, registrato o stimato
     };

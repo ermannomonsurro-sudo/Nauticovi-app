@@ -3,17 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAUTICOVI - Noleggio Barche & SUP Praia a Mare</title>
-    <meta name="description" content="Noleggio barche e gommoni senza patente a Praia a Mare: Isola di Dino, Grotta Azzurra e Arco Magno. Scrivici su WhatsApp.">
+    <title>Noleggio barche senza patente a Praia a Mare | Nauticovi</title>
+    <meta name="description" content="Gommoni e barche senza patente a Praia a Mare, per mezza giornata o per l'intera. Isola di Dino, Arco Magno e Maratea con navigatore compreso nel noleggio.">
+    <link rel="canonical" href="https://nauticoviapp.vercel.app/">
+    <meta property="og:url" content="https://nauticoviapp.vercel.app/">
     <!-- Anteprima del link quando lo si condivide (WhatsApp, Facebook, Telegram) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Nauticovi">
     <meta property="og:title" content="Nauticovi · Noleggio barche senza patente a Praia a Mare">
-    <meta property="og:description" content="Isola di Dino, Grotta Azzurra e Arco Magno in barca, senza patente. Barche da 80 €, SUP da 10 € l'ora.">
+    <meta property="og:description" content="Isola di Dino, Grotta Azzurra e Arco Magno in barca, senza patente. Con navigatore compreso nel noleggio.">
     <meta property="og:image" content="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg">
     <meta property="og:locale" content="it_IT">
     <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Nauticovi", "description": "Noleggio barche e SUP senza patente a Praia a Mare", "url": "https://nauticoviapp.vercel.app/", "image": "https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg", "telephone": "+393484364498", "priceRange": "80 € - 220 €", "address": {"@type": "PostalAddress", "addressLocality": "Praia a Mare", "addressRegion": "CS", "addressCountry": "IT"}, "geo": {"@type": "GeoCoordinates", "latitude": 39.8691, "longitude": 15.7887}, "sameAs": ["https://www.instagram.com/noleggio_barche_praia"]}</script>
     <script src="contatti.js" defer></script>
+    <script src="giri.js"></script>
 
     <!-- METATAG PWA & ICONA PER SCHERMATA HOME SMARTPHONE -->
     <link rel="manifest" href="manifest.json">
@@ -22,8 +26,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Nauticovi">
-    <link rel="apple-touch-icon" href="app-icon.png">
-    <link rel="icon" type="image/png" href="app-icon.png">
+    <link rel="apple-touch-icon" href="app-icon-192.png">
+    <link rel="icon" type="image/png" href="app-icon-192.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tema.js"></script>
@@ -42,10 +46,26 @@
         .arco-card button[aria-expanded="true"] .fa-plus { transform: rotate(45deg); }
         /* Sezione dell'app: due schermate vere, la storia davanti al portale */
         .app-giornata { display: grid; gap: 2.25rem; padding-block: 1.5rem; }
-        .app-giornata dl > div { padding: .9rem 0; border-top: 2px solid #B5C4C8; } .app-giornata dt { font: 900 1.7rem/1 "Big Shoulders Display", sans-serif; color: var(--abisso); } .app-giornata dd { font-size: 16px; line-height: 1.5; color: #33444A; margin-top: .3rem; }
         .app-schermi { position: relative; max-width: 24rem; width: 100%; margin-inline: auto; padding-bottom: 3rem; } .app-schermi img { display: block; height: auto; }
-        .app-schermi img:first-child { width: 66%; border-radius: 1.9rem; border: 7px solid var(--abisso); box-shadow: 0 24px 50px rgba(5,24,32,.3); }
-        .app-schermi img:last-child { position: absolute; right: 0; bottom: 0; width: 46%; border-radius: 1.25rem; border: 5px solid #fff; box-shadow: 0 20px 44px rgba(5,24,32,.4); }
+        .nav-demo { container-type: inline-size; position: relative; width: 70%; aspect-ratio: 390 / 800; overflow: hidden; border-radius: 1.9rem; border: 7px solid var(--abisso); background: #A9E3E8; box-shadow: 0 24px 50px rgba(5,24,32,.3); }
+        .nav-demo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        /* 1 --u = 1 px del navigatore vero su uno schermo largo 390 */
+        .nav-demo > div { --u: calc(100cqw / 390); position: absolute; color: #fff; font-weight: 700; line-height: 1.1; }
+        .nd-alto { inset: calc(var(--u) * 14) calc(var(--u) * 12) auto; display: flex; align-items: center; gap: calc(var(--u) * 14); padding: calc(var(--u) * 15); border-radius: calc(var(--u) * 28); background: rgba(10,36,48,.95); }
+        .nd-freccia { flex: none; display: grid; place-items: center; width: calc(var(--u) * 82); height: calc(var(--u) * 82); border-radius: 50%; background: var(--onda); color: var(--abisso); font-size: calc(var(--u) * 42); }
+        .nd-alto [data-n="meta"] { color: var(--onda); font-size: calc(var(--u) * 20); white-space: nowrap; } .nd-alto [data-n="msg"] { font-size: calc(var(--u) * 18); white-space: nowrap; }
+        .nd-num { font: 900 calc(var(--u) * 56)/1 "Big Shoulders Display", sans-serif; white-space: nowrap; margin-block: calc(var(--u) * 3); } .nd-num small { font-size: calc(var(--u) * 26); margin-left: calc(var(--u) * 4); } .nd-num i { font-style: normal; font-size: calc(var(--u) * 26); color: #8599A0; margin-inline: calc(var(--u) * 7); }
+        .nd-lato { right: calc(var(--u) * 14); top: calc(var(--u) * 160); display: grid; gap: calc(var(--u) * 10); } .nd-lato span { display: grid; place-content: center; justify-items: center; width: calc(var(--u) * 60); height: calc(var(--u) * 60); border-radius: 50%; background: var(--onda); color: var(--abisso); font-size: calc(var(--u) * 20); font-weight: 800; box-shadow: 0 6px 14px rgba(5,24,32,.3); } .nd-lato small { font-size: calc(var(--u) * 13); }
+        .nd-basso { inset: auto calc(var(--u) * 12) calc(var(--u) * 14); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: calc(var(--u) * 8); padding: calc(var(--u) * 8); border-radius: 99px; background: rgba(10,36,48,.95); font-size: calc(var(--u) * 17); } .nd-basso span { display: grid; place-items: center; height: calc(var(--u) * 56); border-radius: 99px; background: rgba(255,255,255,.1); } .nd-basso span:nth-child(2) { background: #0C6779; } .nd-basso span:nth-child(3) { background: #B91C1C; font-weight: 900; }
+        /* La storia come si vede in Instagram: fondo nero, storia 9:16 arrotondata, risposta sotto. 1 --u = 1 px su uno schermo largo 390 */
+        .storia-demo { container-type: inline-size; position: absolute; right: 3px; bottom: 3px; width: 46%; overflow: hidden; border-radius: 1.5rem; border: 5px solid #000; background: #000; color: #fff; box-shadow: 0 0 0 3px #fff, 0 20px 44px rgba(5,24,32,.45); }
+        .storia-demo > div { --u: calc(100cqw / 390); font-size: calc(var(--u) * 20); line-height: 1; }
+        .sd-ora { display: flex; justify-content: space-between; align-items: center; padding: calc(var(--u) * 10) calc(var(--u) * 26) calc(var(--u) * 11); font-weight: 700; } .sd-ora span { display: flex; gap: calc(var(--u) * 7); font-size: .85em; }
+        .sd-foto { position: relative; } .sd-foto > img { display: block; width: 100%; height: auto; border-radius: calc(var(--u) * 16); }
+        .sd-alto { position: absolute; inset: 0 0 auto; padding: calc(var(--u) * 11) calc(var(--u) * 13) calc(var(--u) * 34); border-radius: calc(var(--u) * 16) calc(var(--u) * 16) 0 0; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0)); }
+        .sd-barre { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 5); margin-bottom: calc(var(--u) * 12); } .sd-barre i { height: calc(var(--u) * 4); min-height: 1.5px; border-radius: 9px; background: rgba(255,255,255,.4); } .sd-barre i:first-child { background: #fff; } .sd-barre i:nth-child(2) { background: linear-gradient(90deg, #fff 60%, rgba(255,255,255,.4) 60%); }
+        .sd-chi { display: flex; align-items: center; gap: calc(var(--u) * 10); font-size: calc(var(--u) * 21); } .sd-chi img { width: calc(var(--u) * 46); height: calc(var(--u) * 46); border-radius: 50%; object-fit: cover; } .sd-chi b { font-weight: 700; } .sd-chi small { font-size: 1em; opacity: .75; } .sd-chi i { font-size: 1.15em; } .sd-chi i:first-of-type { margin-left: auto; margin-right: calc(var(--u) * 6); }
+        .sd-basso { display: flex; align-items: center; gap: calc(var(--u) * 16); padding: calc(var(--u) * 13) calc(var(--u) * 15) calc(var(--u) * 20); } .sd-basso span { flex: 1; padding: calc(var(--u) * 14) calc(var(--u) * 20); border: 1px solid rgba(255,255,255,.55); border-radius: 99px; white-space: nowrap; } .sd-basso i { font-size: 1.45em; }
         @media (min-width: 768px) { .app-giornata { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 3.5rem; } }
         /* Tablet e computer: le sezioni di testo restano a misura di lettura, quelle con .largo usano tutta la larghezza */
         @media (min-width: 768px) {
@@ -89,28 +109,33 @@
     <!-- Supabase Client JS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
+        /* Titolo a tutta larghezza su tre righe; "PREOCUPACIONES" è più lunga, quindi solo in spagnolo scende */
+        .titolo-home { font-size: min(64px, 15.8vw); } @media (min-width: 768px) { .titolo-home { font-size: 120px; } } @media (min-width: 768px) and (max-height: 860px) { .hero-bg .hero-testi { padding-top: 2rem; padding-bottom: 4rem; } .hero-bg .titolo-home { font-size: 96px; } .hero-bg .hero-testi > p:last-of-type { max-width: 44rem; } } @media (max-width: 767px) { :lang(es) .titolo-home { font-size: min(60px, 13.8vw); } }
         .hero-bg {
-            background: linear-gradient(to top, rgba(5, 24, 32, 0.96) 0%, rgba(5, 24, 32, 0.72) 38%, rgba(5, 24, 32, 0.25) 75%, rgba(5, 24, 32, 0.45) 100%), url('https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg');
+            background: linear-gradient(to top, rgba(5, 24, 32, 0.96) 0%, rgba(5, 24, 32, 0.76) 38%, rgba(5, 24, 32, 0.62) 78%, rgba(5, 24, 32, 0.4) 100%), url('https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg');
             background-size: cover;
             background-position: center 65%;
         }
-        .flag-btn {
-            cursor: pointer;
-            filter: grayscale(40%);
-            transition: all 0.2s ease;
+        /* Telefono: titolo in alto, foto libera al centro, recensioni e pulsanti in basso. Velo scuro solo dietro ai testi. */
+        @media (max-width: 767px) {
+            .hero-bg { --giu: 250px; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: linear-gradient(to bottom, rgba(5,24,32,.64) 0, rgba(5,24,32,.58) 262px, rgba(5,24,32,0) 340px), linear-gradient(to top, rgba(5,24,32,.94) 0, rgba(5,24,32,.72) var(--giu), rgba(5,24,32,0) calc(var(--giu) + 65px)), url('https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg'); background-size: cover; background-position: center 65%; }
+            .hero-testi { flex: 1; } .hero-voto { margin-top: auto; } .hero-testi p, .hero-testi h1, .hero-voto { text-shadow: 0 1px 10px rgba(5,24,32,.45); }
         }
-        .flag-btn.active {
-            filter: grayscale(0%);
-            transform: scale(1.15);
-            border-color: #3CD6C6;
-        }
+        @media (max-width: 767px) and (max-height: 720px) { .hero-bg { --giu: 212px; } .hero-giu { display: none; } .hero-testi { padding-bottom: 1.25rem; } }
+        /* Apertura: voto e "senza patente" in una riga; il pulsante è un biglietto con il prezzo della stagione sulla matrice */
+        .fatti { display: flex; align-items: center; justify-content: space-between; gap: .75rem; max-width: 28rem; } .fatti a, .fatti p { display: flex; align-items: center; gap: .6rem; min-height: 48px; margin: 0; color: #fff; } .fatti a > b { font: 900 42px/1 "Big Shoulders Display", Impact, sans-serif; } .fatti a > span { font-size: 15px; line-height: 1.25; } .stelle { display: block; color: #FCD34D; letter-spacing: .08em; } .fatti u { text-underline-offset: 4px; } .fatti p { gap: .55rem; } .fatti p b { font: 900 22px/.95 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; } .fatti svg { flex: none; width: 44px; height: 44px; transform: rotate(-12deg); filter: drop-shadow(0 2px 5px rgba(5,24,32,.45)); }
+        .biglietto { --m: 136px; display: grid; grid-template-columns: minmax(0, 1fr) var(--m); min-height: 68px; box-sizing: border-box; border-radius: 1.4rem; background: radial-gradient(circle 9px at calc(100% - var(--m)) 0, transparent 97%, #3CD6C6) top / 100% 51% no-repeat, radial-gradient(circle 9px at calc(100% - var(--m)) 100%, transparent 97%, #3CD6C6) bottom / 100% 51% no-repeat; color: #0A2430; filter: drop-shadow(0 10px 14px rgba(5,24,32,.35)); transition: transform .15s; } .biglietto > span { display: flex; flex-direction: column; justify-content: center; padding: .5rem 1.1rem; } .b-prezzo { border-left: 2px dashed rgba(10,36,48,.45); text-align: center; padding-inline: .4rem !important; }
+        .biglietto b { font: 900 28px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; white-space: nowrap; } .biglietto .b-prezzo b { font-size: 32px; } .biglietto small { font: 600 15px/1.2 Figtree, system-ui, sans-serif; text-transform: none; white-space: nowrap; }
+        :lang(en) .biglietto .b-dove b { font-size: min(26px, 6.5vw); }
+        @media (max-width: 374px) { .biglietto { --m: 124px; } .biglietto > span { padding-inline: 1rem; } .biglietto b { font-size: 24px; } .biglietto .b-prezzo b { font-size: 28px; } .fatti a { gap: .45rem; } .fatti a > b { font-size: 36px; } .fatti p b { font-size: 20px; } .fatti svg { width: 38px; height: 38px; } } @media (max-width: 339px) { .fatti { gap: .4rem; } .fatti a > span { font-size: 14px; } .fatti p b { font-size: 17px; } .fatti svg { width: 32px; height: 32px; } .biglietto { --m: 116px; } .biglietto > span { padding-inline: .8rem; } .biglietto b { font-size: 21px; } .biglietto .b-prezzo b { font-size: 25px; } .biglietto small { font-size: 14px; } }
+        @media (min-width: 768px) { .fatti { justify-content: flex-start; gap: 2.5rem; margin-top: 1.75rem; } .biglietto { min-width: 23rem; } }
         /* FAQ apribili una a una (details/summary) */
         details.faq-item summary { list-style: none; cursor: pointer; }
         details.faq-item summary::-webkit-details-marker { display: none; }
         details.faq-item summary .faq-chevron { transition: transform 0.2s ease; }
         details.faq-item[open] summary .faq-chevron { transform: rotate(180deg); }
         @media (prefers-reduced-motion: reduce) {
-            details.faq-item summary .faq-chevron, .flag-btn { transition: none; }
+            details.faq-item summary .faq-chevron { transition: none; }
         }
         /* Nasconde il titolo inglese di Elfsight se presente per sostituirlo con il nostro in italiano */
         .elfsight-app-a7d2ad04-84e6-4138-bf19-05221c510fb4 [class*="Header__Title"],
@@ -119,168 +144,137 @@
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans pb-16">
+<body class="bg-slate-100 text-slate-800 font-sans">
     <a href="#contenuto" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-slate-900 focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl" data-i18n="skip_link">Salta al contenuto</a>
 
     <!-- HERO SECTION SCENOGRAFICA CON LOGO & COVER MARE -->
     <header class="hero-bg text-white relative overflow-hidden border-b-4 border-onda">
         <!-- Barra: logo a sinistra, lingue a destra -->
-        <div class="relative z-30 max-w-5xl mx-auto px-5 pt-4 flex items-center justify-between">
+        <div class="relative z-30 w-full max-w-5xl mx-auto px-5 pt-4 flex items-center justify-between">
             <img src="logo.png" alt="Nauticovi" class="h-14 md:h-16 w-auto object-contain drop-shadow-lg">
-            <div class="flex gap-2">
-                <button onclick="setLanguage('it')" id="flag-it" class="flag-btn active bg-slate-900/60 backdrop-blur w-11 h-11 flex items-center justify-center rounded-full border-2 border-slate-600 shadow" title="Italiano" aria-label="Italiano"><span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg></span>
-            </button>
-            <button onclick="setLanguage('en')" id="flag-en" class="flag-btn bg-slate-900/60 backdrop-blur w-11 h-11 flex items-center justify-center rounded-full border-2 border-slate-600 shadow" title="English" aria-label="English"><span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><clipPath id="gb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gb-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></span>
-            </button>
-            <button onclick="setLanguage('es')" id="flag-es" class="flag-btn bg-slate-900/60 backdrop-blur w-11 h-11 flex items-center justify-center rounded-full border-2 border-slate-600 shadow" title="Español" aria-label="Español"><span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg></span>
-            </button>
-            </div>
+            <div data-barra="menu"></div><script src="menu.js"></script>
         </div>
 
         <!-- Titolo grande in basso a sinistra, sopra la foto della barca -->
-        <div class="relative z-10 max-w-5xl mx-auto px-5 pt-24 pb-20 md:pt-40 md:pb-28 min-h-[82svh] md:min-h-[78vh] flex flex-col justify-end">
-            <p class="text-onda font-bold text-sm md:text-base" data-i18n="tagline">Noleggio barche e SUP a Praia a Mare</p>
-            <h1 class="font-display font-black uppercase text-[64px] leading-[0.86] md:text-[120px] mt-3 max-w-[11ch]" data-i18n="hero_title">Il tuo mare, la tua barca, zero pensieri.</h1>
-            <p class="text-lg md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed mt-5" data-i18n="hero_desc">
-                Noleggia gommoni e scafi nuovi <b>100% senza patente</b>. Vivi l'Isola di Dino, la Grotta Azzurra e l'Arco Magno in totale autonomia.
-            </p>
-            <div class="mt-7 flex flex-col sm:flex-row gap-3 max-w-md sm:max-w-none">
-                <a href="catalogo.html" class="inline-flex items-center justify-center gap-3 bg-onda hover:bg-onda-300 text-slate-900 text-lg font-bold px-7 min-h-[58px] rounded-full shadow-xl transition active:scale-95">
-                    <i class="fa-solid fa-ship" aria-hidden="true"></i>
-                    <span data-i18n="btn_catalog">Scopri flotta e prezzi</span>
-                </a>
+        <div class="relative z-10 max-w-5xl mx-auto hero-testi w-full px-5 pt-3 pb-2 md:pt-40 md:pb-28 md:min-h-[calc(100svh-4.5rem)] flex flex-col justify-end">
+            <p class="text-white font-bold text-base md:text-lg" data-i18n="tagline">Noleggio barche e SUP a Praia a Mare</p>
+            <h1 class="font-display font-black uppercase titolo-home leading-[0.86] md:text-[120px] mt-3 max-w-[11ch]" data-i18n="hero_title">Il tuo mare, la tua barca, zero pensieri.</h1>
+            <!-- Voto e "senza patente" sulla stessa riga: la foto resta libera -->
+            <div class="hero-voto fatti"><a href="#recensioni"><b data-i18n="voto_n">4,9</b><span><span class="stelle" aria-hidden="true">★★★★★</span><u data-i18n="voto_c">136 <span class='sr-only'>recensioni</span> su Google</u></span></a>
+                <p><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16.5" fill="none" stroke="#fff" stroke-width="11"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#3CD6C6" stroke-width="11" stroke-dasharray="12.96 12.96" stroke-dashoffset="6.48"/></svg><b data-i18n="senza_p">Senza<br>patente</b></p></div>
+            <div class="mt-5 md:mt-7 flex flex-col sm:flex-row gap-3 max-w-md sm:max-w-none">
+                <a href="catalogo.html" class="biglietto active:scale-95"><span class="b-dove"><b data-i18n="btn_catalog">Barche e prezzi</b></span><span class="b-prezzo"><b><small data-i18n="b_da">da</small> <span id="prezzo-min">80 €</span></b><small data-i18n="b_mezza">mezza giornata</small></span></a>
                 <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" data-wa="generico" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-white/70 hover:bg-white/10 text-white text-base font-bold px-7 min-h-[58px] rounded-full border border-white/40 transition">
                     <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
                     <span data-i18n="btn_whatsapp">Scrivici su WhatsApp</span>
                 </a>
             </div>
-            <p class="mt-4 text-[16px] text-slate-100"><span data-i18n="hero_prezzi_barche">Barche da</span> <b id="prezzo-min">80 €</b> <span data-i18n="hero_prezzi_mezza">la mezza giornata</span> · <a href="catalogo.html#sup" class="whitespace-nowrap underline underline-offset-4 font-bold" data-i18n="hero_prezzi_sup">SUP da 10 € l'ora</a></p>
+            <a href="#contenuto" class="hero-giu md:hidden self-center mt-1 w-11 h-11 flex items-center justify-center text-white/80" aria-label="Scorri" data-i18n-aria="scorri"><i class="fa-solid fa-chevron-down text-lg" aria-hidden="true"></i></a>
         </div>
     </header>
 
-    <main id="contenuto" class="pagina max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-8 -mt-10 relative z-20">
+    <main id="contenuto" class="pagina max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-8 md:-mt-10 relative z-20">
 
         <!-- STATS / HIGHLIGHTS AD IMPATTO VISIVO -->
         <div class="grid grid-cols-3 divide-x divide-slate-200 bg-white rounded-2xl shadow-lg text-center text-xs">
-            <div class="p-3 md:p-5">
+            <div class="px-2 py-3 md:p-5">
                 <i class="fa-solid fa-id-card text-cyan-700 text-[22px] mb-1 block"></i>
-                <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_no_license_title">Senza patente</b>
-                <span class="text-[13px] leading-snug text-slate-500 block mt-1" data-i18n="stat_no_license_sub">Guida facile 30/40 CV</span>
+                <b class="text-slate-900 text-base leading-tight block break-words [hyphens:auto]" data-i18n="stat_no_license_title">Senza patente</b>
+                <span class="text-sm leading-snug text-slate-600 block mt-1 break-words [hyphens:auto]" data-i18n="stat_no_license_sub">Guida facile 30/40 CV</span>
             </div>
-            <div class="p-3 md:p-5">
+            <div class="px-2 py-3 md:p-5">
                 <i class="fa-solid fa-shield-heart text-emerald-600 text-[22px] mb-1 block"></i>
-                <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_weather_title">Garanzia meteo</b>
-                <span class="text-[13px] leading-snug text-slate-500 block mt-1" data-i18n="stat_weather_sub">Rimborso o cambio data</span>
+                <b class="text-slate-900 text-base leading-tight block break-words [hyphens:auto]" data-i18n="stat_weather_title">Garanzia meteo</b>
+                <span class="text-sm leading-snug text-slate-600 block mt-1 break-words [hyphens:auto]" data-i18n="stat_weather_sub">Rimborso o cambio data</span>
             </div>
-            <div class="p-3 md:p-5">
+            <div class="px-2 py-3 md:p-5">
                 <i class="fa-solid fa-location-arrow text-cyan-700 text-[22px] mb-1 block" aria-hidden="true"></i>
-                <b class="text-slate-900 text-base md:text-base leading-tight block" data-i18n="stat_app_title">Navigatore e diario</b>
-                <span class="text-[13px] leading-snug text-slate-600 block mt-1" data-i18n="stat_app_sub">Compresi nel noleggio</span>
+                <b class="text-slate-900 text-base leading-tight block break-words [hyphens:auto]" data-i18n="stat_app_title">Navigatore e diario</b>
+                <span class="text-sm leading-snug text-slate-600 block mt-1 break-words [hyphens:auto]" data-i18n="stat_app_sub">Compresi nel noleggio</span>
             </div>
         </div>
+
+        <!-- LE BARCHE: foto, posti e prezzo di partenza dal CMS; ogni scheda apre la sua barca nel catalogo -->
+        <section id="home-barche" class="largo pt-6 md:pt-10" aria-labelledby="barche-t">
+            <h2 id="barche-t" class="font-display font-black text-[44px] md:text-6xl leading-[0.9] text-slate-900" data-i18n="barche_t">Scegli la tua barca</h2>
+            <ul id="home-flotta" class="mt-5 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pb-4 md:grid md:grid-cols-5 md:mx-0 md:px-0 md:overflow-visible scrollbar-nascosta"></ul>
+            <p class="text-[15px] leading-snug text-slate-700" data-i18n="barche_p"></p>
+            <a href="giornata.html" class="flex items-center gap-4 bg-white rounded-[1.6rem] p-2.5 pr-5 shadow-lg md:max-w-xl mt-5"><span class="shrink-0 w-[84px] h-[84px] rounded-[1.2rem] bg-cyan-800 flex items-center justify-center text-white text-[30px]" aria-hidden="true"><i class="fa-solid fa-dharmachakra"></i></span><span class="min-w-0"><b class="block font-display font-black text-[26px] leading-none text-slate-900" data-i18n="mai_t">Mai guidato una barca?</b><span class="block text-[15px] leading-snug text-slate-700 mt-1.5" data-i18n="mai_p">Come va la giornata, regole e cosa portare</span></span><i class="fa-solid fa-chevron-right ml-auto text-cyan-700" aria-hidden="true"></i></a>
+        </section>
 
         <!-- DESTINAZIONI: archi da scorrere col dito (gestite dal CMS › Home Page › Slot vetrina) -->
         <section class="largo pt-6 md:pt-10">
             <div class="flex items-end justify-between gap-4 mb-5">
                 <div>
                     <h2 class="font-display font-black text-[44px] md:text-6xl leading-[0.9] text-slate-900" data-i18n="destinations_title">Le Meraviglie da Esplorare</h2>
-                    <p class="text-base text-slate-600 mt-2 md:hidden" data-i18n="destinations_swipe">Scorri e tocca un posto per leggere di più</p>
+                    <p class="text-base text-slate-600 mt-2 md:hidden" data-i18n="destinations_swipe">Tocca un posto: quanto dista e cosa vedere</p>
                 </div>
-                <a href="destinazioni.html" class="hidden md:inline-flex items-center gap-2 text-cyan-800 font-bold hover:underline whitespace-nowrap">
-                    <span data-i18n="btn_full_guide">Scopri foto e guida dei posti</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
             </div>
             <div class="flex md:grid md:grid-cols-3 gap-5 overflow-x-auto snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 md:mx-0 md:px-0 pb-4 scrollbar-nascosta items-start">
             <article class="arco-card snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto">
-                <button onclick="toggleSlot('slot-dino')" aria-expanded="false" aria-controls="slot-dino" class="group w-full text-left block focus-visible:outline-[3px]">
+                <a href="destinazioni.html#dino" class="group w-full text-left block focus-visible:outline-[3px]">
                     <div class="arco ft-box aspect-[4/5] shadow-xl">
-                        <img id="index-img-dino" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80" alt="Isola di Dino" class="ft transition duration-500 group-hover:scale-105">
+                        <img id="index-img-dino" src="storie/posto-leone.webp" alt="" class="ft transition duration-500 group-hover:scale-105">
                         <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent"></div>
-                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-dino" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_dino_title">Isola di Dino, Grotta Azzurra & Leone</b><span id="index-sub-dino" class="text-base leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_dino_sub">A soli 5 minuti di navigazione dalla costa</span></div>
-                        <i id="icon-slot-dino" class="fa-solid fa-plus absolute right-4 top-4 w-11 h-11 rounded-full bg-onda text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
+                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-dino" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_dino_title">Isola di Dino</b><span id="index-sub-dino" class="text-base leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_dino_sub">A 5 minuti di barca</span></div>
                     </div>
-                </button>
-                <div id="slot-dino" class="hidden mt-3 text-base leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
-                    <p id="index-desc-dino" data-i18n="dest_dino_desc">L'Isola di Dino è il simbolo di Praia a Mare. Ancora fuori dalla <b>Grotta Azzurra</b> ed entra a nuoto in acque cristalline, poi scopri la <b>Grotta del Leone</b>, famosa per la roccia naturale a forma di leone sdraiato.</p>
-                    <p class="text-[14px] font-bold text-cyan-800" data-i18n="dest_dino_time">5 minuti alla Grotta del Leone • Ideale per snorkeling e tuffi</p>
-                </div>
+                </a>
             </article>
             <article class="arco-card snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto">
-                <button onclick="toggleSlot('slot-arcomagno')" aria-expanded="false" aria-controls="slot-arcomagno" class="group w-full text-left block focus-visible:outline-[3px]">
+                <a href="destinazioni.html#arcomagno" class="group w-full text-left block focus-visible:outline-[3px]">
                     <div class="arco ft-box aspect-[4/5] shadow-xl">
-                        <img id="index-img-arcomagno" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" alt="Arco Magno" class="ft transition duration-500 group-hover:scale-105">
+                        <img id="index-img-arcomagno" src="storie/posto-arco.webp" alt="" class="ft transition duration-500 group-hover:scale-105">
                         <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent"></div>
-                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-arcomagno" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_arcomagno_title">Arco Magno & Grotta del Saraceno</b><span id="index-sub-arcomagno" class="text-base leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_arcomagno_sub">San Nicola Arcella • Laguna naturale incastonata nella roccia</span></div>
-                        <i id="icon-slot-arcomagno" class="fa-solid fa-plus absolute right-4 top-4 w-11 h-11 rounded-full bg-onda text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
+                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-arcomagno" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_arcomagno_title">Arco Magno</b><span id="index-sub-arcomagno" class="text-base leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_arcomagno_sub">Si ammira dalla barca, sotto non si passa</span></div>
                     </div>
-                </button>
-                <div id="slot-arcomagno" class="hidden mt-3 text-base leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
-                    <p id="index-desc-arcomagno" data-i18n="dest_arcomagno_desc">L'<b>Arco Magno</b> è un maestoso arco di roccia naturale che racchiude un'incantevole caletta segreta accessibile via mare. Proseguendo scorgerai la suggestiva <b>Grotta del Saraceno</b> e la bellissima insenatura di San Nicola Arcella.</p>
-                    <p class="text-[14px] font-bold text-cyan-800" data-i18n="dest_arcomagno_time">Distanza: 12 minuti • Scorcio fotografico unico</p>
-                </div>
+                </a>
             </article>
             <article class="arco-card snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto">
-                <button onclick="toggleSlot('slot-maratea')" aria-expanded="false" aria-controls="slot-maratea" class="group w-full text-left block focus-visible:outline-[3px]">
+                <a href="destinazioni.html#maratea" class="group w-full text-left block focus-visible:outline-[3px]">
                     <div class="arco ft-box aspect-[4/5] shadow-xl">
-                        <img id="index-img-maratea" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Costa di Maratea" class="ft transition duration-500 group-hover:scale-105">
+                        <img id="index-img-maratea" src="storie/posto-azzurra.webp" alt="" class="ft transition duration-500 group-hover:scale-105">
                         <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent"></div>
-                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-maratea" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_maratea_title">Costa di Maratea & Secca della Sciabella</b><span id="index-sub-maratea" class="text-base leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_maratea_sub">Calette incontaminate, insenature selvagge e Cristo Redentore</span></div>
-                        <i id="icon-slot-maratea" class="fa-solid fa-plus absolute right-4 top-4 w-11 h-11 rounded-full bg-onda text-slate-900 flex items-center justify-center text-lg shadow-lg transition-transform duration-300" aria-hidden="true"></i>
+                        <div class="absolute inset-x-0 bottom-0 p-5 pr-6"><b id="index-title-maratea" class="font-display uppercase text-[30px] leading-[0.95] text-white block" data-i18n="dest_maratea_title">Costa di Maratea</b><span id="index-sub-maratea" class="text-base leading-snug text-cyan-50 block mt-1.5" data-i18n="dest_maratea_sub">Calette e grotte, una giornata intera</span></div>
                     </div>
-                </button>
-                <div id="slot-maratea" class="hidden mt-3 text-base leading-relaxed text-slate-700 space-y-3 border-l-4 border-onda pl-4">
-                    <p id="index-desc-maratea" data-i18n="dest_maratea_desc">Navigando verso nord raggiungi la splendida <b>Costa Tirrenica Lucana di Maratea</b>. Scoprirai la Secca della Sciabella, le spiagge nere di Castrocucco e la vista mozzafiato sul gigantesco <b>Cristo Redentore</b> che domina il mare dall'alto.</p>
-                    <p class="text-[14px] font-bold text-cyan-800" data-i18n="dest_maratea_time">Distanza: 30 minuti • Relax e acque incontaminate</p>
-                </div>
+                </a>
             </article>
             </div>
-            <a href="destinazioni.html" class="md:hidden mt-2 inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 min-h-[52px] rounded-full w-full">
-                <i class="fa-solid fa-map-location-dot text-onda" aria-hidden="true"></i> <span data-i18n="btn_full_guide">Scopri foto e guida dei posti</span>
-            </a>
         </section>
 
         <!-- L'APP COME MOTIVO PER NOLEGGIARE: compresa nel noleggio, nessun link al portale -->
         <section class="largo app-giornata" aria-labelledby="app-t">
             <div>
                 <h2 id="app-t" class="font-display font-black text-[42px] md:text-6xl leading-none text-slate-900" data-i18n="app_t">Il navigatore ti porta, il diario racconta</h2>
-                <p class="text-[17px] text-slate-700 leading-relaxed mt-4" data-i18n="app_p">Con la barca hai un portale tutto tuo sul telefono. È compreso nel noleggio e si apre da un link: niente da scaricare.</p>
-                <dl class="mt-6">
-                    <div><dt data-i18n="app_1t">Scegli dove andare</dt><dd data-i18n="app_1p">Le mete più belle, la mappa per andare liberi e tre giri consigliati.</dd></div>
-                    <div><dt data-i18n="app_2t">Segui la rotta</dt><dd data-i18n="app_2p">Il navigatore ti avvisa vicino alle zone vietate e quando è ora di rientrare.</dd></div>
-                    <div><dt data-i18n="app_3t">Se serve, ci trovi</dt><dd data-i18n="app_3p">Con un tocco ci chiami o ci mandi la tua posizione.</dd></div>
-                    <div><dt data-i18n="app_4t">Porta a casa la storia</dt><dd data-i18n="app_4p">A fine giornata il tuo giro e le tue foto diventano una storia pronta per Instagram.</dd></div>
-                </dl>
+                <p class="text-[17px] text-slate-700 leading-relaxed mt-4" data-i18n="app_p">Scegli dove andare e segui la rotta: ti avvisa vicino alle zone vietate e quando è ora di rientrare. Se serve aiuto, ci mandi la posizione su WhatsApp. A fine giornata hai la tua storia per Instagram.</p>
             </div>
             <div class="app-schermi">
-                <img src="sito/portale-it.webp" data-img-lingua="sito/portale-{l}.webp" width="585" height="1200" loading="lazy" alt="Il portale di bordo sul telefono: la rotta del giro Isola e Arco Magno disegnata sulla carta" data-i18n-alt="app_alt1">
-                <img src="sito/storia-it.webp" data-img-lingua="sito/storia-{l}.webp" width="594" height="1056" loading="lazy" alt="Esempio di storia Instagram creata dal diario di bordo, con rotta e foto della giornata" data-i18n-alt="app_alt2">
+                <!-- Navigatore simulato (navigatore-demo.js): stessi colori e comandi di guest.html -->
+                <div class="nav-demo" data-navigatore role="img" aria-label="Il navigatore sul telefono: la barca segue la rotta verso le grotte dell'Isola di Dino, con distanza, minuti e indicazioni" data-i18n-aria="app_alt1">
+                    <canvas aria-hidden="true"></canvas>
+                    <div class="nd-alto" aria-hidden="true"><span class="nd-freccia"><i class="fa-solid fa-arrow-up" data-n="freccia"></i></span><div><p data-n="meta">Grotta del Leone</p><p class="nd-num"><b data-n="dist">690</b><small data-n="u">m</small><i>·</i><b data-n="eta">2</b><small>min</small></p><p data-n="msg">Dritto così</p></div></div>
+                    <div class="nd-lato" aria-hidden="true"><span><i class="fa-solid fa-location-arrow"></i><small data-n="rotta">ROTTA</small></span><span>3D</span></div>
+                    <div class="nd-basso" aria-hidden="true"><span data-n="fine">Fine</span><span data-n="rientro">Rientro</span><span>SOS</span></div>
+                </div>
+                <div class="storia-demo">
+                    <div class="sd-ora" aria-hidden="true">18:24<span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+                    <div class="sd-foto">
+                        <img src="sito/storia-mappa-it.webp" data-img-lingua="sito/storia-mappa-{l}.webp" width="594" height="1056" loading="lazy" alt="Esempio di storia Instagram creata dal diario di bordo: la mappa con la rotta, le tappe e le foto della giornata" data-i18n-alt="app_alt2">
+                        <div class="sd-alto" aria-hidden="true"><div class="sd-barre"><i></i><i></i><i></i></div><div class="sd-chi"><img src="sito/pin-azzurra.webp" alt="" loading="lazy"><b>giulia</b><small>2 h</small><i class="fa-solid fa-ellipsis"></i><i class="fa-solid fa-xmark"></i></div></div>
+                    </div>
+                    <div class="sd-basso" aria-hidden="true"><span data-i18n="storia_rispondi">Invia messaggio…</span><i class="fa-regular fa-heart"></i><i class="fa-regular fa-paper-plane"></i></div>
+                </div>
             </div>
         </section>
 
-        <!-- COME SI PRENOTA: tre passi in ordine -->
-        <section class="largo bg-slate-900 text-white rounded-[2rem] p-6 md:p-10 relative overflow-hidden">
-            <h2 class="font-display font-black text-[40px] md:text-6xl leading-[0.9]" data-i18n="how_title">Come si prenota</h2>
-            <ol class="mt-6 grid md:grid-cols-3 gap-6 md:gap-8">
-                <li class="flex md:block gap-4">
-                    <span class="font-display font-black text-6xl leading-none text-onda shrink-0">1</span>
-                    <div><b class="block text-lg mt-1" data-i18n="how_1_t">Scrivici su WhatsApp</b><p class="text-slate-300 text-base leading-relaxed mt-1" data-i18n="how_1_d">Dicci la data, quante persone siete e se preferisci mezza giornata o intera.</p></div>
-                </li>
-                <li class="flex md:block gap-4">
-                    <span class="font-display font-black text-6xl leading-none text-onda shrink-0">2</span>
-                    <div><b class="block text-lg mt-1" data-i18n="how_2_t">Blocca con la caparra</b><p class="text-slate-300 text-base leading-relaxed mt-1" data-i18n="how_2_d">Il 50% entro il giorno prima: bonifico istantaneo, PayPal o contanti in banchina.</p></div>
-                </li>
-                <li class="flex md:block gap-4">
-                    <span class="font-display font-black text-6xl leading-none text-onda shrink-0">3</span>
-                    <div><b class="block text-lg mt-1" data-i18n="how_3_t">Briefing e si parte</b><p class="text-slate-300 text-base leading-relaxed mt-1" data-i18n="how_3_d">5 minuti per comandi, ancora e sicurezza. Poi il mare è tuo.</p></div>
-                </li>
-            </ol>
-            <a href="catalogo.html" class="mt-8 inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full w-full md:w-auto">
-                <i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_catalog">Scopri flotta e prezzi</span>
-            </a>
-        </section>
+        <!-- SUP: accessorio, una riga sola (in prova dal 28/12/2026; per toglierlo basta questo blocco) -->
+        <section id="home-sup" class="largo"><a href="sup.html" class="flex items-center gap-4 bg-white rounded-[1.6rem] p-2.5 pr-5 shadow-lg md:max-w-xl">
+            <span class="shrink-0 w-[84px] h-[84px] rounded-[1.2rem] bg-cover bg-center flex items-center justify-center text-white text-[30px]" style="background-image:url(storie/acqua-nv.webp)" aria-hidden="true"><svg viewBox="0 0 48 48" width="50" height="50" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="8" r="3.6" fill="#fff" stroke="none"/><path d="M23 15v11l-4 10M23 26l5 10M23 17l8 5M31 10l3 28"/><path d="M6 39.5c10 3.5 26 3.5 36 0" stroke="#3CD6C6" stroke-width="4"/></svg></span>
+            <span class="min-w-0"><b class="block font-display font-black text-[26px] leading-none text-slate-900" data-i18n="sup_t">Anche in SUP</b><span class="block text-[15px] leading-snug text-slate-700 mt-1.5" data-i18n="sup_p">10 € l'ora, per esplorare la costa con calma</span></span>
+            <i class="fa-solid fa-chevron-right ml-auto text-cyan-700" aria-hidden="true"></i>
+        </a></section>
 
         <!-- RECENSIONI GOOGLE (widget Elfsight) -->
-        <section class="largo pt-4">
+        <section id="recensioni" class="largo pt-4 scroll-mt-4">
             <div class="flex items-end justify-between gap-4 mb-4">
                 <h2 class="font-display font-black text-[40px] md:text-6xl leading-[0.9] text-slate-900" data-i18n="reviews_section_title">Cosa Dicono i Nostri Clienti</h2>
                 <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-2 text-cyan-800 font-bold hover:underline whitespace-nowrap">
@@ -302,10 +296,9 @@
             <div class="relative">
                 <div id="recensioni-attesa" class="absolute inset-x-0 top-0 flex flex-col items-center gap-2 py-8 text-slate-600" aria-live="polite">
                     <i class="fa-brands fa-google text-3xl text-red-500" aria-hidden="true"></i>
-                    <span class="text-amber-800 text-lg tracking-widest" aria-hidden="true">★★★★★</span>
                     <span class="text-sm font-bold" data-i18n="reviews_loading">Caricamento recensioni Google…</span>
                 </div>
-                <div id="recensioni-widget" class="elfsight-app-a7d2ad04-84e6-4138-bf19-05221c510fb4 min-h-[800px] relative" data-elfsight-app-lazy></div>
+                <div id="recensioni-widget" class="elfsight-app-a7d2ad04-84e6-4138-bf19-05221c510fb4 min-h-[720px] md:min-h-[640px] relative" data-elfsight-app-lazy></div>
             </div>
 
             <a href="https://share.google/x81whRHwldPZQKUrw" target="_blank" rel="noopener" class="md:hidden mt-3 inline-flex items-center justify-center gap-2 text-cyan-800 font-bold min-h-[48px] w-full">
@@ -313,31 +306,57 @@
             </a>
         </section>
 
+        <!-- COME SI PRENOTA: tre passi in ordine -->
+        <section id="prenota" class="largo scroll-mt-4 bg-slate-900 text-white rounded-[2rem] p-6 md:p-10 relative overflow-hidden">
+            <h2 class="font-display font-black text-[40px] md:text-6xl leading-[0.9]" data-i18n="how_title">Come si prenota</h2>
+            <ol class="mt-6 grid md:grid-cols-3 gap-6 md:gap-8">
+                <li class="flex md:block gap-4">
+                    <span class="font-display font-black text-6xl leading-none text-onda shrink-0 w-9">1</span>
+                    <div><b class="block text-lg mt-1" data-i18n="how_1_t">Scrivici su WhatsApp</b><p class="text-slate-300 text-base leading-relaxed mt-1" data-i18n="how_1_d">Dicci data, persone e orario: mattina 9–13, pomeriggio 14–18 o giornata intera 9–18.</p></div>
+                </li>
+                <li class="flex md:block gap-4">
+                    <span class="font-display font-black text-6xl leading-none text-onda shrink-0 w-9">2</span>
+                    <div><b class="block text-lg mt-1" data-i18n="how_2_t">Blocca con la caparra</b><p class="text-slate-300 text-base leading-relaxed mt-1" data-i18n="how_2_d">Il 50% entro il giorno prima: bonifico istantaneo, PayPal o contanti in banchina.</p></div>
+                </li>
+                <li class="flex md:block gap-4">
+                    <span class="font-display font-black text-6xl leading-none text-onda shrink-0 w-9">3</span>
+                    <div><b class="block text-lg mt-1" data-i18n="how_3_t">Ti spieghiamo e parti</b><p class="text-slate-300 text-base leading-relaxed mt-1" data-i18n="how_3_d">Saliamo a bordo con te: 5 minuti per comandi, ancora e sicurezza. Poi il mare è tuo.</p></div>
+                </li>
+            </ol>
+            <p class="mt-8 text-base font-bold" data-i18n="oggi">Vuoi uscire oggi? Chiamaci e vediamo quale barca è libera.</p>
+            <div class="mt-4 flex flex-col sm:flex-row gap-3"><a href="https://wa.me/393484364498" data-wa="generico" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-[22px] text-center py-2 min-h-[56px] rounded-full">
+                <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> <span data-i18n="btn_whatsapp">Scrivici su WhatsApp</span>
+            </a>
+            <a href="tel:+393484364498" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-[22px] text-center py-2 min-h-[56px] rounded-full"><i class="fa-solid fa-phone text-lg" aria-hidden="true"></i> <span data-chiama>Chiama 348 436 4498</span></a></div>
+        </section>
+
         <!-- DOMANDE FREQUENTI (CMS `index_faq`) -->
-        <section class="largo md:grid md:grid-cols-[1fr_2fr] md:gap-10 pt-4">
+        <section id="domande" class="largo scroll-mt-4 md:grid md:grid-cols-[1fr_2fr] md:gap-10 pt-4">
             <h2 class="font-display font-black text-[40px] md:text-6xl leading-[0.9] text-slate-900 mb-4" data-i18n="faq_title">Hai domande prima di noleggiare?</h2>
             <div id="index-faq-container" class="text-[16px] text-slate-700 divide-y divide-slate-300 border-y border-slate-300">
                 <details class="faq-item">
-                    <summary class="flex items-center justify-between gap-3 min-h-[48px] py-2"><b class="text-slate-800" data-i18n="faq_q1">E se non ho mai guidato una barca?</b><i class="fa-solid fa-chevron-down faq-chevron text-cyan-600 text-sm" aria-hidden="true"></i></summary>
-                    <p class="pb-3 leading-relaxed" data-i18n="faq_a1">Nessun problema! Prima di salpare faremo un briefing di 5 minuti dove ti spiegheremo comandi, ancora e sicurezza.</p>
+                    <summary class="flex items-center justify-between gap-3 min-h-[48px] py-2"><b class="text-slate-800" data-i18n="faq_q1">Serve la patente? E se non ho mai guidato?</b><i class="fa-solid fa-chevron-down faq-chevron text-cyan-600 text-sm" aria-hidden="true"></i></summary>
+                    <p class="pb-3 leading-relaxed" data-i18n="faq_a1">No, fino a 40 CV si guida senza patente. Prima di partire ti spieghiamo in 5 minuti comandi, ancora e sicurezza. Servono 18 anni e un documento.</p>
                 </details>
                 <details class="faq-item">
                     <summary class="flex items-center justify-between gap-3 min-h-[48px] py-2"><b class="text-slate-800" data-i18n="faq_q2">Come funziona in caso di brutto tempo?</b><i class="fa-solid fa-chevron-down faq-chevron text-cyan-600 text-sm" aria-hidden="true"></i></summary>
-                    <p class="pb-3 leading-relaxed" data-i18n="faq_a2">In caso di mare mosso o allerta meteo, la caparra del 50% viene rimborsata al 100% o la data spostata gratuitamente.</p>
+                    <p class="pb-3 leading-relaxed" data-i18n="faq_a2">Se il mare è mosso o piove forte, scegli tu: altra data o rimborso di tutta la caparra.</p>
                 </details>
             </div>
         </section>
 
         <!-- CHIUSURA: contatti -->
-        <section class="largo relative overflow-hidden rounded-[2rem] bg-cyan-800 text-white p-6 md:p-12">
+        <section id="contatti" class="largo scroll-mt-4 relative overflow-hidden rounded-[2rem] bg-cyan-800 text-white p-6 md:p-12">
             <h2 class="font-display font-black text-[48px] md:text-7xl leading-[0.88] max-w-[12ch]" data-i18n="closing_title">Ci vediamo in banchina</h2>
-            <p class="text-cyan-50 text-lg leading-relaxed mt-3 max-w-md" data-i18n="closing_desc">Scrivici la data e quante persone siete: ti rispondiamo con le barche libere.</p>
             <div data-blocco-banchina class="mt-5 text-white"></div>
             <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" data-wa="generico" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full">
+                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" data-wa="generico" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-[22px] text-center py-2 min-h-[56px] rounded-full">
                     <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> <span data-i18n="btn_whatsapp">Scrivici su WhatsApp</span>
                 </a>
-                <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full">
+                <a href="tel:+393484364498" class="inline-flex items-center justify-center gap-2 border-2 border-white/50 hover:bg-white/10 font-bold px-[22px] text-center py-2 min-h-[56px] rounded-full">
+                    <i class="fa-solid fa-phone text-lg" aria-hidden="true"></i> <span data-chiama>Chiama 348 436 4498</span>
+                </a>
+                <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-[22px] text-center py-2 min-h-[56px] rounded-full">
                     <i class="fa-brands fa-instagram text-xl" aria-hidden="true"></i> Instagram
                 </a>
             </div>
@@ -345,21 +364,17 @@
 
     </main>
 
-    <footer class="mt-10 text-center pb-24 pt-8">
+    <footer class="mt-10 text-center pb-5 pt-8">
         <p class="text-[13px] font-bold text-slate-700">NAUTICOVI • Praia a Mare (CS)</p>
-        <p class="text-[13px] text-slate-600 mt-0.5" data-i18n="footer_sub">Noleggio barche e SUP senza patente</p>
-        <p class="mt-1"><a href="privacy.html" data-link-privacy class="inline-flex items-center min-h-[44px] text-[13px] text-slate-700 underline underline-offset-4">Privacy e cookie</a></p>
-        <div class="mt-4">
-            <a href="admin.html" class="inline-flex items-center gap-1.5 text-[13px] text-slate-600 hover:text-cyan-700 font-medium transition bg-slate-100 px-4 py-3 rounded-lg border border-slate-200">
-                <i class="fa-solid fa-lock text-cyan-600"></i> <span data-i18n="admin_access">Area riservata gestore</span>
-            </a>
-        </div>
+        <p class="mt-1 text-[13px] text-slate-700"><a href="privacy.html" data-link-privacy class="inline-flex items-center min-h-[44px] underline underline-offset-4">Privacy e cookie</a></p>
     </footer>
 
     <!-- PULSANTE WHATSAPP FISSO (compare dopo la prima schermata) -->
     <a id="wa-fisso" href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" data-wa="generico" target="_blank" rel="noopener" data-i18n-aria="btn_whatsapp" aria-label="Scrivici su WhatsApp" class="fixed right-4 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xl border-2 border-white flex items-center justify-center transition duration-300 opacity-0 translate-y-4 pointer-events-none" style="bottom: calc(1rem + env(safe-area-inset-bottom));" tabindex="-1">
         <i class="fa-brands fa-whatsapp text-[28px]" aria-hidden="true"></i>
     </a>
+
+    <script src="navigatore-demo.js" defer></script>
 
     <!-- SERVICE WORKER REGISTRATION -->
     <script>
@@ -384,9 +399,18 @@
             const v = o && o.traduzioni && o.traduzioni[currentLang] && o.traduzioni[currentLang][k];
             return (v != null && String(v).trim() !== '') ? v : (o ? o[k] : '');
         }
-        let slotCache = [], faqCache = [];
+        // Foto delle schede in formato ridotto (Vercel); se non arriva resta quella intera
+        const leggera = u => /^https:\/\/cbvpixcfhmedbapnvfmw\.supabase\.co\//.test(u) ? '/_vercel/image?w=640&q=75&url=' + encodeURIComponent(u) : u;
+        let slotCache = [], faqCache = [], flottaHome = [];
+        function disegnaFlottaHome() {
+            const ul = document.getElementById('home-flotta'), tr = k => (translations[currentLang] || {})[k] || translations.it[k], eu = v => currentLang === 'en' ? '€' + v : v + ' €';
+            document.getElementById('home-barche').hidden = !flottaHome.length;
+            ul.innerHTML = Giri.ordina(flottaHome, '').sort((a, b) => (Giri.prezzo(a, Giri.alta, 'mezza') || 1e9) - (Giri.prezzo(b, Giri.alta, 'mezza') || 1e9)).map(b => { const n = Giri.persone(b), p = Giri.prezzo(b, Giri.alta, 'mezza'), q = Giri.prezzo(b, !Giri.alta, 'mezza'), nome = esc(String(b.titolo || '').replace(/\s*\d+\s*CV\s*$/i, ''));
+                return `<li class="snap-start shrink-0 w-[46%] sm:w-[32%] md:w-auto"><a href="catalogo.html#barca-${esc(b.id)}" class="block h-full bg-white rounded-[1.6rem] p-2 pb-4 shadow-lg"><span class="block aspect-[4/3] rounded-[1.2rem] overflow-hidden bg-slate-300"><img src="${esc(leggera(b.immagine_url || 'storie/posto-azzurra.webp'))}" data-intera="${esc(b.immagine_url || '')}" onerror="this.onerror=null;if(this.dataset.intera)this.src=this.dataset.intera" alt="" loading="lazy" class="w-full h-full object-cover"></span><b class="block font-display font-black uppercase text-[21px] leading-none text-slate-900 mt-3 px-2">${nome}</b><span class="block text-[15px] text-slate-700 px-2 mt-1.5">${n ? esc(tr('barca_posti').replace('{n}', n)) : ''}</span>${p ? `<span class="block text-[15px] text-slate-700 px-2 mt-0.5">${esc(tr('barca_da')).replace('{e}', '<b class="text-slate-900">' + eu(p).replace(' ', '&nbsp;') + '</b>')}</span>${q && q !== p ? `<span class="block text-[15px] text-slate-700 px-2 mt-0.5">${esc(tr(Giri.alta ? 'scheda_bassa' : 'scheda_alta')).replace('{e}', '<b class="text-slate-900">' + eu(q).replace(' ', '&nbsp;') + '</b>')}</span>` : ''}` : ''}</a></li>`; }).join('');
+        }
         // Slot vetrina e FAQ del CMS nella lingua scelta (richiamata anche da setLanguage)
         function disegnaTestiCMSIndex() {
+            disegnaFlottaHome();
             slotCache.forEach(s => {
                 const key = SLOT_IDS[(parseInt(s.ordine) || 0) - 1];
                 if (!key) return;
@@ -407,7 +431,8 @@
             const faqContainer = document.getElementById('index-faq-container');
             if (faqContainer && faqCache.length > 0) {
                 const pulisci = v => String(v == null ? '' : v).replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
-                faqContainer.innerHTML = faqCache.map(faq => `
+                const mai = faqCache.some(f => /guidat|esperienz/i.test(f.titolo || '')) ? [] : [{ titolo: (translations[currentLang] || translations.it).faq_q1, descrizione: (translations[currentLang] || translations.it).faq_a1 }];
+                faqContainer.innerHTML = mai.concat(faqCache).map(faq => `
                                 <details class="faq-item">
                                     <summary class="flex items-center justify-between gap-3 min-h-[48px] py-2"><b class="text-slate-800">${esc(pulisci(trCMS(faq, 'titolo')))}</b><i class="fa-solid fa-chevron-down faq-chevron text-cyan-600 text-sm" aria-hidden="true"></i></summary>
                                     <p class="pb-3 leading-relaxed whitespace-pre-line">${esc(pulisci(trCMS(faq, 'descrizione')))}</p>
@@ -427,7 +452,8 @@
             try {
                 // 1. SLOT VETRINA: foto, titolo, sottotitolo e descrizione dal CMS.
                 //    Testi nella lingua scelta da `traduzioni`; senza traduzione resta il testo fisso tradotto della pagina.
-                const { data: rows } = await _supabase.from('cms_contenuti').select('*').in('categoria', ['index_slot', 'destinazioni']);
+                const { data: rows } = await _supabase.from('cms_contenuti').select('*').in('categoria', ['index_slot', 'destinazioni', 'guida_destinazione', 'flotta']);
+                flottaHome = (rows || []).filter(r => r.categoria === 'flotta' && !r.ritirata);
                 const usati = new Set();
 
                 (rows || []).filter(r => r.categoria === 'index_slot').forEach(s => {
@@ -440,7 +466,7 @@
                 });
 
                 // Ripiego: per gli slot non gestiti si usa la foto di una destinazione GPS con "dino", "arco" o "maratea" nel titolo
-                (rows || []).filter(r => r.categoria === 'destinazioni' && r.immagine_url).forEach(item => {
+                (rows || []).filter(r => (r.categoria === 'destinazioni' || r.categoria === 'guida_destinazione') && r.immagine_url && !/images\.unsplash\.com/.test(r.immagine_url)).forEach(item => {
                     const t = (item.titolo || '').toLowerCase();
                     const key = t.includes('dino') ? 'dino' : (t.includes('arco') ? 'arcomagno' : (t.includes('maratea') ? 'maratea' : null));
                     if (key && !usati.has(key)) {
@@ -460,25 +486,19 @@
 
         const translations = {
             it: {
-                stat_app_title: "Navigatore e diario",
+                stat_app_title: "Navigatore e diario", voto_n: "4,9", voto: "136 recensioni su Google", barche_t: "Scegli la tua barca", barche_p: "Prezzi per mezza giornata, carburante a parte.", barca_posti: "Fino a {n} persone", barca_da: "Da {e}", voto_c: "136 <span class='sr-only'>recensioni</span> su Google", senza_p: "Senza<br>patente", b_mezza: "mezza giornata", b_da: "da", scheda_alta: "{e} lug/ago", scheda_bassa: "{e} altri mesi", mai_t: "Mai guidato una barca?", mai_p: "Come va la giornata, regole e cosa portare",
                 stat_app_sub: "Compresi nel noleggio",
                 app_t: "Il navigatore ti porta, il diario racconta",
-                app_p: "Con la barca hai un portale tutto tuo sul telefono. È compreso nel noleggio e si apre da un link: niente da scaricare.",
-                app_1t: "Scegli dove andare",
-                app_1p: "Le mete più belle, la mappa per andare liberi e tre giri consigliati.",
-                app_2t: "Segui la rotta",
-                app_2p: "Il navigatore ti avvisa vicino alle zone vietate e quando è ora di rientrare.",
-                app_3t: "Se serve, ci trovi",
-                app_3p: "Con un tocco ci chiami o ci mandi la tua posizione.",
-                app_4t: "Porta a casa la storia",
-                app_4p: "A fine giornata il tuo giro e le tue foto diventano una storia pronta per Instagram.",
-                app_alt1: "Il portale di bordo sul telefono: la rotta del giro Isola e Arco Magno disegnata sulla carta",
-                app_alt2: "Esempio di storia Instagram creata dal diario di bordo, con rotta e foto della giornata",
+                app_p: "Scegli dove andare e segui la rotta: ti avvisa vicino alle zone vietate e quando è ora di rientrare. Se serve aiuto, ci mandi la posizione su WhatsApp. A fine giornata hai la tua storia per Instagram.",
+                scorri: "Scorri",
+                sup_t: "Anche in SUP", sup_p: "10 € l'ora, per esplorare la costa con calma",
+                storia_rispondi: "Invia messaggio…",
+                app_alt1: "Il navigatore sul telefono: la barca segue la rotta verso le grotte dell'Isola di Dino, con distanza, minuti e indicazioni",
+                app_alt2: "Esempio di storia Instagram creata dal diario di bordo: la mappa con la rotta, le tappe e le foto della giornata",
                 skip_link: "Salta al contenuto",
                 tagline: "Noleggio barche e SUP a Praia a Mare",
                 hero_title: "Il tuo mare, la tua barca, zero pensieri.",
-                hero_desc: "Noleggia gommoni e scafi nuovi <b>100% senza patente</b>. Vivi l'Isola di Dino, la Grotta Azzurra e l'Arco Magno in totale autonomia.",
-                btn_catalog: "Scopri flotta e prezzi",
+                btn_catalog: "Barche e prezzi",
                 btn_whatsapp: "Scrivici su WhatsApp",
                 stat_no_license_title: "Senza patente",
                 stat_no_license_sub: "Guida facile 30/40 CV",
@@ -486,127 +506,115 @@
                 stat_weather_sub: "Rimborso o cambio data",
                 destinations_title: "Le meraviglie da esplorare",
                 destinations_subtitle: "Tocca per aprire",
-                dest_dino_title: "Isola di Dino, Grotta Azzurra & Leone",
-                dest_dino_sub: "A soli 5 minuti di navigazione dalla costa",
+                dest_dino_title: "Isola di Dino",
+                dest_dino_sub: "A 5 minuti di barca",
                 dest_dino_desc: "L'Isola di Dino è il simbolo di Praia a Mare. Ancora fuori dalla <b>Grotta Azzurra</b> ed entra a nuoto in acque cristalline, poi scopri la <b>Grotta del Leone</b>, famosa per la roccia naturale a forma di leone sdraiato.",
                 dest_dino_time: "5 minuti alla Grotta del Leone • Ideale per snorkeling e tuffi",
-                dest_arcomagno_title: "Arco Magno & Grotta del Saraceno",
-                dest_arcomagno_sub: "San Nicola Arcella • Laguna naturale incastonata nella roccia",
-                dest_arcomagno_desc: "L'<b>Arco Magno</b> è un maestoso arco di roccia naturale che racchiude un'incantevole caletta segreta accessibile via mare. Proseguendo scorgerai la suggestiva <b>Grotta del Saraceno</b> e la bellissima insenatura di San Nicola Arcella.",
+                dest_arcomagno_title: "Arco Magno",
+                dest_arcomagno_sub: "Si ammira dalla barca, sotto non si passa",
+                dest_arcomagno_desc: "L'<b>Arco Magno</b> è un maestoso arco di roccia che racchiude una caletta. Dal mare lo ammiri dalla barca, a distanza: sotto l'arco è vietato passare, anche a nuoto. Più a sud c'è la <b>Grotta della Pecora</b>, verso Scalea.",
                 dest_arcomagno_time: "Distanza: 12 minuti • Scorcio fotografico unico",
-                dest_maratea_title: "Costa di Maratea & Secca della Sciabella",
-                dest_maratea_sub: "Calette incontaminate, insenature selvagge e Cristo Redentore",
-                dest_maratea_desc: "Navigando verso nord raggiungi la splendida <b>Costa Tirrenica Lucana di Maratea</b>. Scoprirai la Secca della Sciabella, le spiagge nere di Castrocucco e la vista mozzafiato sul gigantesco <b>Cristo Redentore</b> che domina il mare dall'alto.",
+                dest_maratea_title: "Costa di Maratea",
+                dest_maratea_sub: "Calette e grotte, una giornata intera",
+                dest_maratea_desc: "Navigando verso nord raggiungi la <b>costa di Maratea</b>: la Secca di Castrocucco, l'isolotto di Santo Janni, Illicini e la spiaggia d'i Vranne, che si raggiunge solo dal mare. Dall'alto domina il <b>Cristo Redentore</b>.",
                 dest_maratea_time: "Distanza: 30 minuti • Relax e acque incontaminate",
                 btn_full_guide: "Scopri foto e guida dei posti",
                 reviews_section_title: "Cosa dicono i nostri clienti",
                 reviews_loading: "Caricamento recensioni Google…",
                 btn_read_reviews: "Leggi tutte le recensioni su Google",
                 faq_title: "Hai domande prima di noleggiare?",
-                destinations_swipe: "Scorri e tocca un posto per leggere di più",
+                destinations_swipe: "Tocca un posto: quanto dista e cosa vedere",
                 how_title: "Come si prenota",
                 how_1_t: "Scrivici su WhatsApp",
-                how_1_d: "Dicci la data, quante persone siete e se preferisci mezza giornata o intera.",
+                how_1_d: "Dicci data, persone e orario: mattina 9–13, pomeriggio 14–18 o giornata intera 9–18.",
                 how_2_t: "Blocca con la caparra",
                 how_2_d: "Il 50% entro il giorno prima: bonifico istantaneo, PayPal o contanti in banchina.",
-                how_3_t: "Briefing e si parte",
-                how_3_d: "5 minuti per comandi, ancora e sicurezza. Poi il mare è tuo.",
+                how_3_t: "Ti spieghiamo e parti", oggi: "Vuoi uscire oggi? Chiamaci e vediamo quale barca è libera.",
+                how_3_d: "Saliamo a bordo con te: 5 minuti per comandi, ancora e sicurezza. Poi il mare è tuo.",
                 closing_title: "Ci vediamo in banchina",
                 closing_desc: "Scrivici la data e quante persone siete: ti rispondiamo con le barche libere.",
-                faq_q1: "E se non ho mai guidato una barca?",
-                faq_a1: "Nessun problema! Prima di salpare faremo un briefing di 5 minuti dove ti spiegheremo comandi, ancora e sicurezza.",
+                faq_q1: "Serve la patente? E se non ho mai guidato?",
+                faq_a1: "No, fino a 40 CV si guida senza patente. Prima di partire ti spieghiamo in 5 minuti comandi, ancora e sicurezza. Servono 18 anni e un documento.",
                 faq_q2: "Come funziona in caso di brutto tempo?",
-                faq_a2: "In caso di mare mosso o allerta meteo, la caparra del 50% viene rimborsata al 100% o la data spostata gratuitamente.",
+                faq_a2: "Se il mare è mosso o piove forte, scegli tu: altra data o rimborso di tutta la caparra.",
                 social_section_title: "Seguici e contattaci",
                 footer_sub: "Noleggio barche e SUP senza patente",
-                page_title: "NAUTICOVI - Noleggio barche e SUP a Praia a Mare",
-                hero_prezzi_barche: "Barche da", hero_prezzi_mezza: "la mezza giornata", hero_prezzi_sup: "SUP da 10 € l'ora",
-                admin_access: "Area riservata gestore"
+                page_title: "Noleggio barche senza patente a Praia a Mare | Nauticovi",
+               
+                admin_access: "Gestione"
             },
             en: {
-                stat_app_title: "Navigator and logbook",
+                stat_app_title: "Navigator and logbook", voto_n: "4.9", voto: "136 reviews on Google", barche_t: "Choose your boat", barche_p: "Prices for half a day, fuel is extra.", barca_posti: "Up to {n} people", barca_da: "From {e}", voto_c: "136 <span class='sr-only'>reviews</span> on Google", senza_p: "No licence<br>needed", b_mezza: "half day", b_da: "from", scheda_alta: "{e} Jul/Aug", scheda_bassa: "{e} other months", mai_t: "Never driven a boat?", mai_p: "How the day goes, the rules and what to bring",
                 stat_app_sub: "Included in the rental",
                 app_t: "The navigator guides you, the logbook tells the story",
-                app_p: "With the boat you get your own portal on your phone. It is included in the rental and opens from a link: nothing to download.",
-                app_1t: "Choose where to go",
-                app_1p: "The best places, a map to roam freely and three recommended trips.",
-                app_2t: "Follow the route",
-                app_2p: "The navigator warns you near restricted areas and when it is time to head back.",
-                app_3t: "We are one tap away",
-                app_3p: "Call us or send us your position with one tap.",
-                app_4t: "Take the story home",
-                app_4p: "At the end of the day, your trip and photos become a story ready for Instagram.",
-                app_alt1: "The on-board portal on a phone: the Island and Arco Magno route drawn on the chart",
-                app_alt2: "Example of an Instagram story made by the logbook, with the route and photos of the day",
+                app_p: "Choose where to go and follow the route: it warns you near restricted areas and when it is time to head back. If you need help, send us your position on WhatsApp. At the end of the day you have your Instagram story.",
+                scorri: "Scroll down",
+                sup_t: "On a SUP too", sup_p: "€10 an hour, to explore the coast at your own pace",
+                storia_rispondi: "Send message…",
+                app_alt1: "The navigator on a phone: the boat follows the route to the caves of Dino Island, with distance, minutes and directions",
+                app_alt2: "Example of an Instagram story made by the logbook: the map with the route, stops and photos of the day",
                 skip_link: "Skip to content",
                 tagline: "Boat and SUP rental in Praia a Mare",
                 hero_title: "Your Sea, Your Boat, Zero Worries.",
-                hero_desc: "Rent new RIBs and motorboats <b>100% no license required</b>. Explore Dino Island, the Blue Grotto and Arco Magno on your own.",
-                btn_catalog: "See boats and prices",
+                btn_catalog: "Boats and prices",
                 btn_whatsapp: "Message us on WhatsApp",
                 stat_no_license_title: "No licence",
-                stat_no_license_sub: "Easy driving 30/40 HP",
+                stat_no_license_sub: "Easy driving 30/40 hp",
                 stat_weather_title: "Weather guarantee",
                 stat_weather_sub: "Refund or new date",
                 destinations_title: "Wonders to explore",
                 destinations_subtitle: "Tap to open",
-                dest_dino_title: "Dino Island, Blue Grotto & Lion Cave",
-                dest_dino_sub: "Just 5 minutes by boat from the shore",
+                dest_dino_title: "Dino Island",
+                dest_dino_sub: "5 minutes by boat",
                 dest_dino_desc: "Dino Island is the landmark of Praia a Mare. Anchor outside the <b>Blue Grotto</b> and swim in through crystal waters, then discover the <b>Lion's Cave</b>, famous for its rock shaped like a lying lion.",
                 dest_dino_time: "5 minutes to the Lion's Cave • Great for snorkelling and jumping in",
-                dest_arcomagno_title: "Arco Magno & Saracen Cave",
-                dest_arcomagno_sub: "San Nicola Arcella • Natural lagoon surrounded by cliffs",
-                dest_arcomagno_desc: "<b>Arco Magno</b> is a giant natural stone arch protecting a hidden beach accessible only by sea. Continuing along the coast, you'll see the <b>Saracen Cave</b> and the gorgeous bay of San Nicola Arcella.",
+                dest_arcomagno_title: "Arco Magno",
+                dest_arcomagno_sub: "Seen from the boat: no passing under the arch",
+                dest_arcomagno_desc: "<b>Arco Magno</b> is a giant rock arch enclosing a small cove. From the sea you admire it from the boat, at a distance: passing under the arch is forbidden, even swimming. Further south, towards Scalea, is the <b>Grotta della Pecora</b> (Sheep's Cave).",
                 dest_arcomagno_time: "Distance: 12 minutes • A unique photo spot",
-                dest_maratea_title: "Maratea Coast & Sciabella Shoal",
-                dest_maratea_sub: "Untouched coves, wild bays and the Christ the Redeemer statue",
-                dest_maratea_desc: "Sailing north you'll reach the stunning <b>Lucanian Coast of Maratea</b>. Discover the Sciabella Shoal, Castrocucco black sand beaches, and the breathtaking view of the giant <b>Christ the Redeemer Statue</b> towering over the sea.",
+                dest_maratea_title: "Maratea coast",
+                dest_maratea_sub: "Coves and caves, a full day",
+                dest_maratea_desc: "Heading north you reach the <b>Maratea coast</b>: Castrocucco Shoal, the islet of Santo Janni, Illicini and Vranne beach, which you can only reach by sea. The <b>Christ the Redeemer</b> statue watches from above.",
                 dest_maratea_time: "Distance: 30 minutes • Calm and crystal-clear sea",
                 btn_full_guide: "See photos and the full guide",
                 reviews_section_title: "What our customers say",
                 reviews_loading: "Loading Google reviews…",
                 btn_read_reviews: "Read all reviews on Google",
                 faq_title: "Questions before renting?",
-                destinations_swipe: "Swipe and tap a place to read more",
+                destinations_swipe: "Tap a place: how far it is and what to see",
                 how_title: "How to book",
                 how_1_t: "Message us on WhatsApp",
-                how_1_d: "Tell us the date, how many people and whether you want a half or full day.",
+                how_1_d: "Tell us the date, how many people and the time: morning 9am–1pm, afternoon 2–6pm or full day 9am–6pm.",
                 how_2_t: "Secure it with a deposit",
                 how_2_d: "50% by the day before: instant bank transfer, PayPal or cash at the dock.",
-                how_3_t: "Briefing and off you go",
-                how_3_d: "5 minutes on controls, anchor and safety. Then the sea is yours.",
+                how_3_t: "We explain and off you go", oggi: "Want to go out today? Call us and we will see which boat is free.",
+                how_3_d: "We come on board with you: 5 minutes on controls, anchor and safety. Then the sea is yours.",
                 closing_title: "See you at the dock",
                 closing_desc: "Send us the date and how many you are: we will reply with the free boats.",
-                faq_q1: "What if I have never driven a boat?",
-                faq_a1: "No problem! Before sailing we will do a 5-minute briefing explaining controls, anchor and safety rules.",
+                faq_q1: "Do I need a licence? What if I have never driven a boat?",
+                faq_a1: "No, up to 40 hp you can drive without a licence. Before you leave we explain controls, anchor and safety in 5 minutes. You must be 18 and bring an ID.",
                 faq_q2: "What happens in case of bad weather?",
-                faq_a2: "In case of rough sea or weather warning, your 50% deposit is 100% refunded or rescheduled for free.",
+                faq_a2: "If the sea is rough or it rains heavily, you choose: another date or a full refund of your deposit.",
                 social_section_title: "Follow and contact us",
                 footer_sub: "Boat & SUP rental without licence",
-                page_title: "NAUTICOVI - Boat and SUP rental in Praia a Mare",
-                hero_prezzi_barche: "Boats from", hero_prezzi_mezza: "for a half day", hero_prezzi_sup: "SUP from €10 an hour",
-                admin_access: "Staff area"
+                page_title: "Boat rental without a licence in Praia a Mare | Nauticovi",
+               
+                admin_access: "Staff"
             },
             es: {
-                stat_app_title: "Navegador y diario",
+                stat_app_title: "Navegador y diario", voto_n: "4,9", voto: "136 reseñas en Google", barche_t: "Elige tu barco", barche_p: "Precios por medio día, combustible aparte.", barca_posti: "Hasta {n} personas", barca_da: "Desde {e}", voto_c: "136 <span class='sr-only'>reseñas</span> en Google", senza_p: "Sin<br>licencia", b_mezza: "medio día", b_da: "desde", scheda_alta: "{e} jul/ago", scheda_bassa: "{e} otros meses", mai_t: "¿Nunca has llevado un barco?", mai_p: "Cómo es el día, las reglas y qué llevar",
                 stat_app_sub: "Incluidos en el alquiler",
                 app_t: "El navegador te guía, el diario lo cuenta",
-                app_p: "Con el barco tienes tu propio portal en el teléfono. Está incluido en el alquiler y se abre desde un enlace: nada que descargar.",
-                app_1t: "Elige adónde ir",
-                app_1p: "Los mejores lugares, el mapa para ir por libre y tres rutas recomendadas.",
-                app_2t: "Sigue el rumbo",
-                app_2p: "El navegador te avisa cerca de las zonas prohibidas y cuando es hora de volver.",
-                app_3t: "Si hace falta, aquí estamos",
-                app_3p: "Con un toque nos llamas o nos envías tu posición.",
-                app_4t: "Llévate la historia a casa",
-                app_4p: "Al final del día, tu ruta y tus fotos se convierten en una historia lista para Instagram.",
-                app_alt1: "El portal de a bordo en el teléfono: la ruta Isla y Arco Magno dibujada en la carta",
-                app_alt2: "Ejemplo de historia de Instagram creada por el diario de a bordo, con la ruta y las fotos del día",
+                app_p: "Elige adónde ir y sigue el rumbo: te avisa cerca de las zonas prohibidas y cuando es hora de volver. Si necesitas ayuda, nos envías tu posición por WhatsApp. Al final del día tienes tu historia para Instagram.",
+                scorri: "Desliza",
+                sup_t: "También en SUP", sup_p: "10 € la hora, para explorar la costa con calma",
+                storia_rispondi: "Enviar mensaje…",
+                app_alt1: "El navegador en el teléfono: el barco sigue la ruta hacia las cuevas de la Isla de Dino, con distancia, minutos e indicaciones",
+                app_alt2: "Ejemplo de historia de Instagram creada por el diario de a bordo: el mapa con la ruta, las paradas y las fotos del día",
                 skip_link: "Saltar al contenido",
                 tagline: "Alquiler de barcos y SUP en Praia a Mare",
                 hero_title: "Tu mar, tu barco, cero preocupaciones.",
-                hero_desc: "Alquila lanchas y neumáticas <b>100% sin licencia</b>. Descubre la Isla de Dino, la Cueva Azul y el Arco Magno a tu ritmo.",
-                btn_catalog: "Ver flota y precios",
+                btn_catalog: "Barcos y precios",
                 btn_whatsapp: "Escríbenos por WhatsApp",
                 stat_no_license_title: "Sin licencia",
                 stat_no_license_sub: "Fácil manejo 30/40 CV",
@@ -614,42 +622,42 @@
                 stat_weather_sub: "Reembolso o cambio de fecha",
                 destinations_title: "Maravillas por explorar",
                 destinations_subtitle: "Toca para ver",
-                dest_dino_title: "Isla de Dino, Cueva Azul y Cueva del León",
-                dest_dino_sub: "A solo 5 minutos de navegación",
-                dest_dino_desc: "La Isla de Dino es el símbolo de Praia a Mare. Ancla fuera de la <b>Cueva Azul</b> y entra a nado en aguas cristalinas; después descubre la <b>Cueva del León</b>, famosa por su roca con forma de león tumbado.",
+                dest_dino_title: "Isla de Dino",
+                dest_dino_sub: "A 5 minutos en barco",
+                dest_dino_desc: "La Isla de Dino es el símbolo de Praia a Mare. Ancla fuera de la <b>Gruta Azul</b> y entra a nado en aguas cristalinas; después descubre la <b>Gruta del León</b>, famosa por su roca con forma de león tumbado.",
                 dest_dino_time: "5 minutos a la Gruta del León • Ideal para snorkel y saltos",
-                dest_arcomagno_title: "Arco Magno y Cueva del Saraceno",
-                dest_arcomagno_sub: "San Nicola Arcella • Laguna natural entre acantilados",
-                dest_arcomagno_desc: "El <b>Arco Magno</b> es un gran arco de piedra natural que protege una cala secreta accesible por mar. Siguiendo la costa verás la <b>Cueva del Saraceno</b> y la cala de San Nicola Arcella.",
+                dest_arcomagno_title: "Arco Magno",
+                dest_arcomagno_sub: "Se admira desde el barco, no se pasa por debajo",
+                dest_arcomagno_desc: "El <b>Arco Magno</b> es un gran arco de roca que encierra una cala. Desde el mar lo admiras desde el barco, a distancia: está prohibido pasar bajo el arco, también a nado. Más al sur, hacia Scalea, está la <b>Grotta della Pecora</b> (Cueva de la Oveja).",
                 dest_arcomagno_time: "Distancia: 12 minutos • Lugar fotográfico único",
-                dest_maratea_title: "Costa de Maratea y Bajo de la Sciabella",
-                dest_maratea_sub: "Calas vírgenes, acantilados salvajes y el Cristo Redentor",
-                dest_maratea_desc: "Navegando hacia el norte llegarás a la preciosa <b>Costa de Maratea</b>. Descubrirás el Bajo de la Sciabella, las playas de arena negra y las vistas del colosal <b>Cristo Redentor</b> sobre la montaña.",
+                dest_maratea_title: "Costa de Maratea",
+                dest_maratea_sub: "Calas y cuevas, un día completo",
+                dest_maratea_desc: "Hacia el norte llegas a la <b>costa de Maratea</b>: el Bajo de Castrocucco, el islote de Santo Janni, Illicini y la playa de Vranne, a la que solo se llega por mar. Desde lo alto domina el <b>Cristo Redentor</b>.",
                 dest_maratea_time: "Distancia: 30 minutos • Relax y aguas inmaculadas",
                 btn_full_guide: "Descubrir fotos y guía completa",
                 reviews_section_title: "Lo que dicen nuestros clientes",
                 reviews_loading: "Cargando reseñas de Google…",
                 btn_read_reviews: "Leer todas las reseñas en Google",
                 faq_title: "¿Preguntas antes de alquilar?",
-                destinations_swipe: "Desliza y toca un lugar para leer más",
+                destinations_swipe: "Toca un lugar: a qué distancia está y qué ver",
                 how_title: "Cómo reservar",
                 how_1_t: "Escríbenos por WhatsApp",
-                how_1_d: "Dinos la fecha, cuántas personas sois y si prefieres medio día o día completo.",
+                how_1_d: "Dinos la fecha, cuántos sois y el horario: mañana 9–13, tarde 14–18 o día completo 9–18.",
                 how_2_t: "Reserva con la señal",
                 how_2_d: "El 50% hasta el día anterior: transferencia inmediata, PayPal o efectivo en el muelle.",
-                how_3_t: "Briefing y a navegar",
-                how_3_d: "5 minutos de mandos, ancla y seguridad. Luego el mar es tuyo.",
+                how_3_t: "Te explicamos y a navegar", oggi: "¿Quieres salir hoy? Llámanos y vemos qué barco está libre.",
+                how_3_d: "Subimos a bordo contigo: 5 minutos de mandos, ancla y seguridad. Luego el mar es tuyo.",
                 closing_title: "Nos vemos en el muelle",
                 closing_desc: "Escríbenos la fecha y cuántos sois: te respondemos con los barcos libres.",
-                faq_q1: "¿Y si nunca he conducido un barco?",
-                faq_a1: "¡Sin problema! Antes de salir te daremos una instrucción de 5 minutos sobre mandos, ancla y seguridad.",
+                faq_q1: "¿Hace falta licencia? ¿Y si nunca he conducido un barco?",
+                faq_a1: "No, hasta 40 CV se conduce sin licencia. Antes de salir te explicamos en 5 minutos mandos, ancla y seguridad. Hay que tener 18 años y llevar un documento.",
                 faq_q2: "¿Qué pasa si hay mal tiempo?",
-                faq_a2: "En caso de mar picado o aviso meteorológico, se reembolsa el 100% de la señal o se cambia de fecha gratis.",
+                faq_a2: "Si el mar está agitado o llueve fuerte, tú eliges: otra fecha o la devolución de toda la señal.",
                 social_section_title: "Síguenos y contáctanos",
-                footer_sub: "Alquiler de barcos y SUP sin titulación",
-                page_title: "NAUTICOVI - Alquiler de barcos y SUP en Praia a Mare",
-                hero_prezzi_barche: "Barcos desde", hero_prezzi_mezza: "el medio día", hero_prezzi_sup: "SUP desde 10 € la hora",
-                admin_access: "Área de gestión"
+                footer_sub: "Alquiler de barcos y SUP sin licencia",
+                page_title: "Alquiler de barcos sin licencia en Praia a Mare | Nauticovi",
+               
+                admin_access: "Gestión"
             }
         };
 
@@ -660,8 +668,7 @@
             localStorage.setItem('nauticovi_lang', lang);
             document.documentElement.lang = lang;
 
-            document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById('flag-' + lang).classList.add('active');
+            if (window.Barra) Barra.aggiorna(lang);
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -680,45 +687,23 @@
             disegnaTestiCMSIndex();
         }
 
-        // Prezzo più basso del listino (mezza giornata, bassa stagione) letto dalla flotta del CMS
-        let prezzoMin = null;
+        // Prezzo più basso del listino (mezza giornata, stagione in corso) letto dalla flotta del CMS
+        let prezzoMin = Giri.alta ? 100 : 80; // finché non arriva la flotta
         function aggiornaPrezzoMin() {
             const el = document.getElementById('prezzo-min');
             if (!el || prezzoMin == null) return;
-            el.textContent = currentLang === 'en' ? '€' + prezzoMin : prezzoMin + ' €';
+            const eu = v => currentLang === 'en' ? '€' + v : v + '\u00a0€';
+            el.textContent = eu(prezzoMin);
         }
         async function caricaPrezzoMin() {
             if (!_supabase) return;
             try {
-                const { data } = await _supabase.from('cms_contenuti').select('prezzo_bassa_mezza').eq('categoria', 'flotta').eq('ritirata', false);
-                const v = (data || []).map(r => Number(r.prezzo_bassa_mezza)).filter(x => x > 0);
+                const { data } = await _supabase.from('cms_contenuti').select('prezzo_bassa_mezza, prezzo_alta_mezza').eq('categoria', 'flotta').eq('ritirata', false);
+                const v = (data || []).map(r => Giri.prezzo(r, Giri.alta, 'mezza')).filter(x => x > 0);
                 if (v.length) { prezzoMin = Math.min(...v); aggiornaPrezzoMin(); }
             } catch (e) {}
         }
 
-        function toggleSlot(slotId) {
-            const slots = ['slot-dino', 'slot-arcomagno', 'slot-maratea'];
-            slots.forEach(id => {
-                const contentEl = document.getElementById(id);
-                const iconEl = document.getElementById('icon-' + id);
-                const btnEl = document.querySelector('[aria-controls="' + id + '"]');
-                if (id === slotId) {
-                    if (contentEl.classList.contains('hidden')) {
-                        contentEl.classList.remove('hidden');
-                        if (iconEl) iconEl.style.transform = 'rotate(45deg)';
-                        if (btnEl) btnEl.setAttribute('aria-expanded', 'true');
-                    } else {
-                        contentEl.classList.add('hidden');
-                        if (iconEl) iconEl.style.transform = 'rotate(0deg)';
-                        if (btnEl) btnEl.setAttribute('aria-expanded', 'false');
-                    }
-                } else {
-                    contentEl.classList.add('hidden');
-                    if (iconEl) iconEl.style.transform = 'rotate(0deg)';
-                    if (btnEl) btnEl.setAttribute('aria-expanded', 'false');
-                }
-            });
-        }
 
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('nauticovi_lang') || 'it';
@@ -735,7 +720,7 @@
             const hero = document.querySelector('header.hero-bg');
             if (!btn || !hero || !('IntersectionObserver' in window)) return;
             // Nascosto anche su FAQ e chiusura: lì copriva le frecce e c'è già il pulsante WhatsApp grande
-            const zone = [hero, document.getElementById('index-faq-container'), document.querySelector('[data-i18n="closing_title"]')?.closest('section')].filter(Boolean);
+            const zone = [hero, document.querySelector('[data-i18n="how_title"]')?.closest('section'), document.getElementById('index-faq-container'), document.querySelector('[data-i18n="closing_title"]')?.closest('section')].filter(Boolean);
             const visibili = new Set();
             const io = new IntersectionObserver(voci => {
                 voci.forEach(e => e.isIntersecting ? visibili.add(e.target) : visibili.delete(e.target));
@@ -748,13 +733,21 @@
             zone.forEach(z => io.observe(z));
         }
 
+        // Recensioni: ferme (le scorre chi legge) e senza il pulsante "Scrivi una recensione", che serve a chi c'è già stato
+        function sistemaRecensioni(w, prove = 0) {
+            const r = [w, ...w.querySelectorAll('*')].map(e => e.shadowRoot).find(Boolean) || w;
+            if (!r.querySelector('#nauticovi-rec')) { const s = document.createElement('style'); s.id = 'nauticovi-rec'; s.textContent = '[class*="HeaderWriteReview"]{display:none!important}'; r.appendChild(s); }
+            const c = [...r.querySelectorAll('*')].find(e => e.swiper && e.swiper.autoplay);
+            if (c) c.swiper.autoplay.stop(); else if (prove < 20) setTimeout(() => sistemaRecensioni(w, prove + 1), 500);
+        }
+
         // Segnaposto recensioni: sparisce appena il widget Google ha disegnato qualcosa
         function attendiRecensioni() {
             const w = document.getElementById('recensioni-widget');
             const att = document.getElementById('recensioni-attesa');
             if (!w || !att) return;
             const pronto = () => w.firstElementChild && w.firstElementChild.getBoundingClientRect().height > 50;
-            const nascondi = () => { att.remove(); obs.disconnect(); clearInterval(t); };
+            const nascondi = () => { att.remove(); obs.disconnect(); clearInterval(t); sistemaRecensioni(w); };
             const obs = new MutationObserver(() => { if (pronto()) nascondi(); });
             obs.observe(w, { childList: true, subtree: true });
             const t = setInterval(() => { if (pronto()) nascondi(); }, 1000);

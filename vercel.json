@@ -1,0 +1,11 @@
+{
+  "images": {
+    "sizes": [256, 640],
+    "qualities": [75],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [
+      { "protocol": "https", "hostname": "cbvpixcfhmedbapnvfmw.supabase.co", "pathname": "/storage/v1/object/public/cms-media/**" }
+    ]
+  }
+}

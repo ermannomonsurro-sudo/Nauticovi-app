@@ -3,513 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nauticovi · Guida ai posti da vedere in barca</title>
-    <meta name="description" content="Isola di Dino, Arco Magno e costa di Maratea: cosa vedere in barca da Praia a Mare, quanto ci vuole e quanto carburante serve.">
+    <title>Isola di Dino, Arco Magno e Maratea in barca | Nauticovi</title>
+    <meta name="description" content="Cosa vedere in barca da Praia a Mare: Isola di Dino con la Grotta Azzurra e quella del Leone, Arco Magno e Maratea. Tutti e tre in una giornata, senza patente.">
+    <link rel="canonical" href="https://nauticoviapp.vercel.app/destinazioni.html">
+    <meta property="og:url" content="https://nauticoviapp.vercel.app/destinazioni.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Nauticovi">
     <meta property="og:title" content="Nauticovi · I posti da vedere in barca">
-    <meta property="og:description" content="Isola di Dino, Arco Magno e costa di Maratea: tempi, carburante e consigli per il giro in barca da Praia a Mare.">
+    <meta property="og:description" content="Isola di Dino, Arco Magno e costa di Maratea: i posti da scoprire in barca da Praia a Mare.">
     <meta property="og:image" content="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796587057409_84ike.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <script src="contatti.js" defer></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="tema.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" as="image" href="https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796846849119_kwifa.jpg" fetchpriority="high">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Cosa vedere in barca da Praia a Mare","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"TouristAttraction","name":"Isola di Dino","url":"https://nauticoviapp.vercel.app/destinazioni.html#dino"}},{"@type":"ListItem","position":2,"item":{"@type":"TouristAttraction","name":"Arco Magno","url":"https://nauticoviapp.vercel.app/destinazioni.html#arcomagno"}},{"@type":"ListItem","position":3,"item":{"@type":"TouristAttraction","name":"Costa di Maratea","url":"https://nauticoviapp.vercel.app/destinazioni.html#maratea"}}]}</script>
     <link rel="stylesheet" href="tema.css">
-    <!-- CORNICI FOTO: orizzontali a tutto riquadro, verticali (o molto diverse dal riquadro) intere su sfondo sfocato -->
+    <link rel="stylesheet" href="pagine.css">
+    <script src="contatti.js" defer></script>
     <style>
-        .arco { border-radius: 2rem; }
-        .arco img.ft.ft-intera { object-fit: cover; }
-        .arco img.ft-bg { display: none; }
-        .line-clamp-4 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
-        /* Base comune: focus visibile da tastiera, niente lampo grigio al tocco, scorrimento morbido */
-        :focus-visible { outline: 3px solid #3CD6C6; outline-offset: 2px; }
-        html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
-        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-        .ft-box{position:relative;overflow:hidden;background:#0f172a}
-        img.ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-        img.ft.ft-intera{object-fit:contain}
-        img.ft-bg{position:absolute;left:-8%;top:-8%;width:116%;height:116%;object-fit:cover;filter:blur(16px) brightness(.8);pointer-events:none}
-        img.ft-bg.ft-off, img.ft-bg:has(+ .hidden){display:none}
-    </style>
-    <script>
-        function adattaFoto(img) {
-            if (!img || !img.naturalWidth) return;
-            const box = img.closest('.ft-box');
-            if (!box || !box.clientWidth || !box.clientHeight) return;
-            const q = (img.naturalWidth / img.naturalHeight) / (box.clientWidth / box.clientHeight);
-            const intera = q < 0.74 || q > 1.4;
-            img.classList.toggle('ft-intera', intera);
-            let bg = img.previousElementSibling;
-            if (!(bg && bg.classList.contains('ft-bg'))) {
-                if (!intera) return;
-                bg = document.createElement('img');
-                bg.className = 'ft-bg';
-                bg.alt = '';
-                bg.setAttribute('aria-hidden', 'true');
-                img.parentNode.insertBefore(bg, img);
-            }
-            if (intera && bg.getAttribute('src') !== img.getAttribute('src')) bg.src = img.getAttribute('src');
-            bg.classList.toggle('ft-off', !intera);
-        }
-        document.addEventListener('load', e => { if (e.target.matches && e.target.matches('img.ft')) adattaFoto(e.target); }, true);
-        window.addEventListener('DOMContentLoaded', () => document.querySelectorAll('img.ft').forEach(i => { if (i.complete) adattaFoto(i); }));
-    </script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <!-- Supabase Client JS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>
-        .hero-dest {
-            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80');
-            background-size: cover;
-            background-position: center;
-        }
-        .flag-btn {
-            cursor: pointer;
-            filter: grayscale(40%);
-            transition: all 0.2s ease;
-        }
-        .flag-btn.active {
-            filter: grayscale(0%);
-            transform: scale(1.15);
-            border-color: #3CD6C6;
-        }
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.5);
-            transition: all 0.3s ease;
-        }
-        .dot.active {
-            background-color: #3CD6C6;
-            width: 18px;
-            border-radius: 999px;
+        /* Apertura: foto intera, titolo in alto, le tre zone in basso */
+        .testata { min-height: 100vh; min-height: 100svh; background-position: 62% 50%; } .testata::before { background: linear-gradient(to bottom, rgba(5,24,32,.64) 0, rgba(5,24,32,.62) 365px, rgba(5,24,32,0) 437px), linear-gradient(to top, rgba(5,24,32,.94) 0, rgba(5,24,32,.74) 178px, rgba(5,24,32,0) 243px); }
+        .testata .titolo { margin-top: 0; padding-top: .75rem; padding-bottom: 1.1rem; } .testata .titolo :is(p, h1) { text-shadow: 0 1px 10px rgba(5,24,32,.45); } .testata h1 { margin-bottom: .9rem; } .testata .titolo p { text-wrap: balance; }
+        .striscia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: auto; padding-bottom: .5rem; } .giu { align-self: center; flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: .25rem; font-size: 18px; color: rgba(255,255,255,.8); text-decoration: none; } @media (max-width: 767px) and (max-height: 720px) { .giu { display: none; } .striscia { padding-bottom: 1.25rem; } } .striscia a { text-decoration: none; line-height: 1.2; font-size: 14px; color: #EAF0F1; } .striscia img { display: block; width: 100%; height: 72px; object-fit: cover; border-radius: 1.1rem; border: 2px solid rgba(255,255,255,.85); margin-bottom: .45rem; background: var(--abisso); } .striscia b { display: block; font-size: 15px; font-weight: 800; color: #fff; }
+        main { display: block; padding: 0; }
+        @media (max-width: 359px) { .scelta li button { font-size: 13px; } }
+        /* Una zona sta in una schermata: una foto grande, sotto i suoi posti da toccare. Foto, nome e testo cambiano insieme */
+        #dino { --z: #3CD6C6; } #arcomagno { --z: #6FC3FF; } #maratea { --z: #8BE68F; } /* tinta della zona: nome del posto e trattini */
+        .zona { padding-bottom: 2.5rem; } .zona :is(h2, h3) { font: 900 clamp(54px, 16vw, 80px)/.86 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; color: #fff; text-wrap: balance; } .zona h3 { font-size: clamp(27px, 8.7vw, 44px); line-height: 1; color: var(--z); }
+        .cop { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--abisso); } .cop::after { content: ""; position: absolute; inset: 42% 0 0; background: linear-gradient(to top, rgba(5,24,32,.9), rgba(5,24,32,.62) 50%, rgba(5,24,32,0)); pointer-events: none; }
+        /* Il nome della zona resta sulla foto; scelto un posto, si alza e sotto esce il nome del posto */
+        .nomi { position: absolute; z-index: 1; inset: auto 0 1.25rem; padding-inline: 1.25rem; pointer-events: none; } .piu .nomi { bottom: 2.5rem; } .sotto { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.3,0,.2,1); } .sotto > div { display: grid; min-height: 0; overflow: hidden; } .sotto h3 { grid-area: 1 / 1; align-self: end; padding-top: .3rem; } .dentro .sotto { grid-template-rows: 1fr; }
+        .rullo { display: flex; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; } .rullo::-webkit-scrollbar { display: none; } .rullo:focus-visible { outline: 4px solid var(--onda); outline-offset: -6px; box-shadow: none; } .scatto { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; } .scatto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .punti { position: absolute; z-index: 1; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; display: flex; gap: .35rem; pointer-events: none; } .punti i { flex: 0 1 22px; height: 5px; border-radius: 9px; background: rgba(255,255,255,.5); } .punti i.qui { background: var(--z); } .cop .freccia { top: calc(50% - 23px); }
+        .cambia { transition: opacity .25s, visibility .25s; } .cambia:not(.qui) { opacity: 0; visibility: hidden; transition: none; }
+        .scelta { padding-top: .9rem; } .scelta ul { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: .75rem .6rem; } .scelta ul.tre img { height: 72px; } .scelta ul + .detto { margin-top: 1rem; } .scelta li button { display: block; width: 100%; padding: 0; border: 0; background: none; font: 700 14px/1.2 Figtree, system-ui, sans-serif; color: #33444A; text-align: center; cursor: pointer; } .scelta img { display: block; width: 100%; height: 58px; object-fit: cover; border-radius: .9rem; background: var(--abisso); } .scelta span { display: block; margin-top: .45rem; } .scelta [aria-pressed="true"] { color: var(--abisso); font-weight: 800; } .scelta [aria-pressed="true"] img { outline: 3px solid #0C6779; outline-offset: 2px; }
+        .detto { display: grid; align-items: start; transition: height .35s cubic-bezier(.3,0,.2,1); } .detto > * { grid-area: 1 / 1; } .detto p { max-width: 38rem; font-size: 18px; line-height: 1.45; text-wrap: pretty; }
+        .va { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; margin-top: .35rem; padding: 0; border: 0; background: none; font: 700 17px/1.2 Figtree, system-ui, sans-serif; color: #0B5262; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+        .perche b { color: var(--abisso); }
+        .chiusura { margin-top: 0; } .chiusura h2 { font-size: clamp(56px, 17vw, 84px); line-height: .86; text-transform: uppercase; } .chiusura p { text-wrap: pretty; margin: 1rem 0 1.6rem; max-width: 34rem; font-size: 18px; line-height: 1.5; } .chiusura .costo { margin: 0; font-weight: 800; font-size: 19px; color: var(--onda); } .chiusura .costo span { display: block; font-size: 17px; font-weight: 700; color: #fff; } .chiusura .va { color: #fff; margin-top: .75rem; } .chiusura .meta { margin: .25rem 0 1.6rem; font-size: 17px; } .chiusura .tasto { width: 100%; max-width: 24rem; }
+        .tappe { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.75rem 0 1.5rem; max-width: 32rem; text-align: center; font-weight: 700; font-size: 15px; color: #fff; } .tappe::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 46px; border-top: 4px dashed var(--onda); } .tappe li { position: relative; } .tappe img { display: block; width: 96px; height: 96px; margin: 0 auto .6rem; border-radius: 50%; object-fit: cover; border: 4px solid var(--onda); background: #0C6779; }
+        /* La carta del navigatore (carta-navigatore.js): colori di guest.html, etichette da toccare */
+        .nav-posti { background: #fff; padding-top: 2.75rem; } .nav-posti h2 { font-size: clamp(52px, 15.5vw, 80px); line-height: .86; text-transform: uppercase; } .nav-posti p { margin-top: 1.1rem; max-width: 34rem; font-size: 18px; line-height: 1.5; text-wrap: pretty; } .nav-posti .prova { margin-top: .6rem; font-weight: 800; color: var(--abisso); }
+        .cn { margin-top: 1.5rem; background: #A9E3E8; overflow: hidden; } .nav-posti .cn-guida { display: flex; align-items: center; gap: .9rem; margin: 0; max-width: none; min-height: 100px; padding: .7rem 1.25rem; background: var(--abisso); color: #EAF0F1; font-size: 16px; line-height: 1.3; } .cn-guida i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--onda); color: var(--abisso); font-size: 20px; } .cn-guida b { display: block; font: 900 28px/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; color: #fff; margin-bottom: .2rem; }
+        .cn-carta { position: relative; } .cn svg { display: block; width: 100%; height: auto; } .cn-terra { fill: #F3EFE6; stroke: #D9D2C2; stroke-width: 3; } .cn-luogo { font: 900 58px "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; fill: #6B6350; } .cn-filo { stroke: #0A2430; stroke-width: 3.5; }
+        .cn-bordo, .cn-rotta, .cn-nuoto { fill: none; stroke-linecap: round; stroke-linejoin: round; } .cn-bordo { stroke: #0A2430; stroke-width: 26; stroke-dasharray: 1; } .cn-rotta { stroke: #3CD6C6; stroke-width: 15; stroke-dasharray: 1; } .cn-nuoto { stroke: #0A2430; stroke-width: 8; stroke-dasharray: 1 16; } .cn circle { fill: #fff; stroke: #0A2430; stroke-width: 8; } .cn circle.qui { fill: #3CD6C6; r: 21px; }
+        .cn-molo { position: absolute; height: 36px; margin: -18px 0 0 -8px; display: flex; align-items: center; gap: .35rem; font-size: 14px; font-weight: 800; line-height: 1.2; color: var(--abisso); } .cn-molo img { width: 36px; height: 36px; padding: 3px; border-radius: 50%; background: var(--abisso); border: 3px solid var(--onda); } .cn-nota { position: absolute; left: 1.25rem; top: 46%; width: 7.5rem; font-size: 14px; line-height: 1.3; color: var(--abisso); }
+        .cn li { position: absolute; transform: translateY(-50%); } .cn li.sin { transform: translate(-100%, -50%); } .cn li button { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; } .cn li button span { padding: .4rem .7rem; border-radius: 99px; background: var(--abisso); color: #fff; font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; } .cn li button[aria-pressed="true"] span { background: var(--onda); color: var(--abisso); box-shadow: 0 0 0 3px var(--abisso); } .cn li button:focus-visible { outline: none; } .cn li button:focus-visible span { outline: 3px solid var(--abisso); outline-offset: 4px; }
+        @media (prefers-reduced-motion: reduce) { .sotto, .cambia, .detto { transition: none; } }
+        .cn { } .cn-guida .cn-foto { flex: none; margin-left: auto; min-height: 48px; padding: 0 1rem; border: 2px solid rgba(255,255,255,.7); border-radius: 99px; background: none; color: #fff; font: 700 15px Figtree, system-ui, sans-serif; cursor: pointer; } .cn-guida .cn-foto[hidden] { display: none; } .cn-guida .cn-foto:focus-visible { outline: 3px solid var(--onda); outline-offset: 3px; }
+        @media (min-width: 768px) {
+            .testata { min-height: 92vh; min-height: 92svh; } .testata::before { background: linear-gradient(to top, rgba(5,24,32,.94), rgba(5,24,32,.5) 55%, rgba(5,24,32,.35)); } .testata .titolo { margin-top: auto; } .giu { display: none; } .striscia { margin-top: 0; grid-template-columns: repeat(3, 11rem); padding-bottom: 2.25rem; } .striscia img { height: 110px; }
+            .zona { padding: 2.5rem 0 0; } .palco { display: grid; grid-template-columns: 1.55fr 1fr; gap: 2.5rem; align-items: center; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; } .cop { aspect-ratio: 5 / 4; max-height: 74vh; width: 100%; border-radius: 1.5rem; } .palco .stretto { padding: 0; } .scelta ul.tre img { height: 96px; } .scelta li button { font-size: 16px; } .detto p { font-size: 20px; } .scelta ul + .detto { margin-top: 1.5rem; } .nomi { bottom: 1.5rem; } #zone { padding-bottom: 5rem; }
+            .nav-posti { padding-block: 5rem; } .nav-posti h2 { font-size: 84px; } .cn { width: 30rem; margin: 2.5rem auto 0; border-radius: 1.5rem; } @media (min-width: 1000px) { .nav-posti { display: grid; grid-template-columns: 1fr 30rem; gap: 3rem; align-items: center; max-width: 64rem; margin-inline: auto; padding-inline: 1.25rem; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); } .nav-posti .stretto { padding: 0; } .cn { margin: 0; } }
+            .chiusura { padding-block: 5rem; } .chiusura .tasto { width: auto; }
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans pb-16">
-    <a href="#contenuto" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-slate-900 focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl" data-i18n="skip_link">Salta al contenuto</a>
-
-    <!-- HEADER CON BANDIERE & NAVIGAZIONE -->
-    <header id="hero-dest" class="hero-dest text-white pt-5 pb-16 md:pb-24 px-5 border-b-4 border-onda relative">
-        <div class="max-w-md md:max-w-5xl mx-auto flex justify-between items-center mb-6 relative z-30">
-            <a href="index.html" class="text-sm text-cyan-400 hover:text-white font-bold flex items-center gap-1.5 bg-slate-800/80 px-3 py-3 rounded-xl border border-slate-700 shadow min-h-[44px]">
-                <i class="fa-solid fa-house" aria-hidden="true"></i> <span data-i18n="nav_home">Home</span>
-            </a>
-
-            <!-- Bandiere Lingua -->
-            <div class="flex gap-2">
-                <button onclick="setLanguage('it')" id="flag-it" aria-label="Italiano" class="flag-btn active bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Italiano"><span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg></span></button>
-                <button onclick="setLanguage('en')" id="flag-en" aria-label="English" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="English"><span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><clipPath id="gb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gb-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></span></button>
-                <button onclick="setLanguage('es')" id="flag-es" aria-label="Español" class="flag-btn bg-slate-800/80 rounded-full border-2 border-slate-600 shadow w-11 h-11 flex items-center justify-center text-lg" title="Español"><span class="bandiera block w-7 h-7 rounded-full overflow-hidden ring-1 ring-white/40" aria-hidden="true"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" class="w-full h-full"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg></span></button>
-            </div>
+<body>
+    <a class="salta" href="#contenuto" data-t="salta">Salta al contenuto</a>
+    <header class="testata" id="testata" style="background-image:url(https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/uploads/1796846849119_kwifa.jpg)">
+        <div class="stretto cima"><a href="index.html" class="logo-home"><img src="logo.png" alt="Nauticovi, home"></a><div class="insegna"><b data-t="sopra">Destinazioni</b><span data-t="da">In barca da Praia a Mare</span></div><div data-barra="menu"></div><script src="menu.js"></script></div>
+        <div class="stretto titolo">
+            <h1 data-t="h1">La costa si visita dal mare</h1>
+            <p data-t="sotto">Da terra ne vedi un pezzo. In barca la vedi tutta.</p>
         </div>
-
-        <div class="max-w-md md:max-w-5xl mx-auto space-y-3 relative z-10 pt-16 md:pt-28">
-            
-            <p class="text-onda font-bold text-sm md:text-base" data-i18n="tagline">
-                GUIDA AL MARE • PRAIA A MARE & DINTORNI
-            </p>
-            <h1 class="font-display font-black uppercase text-[56px] md:text-[104px] leading-[0.86] max-w-[12ch]" data-i18n="main_title">
-                Scopri le meraviglie della costa
-            </h1>
-            <p class="text-lg md:text-xl text-slate-100 max-w-md md:max-w-xl leading-relaxed" data-i18n="main_desc">
-                Cosa vedere, quanto ci vuole in barca e dove fermarsi per il bagno nei posti più belli della Riviera dei Cedri e della Costa Lucana.
-            </p>
-        </div>
+        <nav id="striscia-zone" class="stretto striscia" aria-label="Dove si va"></nav>
+        <a href="#dino" class="giu" aria-label="Scorri" data-scorri><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
     </header>
-
-    <main id="contenuto" class="max-w-md md:max-w-5xl mx-auto p-4 md:px-6 space-y-10 pt-10 relative z-20">
-
-        <!-- SCHEDE FISSE DI RIPIEGO (nascoste quando il CMS contiene schede) -->
-        <div id="destinazioni-statiche" class="space-y-6 md:space-y-0 md:grid md:grid-cols-2 md:gap-6 md:items-start">
-        <!-- SCHEDA 1: ISOLA DI DINO (CON CAROSELLO DINAMICO A 3 FOTO) -->
-        <article class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden space-y-3">
-            <div class="relative aspect-[4/3] group">
-                <div id="carousel-dino" class="absolute inset-0 ft-box">
-                    <img id="img-dino-0" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="Isola di Dino Panoramica" class="ft transition-opacity duration-500 block">
-                    <img id="img-dino-1" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Grotta Azzurra" class="ft transition-opacity duration-500 hidden">
-                    <img id="img-dino-2" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="Grotta del Leone" class="ft transition-opacity duration-500 hidden">
-                </div>
-
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent p-4 flex flex-col justify-end text-white pointer-events-none">
-                    <span class="text-xs bg-cyan-500 text-slate-900 font-black uppercase px-2 py-0.5 rounded w-max mb-1">
-                        📍 Praia a Mare
-                    </span>
-                    <h2 id="dino-title-txt" class="text-lg font-extrabold" data-i18n="dino_card_title">Isola di Dino e le sue grotte</h2>
-                </div>
-
-                <button aria-label="Foto precedente" data-i18n-attr="aria-label:a_prev" onclick="prevImage('dino')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <button aria-label="Foto successiva" data-i18n-attr="aria-label:a_next" onclick="nextImage('dino')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-
-                <div class="absolute bottom-2 right-4 flex gap-1.5 z-10">
-                    <span id="dot-dino-0" class="dot active"></span>
-                    <span id="dot-dino-1" class="dot"></span>
-                    <span id="dot-dino-2" class="dot"></span>
-                </div>
-            </div>
-
-            <div class="p-4 space-y-3 text-base leading-relaxed text-slate-600">
-                <div class="flex items-center gap-3 text-[13px] font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <div><i class="fa-solid fa-clock text-cyan-600"></i> 5 min alla Grotta del Leone</div>
-                    <div>•</div>
-                    <div><i class="fa-solid fa-water text-emerald-600"></i> 6 grotte principali</div>
-                </div>
-
-                <p id="dino-desc-txt" data-i18n="dino_history">
-                    L'<b>Isola di Dino</b> è una maestosa isola calcarea che sorge di fronte a Praia a Mare. Circumnavigarla in barca permette di esplorare insenature mozzafiato.
-                </p>
-
-                <div class="space-y-2 pt-1">
-                    <b class="text-slate-800 uppercase text-xs block tracking-wider" data-i18n="dino_highlights_title">Punti d'Interesse Imperdibili:</b>
-                    <div class="bg-cyan-50 p-2.5 rounded-xl border border-cyan-100">
-                        <b class="text-cyan-900 block" data-i18n="grotta_azzurra_title">1. Grotta Azzurra</b>
-                        <span data-i18n="grotta_azzurra_desc">La grotta più famosa dell'isola, nota per i giochi di luce dove il mare assume un colore cobalto brillante.</span>
-                    </div>
-                </div>
-
-                <a href="catalogo.html" class="mt-2 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 min-h-[48px] rounded-xl shadow transition text-center flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-ship text-cyan-400"></i> <span data-i18n="btn_book_spot">Noleggia una barca per l'Isola di Dino</span>
-                </a>
-            </div>
-        </article>
-
-        <!-- SCHEDA 2: ARCO MAGNO (CON CAROSELLO DINAMICO A 3 FOTO) -->
-        <article class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden space-y-3">
-            <div class="relative aspect-[4/3] group">
-                <div id="carousel-arcomagno" class="absolute inset-0 ft-box">
-                    <img id="img-arcomagno-0" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="Arco Magno Panoramica" class="ft transition-opacity duration-500 block">
-                    <img id="img-arcomagno-1" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="Laguna Arco Magno" class="ft transition-opacity duration-500 hidden">
-                    <img id="img-arcomagno-2" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Grotta del Saraceno" class="ft transition-opacity duration-500 hidden">
-                </div>
-
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent p-4 flex flex-col justify-end text-white pointer-events-none">
-                    <span class="text-xs bg-emerald-500 text-slate-900 font-black uppercase px-2 py-0.5 rounded w-max mb-1">
-                        📍 San Nicola Arcella
-                    </span>
-                    <h2 id="arcomagno-title-txt" class="text-lg font-extrabold" data-i18n="arcomagno_card_title">Arco Magno & Grotta del Saraceno</h2>
-                </div>
-
-                <button aria-label="Foto precedente" data-i18n-attr="aria-label:a_prev" onclick="prevImage('arcomagno')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <button aria-label="Foto successiva" data-i18n-attr="aria-label:a_next" onclick="nextImage('arcomagno')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-
-                <div class="absolute bottom-2 right-4 flex gap-1.5 z-10">
-                    <span id="dot-arcomagno-0" class="dot active"></span>
-                    <span id="dot-arcomagno-1" class="dot"></span>
-                    <span id="dot-arcomagno-2" class="dot"></span>
-                </div>
-            </div>
-
-            <div class="p-4 space-y-3 text-base leading-relaxed text-slate-600">
-                <div class="flex items-center gap-3 text-[13px] font-bold text-slate-800 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <div><i class="fa-solid fa-clock text-cyan-600"></i> 12 min da Praia</div>
-                    <div>•</div>
-                    <div><i class="fa-solid fa-camera text-emerald-600"></i> Laguna naturale</div>
-                </div>
-
-                <p id="arcomagno-desc-txt" data-i18n="arcomagno_history">
-                    L'<b>Arco Magno</b> è un imponente arco naturale scavato nella roccia dalla forza del mare.
-                </p>
-
-                <a href="catalogo.html" class="mt-2 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 min-h-[48px] rounded-xl shadow transition text-center flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-ship text-emerald-400"></i> <span data-i18n="btn_book_spot_arco">Noleggia una barca per l'Arco Magno</span>
-                </a>
-            </div>
-        </article>
-
-        </div>
-
-        <!-- SCHEDE DINAMICHE DAL CMS -->
-        <div id="destinazioni-extra-cms" class="space-y-12 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:gap-y-14 md:items-start"></div>
-
-        <!-- CHIUSURA: dalla guida alla prenotazione -->
-        <div class="bg-cyan-800 rounded-[2rem] p-6 md:p-10 text-white space-y-3">
-            <h2 class="font-display font-black text-[44px] md:text-6xl leading-[0.88]" data-i18n="closing_title">Hai scelto dove andare?</h2>
-            <p class="text-base text-slate-300" data-i18n="closing_desc">Le barche sono senza patente e partono da Praia a Mare.</p>
-            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                <a href="catalogo.html" class="inline-flex items-center justify-center gap-2 bg-onda hover:bg-onda-300 text-slate-900 font-bold text-lg px-7 min-h-[56px] rounded-full"><i class="fa-solid fa-ship" aria-hidden="true"></i> <span data-i18n="btn_fleet">Scopri flotta e prezzi</span></a>
-                <a href="https://wa.me/393484364498?text=Ciao!%20Vorrei%20informazioni%20per%20un%20noleggio.%0AData%3A%20%0APersone%3A%20" data-wa="generico" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border-2 border-white/60 hover:bg-white/10 font-bold px-6 min-h-[56px] rounded-full"><i class="fa-brands fa-whatsapp text-emerald-400 text-lg" aria-hidden="true"></i> WhatsApp</a>
-            </div>
-        </div>
-
+    <main id="contenuto">
+        <div id="zone"></div>
+        <section id="mappa" class="nav-posti" aria-labelledby="nav-t">
+            <div class="stretto"><h2 id="nav-t" data-t="nav_t">Li trovi sul navigatore</h2>
+            <p data-t="nav_p">È compreso nel noleggio e si apre sul telefono: tocchi un posto e ti mostra rotta, distanza e minuti.</p>
+            <p class="prova" data-t="nav_x">Provalo qui: tocca un posto.</p></div>
+            <div id="carta-nav" class="cn"></div>
+        </section>
+        <section class="scuro chiusura" aria-labelledby="fine-t"><div class="stretto">
+            <h2 id="fine-t" data-t="fine_t">Tutti e tre in un giorno</h2>
+            <p data-t="fine_p">In una giornata intera ci stanno l’Isola di Dino, l’Arco Magno e la Secca di Castrocucco, a Maratea. L’ordine lo scegli tu e non serve la patente.</p>
+            <ul id="tappe" class="tappe"></ul>
+            <p id="costo" class="costo" hidden></p>
+            <p data-t="fine_m" class="meta">Hai solo mezza giornata? Basta per l’Isola di Dino e l’Arco Magno.</p>
+            <a class="tasto" href="catalogo.html?giro=completo" data-t="scegli">Scegli la barca</a><br><a class="va" href="giornata.html#regole"><i class="fa-solid fa-dharmachakra" aria-hidden="true"></i><span data-t="regole">Mai guidato? Regole e cosa portare</span></a>
+        </div></section>
     </main>
-
-    <footer class="mt-8 text-center pb-8 border-t border-slate-200 pt-6 bg-white">
-        <p class="text-base font-bold text-slate-700">NAUTICOVI • Praia a Mare (CS)</p>
-        <p class="text-[13px] text-slate-500 mt-0.5" data-i18n="footer_sub">Noleggio barche e SUP senza patente</p>
-        <p class="mt-1"><a href="privacy.html" data-link-privacy class="inline-flex items-center min-h-[44px] text-[13px] text-slate-700 underline underline-offset-4">Privacy e cookie</a></p>
-    </footer>
-
-    <!-- LOGICA CAROSELLO, SUPABASE & TRADUZIONI -->
-    <script>
-        const SUPABASE_URL = "https://cbvpixcfhmedbapnvfmw.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_V0B06YxZ1oW6tqg_6yx5og_OgbhxlUo";
-        let _supabase;
-        try { _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch(e){}
-
-        // Escape HTML per i testi brevi (titolo, comune) provenienti dal CMS
-        // Testo del CMS nella lingua scelta; se manca la traduzione resta l'italiano
-        let currentLang = localStorage.getItem('nauticovi_lang') || 'it';
-        function trCMS(o, k) {
-            const v = o && o.traduzioni && o.traduzioni[currentLang] && o.traduzioni[currentLang][k];
-            return (v != null && String(v).trim() !== '') ? v : (o ? o[k] : '');
-        }
-        // Schede guida già disegnate: al cambio lingua si aggiornano solo i testi
-        let guidaCache = [];
-        function aggiornaTestiGuida() {
-            guidaCache.forEach((item, idx) => {
-                const id = `cms-${idx}`;
-                const t = document.getElementById(`tit-${id}`); if (t) t.textContent = trCMS(item, 'titolo') || '';
-                const imgs = document.querySelectorAll(`[id^="img-${id}-"]`);
-                imgs.forEach((im, i) => im.alt = (trCMS(item, 'titolo') || '') + ' · ' + tt('a_foto').replace('{i}', i + 1).replace('{n}', imgs.length));
-                const c = document.getElementById(`com-${id}`); if (c) c.textContent = (trCMS(item, 'sottotitolo') || '').trim();
-                const d = document.getElementById(`desc-${id}`); if (d) d.innerHTML = trCMS(item, 'descrizione') || '';
-            });
-        }
-        function esc(v) {
-            return String(v == null ? '' : v)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        const currentSlide = { dino: 0, arcomagno: 0 };
-
-        function showSlide(dest, index) {
-            const total = slideCount[dest] || 3;
-            if (index >= total) index = 0;
-            if (index < 0) index = total - 1;
-            currentSlide[dest] = index;
-
-            for (let i = 0; i < total; i++) {
-                const img = document.getElementById(`img-${dest}-${i}`);
-                const dot = document.getElementById(`dot-${dest}-${i}`);
-                if (i === index) {
-                    if (img) img.classList.remove('hidden');
-                    if (dot) dot.classList.add('active');
-                } else {
-                    if (img) img.classList.add('hidden');
-                    if (dot) dot.classList.remove('active');
-                }
-            }
-        }
-
-        function espandiDesc(id, btn) {
-            const p = document.getElementById('desc-' + id);
-            const aperto = p.classList.toggle('line-clamp-4') === false;
-            btn.setAttribute('aria-expanded', aperto);
-            const t = translations[localStorage.getItem('nauticovi_lang') || 'it'] || translations.it;
-            btn.textContent = aperto ? t.read_less : t.read_more;
-        }
-
-        // Scorrimento col dito sulle foto (oltre alle frecce)
-        function attivaSwipe() {
-            document.querySelectorAll('[data-swipe]').forEach(box => {
-                let x0 = null;
-                box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-                box.addEventListener('touchend', e => {
-                    if (x0 === null) return;
-                    const dx = e.changedTouches[0].clientX - x0; x0 = null;
-                    const id = box.dataset.swipe;
-                    if ((slideCount[id] || 1) < 2 || Math.abs(dx) < 40) return;
-                    dx < 0 ? nextImage(id) : prevImage(id);
-                });
-            });
-        }
-
-        function nextImage(dest) { showSlide(dest, currentSlide[dest] + 1); }
-        function prevImage(dest) { showSlide(dest, currentSlide[dest] - 1); }
-
-        // GUIDA DESTINAZIONI DINAMICA DA CMS (categoria `guida_destinazione`): quante schede vuoi, fino a 3 foto ciascuna.
-        // Se il CMS è vuoto restano visibili le due schede fisse della pagina.
-        const slideCount = {};
-
-        async function sincronizzaFotoCMS() {
-            if (!_supabase) return;
-            try {
-                const { data, error } = await _supabase.from('cms_contenuti').select('*').eq('categoria', 'guida_destinazione')
-                    .order('ordine', { ascending: true }).order('created_at', { ascending: true });
-                if (error || !data || data.length === 0) return;
-
-                const container = document.getElementById('destinazioni-extra-cms');
-                const statiche = document.getElementById('destinazioni-statiche');
-                if (!container) return;
-                if (statiche) statiche.classList.add('hidden');
-                container.innerHTML = '';
-                guidaCache = data;
-
-                data.forEach((item, idx) => {
-                    const keyId = `cms-${idx}`;
-                    const foto = [item.immagine_url, item.foto_2, item.foto_3].filter(Boolean);
-                    if (foto.length === 0) foto.push('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80');
-                    slideCount[keyId] = foto.length;
-                    currentSlide[keyId] = 0;
-                    const multi = foto.length > 1;
-                    const comune = (item.sottotitolo || '').trim();
-                    const badge = comune ? `<span class="inline-flex items-center gap-1 text-sm bg-onda text-slate-900 font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="com-${keyId}">${esc(comune)}</span></span>` : '';
-
-                    container.innerHTML += `
-                        <article class="space-y-4">
-                            <div class="relative aspect-[4/3] group" data-swipe="${keyId}">
-                                <div class="absolute inset-0 ft-box arco shadow-xl">
-                                    ${foto.map((u, i) => `<img id="img-${keyId}-${i}" src="${esc(u)}" alt="${esc(trCMS(item, 'titolo'))} · ${esc(tt('a_foto').replace('{i}', i + 1).replace('{n}', foto.length))}" class="ft transition-opacity duration-500 ${i === 0 ? 'block' : 'hidden'}">`).join('')}
-                                </div>
-                                
-                                ${multi ? `
-                                <button aria-label="Foto precedente" data-i18n-attr="aria-label:a_prev" onclick="prevImage('${keyId}')" class="absolute left-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-left"></i></button>
-                                <button aria-label="Foto successiva" data-i18n-attr="aria-label:a_next" onclick="nextImage('${keyId}')" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-900/60 hover:bg-slate-900 text-white w-11 h-11 rounded-full flex items-center justify-center text-sm shadow border border-white/20 min-h-[44px]"><i class="fa-solid fa-chevron-right"></i></button>
-                                <div class="absolute bottom-2 right-4 flex gap-1.5 z-10">
-                                    ${foto.map((u, i) => `<span id="dot-${keyId}-${i}" class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
-                                </div>` : ''}
-                            </div>
-                            <div class="px-1 space-y-3 text-[16px] leading-relaxed text-slate-700">
-                                ${badge}
-                                <h2 id="tit-${keyId}" class="font-display font-black uppercase text-[34px] leading-[0.92] text-slate-900">${esc(trCMS(item, 'titolo'))}</h2>
-                                <p id="desc-${keyId}" class="whitespace-pre-line">${item.descrizione || ''}</p>
-                                <div id="info-${keyId}">${infoPosto(item)}</div>
-                                <div class="flex gap-2">
-                                    <a href="catalogo.html" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold min-h-[52px] rounded-full transition text-center flex items-center justify-center gap-2">
-                                        <i class="fa-solid fa-ship text-onda" aria-hidden="true"></i> <span data-i18n="btn_book_generic">Vedi barche e prezzi</span>
-                                    </a>
-                                    <a href="https://wa.me/393484364498" data-wa="posto:${esc(item.titolo || '')}" target="_blank" rel="noopener" aria-label="${esc(tt('a_wa_meta_posto').replace('{posto}', trCMS(item, 'titolo')))}" data-wa-titolo="${idx}" class="w-[52px] min-h-[52px] rounded-full bg-emerald-700 hover:bg-emerald-800 text-white flex items-center justify-center shadow">
-                                        <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>`;
-                });
-                setLanguage(localStorage.getItem('nauticovi_lang') || 'it');
-                const primaFoto = data.find(d => d.immagine_url)?.immagine_url;
-                const hero = document.getElementById('hero-dest');
-                if (primaFoto && hero) hero.style.backgroundImage = `linear-gradient(to top, rgba(5, 24, 32, 0.95) 0%, rgba(5, 24, 32, 0.55) 55%, rgba(5, 24, 32, 0.35) 100%), url('${primaFoto.replace(/'/g, '%27')}')`;
-                attivaSwipe();
-            } catch(e) {
-                console.error("Errore fetch destinazioni CMS:", e);
-            }
-        }
-
-        const translations = {
-            it: {
-                skip_link: "Salta al contenuto",
-                nav_home: "Home",
-                footer_sub: "Noleggio barche e SUP senza patente", a_prev: "Foto precedente", a_next: "Foto successiva", a_wa_meta: "Chiedi su WhatsApp per questa meta", a_wa_meta_posto: "Chiedi su WhatsApp: {posto}", info_litri_giro: "circa {l} litri per il giro Dino + Arco Magno",
-                tagline: "Guida al mare di Praia a Mare e dintorni",
-                main_title: "Scopri le meraviglie della costa",
-                main_desc: "Cosa vedere, quanto ci vuole in barca e dove fermarsi per il bagno nei posti più belli della Riviera dei Cedri e della Costa Lucana.",
-                dino_card_title: "Isola di Dino e le sue grotte",
-                btn_book_spot: "Noleggia una barca per l'Isola di Dino",
-                arcomagno_card_title: "Arco Magno & Grotta del Saraceno",
-                btn_book_spot_arco: "Noleggia una barca per l'Arco Magno",
-                btn_book_generic: "Vedi barche e prezzi",
-                read_more: "Leggi tutto",
-                read_less: "Mostra meno",
-                closing_title: "Hai scelto dove andare?",
-                closing_desc: "Le barche sono senza patente e partono da Praia a Mare.",
-                page_title: "Nauticovi · Guida ai posti da vedere in barca", a_foto: "foto {i} di {n}", info_label: "Informazioni pratiche",
-                info_min: "{n} min da Praia", info_min_leone: "{n} min alla Grotta del Leone", info_litri: "circa {l} litri", info_mezza: "Basta la mezza giornata", info_intera: "Meglio la giornata intera",
-                nota_dino: "Ideale per snorkeling e tuffi: la barca resta fuori dalle grotte, si entra a nuoto.", nota_arco: "Scorcio fotografico unico: la barca si ferma fuori e alla caletta si arriva a nuoto.", nota_maratea: "Relax e acque incontaminate: porta il pranzo e fermati in una caletta.",
-                btn_fleet: "Scopri flotta e prezzi"
-            },
-            en: {
-                skip_link: "Skip to content",
-                nav_home: "Home",
-                footer_sub: "Boat & SUP rental, no licence needed", a_prev: "Previous photo", a_next: "Next photo", a_wa_meta: "Ask on WhatsApp about this place", a_wa_meta_posto: "Ask on WhatsApp: {posto}", info_litri_giro: "about {l} litres for the Dino + Arco Magno tour",
-                tagline: "Sea guide to Praia a Mare and around",
-                main_title: "Discover the wonders of the coast",
-                main_desc: "What to see, how long it takes by boat and where to stop for a swim along the coast.",
-                dino_card_title: "Dino Island & Its Caves",
-                btn_book_spot: "Rent Boat for Dino Island",
-                arcomagno_card_title: "Arco Magno & Saracen Cave",
-                btn_book_spot_arco: "Rent Boat for Arco Magno",
-                btn_book_generic: "See boats and prices",
-                read_more: "Read more",
-                read_less: "Show less",
-                closing_title: "Picked your spot?",
-                closing_desc: "Our boats need no licence and leave from Praia a Mare.",
-                page_title: "Nauticovi · Guide to the places to see by boat", a_foto: "photo {i} of {n}", info_label: "Practical information",
-                info_min: "{n} min from Praia", info_min_leone: "{n} min to the Lion's Cave", info_litri: "about {l} litres", info_mezza: "A half day is enough", info_intera: "Better a full day",
-                nota_dino: "Great for snorkelling and jumping in: the boat stays outside the caves, you swim in.", nota_arco: "A unique photo spot: the boat stops outside and you swim to the cove.", nota_maratea: "Relaxing, unspoilt water: bring lunch and stop in a cove.",
-                btn_fleet: "See boats and prices"
-            },
-            es: {
-                skip_link: "Saltar al contenido",
-                nav_home: "Inicio",
-                footer_sub: "Alquiler de barcos y SUP sin titulación", a_prev: "Foto anterior", a_next: "Foto siguiente", a_wa_meta: "Pregunta por WhatsApp sobre este lugar", a_wa_meta_posto: "Pregunta por WhatsApp: {posto}", info_litri_giro: "unos {l} litros para la ruta Dino + Arco Magno",
-                tagline: "Guía del mar de Praia a Mare y alrededores",
-                main_title: "Descubre las maravillas de la costa",
-                main_desc: "Qué ver, cuánto se tarda en barco y dónde parar a bañarse en las mejores calas de la costa.",
-                dino_card_title: "Isla de Dino y sus cuevas",
-                btn_book_spot: "Alquilar barco para la Isla de Dino",
-                arcomagno_card_title: "Arco Magno y Cueva del Saraceno",
-                btn_book_spot_arco: "Alquilar barco para el Arco Magno",
-                btn_book_generic: "Ver barcos y precios",
-                read_more: "Leer más",
-                read_less: "Mostrar menos",
-                closing_title: "¿Ya sabes adónde ir?",
-                closing_desc: "Los barcos no necesitan licencia y salen de Praia a Mare.",
-                page_title: "Nauticovi · Guía de los lugares para ver en barco", a_foto: "foto {i} de {n}", info_label: "Información práctica",
-                info_min: "{n} min desde Praia", info_min_leone: "{n} min a la Gruta del León", info_litri: "unos {l} litros", info_mezza: "Basta con medio día", info_intera: "Mejor el día completo",
-                nota_dino: "Ideal para snorkel y saltos: el barco se queda fuera de las cuevas y se entra a nado.", nota_arco: "Un rincón único para fotos: el barco se detiene fuera y a la cala se llega a nado.", nota_maratea: "Relax y aguas vírgenes: lleva la comida y para en una cala.",
-                btn_fleet: "Ver barcos y precios"
-            }
-        };
-
-        function setLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('nauticovi_lang', lang);
-            document.documentElement.lang = lang;
-            document.querySelectorAll('.flag-btn').forEach(btn => btn.classList.remove('active'));
-            const flagEl = document.getElementById('flag-' + lang);
-            if (flagEl) flagEl.classList.add('active');
-
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang] && translations[lang][key]) {
-                    el.innerHTML = translations[lang][key];
-                }
-            });
-            document.querySelectorAll('[data-i18n-attr]').forEach(el => el.getAttribute('data-i18n-attr').split(';').forEach(p => {
-                const [a, k] = p.split(':'); const v = translations[lang] && translations[lang][k]; if (v) el.setAttribute(a, v);
-            }));
-            aggiornaTestiGuida();
-            (guidaCache || []).forEach((item, idx) => { const el = document.getElementById('info-cms-' + idx); if (el) el.innerHTML = infoPosto(item); document.querySelectorAll(`[data-wa-titolo="${idx}"]`).forEach(a => a.setAttribute('aria-label', tt('a_wa_meta_posto').replace('{posto}', trCMS(item, 'titolo')))); });
-            if (translations[lang] && translations[lang].page_title) document.title = translations[lang].page_title;
-            if (window.Contatti) Contatti.aggiorna();
-        }
-
-        // Dati pratici per scegliere il giro: tempo da Praia, carburante stimato (come nel catalogo) e mezza o intera
-        const INFO_POSTI = [
-            { k: /dino/i, min: 5, litri: '4–7', durata: 'mezza', nota: 'nota_dino' },
-            { k: /arco|saracen|arcella/i, min: 12, litri: '10–15', giro: true, durata: 'mezza', nota: 'nota_arco' },
-            { k: /maratea|sciabella|castrocucco/i, min: 30, litri: '15–20', durata: 'intera', nota: 'nota_maratea' }
-        ];
-        const tt = k => (translations[currentLang] && translations[currentLang][k]) || translations.it[k] || '';
-        function infoPosto(item) {
-            const p = INFO_POSTI.find(x => x.k.test(String(item.titolo || '') + ' ' + String(item.sottotitolo || '')));
-            if (!p) return '';
-            const chip = (ico, t) => `<li class="inline-flex items-center gap-1.5 bg-white rounded-full px-3 py-1.5 text-[15px] font-bold text-slate-800 shadow-sm"><i class="fa-solid ${ico} text-cyan-700" aria-hidden="true"></i>${t}</li>`;
-            return `<ul class="flex flex-wrap gap-2" aria-label="${tt('info_label')}">${chip('fa-clock', tt(p.min === 5 ? 'info_min_leone' : 'info_min').replace('{n}', p.min))}${chip('fa-gas-pump', tt(p.giro ? 'info_litri_giro' : 'info_litri').replace('{l}', p.litri))}${chip('fa-sun', tt(p.durata === 'intera' ? 'info_intera' : 'info_mezza'))}</ul>
-                <p class="text-[15px] text-slate-700 mt-2"><i class="fa-solid fa-person-swimming text-cyan-700" aria-hidden="true"></i> ${tt(p.nota)}</p>`;
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('nauticovi_lang') || 'it';
-            setLanguage(savedLang);
-            sincronizzaFotoCMS();
-        });
-    </script>
+    <footer><strong>NAUTICOVI, Praia a Mare (CS)</strong><br><a href="privacy.html" data-link-privacy>Privacy e cookie</a></footer>
+    <script type="application/json" id="testi">{"en": {"da": "By boat from Praia a Mare", "nav_t": "Find them on the navigator", "nav_p": "It is included in the rental and opens on your phone: tap a place and it shows you the route, the distance and the minutes.", "nav_x": "Try it here: tap a place.", "titolo": "Dino Island, Arco Magno and Maratea by boat | Nauticovi", "salta": "Skip to content", "h1": "This coast is best seen by boat", "sopra": "Destinations", "sotto": "From land you see part of it. By boat you see it all.", "fine_t": "All three in one day", "fine_p": "A full day is enough for Dino Island, Arco Magno and the Castrocucco Shoal, in Maratea. You choose the order, and no licence is needed.", "scegli": "Choose your boat", "regole": "First time? Rules and what to bring", "fine_m": "Only half a day? That is enough for Dino Island and Arco Magno."}, "es": {"da": "Desde Praia a Mare", "nav_t": "Están en el navegador", "nav_p": "Está incluido en el alquiler y se abre en el teléfono: tocas un lugar y te muestra la ruta, la distancia y los minutos.", "nav_x": "Pruébalo aquí: toca un lugar.", "titolo": "Isla de Dino, Arco Magno y Maratea en barco | Nauticovi", "salta": "Saltar al contenido", "h1": "La costa se visita desde el mar", "sopra": "Destinos", "sotto": "Desde tierra ves una parte. En barco la ves entera.", "fine_t": "Los tres en un día", "fine_p": "En un día completo caben la Isla de Dino, el Arco Magno y el Bajo de Castrocucco, en Maratea. El orden lo eliges tú y no hace falta licencia.", "scegli": "Elige tu barco", "regole": "¿Primera vez? Reglas y qué llevar", "fine_m": "¿Solo medio día? Basta para la Isla de Dino y el Arco Magno."}}</script>
+    <script src="giri.js"></script>
+    <script src="carta-navigatore.js"></script>
+    <script src="prova-foto.js"></script>
+    <script src="posti.js"></script>
+    <script src="pagina.js"></script>
 </body>
 </html>
