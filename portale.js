@@ -8,7 +8,7 @@
     const T = (k, v) => { let s = TESTI[LING()][k] || TESTI.it[k] || ''; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
     const TESTI = {
         it: {
-            dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', com: 'Com’è andata, {n}?', com0: 'Com’è andata?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', benzina: 'Benzina: {l} litri, circa {e} €', stima: 'È una stima, non un consumo certo: cambia con mare, velocità, persone a bordo e soste. Al rientro paghi quella che hai usato davvero, anche se è di più.', carta: 'Carta: {g}, partenza e ritorno in banchina. Tappe: {t}.',
+            dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', com: 'Com’è andata, {n}?', com0: 'Com’è andata?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', benzina: 'Benzina: {l} litri, circa {e}\u00a0€', stima: 'È una stima, non un consumo certo: cambia con mare, velocità, persone a bordo e soste. Al rientro paghi quella che hai usato davvero, anche se è di più.', carta: 'Carta: {g}, partenza e ritorno in banchina. Tappe: {t}.',
             meteo: '{m}, vento {v} nodi', meteo_a: '{m}, vento {v} nodi, acqua {a}°', meteo_na: 'Meteo non disponibile',
             tappa: 'Tappa {i} di {n}', salta: 'Vai alla tappa {i}', prossima: 'Prossima tappa: {p}', fine_giro: 'Giro finito: rientra in banchina', salta_fine: 'Salta e rientra',
             ic_b: 'Salva il portale sul telefono', ic_x: 'Non mostrare più', ic_ios: 'Tocca Condividi, poi “Aggiungi alla schermata Home”.', ic_altro: 'Apri il menu del browser e tocca “Aggiungi a schermata Home”.', ic_ok: 'Salvato: cerca l’icona Nauticovi sul telefono.'
@@ -20,7 +20,7 @@
             ic_b: 'Save the portal on your phone', ic_x: 'Don’t show again', ic_ios: 'Tap Share, then “Add to Home Screen”.', ic_altro: 'Open the browser menu and tap “Add to Home screen”.', ic_ok: 'Saved: look for the Nauticovi icon on your phone.'
         },
         es: {
-            dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', com: '¿Qué tal ha ido, {n}?', com0: '¿Qué tal ha ido?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', benzina: 'Gasolina: {l} litros, unos {e} €', stima: 'Es una estimación, no un consumo seguro: cambia con el mar, la velocidad, las personas a bordo y las paradas. Al volver pagas la que has usado de verdad, aunque sea más.', carta: 'Carta: {g}, con salida y regreso al muelle. Paradas: {t}.',
+            dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', com: '¿Qué tal ha ido, {n}?', com0: '¿Qué tal ha ido?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', benzina: 'Gasolina: {l} litros, unos {e}\u00a0€', stima: 'Es una estimación, no un consumo seguro: cambia con el mar, la velocidad, las personas a bordo y las paradas. Al volver pagas la que has usado de verdad, aunque sea más.', carta: 'Carta: {g}, con salida y regreso al muelle. Paradas: {t}.',
             meteo: '{m}, viento {v} nudos', meteo_a: '{m}, viento {v} nudos, agua {a}°', meteo_na: 'Tiempo no disponible',
             tappa: 'Parada {i} de {n}', salta: 'Ir a la parada {i}', prossima: 'Próxima parada: {p}', fine_giro: 'Ruta terminada: vuelve al muelle', salta_fine: 'Saltar y volver',
             ic_b: 'Guarda el portal en tu teléfono', ic_x: 'No mostrar más', ic_ios: 'Toca Compartir y luego «Añadir a pantalla de inicio».', ic_altro: 'Abre el menú del navegador y toca «Añadir a pantalla de inicio».', ic_ok: 'Guardado: busca el icono de Nauticovi en tu teléfono.'
@@ -77,7 +77,7 @@
         if (!c) { box.dataset.chiave = ''; box.innerHTML = ''; box.classList.add('senza-carta'); return; }
         box.classList.remove('senza-carta'); box.dataset.chiave = chiave;
         const pt = luoghi.map(p => c.punto(p.lat, p.lng)), b = c.punto(banchina.lat, banchina.lng), ys = pt.concat([b]).map(p => p[1]);
-        const alto = Math.max(...ys) - Math.min(...ys), y0 = Math.max(0, Math.min(960, (Math.min(...ys) + Math.max(...ys)) / 2 - 480 + (alto < 600 ? 90 : 0))); // giri corti: spazio in basso per il pulsante
+        const alto = Math.max(...ys) - Math.min(...ys), y0 = Math.max(0, Math.min(960, (Math.min(...ys) + Math.max(...ys)) / 2 - 480));
         const palla = (p, dentro, cls) => `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})" class="${cls}">${dentro}</g>`;
         box.innerHTML = `<svg viewBox="0 ${y0.toFixed(0)} 1080 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="storie/${c.sc}-nv.webp" width="1080" height="1920"/><path class="scia"/><path class="rotta" pathLength="1"/>
             ${palla(b, '<circle r="40"/><text dy="15">\uf13d</text>', 'molo')}${pt.map((p, i) => palla(p, `<circle r="37"/><text dy="17">${i + 1}</text>`, 'tappa')).join('')}</svg>`;

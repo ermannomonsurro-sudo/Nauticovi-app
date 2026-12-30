@@ -91,7 +91,6 @@
         #giro-carta text { text-anchor: middle; font: 900 48px "Big Shoulders Display", sans-serif; }
         #giro-carta .tappa circle { fill: var(--onda); stroke: var(--abisso); stroke-width: 8; } #giro-carta .tappa text { fill: var(--abisso); }
         #giro-carta .molo circle { fill: var(--abisso); stroke: #fff; stroke-width: 8; } #giro-carta .molo text { fill: #fff; font: 900 36px "Font Awesome 6 Free"; }
-        #giro-parti { position: absolute; left: .9rem; bottom: .9rem; }
         #giro-tappe { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; } #giro-tappe li { display: inline-flex; align-items: center; gap: .5rem; }
         #giro-tappe span { width: 1.6rem; height: 1.6rem; border-radius: 9999px; background: var(--abisso); color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 900 1rem "Big Shoulders Display", sans-serif; }
         /* Barra dei comandi in basso */
@@ -299,10 +298,10 @@
             <div id="giri-scelta" role="group" class="grid gap-1.5"></div>
             <div class="relative mt-3">
                 <div id="giro-carta" role="img" aria-label=""></div>
-                <button type="button" onclick="Portale.parti()" id="giro-parti" class="bg-onda text-slate-900 font-extrabold text-[16px] rounded-full min-h-[56px] px-5 flex items-center gap-2.5 shadow-xl"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span id="giro-parti-txt">Parti con questo giro</span></button>
+                <button type="button" onclick="Portale.parti()" id="giro-parti" class="bg-onda text-slate-900 font-extrabold text-[16px] rounded-full min-h-[56px] px-5 mt-3 w-full flex items-center justify-center gap-2.5"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span id="giro-parti-txt">Parti con questo giro</span></button>
             </div>
             <ol id="giro-tappe" class="mt-4 text-[16px] font-bold text-slate-900"></ol>
-            <p id="giro-benzina" class="font-display font-black text-[26px] leading-none text-slate-900 mt-4"></p>
+            <p id="giro-benzina" class="font-display font-black text-[24px] leading-none text-slate-900 mt-4"></p>
             <p id="giro-stima" class="text-[15px] text-slate-700 leading-snug mt-1.5"></p>
         </section>
 
