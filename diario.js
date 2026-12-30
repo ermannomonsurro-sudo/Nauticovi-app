@@ -564,6 +564,9 @@
             mappaDiario = new maplibregl.Map({ container: box, style: 'https://tiles.openfreemap.org/styles/positron', center: [B.lng, B.lat], zoom: 12.5, attributionControl: { compact: true }, interactive: false });
             const tela = mappaDiario.getCanvas(); tela.setAttribute('role', 'img'); tela.setAttribute('aria-label', T('mappa_a')); tela.removeAttribute('tabindex');
             mappaDiario.on('load', () => {
+                // stessi colori del navigatore: mare turchese, terra sabbia; le fonti della mappa partono chiuse
+                mappaDiario.getStyle().layers.forEach(l => { if (l.type === 'background') mappaDiario.setPaintProperty(l.id, 'background-color', '#F3EFE6'); if (l.type === 'fill' && /water/.test(l.id)) mappaDiario.setPaintProperty(l.id, 'fill-color', '#A9E3E8'); });
+                box.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'); box.querySelector('details.maplibregl-ctrl-attrib')?.removeAttribute('open');
                 if (p.length >= 2) {
                     mappaDiario.addSource('giro', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: tratti() } } });
                     mappaDiario.addLayer({ id: 'giro-bordo', type: 'line', source: 'giro', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0A2430', 'line-width': 8 } });
@@ -575,7 +578,7 @@
             const pin = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
             new maplibregl.Marker({ element: pin(`<div class="flex flex-col items-center"><span class="w-4 h-4 rounded-full border-[3px] border-white" style="background:#0A2430"></span><span class="mt-1 text-[12px] font-bold text-white px-2 rounded-full" style="background:#0A2430">${esc(T('banchina'))}</span></div>`), anchor: 'top' }).setLngLat([B.lng, B.lat]).addTo(mappaDiario);
             posti.forEach(x => new maplibregl.Marker({ element: pin(x.img ? `<img src="${esc(x.img)}" alt="" class="w-10 h-10 rounded-full object-cover border-[3px] border-white shadow" style="background:#3CD6C6" onerror="this.removeAttribute('src')">` : `<span class="block w-5 h-5 rounded-full border-[3px] border-white" style="background:#3CD6C6"></span>`) }).setLngLat([x.lng, x.lat]).addTo(mappaDiario));
-            listaFoto().then(f => f.forEach(o => { if (o.lat && mappaDiario) new maplibregl.Marker({ element: pin('<span class="flex w-7 h-7 rounded-full bg-white shadow items-center justify-center text-slate-900 text-[13px]"><i class="fa-solid fa-camera" aria-hidden="true"></i></span>') }).setLngLat([o.lng, o.lat]).addTo(mappaDiario); }));
+            listaFoto().then(f => f.forEach(o => { if (o.lat && mappaDiario && !posti.some(q => metri(q.lat, q.lng, o.lat, o.lng) < 600)) new maplibregl.Marker({ element: pin('<span class="flex w-7 h-7 rounded-full bg-white shadow items-center justify-center text-slate-900 text-[13px]"><i class="fa-solid fa-camera" aria-hidden="true"></i></span>') }).setLngLat([o.lng, o.lat]).addTo(mappaDiario); }));
         } catch (e) { console.warn('[diario] mappa', e); }
     }
     // Foto della storia: quelle scelte dal cliente, altrimenti fino a 4 sparse lungo la giornata
