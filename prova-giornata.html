@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- SOLO PER L'ANTEPRIMA: scrive su questo telefono una giornata finta e apre il portale. Non portarla in main (con la cartella prova/). -->
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Prova la giornata</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700;800&family=Big+Shoulders+Display:wght@900&display=swap">
+<style>body{margin:0;background:#0A2430;color:#fff;font:17px/1.45 Figtree,system-ui,sans-serif}main{max-width:28rem;margin:auto;padding:2.5rem 1.25rem}h1{font:900 52px/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:0 0 .75rem}button{display:block;width:100%;margin-top:.75rem;padding:1rem 1.25rem;border:0;border-radius:1.5rem;background:#fff;color:#0A2430;font:inherit;text-align:left;cursor:pointer}button b{display:block;font:900 28px/1 "Big Shoulders Display",Impact,sans-serif}button:first-of-type{background:#3CD6C6}button:focus-visible{outline:3px solid #fff;outline-offset:3px}p.n{font-size:15px;color:#B5C4C8}</style></head>
+<body><main><h1>Prova la giornata</h1><p>Dati finti, solo su questo telefono. Scegli il momento e si apre il portale.</p>
+<button data-m="fine"><b>Appena rientrato</b>Tour completo con 4 foto: "Com'è andata, Marco?" e la storia pronta</button>
+<button data-m="mare"><b>A metà uscita</b>Due tappe fatte e 2 foto. Tocca "Diario"</button>
+<button data-m="inizio"><b>Prima di partire</b>Diario ancora vuoto</button>
+<p class="n">Percorso, orari e foto sono inventati.</p></main>
+<script>
+const F='https://cbvpixcfhmedbapnvfmw.supabase.co/storage/v1/object/public/cms-media/';
+const B=[39.8691,15.7887],P={arco:['bf93f552-7880-4757-b961-53df232562c1','Arco Magno (San Nicola Arcella)',F+'migrazione/bf93f552-7880-4757-b961-53df232562c1_immagine_url.jpg',39.8552,15.791],leone:['b7dd9133-3f36-4b9c-a203-7f28901b24bd','Grotta del Leone',F+'uploads/1796846759887_yv3cl.jpg',39.8724,15.7799],azzurra:['4fc83b6a-251f-41c8-9bcf-ed7852cf930d','Grotta Azzurra',F+'migrazione/4fc83b6a-251f-41c8-9bcf-ed7852cf930d_immagine_url.webp',39.8716,15.7712],castro:['38f14fdf-441f-4fff-8d9e-a1ce965675a3','Secca di Castrocucco (Maratea)',F+'migrazione/38f14fdf-441f-4fff-8d9e-a1ce965675a3_immagine_url.jpg',39.9381,15.7385]};
+// tappa: punti del tratto (le rotte vere del navigatore), minuti di viaggio, posto, minuti di sosta, foto
+const GIRO=[[[B,[39.8601,15.7865],[39.8561,15.7865]],8,'arco',15,'foto3'],[[[39.8561,15.7865],[39.8704,15.78]],9,'leone',35,'foto2'],[[[39.8704,15.78],[39.8701,15.771]],6,'azzurra',45,'foto4'],[[[39.8701,15.771],[39.8714,15.7673],[39.9375,15.737]],30,'castro',40,'foto1v'],[[[39.9375,15.737],[39.8714,15.7673],[39.8698,15.77],B],34]];
+const g=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+const db=()=>new Promise((ok,ko)=>{const r=indexedDB.open('nauticovi_diario',1);r.onupgradeneeded=()=>{r.result.createObjectStore('foto',{keyPath:'id',autoIncrement:true}).createIndex('chiave','chiave')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+async function prepara(m){
+  const oggi=g(new Date()),K='nauticovi_diario_giorno_'+oggi,tratti=m==='fine'?GIRO:m==='mare'?GIRO.slice(0,2):[],dur=tratti.reduce((a,x)=>a+x[1]+(x[3]||0),0)*60,ora=Math.round(Date.now()/1000);
+  let t=ora-dur-(m==='fine'?300:0);const rec={v:1,creato:Date.now(),punti:[],posti:{},lontano:m==='mare',arrivo:null,aperto:true,apertura:t-900,banchina:{lat:B[0],lng:B[1]},mete:{}},foto=[];
+  if(m!=='inizio')rec.punti.push([...B,t]);
+  for(const [pt,min,id,sosta,f] of tratti){
+    const L=pt.slice(1).map((b,i)=>Math.hypot(b[0]-pt[i][0],(b[1]-pt[i][1])*.77)),tot=L.reduce((a,b)=>a+b);
+    pt.slice(1).forEach((b,i)=>{const s=min*60*L[i]/tot,n=Math.max(1,Math.round(s/30));for(let k=1;k<=n;k++)rec.punti.push([+(pt[i][0]+(b[0]-pt[i][0])*k/n).toFixed(5),+(pt[i][1]+(b[1]-pt[i][1])*k/n).toFixed(5),Math.round(t+s*k/n)]);t+=s});
+    if(id){const p=P[id],q=pt[pt.length-1];rec.posti[p[0]]={id:p[0],titolo:p[1],tr:null,img:p[2],lat:p[3],lng:p[4],t0:Math.round(t),ult:Math.round(t+sosta*60),sec:sosta*60,min:180,lento:sosta*60,vicino:sosta*60};foto.push([f,Math.round(t+sosta*30),q]);for(let k=1;k<=sosta*2;k++)rec.punti.push([+(q[0]+Math.sin(k)*.00008).toFixed(5),+(q[1]+Math.cos(k*.7)*.00008).toFixed(5),Math.round(t+k*30)]);t+=sosta*60}
+  }
+  if(m==='fine')rec.arrivo=Math.round(t);
+  const d=await db();await new Promise(ok=>{const x=d.transaction('foto','readwrite'),s=x.objectStore('foto'),q=s.index('chiave').getAllKeys(K);q.onsuccess=()=>q.result.forEach(k=>s.delete(k));x.oncomplete=ok});
+  for(const [f,q,c] of foto){const b=await(await fetch('prova/'+f+'.jpg')).blob();await new Promise(ok=>{const x=d.transaction('foto','readwrite');x.objectStore('foto').add({chiave:K,t:q,lat:c[0],lng:c[1],blob:b});x.oncomplete=ok})}
+  localStorage.setItem(K,JSON.stringify(rec));
+  const fine=new Date(Date.now()+36e5),r=g(fine)===oggi?hm(fine):'23:59';
+  location.href='guest.html?cliente=Marco&barca=Coverline&date='+oggi+'&rientro='+r;
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{b.style.opacity=.6;prepara(b.dataset.m).catch(e=>alert('Non riuscito: '+e.message))});
+</script></body></html>
