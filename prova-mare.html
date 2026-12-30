@@ -31,7 +31,8 @@ function simula() {
         let resta = 5.144 * dt; // 10 nodi
         while (guida.length && resta > 0) { const [d, a] = m(pos, guida[0]); if (d < .5) { guida.shift(); continue; } v = 5.144; dir = a; if (d <= resta) { pos = guida.shift().slice(); resta -= d; } else { pos = [pos[0] + (guida[0][0] - pos[0]) * resta / d, pos[1] + (guida[0][1] - pos[1]) * resta / d]; resta = 0; } }
         if (!guida.length) v = 0;
-      } else verso = null;
+        document.documentElement.classList.remove('sim-rotta'); ['sim-bordo', 'sim-andata', 'sim-ritorno'].forEach(n => { if (map.getLayer(n)) { map.removeLayer(n); map.removeSource(n); } });
+      } else { verso = null; if (!document.body.classList.contains('nav-on')) document.documentElement.classList.remove('sim-rotta'); }
     } catch (e) {}
     ascolta.forEach(s => { try { s(dato()); } catch (e) { console.error('[simulazione]', e); } });
     const o = document.getElementById('sim-ora'); if (o) o.textContent = new Date().toTimeString().slice(0, 5);
@@ -39,23 +40,23 @@ function simula() {
   // Comandi della simulazione: fuori dal body, cosi' restano attivi anche sopra il diario
   window.addEventListener('load', () => {
     const p = document.createElement('div'); p.id = 'sim';
-    p.innerHTML = '<style>#sim{position:fixed;z-index:300;left:0;top:44%;font:700 14px/1.1 Figtree,system-ui,sans-serif;color:#0A2430;background:#FFE28A;border-radius:0 14px 14px 0;box-shadow:0 6px 18px rgba(0,0,0,.35);display:grid;width:58px;overflow:hidden}#sim button{min-height:44px;border:0;background:none;font:inherit;color:inherit;border-top:1px solid rgba(10,36,48,.25);cursor:pointer}#sim [aria-pressed=true]{background:#0A2430;color:#FFE28A}#sim-ora{padding:8px 0 6px;text-align:center;font-size:16px}#sim.chiuso button:not([data-piega]){display:none}</style><span id="sim-ora">09:00</span>'
+    p.innerHTML = '<style>#sim{position:fixed;z-index:300;left:0;top:44%;font:700 14px/1.1 Figtree,system-ui,sans-serif;color:#0A2430;background:#FFE28A;border-radius:0 14px 14px 0;box-shadow:0 6px 18px rgba(0,0,0,.35);display:grid;width:58px;overflow:hidden}#sim button{min-height:44px;border:0;background:none;font:inherit;color:inherit;border-top:1px solid rgba(10,36,48,.25);cursor:pointer}#sim [aria-pressed=true]{background:#0A2430;color:#FFE28A}#sim-ora{padding:8px 0 6px;text-align:center;font-size:16px}html.sim-rotta :is(#allarme,#hud-rientro,#hud-ricentra){display:none!important}#sim.chiuso button:not([data-piega]){display:none}</style><span id="sim-ora">09:00</span>'
       + [1, 10, 30].map(x => '<button type="button" data-k="' + x + '" aria-label="Velocità del tempo per ' + x + '" aria-pressed="' + (x === 1) + '">×' + x + '</button>').join('') + '<button type="button" data-rotta>Rotta tour</button><button type="button" data-piega aria-label="Apri o chiudi i comandi della simulazione">↕</button>';
     document.documentElement.appendChild(p);
-    p.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { passo(+b.dataset.k); p.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === b)); } else if ('rotta' in b.dataset) traccia(); else p.classList.toggle('chiuso'); });
+    p.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { passo(+b.dataset.k); p.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === b)); } else if ('rotta' in b.dataset) traccia();  else p.classList.toggle('chiuso'); });
     if (q.get('rotta')) { const a = setInterval(() => { let ok = false; try { ok = !!G && mappaPronta && poiList.length > 3; } catch (e) {} if (ok) { clearInterval(a); traccia(); } }, 400); }
   });
   // Tour completo: le rotte calcolate dal navigatore, tratto per tratto. Turchese pieno l'andata, tratteggio scuro il ritorno da Castrocucco
   function traccia() {
     let pronto = false; try { pronto = !!G && mappaPronta; } catch (e) {} if (!pronto) { alert('La mappa si sta ancora preparando: riprova tra qualche secondo.'); return; }
-    if (!document.body.classList.contains('nav-on')) apriMappa(); seguiBarca(false);
+    if (!document.body.classList.contains('nav-on')) apriMappa(); seguiBarca(false); document.documentElement.classList.add('sim-rotta');
     const B = [+BANCHINA_PARTENZA.latitudine, +BANCHINA_PARTENZA.longitudine], P = r => { const p = poiList.find(x => r.test(x.titolo)); return [+p.latitudine, +p.longitudine]; }, T = [B, P(/magno/i), P(/leone/i), P(/azzurra/i), P(/castrocucco/i), B], tr = []; let da = B, km = 0;
     for (let i = 1; i < T.length; i++) { rottaCache = null; const r = calcolaRotta(da[0], da[1], T[i][0], T[i][1]); tr.push(r.punti.map(x => [x[1], x[0]])); km += r.distanza; da = r.punti[r.punti.length - 1]; } rottaCache = null;
     const fc = l => ({ type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: l } });
     const linea = (n, l, w, c, d) => { if (map.getSource(n)) return map.getSource(n).setData(fc(l)); map.addSource(n, { type: 'geojson', data: fc(l) }); map.addLayer({ id: n, type: 'line', source: n, layout: { 'line-join': 'round', 'line-cap': d ? 'butt' : 'round' }, paint: Object.assign({ 'line-width': w, 'line-color': c }, d && { 'line-dasharray': d }) }); };
     linea('sim-bordo', tr, 11, '#0A2430'); linea('sim-andata', tr.slice(0, 4), 7, '#3CD6C6'); linea('sim-ritorno', tr.slice(4), 7, '#FF7A33', [1.2, 1.2]);
     const bb = new maplibregl.LngLatBounds(); tr.flat().forEach(x => bb.extend(x));
-    setTimeout(() => { seguiBarca(false); map.resize(); map.fitBounds(bb, { bearing: 0, pitch: 0, padding: { top: 150, bottom: 130, left: 80, right: 80 }, duration: 800 }); }, 600);
+    setTimeout(() => { seguiBarca(false); map.resize(); map.fitBounds(bb, { bearing: 0, pitch: 0, padding: { top: 175, bottom: 135, left: 85, right: 95 }, duration: 800 }); }, 600);
     document.getElementById('hud-meta').textContent = 'Tour completo: ' + (km / 1000).toFixed(1).replace('.', ',') + ' km, circa ' + Math.round(km / 5.144 / 60) + ' min senza soste'; document.getElementById('hud-msg').textContent = 'Turchese andata, arancio ritorno';
   }
 }
