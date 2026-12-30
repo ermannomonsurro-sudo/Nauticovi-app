@@ -8,19 +8,19 @@
     const T = (k, v) => { let s = TESTI[LING()][k] || TESTI.it[k] || ''; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
     const TESTI = {
         it: {
-            dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', indicativa: 'Rotta indicativa: in mare segui il navigatore.', carta: 'Carta: {g}, partenza e ritorno in banchina. Tappe: {t}.',
+            dove: 'Dove andiamo oggi, {n}?', dove0: 'Dove andiamo oggi?', com: 'Com’è andata, {n}?', com0: 'Com’è andata?', scegli: 'Scegli il giro', parti: 'Parti con questo giro', benzina: 'Benzina: {l} litri, circa {e}\u00a0€', stima: 'È una stima: più corri, più consumi. Paghi solo quella che usi.', carta: 'Carta: {g}, partenza e ritorno in banchina. Tappe: {t}.',
             meteo: '{m}, vento {v} nodi', meteo_a: '{m}, vento {v} nodi, acqua {a}°', meteo_na: 'Meteo non disponibile',
             tappa: 'Tappa {i} di {n}', salta: 'Vai alla tappa {i}', prossima: 'Prossima tappa: {p}', fine_giro: 'Giro finito: rientra in banchina', salta_fine: 'Salta e rientra',
             ic_b: 'Salva il portale sul telefono', ic_x: 'Non mostrare più', ic_ios: 'Tocca Condividi, poi “Aggiungi alla schermata Home”.', ic_altro: 'Apri il menu del browser e tocca “Aggiungi a schermata Home”.', ic_ok: 'Salvato: cerca l’icona Nauticovi sul telefono.'
         },
         en: {
-            dove: 'Where to today, {n}?', dove0: 'Where to today?', scegli: 'Choose your trip', parti: 'Start this trip', indicativa: 'Approximate route: at sea, follow the navigator.', carta: 'Chart: {g}, starting and ending at the dock. Stops: {t}.',
+            dove: 'Where to today, {n}?', dove0: 'Where to today?', com: 'How was it, {n}?', com0: 'How was it?', scegli: 'Choose your trip', parti: 'Start this trip', benzina: 'Fuel: {l} litres, about €{e}', stima: 'Just an estimate: the faster you go, the more you use. Pay only for what you use.', carta: 'Chart: {g}, starting and ending at the dock. Stops: {t}.',
             meteo: '{m}, wind {v} knots', meteo_a: '{m}, wind {v} knots, water {a}°', meteo_na: 'Weather not available',
             tappa: 'Stop {i} of {n}', salta: 'Go to stop {i}', prossima: 'Next stop: {p}', fine_giro: 'Trip complete: back to the dock', salta_fine: 'Skip and head back',
             ic_b: 'Save the portal on your phone', ic_x: 'Don’t show again', ic_ios: 'Tap Share, then “Add to Home Screen”.', ic_altro: 'Open the browser menu and tap “Add to Home screen”.', ic_ok: 'Saved: look for the Nauticovi icon on your phone.'
         },
         es: {
-            dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', indicativa: 'Ruta aproximada: en el mar sigue el navegador.', carta: 'Carta: {g}, con salida y regreso al muelle. Paradas: {t}.',
+            dove: '¿Adónde vamos hoy, {n}?', dove0: '¿Adónde vamos hoy?', com: '¿Qué tal ha ido, {n}?', com0: '¿Qué tal ha ido?', scegli: 'Elige la ruta', parti: 'Empezar esta ruta', benzina: 'Gasolina: {l} litros, unos {e}\u00a0€', stima: 'Es una estimación: cuanto más corres, más gastas. Pagas solo la que usas.', carta: 'Carta: {g}, con salida y regreso al muelle. Paradas: {t}.',
             meteo: '{m}, viento {v} nudos', meteo_a: '{m}, viento {v} nudos, agua {a}°', meteo_na: 'Tiempo no disponible',
             tappa: 'Parada {i} de {n}', salta: 'Ir a la parada {i}', prossima: 'Próxima parada: {p}', fine_giro: 'Ruta terminada: vuelve al muelle', salta_fine: 'Saltar y volver',
             ic_b: 'Guarda el portal en tu teléfono', ic_x: 'No mostrar más', ic_ios: 'Toca Compartir y luego «Añadir a pantalla de inicio».', ic_altro: 'Abre el menú del navegador y toca «Añadir a pantalla de inicio».', ic_ok: 'Guardado: busca el icono de Nauticovi en tu teléfono.'
@@ -59,10 +59,11 @@
         $('giri-scelta').innerHTML = G.map(x => `<button type="button" data-giro="${esc(x.id)}" aria-pressed="${x === g}" class="giro-btn">${esc(x.titolo)}</button>`).join('');
         if (fuoco) $('giri-scelta').querySelector(`[data-giro="${CSS.escape(g.id)}"]`)?.focus();
         $('giro-parti-txt').textContent = T('parti');
-        $('giro-info').textContent = g.info || '';
-        $('giro-testo').textContent = g.testo || '';
+        // Litri dal gestionale ("… 10–15 litri"), spesa a 2,50 € al litro arrotondata a 5 € (come nel catalogo). Sempre con l'avviso che è una stima
+        const l = /(\d+)\s*[–-]\s*(\d+)\s*lit/i.exec(g.info || ''), euro = x => Math.ceil(x * 2.5 / 5) * 5;
+        $('giro-benzina').textContent = l ? T('benzina', { l: l[1] + '–' + l[2], e: euro(+l[1]) + '–' + euro(+l[2]) }) : '';
+        $('giro-stima').textContent = l ? T('stima') : '';
         $('giro-tappe').innerHTML = g.tappe.map((p, i) => `<li><span aria-hidden="true">${i + 1}</span>${esc(breve(p))}</li>`).join('');
-        $('giro-nota').textContent = T('indicativa');
         carta(g);
     }
     async function carta(g) {
@@ -76,7 +77,7 @@
         if (!c) { box.dataset.chiave = ''; box.innerHTML = ''; box.classList.add('senza-carta'); return; }
         box.classList.remove('senza-carta'); box.dataset.chiave = chiave;
         const pt = luoghi.map(p => c.punto(p.lat, p.lng)), b = c.punto(banchina.lat, banchina.lng), ys = pt.concat([b]).map(p => p[1]);
-        const alto = Math.max(...ys) - Math.min(...ys), y0 = Math.max(0, Math.min(960, (Math.min(...ys) + Math.max(...ys)) / 2 - 480 + (alto < 600 ? 90 : 0))); // giri corti: spazio in basso per il pulsante
+        const alto = Math.max(...ys) - Math.min(...ys), y0 = Math.max(0, Math.min(960, (Math.min(...ys) + Math.max(...ys)) / 2 - 480));
         const palla = (p, dentro, cls) => `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})" class="${cls}">${dentro}</g>`;
         box.innerHTML = `<svg viewBox="0 ${y0.toFixed(0)} 1080 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="storie/${c.sc}-nv.webp" width="1080" height="1920"/><path class="scia"/><path class="rotta" pathLength="1"/>
             ${palla(b, '<circle r="40"/><text dy="15">\uf13d</text>', 'molo')}${pt.map((p, i) => palla(p, `<circle r="37"/><text dy="17">${i + 1}</text>`, 'tappa')).join('')}</svg>`;
@@ -123,7 +124,10 @@
     }
 
     // ================= Testi che cambiano
-    function saluto(nome) { return nome ? T('dove', { n: nome }) : T('dove0'); }
+    let rientrati = false;
+    function saluto(nome) { const k = rientrati ? 'com' : 'dove'; return nome ? T(k, { n: nome }) : T(k + '0'); }
+    // Il diario avvisa quando la giornata è finita: il saluto passa da "Dove andiamo" a "Com'è andata"
+    function finita(si) { if (si === rientrati) return; rientrati = si; const h = $('welcome-nome'); if (h) h.textContent = saluto(typeof nomeClientePersonalizzato !== 'undefined' ? nomeClientePersonalizzato : ''); }
     function meteo(m, mare, livello) {
         const r = $('meteo-riga'); if (!r) return;
         r.querySelector('span').textContent = livello === 'na' || m.vento == null || m.onde == null ? T('meteo_na') : T(m.acqua == null ? 'meteo' : 'meteo_a', { m: mare, v: Math.round(m.vento), a: Math.round(m.acqua || 0) });
@@ -131,5 +135,5 @@
     }
     function lingua() { disegna(); aggiornaProssima(); icona($('icona-portale')); }
     document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-giro]'); if (b) { scelto = b.dataset.giro; disegna(); } });
-    window.Portale = { disegna, parti, avanti, ferma, hud, icona, saluto, meteo, lingua };
+    window.Portale = { disegna, parti, avanti, ferma, hud, icona, finita, saluto, meteo, lingua };
 })();

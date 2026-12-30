@@ -39,15 +39,8 @@
         body.nav-on.scheda-aperta #hud-audio, body.nav-on.scheda-aperta #hud-ricentra { display: none !important; }
         #sel-posti[aria-pressed="true"], #sel-giri[aria-pressed="true"] { background: #0A2430; color: #fff; }
         #sel-posti[aria-pressed="false"], #sel-giri[aria-pressed="false"] { color: #33444A; }
-        .riga-barca:has(#welcome-barca:empty) { display: none; }
-        html.pieno-sole #meteo-card { background: #fff !important; color: #0A2430 !important; border: 3px solid #0A2430; }
-        html.pieno-sole #meteo-card :is(h2, h3), html.pieno-sole #meteo-card b.text-slate-800 { color: #0A2430 !important; }
-        html.pieno-sole #meteo-card .bg-slate-50 { background: #EAF0F1 !important; border-color: #B5C4C8 !important; }
-        html.pieno-sole #meteo-card .text-slate-500 { color: #0A2430 !important; }
         html.pieno-sole #nav-hud .bg-slate-900\/95 { background: #000 !important; }
         html.pieno-sole #tabs-bar { background: #000 !important; }
-        html.pieno-sole #guest-hero::before { background: #000; }
-        html.pieno-sole #meteo-card .text-slate-300 { color: #0A2430 !important; }
         /* Modalità navigazione: la mappa occupa tutto lo schermo sotto i comandi */
         body.nav-on { overflow: hidden; }
         body.nav-on #map { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 60; border-radius: 0 !important; }
@@ -56,18 +49,38 @@
         /* Pieno sole: più contrasto e testi più grandi */
         html.pieno-sole body { background: #fff !important; }
         html.pieno-sole .text-slate-400, html.pieno-sole .text-slate-500, html.pieno-sole .text-slate-600 { color: #0A2430 !important; }
-        html.pieno-sole :is(#guest-hero, .bg-slate-900:not(#meteo-card), .bg-slate-800, #nav-hud, #tabs-bar) :is(.text-slate-300, .text-slate-400, .text-slate-500, .text-slate-600) { color: #fff !important; }
+        html.pieno-sole :is(#guest-hero, .bg-slate-900, .bg-slate-800, #nav-hud, #tabs-bar) :is(.text-slate-300, .text-slate-400, .text-slate-500, .text-slate-600) { color: #fff !important; }
         html.pieno-sole main { font-size: 1.06em; }
         .in-ritardo { background: #B91C1C !important; color: #fff !important; border-radius: 12px; padding: .5rem .75rem; }
         html.pieno-sole #btn-sole { background: #3CD6C6; color: #0A2430; }
-        /* Apertura: il blu dell'intestazione scende fino a metà della carta */
-        #guest-hero { position: relative; margin-top: 0 !important; } #sec-destinazioni { margin-top: 1rem !important; } #sec-giri { margin-top: 2.75rem !important; } #guest-hero > div:not(:has(> button:not(.hidden))) { display: none; }
-        #guest-hero::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%); top: -4rem; bottom: -10rem; background: var(--abisso); }
+        /* Apertura (30/12/2026): un posto per volta a tutto schermo, nome e "Portami qui" sulla foto, miniature per cambiare. L'intestazione sta sulla foto finché si è in cima */
+        #scena { position: relative; margin: -5.2rem calc(50% - 50vw) 0 !important; background: var(--abisso); color: #fff; }
+        body.in-cima header { background: transparent; border-color: transparent !important; }
+        #guest-hero { position: absolute; z-index: 3; inset: 0 0 auto; pointer-events: none; padding-top: calc(4.9rem + env(safe-area-inset-top, 0px)); } #guest-hero .colonna > * { pointer-events: auto; }
+        #rientro-consiglio:not(.hidden) { display: block; width: fit-content; min-height: 44px; margin-left: -.5rem; padding: .4rem 1rem; border-radius: 1.4rem; line-height: 1.25; } #rientro-consiglio:not(.in-ritardo) { background: rgba(10,36,48,.88); border: 1.5px solid rgba(60,214,198,.6); } #rientro-consiglio::before { content: "\f13d"; margin-right: .55rem; font: 900 .95em "Font Awesome 6 Free"; }
+        .colonna { width: 100%; max-width: 42rem; margin-inline: auto; padding-inline: 1rem; }
+        #punti-esatti-lista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-height: calc(100svh - 13.6rem - env(safe-area-inset-bottom, 0px)); } #punti-esatti-lista::-webkit-scrollbar { display: none; } #punti-esatti-lista > p { margin: auto; padding: 14rem 1rem 6rem; font-weight: 700; color: #fff !important; }
+        .posto { position: relative; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: flex; align-items: flex-end; padding-top: var(--testa, 11rem); } .posto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .posto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,24,32,.82), rgba(5,24,32,.5) 9rem, rgba(5,24,32,0) 14rem), linear-gradient(to top, var(--abisso) 1rem, rgba(8,30,40,.86) 9rem, rgba(5,24,32,.55) 14rem, rgba(5,24,32,0) 20rem); }
+        .posto-dati { position: relative; z-index: 1; padding-block: 5rem 1rem; } .posto-dati h2 { font: 900 clamp(44px, 14vw, 72px)/.86 "Big Shoulders Display", sans-serif; text-transform: uppercase; text-wrap: balance; }
+        .posto-dati .via { margin-top: .55rem; font-size: 18px; line-height: 1.25; font-weight: 700; color: var(--onda); }
+        .posto-azioni { display: flex; gap: .6rem; margin-top: .85rem; } .posto-azioni button { min-height: 58px; border-radius: 9999px; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; gap: .6rem; } .posto-azioni .vai { flex: 1; background: var(--onda); color: var(--abisso); } .posto-azioni .carta { flex: none; padding: 0 1.15rem; background: #fff; color: var(--abisso); font-size: 16px; }
+        #posti-mini { display: flex; align-items: flex-start; gap: .55rem; overflow-x: auto; padding-block: .25rem 1.1rem; scrollbar-width: none; } #posti-mini::-webkit-scrollbar { display: none; }
+        #posti-mini button { flex: 1 0 4.9rem; min-width: 0; text-align: center; font-size: 13px; line-height: 1.15; font-weight: 700; color: #fff; } #posti-mini img { width: 100%; height: 3.1rem; object-fit: cover; border-radius: .9rem; margin-bottom: .35rem; border: 2px solid rgba(255,255,255,.35); } #posti-mini [aria-pressed="true"] img { border-color: var(--onda); box-shadow: 0 0 0 2px var(--onda); } #posti-mini [aria-pressed="true"] { color: var(--onda); }
+        #scena :focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--abisso); } #posti-mini button:focus-visible, .posto-azioni button:focus-visible { outline-offset: -3px; box-shadow: none; } .posto-azioni button:focus-visible { outline-color: var(--abisso); }
+        @media (min-width: 768px) { #scena { margin-top: -5.7rem !important; } }
+        @media (max-height: 700px) { .posto-dati h2 { font-size: 42px; } .posto-dati { padding-top: 1rem; } #posti-mini img { height: 2.6rem; } }
+        html.pieno-sole .posto::after { background: linear-gradient(to bottom, #000 6rem, rgba(0,0,0,0) 13rem), linear-gradient(to top, #000 13rem, rgba(0,0,0,0) 19rem); } html.pieno-sole #scena { background: #000; }
+        #btn-diario { width: 100%; min-height: 72px; padding: 1rem; border-radius: 1.5rem; background: #fff; color: var(--abisso); display: flex; align-items: center; gap: 1rem; text-align: left; box-shadow: 0 10px 24px rgba(5,24,32,.09); } #guest-hero #btn-diario { width: 100%; margin-top: .75rem; }
+        .titolo-sez { font: 900 36px/.95 "Big Shoulders Display", sans-serif; color: var(--abisso); } #sec-giri, #sec-diario { margin-top: 2rem !important; }
+        /* Info: elenchi divisi da linee, senza riquadri (come nelle pagine del sito) */
+        .sez-info { padding-top: 1.5rem; } .elenco { margin-top: .75rem; } .elenco li { display: grid; grid-template-columns: 1.75rem 1fr; gap: .75rem; padding: .95rem 0; border-top: 1px solid #B5C4C8; } .elenco i { font-size: 20px; margin-top: .15rem; color: #0C6779; } #divieti-container i { color: #B91C1C; } .elenco h3 { font-size: 18px; font-weight: 800; line-height: 1.25; color: var(--abisso); } .elenco p { font-size: 16px; line-height: 1.45; color: #33444A; margin-top: .15rem; }
+        #meteo-card dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; margin-top: .75rem; } #meteo-card dl > div { padding: .7rem 0; border-top: 1px solid #B5C4C8; } #meteo-card dt { font-size: 15px; color: #46595F; } #meteo-card dd { font: 900 28px/1.05 "Big Shoulders Display", sans-serif; color: var(--abisso); }
+        html.pieno-sole .elenco li, html.pieno-sole #meteo-card dl > div { border-color: #0A2430; } html.pieno-sole .elenco p, html.pieno-sole #meteo-card dt { color: #0A2430; }
         body.nav-on #map { background: #CFE6EA; }
         .giro-btn { min-height: 52px; padding: .35rem .5rem; border-radius: 1.1rem; border: 2px solid var(--abisso); color: var(--abisso); background: #fff; font-weight: 700; font-size: 15px; line-height: 1.15; }
         .giro-btn[aria-pressed="true"] { background: var(--abisso); color: #fff; }
         .giri-molti { display: flex; overflow-x: auto; margin-inline: -1rem; padding: 4px 1rem; } .giri-molti .giro-btn { flex: 0 0 auto; max-width: 9.5rem; }
-        #guest-hero a:focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px var(--onda); }
         #giro-carta { aspect-ratio: 9 / 8; border-radius: 2rem; overflow: hidden; background: #0C6779; box-shadow: 0 18px 40px rgba(5,24,32,.35); }
         #giro-carta.senza-carta { aspect-ratio: auto; height: 5rem; }
         #giro-carta svg { width: 100%; height: 100%; display: block; }
@@ -78,7 +91,6 @@
         #giro-carta text { text-anchor: middle; font: 900 48px "Big Shoulders Display", sans-serif; }
         #giro-carta .tappa circle { fill: var(--onda); stroke: var(--abisso); stroke-width: 8; } #giro-carta .tappa text { fill: var(--abisso); }
         #giro-carta .molo circle { fill: var(--abisso); stroke: #fff; stroke-width: 8; } #giro-carta .molo text { fill: #fff; font: 900 36px "Font Awesome 6 Free"; }
-        #giro-parti { position: absolute; left: .9rem; bottom: .9rem; }
         #giro-tappe { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; } #giro-tappe li { display: inline-flex; align-items: center; gap: .5rem; }
         #giro-tappe span { width: 1.6rem; height: 1.6rem; border-radius: 9999px; background: var(--abisso); color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 900 1rem "Big Shoulders Display", sans-serif; }
         /* Barra dei comandi in basso */
@@ -88,24 +100,14 @@
         #tabs-bar i { font-size: 19px; } #tabs-bar .tab-sos { background: #B91C1C; font-size: 19px; font-weight: 800; }
         #tabs-bar button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: none; }
         body { overflow-x: clip; padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); }
-        /* Un posto solo */
-        #punti-esatti-lista { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1rem; padding: 4px 1rem 1.25rem; scroll-padding-inline: 1rem; scrollbar-width: none; } #punti-esatti-lista::-webkit-scrollbar { display: none; }
-        .posto { position: relative; flex: 0 0 84%; max-width: 21rem; scroll-snap-align: start; background: #fff; border-radius: 2rem; overflow: hidden; box-shadow: 0 14px 30px rgba(5,24,32,.18); } .posto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #D6E0E2; }
         .icona-riga { display: flex; align-items: center; border-radius: 999px; background: #fff; color: var(--abisso); } .icona-btn { flex: 1; min-width: 0; display: flex; align-items: center; gap: .7rem; min-height: 48px; padding: .25rem 0 .25rem .5rem; text-align: left; font-weight: 700; font-size: 16px; line-height: 1.25; } .icona-btn img { border-radius: .6rem; flex: none; } .icona-via { flex: none; width: 48px; height: 48px; font-size: 18px; color: #46595F; } .icona-come { font-size: 15px; line-height: 1.4; color: #46595F; padding: .5rem .5rem 0; } .icona-come:empty { display: none; }
-        .scopri summary { min-height: 44px; display: inline-flex; align-items: center; margin-top: .35rem; font-weight: 700; font-size: 15px; color: #0C6779; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; list-style: none; } .scopri summary::-webkit-details-marker { display: none; }
         /* Prossima tappa nel navigatore */
         #hud-prossima { left: 50%; transform: translateX(-50%); bottom: calc(10.25rem + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 7.5rem); min-height: 52px; padding: .4rem 1.3rem; border-radius: 9999px; background: #fff; color: var(--abisso); font-weight: 800; font-size: 16px; line-height: 1.15; box-shadow: 0 10px 30px rgba(5,24,32,.4); }
         #hud-prossima small { display: block; font-size: 13px; font-weight: 700; } #hud-prossima.arrivo { background: var(--onda); }
         body.scheda-aperta #hud-prossima { display: none; }
         @media (prefers-reduced-motion: reduce) { #giro-carta .viva .rotta { animation: none; stroke-dashoffset: 0; } #giro-carta .viva .scia { transition: none; } }
         @media (min-width: 768px) { #sec-giri { display: grid; grid-template-columns: 1.7fr 1fr; column-gap: 1.75rem; align-content: start; grid-template-rows: repeat(7, auto) 1fr; } .giri-testa, #giri-scelta { grid-column: 1 / -1; } #sec-giri > .relative { grid-row: 3 / span 6; } #sec-giri > :not(.relative):not(#giri-scelta):not(.giri-testa) { grid-column: 2; } #giro-tappe { flex-direction: column; } }
-        #meteo-card :is(h2, h3) { color: #fff !important; }
-        #meteo-card .bg-slate-50 { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.1) !important; }
-        #meteo-card .text-slate-500 { color: #B5C4C8 !important; }
-        #meteo-card b.text-slate-800 { color: #fff !important; font-family: "Big Shoulders Display", sans-serif; font-size: 1.2rem; font-weight: 800; white-space: nowrap; }
         #live-speed, #live-dist, #live-eta { font-family: "Big Shoulders Display", sans-serif; font-size: 2.6rem !important; color: #3CD6C6 !important; }
-        #sec-tips .bg-cyan-600, #sec-divieti .bg-cyan-600 { background: #3CD6C6; color: #0A2430; border-radius: 9999px; min-width: 2.25rem; text-align: center; font-family: "Big Shoulders Display", sans-serif; font-size: 1.2rem; }
-        #sec-tips .rounded-xl, #sec-divieti .rounded-xl { border-radius: 1.25rem; background: #fff; }
         main > .rounded-2xl, main .bg-white.rounded-2xl { border-radius: 1.75rem; border-color: transparent; }
         #map { border-radius: 1.75rem; }
         body { background: #EAF0F1; }
@@ -231,7 +233,7 @@
       }
     </script>
 </head>
-<body class="bg-slate-100 text-slate-800 pb-20 font-sans">
+<body class="bg-slate-100 text-slate-800 pb-20 font-sans in-cima">
     <a href="#contenuto" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-slate-900 focus:font-bold focus:px-4 focus:py-3 focus:rounded-xl" data-i18n="skip_link">Salta al contenuto</a>
 
     <!-- Header Brand con Bandiere (niente tasto Home: in mare non si esce dal portale per sbaglio) -->
@@ -255,15 +257,30 @@
     <main id="contenuto" class="max-w-md md:max-w-2xl mx-auto p-4 md:py-6 space-y-5">
 
 
-        <!-- Apertura: dove andiamo oggi, meteo e rientro -->
-        <section id="guest-hero" class="solo-portale tab-content text-white">
-            <h1 class="font-display font-black uppercase text-[40px] md:text-[56px] leading-[0.9]" id="welcome-nome" tabindex="-1">Dove andiamo oggi?</h1>
-            <a href="#meteo-card" id="meteo-riga" class="hidden mt-1 min-h-[44px] inline-flex items-center gap-2.5 text-[15px] font-bold text-white underline decoration-white/40 underline-offset-4"><i class="fa-solid fa-water text-onda" aria-hidden="true"></i><span></span></a>
-            <p id="rientro-consiglio" class="hidden text-[15px] font-bold text-onda" aria-live="polite"></p>
-            <p id="return-box" class="hidden text-[15px] text-slate-200"><span data-i18n="return_notice">Rientro obbligatorio in banchina alle:</span> <b id="return-time-val" class="text-white">--:--</b></p>
-            <div class="mt-3">
-        <!-- Diario di bordo: compare quando c'è qualcosa da vedere; al rientro diventa il pulsante principale (diario.js) -->
-        <button type="button" id="btn-diario" onclick="Diario.apri()" class="hidden w-full rounded-[1.5rem] bg-white text-slate-900 shadow p-4 min-h-[64px] flex items-center gap-4 text-left">
+        <!-- Apertura: dove andiamo oggi, meteo e rientro sopra la foto del posto; sotto, le miniature dei posti dal CMS -->
+        <section id="scena" class="solo-portale tab-content">
+            <div id="guest-hero"><div class="colonna">
+                <h1 class="font-display font-black text-[32px] leading-none" id="welcome-nome" tabindex="-1">Dove andiamo oggi?</h1>
+                <button type="button" onclick="apriMeteo()" id="meteo-riga" class="hidden min-h-[44px] inline-flex items-center gap-2.5 text-[15px] font-bold text-white"><i class="fa-solid fa-water text-onda" aria-hidden="true"></i><span class="underline decoration-white/40 underline-offset-4"></span></button>
+                <button type="button" id="rientro-consiglio" onclick="chiediRientro()" class="hidden text-[15px] font-bold text-onda text-left" aria-live="polite"></button>
+                <p id="return-box" class="hidden text-[15px] text-slate-200"><span data-i18n="return_notice">Rientro obbligatorio in banchina alle:</span> <b id="return-time-val" class="text-white">--:--</b></p>
+            </div></div>
+            <div id="punti-esatti-lista" role="group" tabindex="-1" aria-label="Posti" data-i18n-attr="aria-label:tab_dest_aria"><p data-i18n="loading_dest">Caricamento destinazioni…</p></div>
+            <div id="posti-mini" class="colonna" role="group" aria-label="Posti" data-i18n-attr="aria-label:tab_dest_aria"></div>
+        </section>
+
+        <!-- Comandi sempre a portata di pollice: SOS e rientro non si cercano mai -->
+        <nav id="tabs-bar" class="solo-portale" aria-label="Portale di bordo">
+            <button type="button" onclick="switchTab('destinazioni')" id="tab-destinazioni" class="tab-btn" aria-pressed="true"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span data-t2="tab_mete">Naviga</span></button>
+            <button type="button" onclick="Diario.apri('giro')" id="tab-diario"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-t2="tab_diario">Diario</span></button>
+            <button type="button" onclick="apriFinestra('contatti-modal')"><i class="fa-solid fa-phone" aria-hidden="true"></i><span data-t2="tab_contatti">Contatti</span></button>
+            <button type="button" onclick="switchTab('tips')" id="tab-tips" class="tab-btn" aria-pressed="false"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span data-t2="tab_regole">Info</span></button>
+            <button type="button" onclick="apriSOS()" class="tab-sos">SOS</button>
+        </nav>
+
+        <!-- Diario di bordo: la storia da condividere. Al rientro sale in cima e diventa turchese (diario.js) -->
+        <section id="sec-diario" class="solo-portale tab-content">
+        <button type="button" id="btn-diario" onclick="Diario.apri()" >
             <span id="btn-diario-icona" class="w-12 h-12 shrink-0 rounded-full flex items-center justify-center text-[20px]" style="background:#0A2430;color:#3CD6C6"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
             <span class="flex-1 min-w-0">
                 <span id="btn-diario-txt" class="block font-display font-black text-[24px] leading-none">Il tuo diario di bordo</span>
@@ -271,37 +288,21 @@
             </span>
             <i class="fa-solid fa-chevron-right text-slate-500" aria-hidden="true"></i>
         </button>
-            </div>
-        </section>
-
-        <!-- Comandi sempre a portata di pollice: SOS e rientro non si cercano mai -->
-        <nav id="tabs-bar" class="solo-portale" aria-label="Portale di bordo">
-            <button type="button" onclick="switchTab('destinazioni')" id="tab-destinazioni" class="tab-btn"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span data-t2="tab_mete">Mete</span></button>
-            <button type="button" onclick="apriMappa()" id="tab-navigatore" class="tab-btn"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span data-t2="tab_mappa">Mappa</span></button>
-            <button type="button" onclick="chiediRientro()" class="tab-azione"><i class="fa-solid fa-anchor" aria-hidden="true"></i><span data-t2="banchina">Rientro</span></button>
-            <button type="button" onclick="switchTab('tips')" id="tab-tips" class="tab-btn"><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span data-t2="tab_regole">Regole</span></button>
-            <button type="button" onclick="apriSOS()" class="tab-sos">SOS</button>
-        </nav>
-
-        <!-- SEZIONE 1: I POSTI DAL CMS, da scorrere col dito, e la mappa per andare liberi -->
-        <section id="sec-destinazioni" class="solo-portale tab-content">
-            <div id="punti-esatti-lista" role="group" aria-label="Posti" data-i18n-attr="aria-label:tab_dest_aria"><p class="text-[15px] text-white py-4" data-i18n="loading_dest">Caricamento destinazioni…</p></div>
+            <p id="mappa-pronta-riga" role="status" class="hidden mt-3 text-[15px] font-bold text-cyan-800"></p>
         </section>
 
         <!-- Giri sulla carta illustrata: la rotta si disegna quando si sceglie (portale.js) -->
         <section id="sec-giri" class="solo-portale tab-content">
-            <div class="giri-testa"><h2 class="font-display font-black text-[32px] leading-none text-slate-900" data-i18n="giri_t">Cerchi un'idea?</h2>
+            <div class="giri-testa"><h2 class="titolo-sez" data-i18n="giri_t">Cerchi un'idea?</h2>
             <p class="text-[16px] text-slate-700 leading-relaxed mt-2 mb-4" data-i18n="giri_p">Tre giri che consigliamo, solo se ti va di seguirne uno.</p></div>
             <div id="giri-scelta" role="group" class="grid gap-1.5"></div>
             <div class="relative mt-3">
                 <div id="giro-carta" role="img" aria-label=""></div>
-                <button type="button" onclick="Portale.parti()" id="giro-parti" class="bg-onda text-slate-900 font-extrabold text-[16px] rounded-full min-h-[56px] px-5 flex items-center gap-2.5 shadow-xl"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span id="giro-parti-txt">Parti con questo giro</span></button>
+                <button type="button" onclick="Portale.parti()" id="giro-parti" class="bg-onda text-slate-900 font-extrabold text-[16px] rounded-full min-h-[56px] px-5 mt-3 w-full flex items-center justify-center gap-2.5"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i><span id="giro-parti-txt">Parti con questo giro</span></button>
             </div>
             <ol id="giro-tappe" class="mt-4 text-[16px] font-bold text-slate-900"></ol>
-            <p id="giro-info" class="text-[16px] font-bold text-cyan-800 mt-3"></p>
-            <p id="giro-testo" class="text-[16px] text-slate-700 leading-relaxed mt-1"></p>
-            <p class="riga-barca text-[15px] text-slate-700 mt-3"><span data-i18n="boat_label">Barca:</span> <b class="text-slate-900" id="welcome-barca"></b></p>
-            <p id="giro-nota" class="text-[14px] text-slate-600 mt-1"></p>
+            <p id="giro-benzina" class="font-display font-black text-[24px] leading-none text-slate-900 mt-4"></p>
+            <p id="giro-stima" class="text-[15px] text-slate-700 leading-snug mt-1.5"></p>
         </section>
 
         <!-- SEZIONE 3: NAVIGATORE GPS SMART CON ASSISTENTE GUIDA & AUDIOGUIDA -->
@@ -333,26 +334,15 @@
             </div>
 
             <!-- BANNER POP-UP PROSSIMITÀ 200m AUDIOGUIDA AUTOMATICA -->
-            <div id="proximity-audio-banner" class="hidden bg-gradient-to-r from-cyan-600 via-emerald-600 to-slate-900 text-white p-4 rounded-2xl shadow-2xl border-2 border-cyan-300 space-y-3 animate-pulse">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <span class="bg-white/20 p-2 rounded-xl text-lg"><i class="fa-solid fa-headphones-simple"></i></span>
-                        <div>
-                            <span class="text-xs font-bold uppercase text-cyan-200 block tracking-wider" data-i18n="prox_arrived_label">Sei arrivato nei pressi della destinazione!</span>
-                            <h4 class="text-sm font-black text-white" id="banner-poi-title">Nome Destinazione</h4>
-                        </div>
+            <div id="proximity-audio-banner" class="hidden bg-slate-900 text-white p-4 shadow-2xl" aria-live="polite">
+                <div class="flex items-start gap-3">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-display font-black text-[28px] leading-none" id="banner-poi-title">Nome Destinazione</h4>
+                        <p class="text-[16px] leading-snug mt-1.5" id="banner-poi-msg" data-i18n="prox_banner_msg">Sei quasi arrivato. Vuoi sentire la storia di questo posto?</p>
                     </div>
-                    <button onclick="nascondiBannerProssimita()" class="text-white/60 hover:text-white p-1">
-                        <i class="fa-solid fa-xmark text-base"></i>
-                    </button>
+                    <button type="button" onclick="nascondiBannerProssimita()" class="w-11 h-11 shrink-0 rounded-full bg-white/10 text-[18px]" aria-label="Chiudi" data-i18n-attr="aria-label:a_chiudi"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                 </div>
-                <p class="text-[15px] text-cyan-50 leading-relaxed" id="banner-poi-msg" data-i18n="prox_banner_msg">
-                    Sei a meno di 200 metri! Ascolta la guida vocale per scoprire le curiosità e i segreti di questo posto.
-                </p>
-                <button onclick="riproduciAudioguida(); nascondiBannerProssimita();" class="w-full bg-white text-slate-900 hover:bg-cyan-50 font-black py-3 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm transition active:scale-95 min-h-[44px]">
-                    <i class="fa-solid fa-circle-play text-cyan-600 text-base"></i>
-                    <span data-i18n="btn_listen_now">ASCOLTA ORA L'AUDIOGUIDA DI BORDO</span>
-                </button>
+                <button type="button" onclick="riproduciAudioguida(); nascondiBannerProssimita();" class="mt-3 w-full min-h-[56px] rounded-full bg-onda text-slate-900 font-extrabold text-[17px] flex items-center justify-center gap-2.5"><i class="fa-solid fa-play" aria-hidden="true"></i> <span data-i18n="btn_listen_now">Ascolta l'audioguida</span></button>
             </div>
 
             <!-- BOX GUIDA FACILE PER NON ESPERTI -->
@@ -400,94 +390,34 @@
 
         </div>
 
-        <!-- SEZIONE 4: TIPS GUIDA BARCA -->
-        <div id="sec-tips" class="tab-content hidden space-y-3">
-            <h1 class="font-display font-black uppercase text-[44px] leading-[0.88] text-slate-900" data-i18n="tab_regole_t">Regole di bordo</h1>
-            <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
-                <h2 class="font-extrabold text-slate-800 flex items-center gap-2 border-b pb-2 text-sm uppercase">
-                    <i class="fa-solid fa-compass text-cyan-600"></i> <span data-i18n="tips_header">Consigli di bordo</span>
-                </h2>
-                <div id="tips-container" class="space-y-3 text-[15px]"></div>
+        <!-- INFO: aiuto, regole, consigli, meteo, icona sul telefono, saluti -->
+        <section id="sec-tips" class="tab-content hidden">
+            <h1 class="font-display font-black uppercase text-[44px] leading-[0.88] text-slate-900" data-i18n="tab_regole_t">Info utili</h1>
+            <p class="text-[16px] text-slate-700 flex items-start gap-3 mt-4"><i class="fa-solid fa-mobile-screen mt-1 text-cyan-700" aria-hidden="true"></i> <span data-t2="tieni_aperto">Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.</span></p>
+            <p data-video-it ><a href="video/portale-it.mp4" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-[44px] text-[15px] font-bold text-slate-700 underline underline-offset-4"><i class="fa-solid fa-circle-play text-[20px]" style="color:#0A2430" aria-hidden="true"></i>Guarda come si usa il portale (38 secondi)</a></p>
+            <div id="icona-portale" class="mt-2"></div>
+            <div class="sez-info"><h2 class="titolo-sez" data-i18n="rules_header">Regole di navigazione</h2><div id="divieti-container"></div></div>
+            <div class="sez-info"><h2 class="titolo-sez" data-i18n="tips_header">Consigli di bordo</h2><div id="tips-container"></div></div>
+            <div id="meteo-card" class="sez-info" tabindex="-1">
+                <h2 class="titolo-sez flex flex-wrap items-center gap-3"><span data-i18n="weather_title">Meteo e mare</span> <span id="weather-status-badge">…</span></h2>
+                <dl>
+                    <div><dt data-i18n="weather_sea">Stato Mare</dt><dd id="live-sea-val">--</dd></div>
+                    <div><dt data-i18n="weather_wind">Vento</dt><dd id="live-wind-val">--</dd></div>
+                    <div><dt data-i18n="weather_air">Temp. Aria</dt><dd id="live-air-val">--</dd></div>
+                    <div><dt data-i18n="weather_water">Temp. Acqua</dt><dd id="live-water-val">--</dd></div>
+                </dl>
+                <p id="weather-tip" class="hidden"></p>
+                <p class="text-[14px] text-slate-600 mt-2">MET Norway, Open-Meteo</p>
             </div>
-        </div>
-
-        <!-- SEZIONE 5: DIVIETI DA NON INFRANGERE -->
-        <div id="sec-divieti" class="tab-content hidden space-y-3">
-            <div class="bg-white p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
-                <h2 class="font-extrabold text-red-700 flex items-center gap-2 border-b pb-2 text-sm uppercase">
-                    <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="rules_header">Regole di navigazione</span>
-                </h2>
-                <div id="divieti-container" class="space-y-3 text-[15px]"></div>
+            <div class="sez-info">
+                <h2 class="titolo-sez" data-i18n="share_title">Scatta e condividi i tuoi momenti</h2>
+                <p class="text-[16px] text-slate-700 mt-2" data-i18n="share_desc">Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!</p>
+                <div class="grid gap-2 mt-3">
+                    <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" rel="noopener" class="border-2 border-slate-900 text-slate-900 rounded-full font-bold text-base inline-flex items-center justify-center gap-2 min-h-[52px] px-4"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @noleggio_barche_praia</a>
+                    <a id="btn-recensione" href="https://search.google.com/local/writereview?placeid=ChIJy7s6Rb4fPxMR6PBVQGBxJyw" target="_blank" rel="noopener" class="border-2 border-slate-900 text-slate-900 rounded-full font-bold text-base inline-flex items-center justify-center gap-2 min-h-[52px] px-4"><i class="fa-brands fa-google" aria-hidden="true"></i> <span data-i18n="btn_review">Recensione</span></a>
+                </div>
             </div>
-        </div>
-
-        <!-- Aiuto non urgente e icona sul telefono -->
-        <section class="solo-portale space-y-3">
-            <h2 class="font-display font-black text-[32px] leading-none text-slate-900" data-i18n="aiuto_t">Serve una mano?</h2>
-            <div class="grid grid-cols-2 gap-2">
-                <a href="tel:+393484364498" class="border-2 border-slate-900 text-slate-900 rounded-full font-bold text-base inline-flex items-center justify-center gap-2 min-h-[52px]" data-i18n-attr="title:a_chiama"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-i18n="btn_call">Chiama</span></a>
-                <a href="https://wa.me/393484364498?text=Ciao!%20Sono%20in%20mare%20con%20una%20vostra%20barca." target="_blank" rel="noopener" class="bg-emerald-700 hover:bg-emerald-800 text-white rounded-full font-bold text-base inline-flex items-center justify-center gap-2 min-h-[52px]" data-i18n-attr="title:a_wa"><i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> <span>WhatsApp</span></a>
-            </div>
-            <div id="icona-portale"></div>
-            <p class="text-[15px] text-slate-700 flex items-start gap-2.5"><i class="fa-solid fa-mobile-screen mt-1 text-cyan-700" aria-hidden="true"></i> <span data-t2="tieni_aperto">Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.</span></p>
-        <p data-video-it ><a href="video/portale-it.mp4" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-[44px] text-[15px] font-bold text-slate-700 underline underline-offset-4"><i class="fa-solid fa-circle-play text-[20px]" style="color:#0A2430" aria-hidden="true"></i>Guarda come si usa il portale (38 secondi)</a></p>
         </section>
-
-        <!-- WIDGET METEO & MARE LIVE (OPEN-METEO): in fondo, prima di Instagram e recensione -->
-        <div id="meteo-card" class="solo-portale bg-slate-900 text-white rounded-[2rem] p-5 shadow-xl space-y-3 text-xs">
-            <div class="flex justify-between items-center border-b pb-2">
-                <h2 class="font-extrabold text-slate-800 flex items-center gap-1.5 uppercase text-sm">
-                    <i class="fa-solid fa-cloud-sun-rain text-cyan-600"></i> <span data-i18n="weather_title">Meteo e mare</span>
-                </h2>
-                <span id="weather-status-badge" class="text-[13px] bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full uppercase">…</span>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-1.5 text-center pt-1">
-                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_sea">Stato Mare</span>
-                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-sea">
-                        🌊 <span id="live-sea-val">--</span>
-                    </b>
-                </div>
-                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_wind">Vento</span>
-                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-wind">
-                        💨 <span id="live-wind-val">--</span>
-                    </b>
-                </div>
-                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_air">Temp. Aria</span>
-                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-air">
-                        ☀️ <span id="live-air-val">--°C</span>
-                    </b>
-                </div>
-                <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
-                    <span class="text-[13px] text-slate-500 uppercase font-bold block" data-i18n="weather_water">Temp. Acqua</span>
-                    <b class="text-slate-800 text-[13px] mt-0.5 block" id="live-water">
-                        🌡️ <span id="live-water-val">--°C</span>
-                    </b>
-                </div>
-            </div>
-
-            <p class="text-[13px] text-slate-300">Dati: MET Norway, Open-Meteo</p>
-            <p id="weather-tip" class="text-[13px] p-2 rounded-lg border font-medium hidden"></p>
-        </div>
-
-        <!-- BOX SCATTA & CONDIVIDI -->
-        <div class="solo-portale bg-white p-5 rounded-[2rem] shadow-xl text-center space-y-2 text-xs">
-            <h2 class="text-slate-800 font-extrabold flex items-center justify-center gap-2 uppercase text-sm">
-                <i class="fa-solid fa-camera-retro text-cyan-600"></i> <span data-i18n="share_title">Scatta e condividi i tuoi momenti</span>
-            </h2>
-            <p class="text-[14px] text-slate-500" data-i18n="share_desc">Taggaci nelle tue Storie Instagram o lasciaci una recensione al rientro!</p>
-            <div class="grid grid-cols-1 gap-2 pt-1">
-                <a href="https://www.instagram.com/noleggio_barche_praia?srtk=MWxxMmp1azFvbWl5Zg==" target="_blank" class="border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold py-3 px-3 min-h-[48px] rounded-full flex items-center justify-center gap-1.5 text-[14px] transition">
-                    <i class="fa-brands fa-instagram text-sm"></i> @noleggio_barche_praia
-                </a>
-                <a id="btn-recensione" href="https://search.google.com/local/writereview?placeid=ChIJy7s6Rb4fPxMR6PBVQGBxJyw" target="_blank" class="bg-slate-900 text-white font-bold py-3 px-3 min-h-[48px] rounded-full shadow flex items-center justify-center gap-1.5 text-[14px]">
-                    <i class="fa-brands fa-google text-red-400 text-sm"></i> <span data-i18n="btn_review">Recensione</span>
-                </a>
-            </div>
-        </div>
 
     </main>
 
@@ -566,6 +496,17 @@
         </div>
     </div>
 
+    <!-- CONTATTI: per tutto quello che non è un'emergenza -->
+    <div id="contatti-modal" role="dialog" aria-modal="true" aria-labelledby="contatti-titolo" onclick="if (event.target === this) chiudiFinestra('contatti-modal')" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-3">
+        <div class="bg-white rounded-[2rem] p-5 max-w-sm w-full space-y-2.5 shadow-2xl">
+            <h3 id="contatti-titolo" class="font-display font-black text-[34px] leading-none text-slate-900" data-t2="contatti_t">Come ti aiutiamo?</h3>
+            <p class="text-[16px] text-slate-700 pb-1.5" data-t2="contatti_p">Per un dubbio, un ritardo o un consiglio. Se è urgente usa SOS.</p>
+            <a href="https://wa.me/393484364498?text=Ciao!%20Sono%20in%20mare%20con%20una%20vostra%20barca." target="_blank" rel="noopener" class="w-full min-h-[58px] rounded-full bg-emerald-700 text-white font-bold text-[18px] flex items-center justify-center gap-2.5"><i class="fa-brands fa-whatsapp text-[22px]" aria-hidden="true"></i> <span data-t2="contatti_wa">Scrivi su WhatsApp</span></a>
+            <a href="tel:+393484364498" class="w-full min-h-[58px] rounded-full bg-slate-900 text-white font-bold text-[18px] flex items-center justify-center gap-2.5"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-t2="sos_chiama">Chiama Nauticovi</span></a>
+            <button type="button" onclick="chiudiFinestra('contatti-modal')" class="w-full min-h-[48px] rounded-full font-bold text-[16px] text-slate-700" data-t2="contatti_x">Chiudi</button>
+        </div>
+    </div>
+
     <!-- MODALE DI CONFERMA AVVIO NAVIGATORE -->
     <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-titolo" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-[2rem] p-5 max-w-xs w-full text-center space-y-4 shadow-2xl">
@@ -581,7 +522,7 @@
                 <button type="button" onclick="chiudiModale()" class="min-h-[48px] px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full transition" data-i18n="btn_cancel">
                     Annulla
                 </button>
-                <button type="button" onclick="confermaAvvioNavigazione()" class="min-h-[48px] px-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full shadow transition" data-i18n="btn_start_confirm">
+                <button type="button" onclick="confermaAvvioNavigazione()" class="min-h-[48px] px-3 bg-onda text-slate-900 rounded-full shadow transition" data-i18n="btn_start_confirm">
                     Sì, avvia!
                 </button>
             </div>
@@ -607,7 +548,7 @@
                 solo_nuoto: "La barca non entra: ancora fuori, a 200 metri, e vai a nuoto.", solo_sguardo: "Si ammira dalla barca, ad almeno 200 metri. Vietato passare sotto l'arco, anche a nuoto.",
                 giri_t: "Cerchi un'idea?",
                 giri_p: "Tre giri che consigliamo, solo se ti va di seguirne uno.",
-                scopri: "Scopri il posto",
+                via_banchina: "A {km} dalla banchina, circa {m} min", via_te: "A {km} da te, circa {m} min", via_qui: "Sei già qui",
                 tab_dest_aria: "Posti da vedere",
                 rientro_t: "Tornare in banchina?",
                 rientro_p: "Il navigatore ti guida fino alla banchina Nauticovi.",
@@ -645,7 +586,7 @@
                 tab_map: "Mappa GPS",
                 tab_tips: "Tips Barca",
                 tab_rules: "Divieti",
-                dest_section_title: "Oppure un posto solo", tab_regole_t: "Regole di bordo", aiuto_t: "Serve una mano?",
+                dest_section_title: "Oppure un posto solo", tab_regole_t: "Info utili", aiuto_t: "Serve una mano?",
                 tips_header: "Consigli di bordo",
                 rules_header: "Regole di navigazione",
                 dest_section_desc: "Scegli una meta per avviare il navigatore GPS.",
@@ -662,8 +603,8 @@
                 telemetry_target: "Destinazione",
                 target_none: "Nessuna",
                 prox_arrived_label: "Sei arrivato nei pressi della destinazione!",
-                prox_banner_msg: "Sei a meno di 200 metri! Ascolta la guida vocale per scoprire le curiosità e i segreti di questo posto.",
-                btn_listen_now: "ASCOLTA ORA L'AUDIOGUIDA DI BORDO",
+                prox_banner_msg: "Sei quasi arrivato. Vuoi sentire la storia di questo posto?",
+                btn_listen_now: "Ascolta l'audioguida",
                 assistant_label: "Assistente di Rotta",
                 assistant_select_prompt: "Seleziona una destinazione per iniziare",
                 btn_listen: "Ascolta",
@@ -705,7 +646,7 @@
                 solo_nuoto: "Boats cannot go in: anchor 200 metres away and swim.", solo_sguardo: "Admire it from the boat, at least 200 metres away. Passing under the arch is forbidden, even swimming.",
                 giri_t: "Looking for an idea?",
                 giri_p: "Three trips we recommend, only if you feel like following one.",
-                scopri: "About this place",
+                via_banchina: "{km} from the dock, about {m} min", via_te: "{km} from you, about {m} min", via_qui: "You are here",
                 tab_dest_aria: "Places to see",
                 rientro_t: "Head back to the dock?",
                 rientro_p: "The navigator guides you to the Nauticovi dock.",
@@ -743,7 +684,7 @@
                 tab_map: "GPS Map",
                 tab_tips: "Boat Tips",
                 tab_rules: "Rules",
-                dest_section_title: "Or just one place", tab_regole_t: "Rules on board", aiuto_t: "Need a hand?",
+                dest_section_title: "Or just one place", tab_regole_t: "Good to know", aiuto_t: "Need a hand?",
                 tips_header: "On-board tips",
                 rules_header: "Navigation rules",
                 dest_section_desc: "Choose a destination to start the GPS navigator.",
@@ -760,8 +701,8 @@
                 telemetry_target: "Destination",
                 target_none: "None",
                 prox_arrived_label: "You have arrived near your destination!",
-                prox_banner_msg: "You are less than 200 meters away! Listen to the audio guide to discover the secrets of this spot.",
-                btn_listen_now: "LISTEN TO AUDIO GUIDE NOW",
+                prox_banner_msg: "You are almost there. Want to hear the story of this place?",
+                btn_listen_now: "Play the audio guide",
                 assistant_label: "Course Assistant",
                 assistant_select_prompt: "Select a destination to start",
                 btn_listen: "Listen",
@@ -803,7 +744,7 @@
                 solo_nuoto: "El barco no entra: ancla fuera, a 200 metros, y ve a nado.", solo_sguardo: "Se admira desde el barco, a 200 metros como mínimo. Prohibido pasar bajo el arco, también a nado.",
                 giri_t: "¿Buscas una idea?",
                 giri_p: "Tres rutas que recomendamos, solo si te apetece seguir una.",
-                scopri: "Descubre el lugar",
+                via_banchina: "A {km} del muelle, unos {m} min", via_te: "A {km} de ti, unos {m} min", via_qui: "Ya estás aquí",
                 tab_dest_aria: "Lugares que ver",
                 rientro_t: "¿Volver al muelle?",
                 rientro_p: "El navegador te guía hasta el muelle de Nauticovi.",
@@ -841,7 +782,7 @@
                 tab_map: "Mapa GPS",
                 tab_tips: "Tips Barco",
                 tab_rules: "Prohibiciones",
-                dest_section_title: "O un solo lugar", tab_regole_t: "Normas a bordo", aiuto_t: "¿Necesitas ayuda?",
+                dest_section_title: "O un solo lugar", tab_regole_t: "Info útil", aiuto_t: "¿Necesitas ayuda?",
                 tips_header: "Consejos a bordo",
                 rules_header: "Reglas de navegación",
                 dest_section_desc: "Elige un destino para iniciar el navegador GPS.",
@@ -858,8 +799,8 @@
                 telemetry_target: "Destino",
                 target_none: "Ninguno",
                 prox_arrived_label: "¡Has llegado cerca de tu destino!",
-                prox_banner_msg: "¡Estás a menos de 200 metros! Escucha la audioguía para descubrir los secretos de este lugar.",
-                btn_listen_now: "ESCUCHAR AUDIOGUÍA DE BORDO AHORA",
+                prox_banner_msg: "Casi has llegado. ¿Quieres oír la historia de este lugar?",
+                btn_listen_now: "Escuchar la audioguía",
                 assistant_label: "Asistente de Rumbo",
                 assistant_select_prompt: "Selecciona un destino para empezar",
                 btn_listen: "Escuchar",
@@ -1033,23 +974,30 @@
             // Tre linguette: "Mete" mostra destinazioni e itinerari, "Regole" consigli e divieti
             if (tab === 'itinerari') tab = 'destinazioni';
             if (tab === 'divieti') tab = 'tips';
-            document.getElementById('sec-' + tab).classList.remove('hidden');
-            if (tab === 'destinazioni') ['guest-hero', 'sec-giri'].forEach(i => document.getElementById(i)?.classList.remove('hidden'));
-            if (tab === 'tips') document.getElementById('sec-divieti')?.classList.remove('hidden');
+            document.getElementById(tab === 'destinazioni' ? 'scena' : 'sec-' + tab).classList.remove('hidden');
+            if (tab === 'destinazioni') ['sec-diario', 'sec-giri'].forEach(i => document.getElementById(i)?.classList.remove('hidden'));
             const activeTabBtn = document.getElementById('tab-' + tab);
             if (activeTabBtn) activeTabBtn.classList.add('bg-white', 'text-slate-900', 'shadow');
             document.querySelectorAll('.tab-btn').forEach(el => el.setAttribute('aria-pressed', el === activeTabBtn ? 'true' : 'false'));
 
             if (tab !== 'navigatore') window.scrollTo(0, 0);
+            if (tab === 'destinazioni') aggiornaVie(true);
+            testaSullaFoto();
 
             if (tab === 'navigatore') {
                 if (!map) {
                     initMapNav();
                 } else {
+                    avviaGeolocalizzazione(); // la mappa può essere già stata preparata senza GPS
                     setTimeout(() => { map.resize(); }, 200);
                 }
             }
         }
+
+        // In cima alla schermata "Naviga" l'intestazione è trasparente sopra la foto, altrove è piena
+        function testaSullaFoto() { document.body.classList.toggle('in-cima', scrollY < 30 && !document.getElementById('scena')?.classList.contains('hidden')); }
+        window.addEventListener('scroll', testaSullaFoto, { passive: true });
+        function apriMeteo() { switchTab('tips'); const m = document.getElementById('meteo-card'); m.scrollIntoView(); m.focus({ preventScroll: true }); }
 
         // Nelle grotte la barca non entra mai: si àncora fuori e si va a nuoto. Sotto l'Arco Magno è vietato passare anche a nuoto (ordinanza comunale): si guarda dalla barca
         const soloNuoto = p => !p ? '' : /magno/i.test(p.titolo || '') ? 'solo_sguardo' : /grott|arco/i.test(p.titolo || '') ? 'solo_nuoto' : '';
@@ -1063,108 +1011,69 @@
                 return;
             }
 
-            container.innerHTML = '';
-            const btnNavText = translations[currentLang]?.btn_start_gps || translations.it.btn_start_gps;
-
-            poiList.forEach(poi => {
-                const descTradotta = trCMS(poi, 'descrizione');
-
-                container.innerHTML += `
-                    <article class="posto">
-                        <img src="${poi.immagine_url || 'storie/posto-leone.webp'}" alt="" loading="lazy">
-                        <div class="p-4 pt-3.5">
-                            <h2 class="font-display font-black uppercase text-slate-900 text-[28px] leading-[0.95]">${trCMS(poi, 'titolo').split(/\s+\(/)[0]}</h2>
-                            ${poi._km && poi._km < 900 ? `<p class="text-[15px] font-bold text-cyan-800 mt-1">${(translations[currentLang]?.km_banchina || translations.it.km_banchina).replace('{km}', poi._km.toLocaleString(currentLang === 'en' ? 'en-GB' : currentLang, { maximumFractionDigits: 1 }))}</p>` : ''}
-                            ${soloNuoto(poi) ? `<p class="text-[15px] font-bold text-slate-900 leading-snug mt-2 flex gap-2"><i class="fa-solid ${soloNuoto(poi) === 'solo_sguardo' ? 'fa-eye' : 'fa-person-swimming'} text-cyan-700 mt-0.5" aria-hidden="true"></i>${translations[currentLang]?.[soloNuoto(poi)] || translations.it[soloNuoto(poi)]}</p>` : ''}
-                            <button type="button" onclick="chiediConfermaNavigazione('${poi.id}')" class="mt-3 w-full bg-onda text-slate-900 font-extrabold px-5 rounded-full text-[16px] inline-flex items-center justify-center gap-2 min-h-[48px]">
-                                <i class="fa-solid fa-location-arrow" aria-hidden="true"></i> ${btnNavText}<span class="sr-only">: ${trCMS(poi, 'titolo')}</span>
-                            </button>
-                            ${descTradotta ? `<details class="scopri"><summary>${translations[currentLang]?.scopri || translations.it.scopri}<span class="sr-only">: ${trCMS(poi, 'titolo')}</span></summary><p class="text-[15px] text-slate-700 leading-snug pb-1">${descTradotta}</p></details>` : ''}
+            const t = k => translations[currentLang]?.[k] || translations.it[k], nome = p => escH(trCMS(p, 'titolo').split(/\s+\(/)[0]), foto = p => escH(p.immagine_url || 'storie/posto-leone.webp');
+            const qui = postoInVista;
+            container.innerHTML = poiList.map((p, i) => `
+                    <article class="posto" ${i === qui ? '' : 'inert'}>
+                        <img src="${foto(p)}" alt="" ${i ? 'loading="lazy"' : ''}>
+                        <div class="posto-dati colonna">
+                            <h2>${nome(p)}</h2>
+                            <p class="via">${viaPosto(p)}</p>
+                            <div class="posto-azioni">
+                                <button type="button" class="vai" onclick="portamiQui('${p.id}')"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i>${t('btn_start_gps')}<span class="sr-only">: ${nome(p)}</span></button>
+                                <button type="button" class="carta" onclick="apriMappa()"><i class="fa-solid fa-map" aria-hidden="true"></i><span data-t2="tab_mappa">${typeof T2 !== 'undefined' ? t2('tab_mappa') : 'Mappa'}</span></button>
+                            </div>
                         </div>
-                    </article>
-                `;
-            });
+                    </article>`).join('');
+            const mini = document.getElementById('posti-mini');
+            mini.innerHTML = poiList.map((p, i) => `<button type="button" onclick="mostraPosto(${i})" aria-pressed="${i === qui}"><img src="${foto(p)}" alt="">${nome(p)}</button>`).join('');
+            if (qui) container.scrollLeft = qui * container.clientWidth;
+            misuraTesta();
         }
+        // Quanto manca: dalla barca se e' in mare nella zona Nauticovi, altrimenti dalla banchina. Distanza lungo la rotta del navigatore.
+        // Tempi: crociera a 10 nodi piu' 2 minuti per partire e arrivare piano. Dalla banchina valgono i minuti confermati dal gestore (gli stessi di Destinazioni).
+        const NODI_CROCIERA = 10, CROCIERA_MS = NODI_CROCIERA / 1.94384, MINUTI_POSTO = [[/leone|azzurra/i, 5], [/magno/i, 12], [/castrocucco/i, 30]];
+        function viaPosto(p) {
+            const c = parseSmartCoords(p.latitudine, p.longitudine, p.sottotitolo); if (!c.lat || !c.lng) return '';
+            const B = [+BANCHINA_PARTENZA.latitudine, +BANCHINA_PARTENZA.longitudine], q = typeof posBarca !== 'undefined' ? posBarca : null;
+            const inMare = !!q && inAreaNauticovi(q[0], q[1]) && calculateDistanceMeters(q[0], q[1], B[0], B[1]) > 300, da = inMare ? q : B;
+            let m = calculateDistanceMeters(da[0], da[1], c.lat, c.lng) * 1.15; // finche' la mappa non e' pronta: linea d'aria piu' un margine
+            if (typeof G !== 'undefined' && G) { const tieni = rottaCache; rottaCache = null; try { const r = calcolaRotta(da[0], da[1], c.lat, c.lng); if (r && r.auto) m = r.distanza; } catch (e) {} finally { rottaCache = tieni; } }
+            const t = translations[currentLang] || translations.it, certi = !inMare && MINUTI_POSTO.find(x => x[0].test(p.titolo || ''));
+            if (inMare && m < 250) return t.via_qui;
+            const km = m >= 1000 ? (m / 1000).toLocaleString(currentLang === 'en' ? 'en-GB' : currentLang, { maximumFractionDigits: 1 }) + ' km' : Math.round(m / 50) * 50 + ' m';
+            return t[inMare ? 'via_te' : 'via_banchina'].replace('{km}', km).replace('{m}', certi ? certi[1] : Math.ceil(m / CROCIERA_MS / 60) + 2);
+        }
+        let vieAlle = 0;
+        function aggiornaVie(subito) { // mentre la barca si muove, al massimo ogni 15 secondi e solo se la schermata si vede
+            if (!subito && (Date.now() - vieAlle < 15000 || document.body.classList.contains('nav-on') || document.getElementById('scena')?.classList.contains('hidden'))) return;
+            vieAlle = Date.now(); document.querySelectorAll('#punti-esatti-lista .via').forEach((e, i) => { if (poiList[i]) e.textContent = viaPosto(poiList[i]); });
+        }
+        let postoInVista = 0;
+        function mostraPosto(i) { const c = document.getElementById('punti-esatti-lista'); c.scrollTo({ left: i * c.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+        document.getElementById('punti-esatti-lista').addEventListener('scroll', e => {
+            const c = e.target, i = Math.round(c.scrollLeft / (c.clientWidth || 1)); if (i === postoInVista || !c.clientWidth) return;
+            postoInVista = i; [...c.children].forEach((x, k) => { x.inert = k !== i; });
+            document.querySelectorAll('#posti-mini button').forEach((b, k) => { b.setAttribute('aria-pressed', String(k === i)); if (k === i) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.clientWidth / 2 + b.offsetWidth / 2 }); });
+        }, { passive: true });
+        window.addEventListener('resize', () => { const c = document.getElementById('punti-esatti-lista'); if (c?.clientWidth) c.scrollLeft = postoInVista * c.clientWidth; misuraTesta(); });
+        // Lo spazio per saluto, meteo e rientro: il testo del posto non ci finisce mai sotto
+        function misuraTesta() { const h = document.getElementById('guest-hero'); if (h?.offsetHeight) document.getElementById('scena').style.setProperty('--testa', h.offsetHeight + 'px'); }
+        if (window.ResizeObserver) new ResizeObserver(misuraTesta).observe(document.getElementById('guest-hero'));
+        // Un tocco e si parte: la regola del posto è già scritta sopra il pulsante. Con una rotta in corso si chiede prima di cambiarla
+        function portamiQui(id) { if (destinazioneAttiva) return chiediConfermaNavigazione(id); destinazioneSelezionata = poiList.find(p => String(p.id) === String(id)); if (destinazioneSelezionata) confermaAvvioNavigazione(); }
 
         function renderItinerariCards() { if (window.Portale) Portale.disegna(); }
 
         function renderTipsAndDivieti() {
-            const tipsContainer = document.getElementById('tips-container');
-            if (tipsContainer) {
-                if (!tipsList || tipsList.length === 0) {
-                    tipsContainer.innerHTML = `
-                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-start gap-3">
-                            <div class="bg-cyan-600 text-white p-2 rounded-lg font-bold">1</div>
-                            <div>
-                                <h3 class="font-display text-[1.5rem] font-bold text-slate-800 text-sm" data-i18n="tip1_h">${translations[currentLang].tip1_h}</h3>
-                                <p class="text-slate-600 mt-0.5" data-i18n="tip1_p">${translations[currentLang].tip1_p}</p>
-                            </div>
-                        </div>
-                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-start gap-3">
-                            <div class="bg-cyan-600 text-white p-2 rounded-lg font-bold">2</div>
-                            <div>
-                                <h3 class="font-display text-[1.5rem] font-bold text-slate-800 text-sm" data-i18n="tip2_h">${translations[currentLang].tip2_h}</h3>
-                                <p class="text-slate-600 mt-0.5" data-i18n="tip2_p">${translations[currentLang].tip2_p}</p>
-                            </div>
-                        </div>
-                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-start gap-3">
-                            <div class="bg-cyan-600 text-white p-2 rounded-lg font-bold">3</div>
-                            <div>
-                                <h3 class="font-display text-[1.5rem] font-bold text-slate-800 text-sm" data-i18n="tip3_h">${translations[currentLang].tip3_h}</h3>
-                                <p class="text-slate-600 mt-0.5" data-i18n="tip3_p">${translations[currentLang].tip3_p}</p>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    tipsContainer.innerHTML = '';
-                    tipsList.forEach((tip, idx) => {
-                        tipsContainer.innerHTML += `
-                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-start gap-3">
-                                <div class="bg-cyan-600 text-white p-1.5 rounded-lg font-bold text-xs">${idx + 1}</div>
-                                <div>
-                                    <h3 class="font-display text-[1.5rem] font-bold text-slate-800 text-sm">${trCMS(tip, 'titolo')}</h3>
-                                    <p class="text-slate-600 mt-0.5">${trCMS(tip, 'descrizione')}</p>
-                                </div>
-                            </div>
-                        `;
-                    });
-                }
-            }
-
-            const divietiContainer = document.getElementById('divieti-container');
-            if (divietiContainer) {
-                if (!divietiList || divietiList.length === 0) {
-                    divietiContainer.innerHTML = `
-                        <ul class="text-[15px] space-y-3 text-slate-700">
-                            <li class="flex items-start gap-2.5 p-2 bg-red-50 rounded-lg border border-red-100">
-                                <i class="fa-solid fa-ban text-red-500 text-sm mt-0.5"></i>
-                                <span><b data-i18n="rule1_h">${translations[currentLang].rule1_h}:</b> <span data-i18n="rule1_p">${translations[currentLang].rule1_p}</span></span>
-                            </li>
-                            <li class="flex items-start gap-2.5 p-2 bg-red-50 rounded-lg border border-red-100">
-                                <i class="fa-solid fa-ban text-red-500 text-sm mt-0.5"></i>
-                                <span><b data-i18n="rule2_h">${translations[currentLang].rule2_h}:</b> <span data-i18n="rule2_p">${translations[currentLang].rule2_p}</span></span>
-                            </li>
-                            <li class="flex items-start gap-2.5 p-2 bg-red-50 rounded-lg border border-red-100">
-                                <i class="fa-solid fa-ban text-red-500 text-sm mt-0.5"></i>
-                                <span><b data-i18n="rule3_h">${translations[currentLang].rule3_h}:</b> <span data-i18n="rule3_p">${translations[currentLang].rule3_p}</span></span>
-                            </li>
-                        </ul>
-                    `;
-                } else {
-                    divietiContainer.innerHTML = '';
-                    divietiList.forEach(divieto => {
-                        divietiContainer.innerHTML += `
-                            <div class="p-3 bg-red-50 rounded-xl border border-red-100 flex items-start gap-2.5">
-                                <i class="fa-solid fa-ban text-red-500 text-sm mt-0.5"></i>
-                                <div>
-                                    <b class="text-slate-900 block font-bold">${trCMS(divieto, 'titolo')}</b>
-                                    <p class="text-slate-700 text-[15px] mt-0.5">${trCMS(divieto, 'descrizione')}</p>
-                                </div>
-                            </div>
-                        `;
-                    });
-                }
-            }
+            const t = translations[currentLang] || translations.it;
+            const elenco = (id, cms, base, icona) => {
+                const box = document.getElementById(id); if (!box) return;
+                const voci = cms && cms.length ? cms.map(x => [trCMS(x, 'titolo'), trCMS(x, 'descrizione')]) : base.map(k => [t[k + '_h'], t[k + '_p']]);
+                box.innerHTML = `<ul class="elenco">${voci.map(v => `<li><i class="fa-solid ${icona}" aria-hidden="true"></i><div><h3>${escH(v[0])}</h3><p>${escH(v[1])}</p></div></li>`).join('')}</ul>`;
+            };
+            elenco('divieti-container', divietiList, ['rule1', 'rule2', 'rule3'], 'fa-ban');
+            elenco('tips-container', tipsList, ['tip1', 'tip2', 'tip3'], 'fa-check');
         }
 
         // Nomi dei luoghi sulla mappa nella lingua scelta (le tessere OpenMapTiles hanno name:it, name:en, name:es)
@@ -1195,11 +1104,8 @@
             const elBase = document.createElement('div');
             elBase.className = 'pin-base'; elBase.style.width = elBase.style.height = '44px';
             elBase.innerHTML = `<div class="pin-base-cerchio"><img src="logo.png" alt="Nauticovi"></div><span class="pin-etichetta pin-base-etichetta">${escH(t2('banchina_pin'))}</span>`;
-            aggiungiSegnaposto(elBase, coordsBase.lat, coordsBase.lng, `
-                    <div class="text-xs p-1 text-center">
-                        <b class="text-cyan-700 block text-sm">⚓ ${escH((baseCMS && trCMS(baseCMS, 'titolo')) || BANCHINA_PARTENZA.nome)}</b>
-                        <p class="text-slate-600 text-[13px] mt-1">${escH((baseCMS && trCMS(baseCMS, 'descrizione')) || 'Punto di partenza e rientro imbarcazioni Nauticovi.')}</p>
-                    </div>`);
+            elBase.addEventListener('click', e => { e.stopPropagation(); chiediRientro(); }); // come il tasto Rientro: chiede conferma e guida in banchina
+            aggiungiSegnaposto(elBase, coordsBase.lat, coordsBase.lng);
 
             // Mete
             poiList.forEach(poi => {
@@ -1742,7 +1648,7 @@
 
        let mappaPronta = false, rottaInAlto = true, inclinata = true, posBarca = null;
        const vuotoGeo = () => ({ type: 'FeatureCollection', features: [] });
-       function initMapNav() {
+       function initMapNav(soloPrepara) {
             const mapContainer = document.getElementById('map');
             if (!mapContainer) return;
 
@@ -1765,7 +1671,7 @@
                     map.addLayer({ id: 'rotta-fine', type: 'line', source: 'rotta-fine', paint: { 'line-color': '#0A2430', 'line-width': 3, 'line-dasharray': [1, 2] } });
                     mappaPronta = true;
                     if (destinazioneAttiva) tracciaRottaSullaMappa();
-                    costruisciGriglia().then(() => setTimeout(scaricaMappaOffline, 3000));
+                    costruisciGriglia().then(() => { aggiornaVie(true); setTimeout(scaricaMappaOffline, 3000); });
                 });
                 const etichette = () => mapContainer.classList.toggle('mappa-lontana', map.getZoom() < 12.5);
                 map.on('zoom', etichette); etichette();
@@ -1776,7 +1682,15 @@
 
             disegnaMarkerMappa();
             disegnaSegnaliPericoloMappa();
-            avviaGeolocalizzazione();
+            if (!soloPrepara) avviaGeolocalizzazione();
+        }
+
+        // In banchina c'è rete, in mare può mancare: la mappa si prepara e si scarica da sola, senza aprirla e senza chiedere il GPS
+        function preparaMappa() {
+            try {
+                if (map || typeof maplibregl === 'undefined' || !document.getElementById('map') || (navigator.connection && navigator.connection.saveData)) return;
+                initMapNav(true);
+            } catch (e) { console.warn('[mappa] non preparata', e); }
         }
 
         // Mappa senza campo: alla prima apertura scarica in sottofondo tutte le tessere della zona Nauticovi
@@ -1794,12 +1708,12 @@
                 map.getStyle().layers.forEach(l => { const f = l.layout && l.layout['text-font']; if (Array.isArray(f) && typeof f[0] === 'string') font.add(f.join(',')); });
                 if (glifi) font.forEach(f => ['0-255', '256-511', '8192-8447'].forEach(r => urls.push(glifi.replace('{fontstack}', encodeURIComponent(f)).replace('{range}', r))));
                 const el = document.getElementById('mappa-offline'); let fatti = 0;
-                const mostra = t => { if (el) { el.textContent = t; el.classList.remove('hidden'); } };
+                const riga = document.getElementById('mappa-pronta-riga'); const mostra = t => { [el, riga].forEach(x => { if (x) { x.textContent = t; x.classList.remove('hidden'); } }); };
                 mostra(t2('mappa_scarico', { p: 0 }));
                 const lavora = async () => { while (urls.length) { const u = urls.shift(); try { await fetch(u); } catch (e) {} fatti++; if (fatti % 10 === 0) mostra(t2('mappa_scarico', { p: Math.round(fatti / (fatti + urls.length) * 100) })); } };
                 await Promise.all([lavora(), lavora(), lavora(), lavora()]);
                 localStorage.setItem('nauticovi_mappa_offline', String(Date.now()));
-                mostra(t2('mappa_pronta')); setTimeout(() => el && el.classList.add('hidden'), 6000);
+                mostra(t2('mappa_pronta')); setTimeout(() => el && el.classList.add('hidden'), 6000); // in pagina la conferma resta
             } catch (e) { console.warn('[mappa] offline non completata', e); }
         }
 
@@ -1864,6 +1778,7 @@
                 lastLat = lat;
                 lastLng = lng;
                 posBarca = [lat, lng];
+                aggiornaVie();
                 if (typeof dopoPosizione === 'function') dopoPosizione(lat, lng, pos.coords.speed || 0);
 
                 const rawSpeed = pos.coords.speed || 0;
@@ -1896,13 +1811,13 @@
                             if (distUnitEl) distUnitEl.innerText = distTot > 1000 ? 'km' : 'm';
                         }
 
-                        const currentSpeedMs = rawSpeed > 0.5 ? rawSpeed : 3.5;
+                        const currentSpeedMs = rawSpeed > 2 ? rawSpeed : CROCIERA_MS; // sotto i 4 nodi (partenza, soste) si stima a velocità di crociera
                         const etaSeconds = distTot / currentSpeedMs;
                         const etaMinutes = Math.ceil(etaSeconds / 60);
                         const etaEl = document.getElementById('live-eta');
                         if (etaEl) etaEl.innerText = `~${etaMinutes}`;
 
-                        if (distToTarget <= 200 && !bannerMostratoPerPoi) {
+                        if (distToTarget <= 200 && !bannerMostratoPerPoi && (destinazioneAttiva.audio_url || destinazioneAttiva.testo_audioguida)) { // in banchina non c'è nessuna audioguida
                             bannerMostratoPerPoi = true;
                             mostraBannerProssimita(destinazioneAttiva);
                         }
@@ -2123,9 +2038,9 @@
             focusPrimaFinestra = null;
         }
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') { chiudiFinestra('sos-modal'); chiudiFinestra('confirm-modal'); return; }
+            if (e.key === 'Escape') { ['sos-modal', 'confirm-modal', 'contatti-modal'].forEach(chiudiFinestra); return; }
             if (e.key !== 'Tab') return;
-            const m = ['sos-modal', 'confirm-modal'].map(i => document.getElementById(i)).find(x => x && !x.classList.contains('hidden'));
+            const m = ['sos-modal', 'confirm-modal', 'contatti-modal'].map(i => document.getElementById(i)).find(x => x && !x.classList.contains('hidden'));
             if (!m) return;
             const f = [...m.querySelectorAll('button, a[href]')]; if (!f.length) return;
             if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
@@ -2242,12 +2157,12 @@
             if (windValEl) windValEl.innerText = vento == null ? '--' : `${vento} ${t.unit_kn || 'nodi'}`;
             const badge = document.getElementById('weather-status-badge');
             if (badge) {
-                badge.className = 'text-[13px] font-bold px-2 py-0.5 rounded-full uppercase ' + stili[0];
+                badge.className = 'font-sans text-[15px] leading-none font-bold px-3 py-1.5 rounded-full ' + stili[0];
                 badge.innerText = t['meteo_lvl_' + livello];
             }
             const tip = document.getElementById('weather-tip');
             if (tip) {
-                tip.className = 'text-[13px] p-2 rounded-lg border font-medium ' + stili[1];
+                tip.className = 'text-[16px] leading-snug p-3 rounded-2xl border font-medium mt-2 ' + stili[1];
                 tip.innerHTML = t['meteo_tip_' + livello];
             }
             if (window.Portale) Portale.meteo(meteoAttuale, statoMare, livello);
@@ -2342,6 +2257,7 @@
                 renderItinerariCards();
                 renderTipsAndDivieti();
 
+                setTimeout(preparaMappa, 4000);
                 if (map) {
                     disegnaMarkerMappa();
                     disegnaSegnaliPericoloMappa();
@@ -2604,7 +2520,7 @@
         const T2 = {
             it: {
                 banchina_pin: 'Banchina Nauticovi', sosta_via: 'Fermati al limite della zona protetta', mappa_scarico: 'Scarico la mappa per il mare: {p}%', mappa_pronta: 'Mappa pronta anche senza campo ✓',
-                tab_mete: 'Mete', tab_mappa: 'Mappa', tab_regole: 'Regole',
+                tab_mete: 'Naviga', tab_mappa: 'Mappa', tab_diario: 'Diario', tab_regole: 'Info', tab_contatti: 'Contatti', contatti_t: 'Come ti aiutiamo?', contatti_p: 'Per un dubbio, un ritardo o un consiglio. Se è urgente usa SOS.', contatti_wa: 'Scrivi su WhatsApp', contatti_x: 'Chiudi',
                 lento: 'Parti piano: sto calcolando la direzione', dritto: 'Dritto così', destra: 'Gira a destra', sinistra: 'Gira a sinistra', arrivato: 'Sei arrivato!', vicino: 'Quasi arrivato: meno di 200 m',
                 attesa_gps: 'Cerco il segnale GPS…', termina: 'Fine', banchina: 'Rientro', inverti: 'Inverti la rotta', lbl_rotta: 'ROTTA', lbl_nord: 'NORD', posti: 'Posti', giri: 'Giri completi', tieni_aperto: "Tieni aperto il portale durante l'uscita: avvisi e rientro funzionano solo con la pagina aperta.", fine_titolo: 'Terminare la navigazione?', fine_desc: "La rotta verso la meta si chiude. Puoi sceglierne un'altra quando vuoi.", continua: 'Continua a navigare', si_termina: 'Termina navigazione', chiudi_mappa: 'Chiudi', esplora: 'La tua posizione', esplora_hint: 'Tocca un segnaposto sulla mappa per partire', freccia: 'Direzione da seguire', via: 'passa da', ricentra: 'Segui la barca', ascolta: 'Audioguida',
                 canale: 'Passaggio tra Dino e la costa chiuso: esci e gira all\'esterno dell\'isola.', fuori_zona: 'Sei fuori dalla zona Nauticovi (Porto di Maratea – Scalea): linea dritta fino alla zona, poi rotta sicura.', fascia: 'Sei a meno di {m} m dalla costa rocciosa: procedi piano e allontanati (dalle spiagge con bagnanti servono 200 m).', sosta: 'Limite della zona protetta: non entrare con il motore.', virata_tra: 'virata tra',
@@ -2618,7 +2534,7 @@
             },
             en: {
                 banchina_pin: 'Nauticovi pier', sosta_via: 'Stop at the edge of the protected zone', mappa_scarico: 'Downloading the sea map: {p}%', mappa_pronta: 'Map ready, even without signal ✓',
-                tab_mete: 'Places', tab_mappa: 'Map', tab_regole: 'Rules',
+                tab_mete: 'Navigate', tab_mappa: 'Map', tab_diario: 'Logbook', tab_regole: 'Info', tab_contatti: 'Contact', contatti_t: 'How can we help?', contatti_p: 'For a question, a delay or some advice. If it is urgent, use SOS.', contatti_wa: 'Message on WhatsApp', contatti_x: 'Close',
                 lento: 'Move off slowly: working out your heading', dritto: 'Keep straight', destra: 'Turn right', sinistra: 'Turn left', arrivato: 'You have arrived!', vicino: 'Almost there: under 200 m',
                 attesa_gps: 'Looking for GPS…', termina: 'Stop', banchina: 'Return', inverti: 'Turn around', lbl_rotta: 'COURSE', lbl_nord: 'NORTH', posti: 'Places', giri: 'Full tours', tieni_aperto: 'Keep the portal open during your trip: alerts and return reminders only work with the page open.', fine_titolo: 'Stop navigating?', fine_desc: 'The route to your destination will close. You can pick another one any time.', continua: 'Keep navigating', si_termina: 'Stop navigation', chiudi_mappa: 'Close', esplora: 'Your position', esplora_hint: 'Tap a pin on the map to set off', freccia: 'Direction to follow', via: 'via', ricentra: 'Follow the boat', ascolta: 'Audio guide',
                 canale: 'The passage between Dino and the coast is closed: go out and round the island on the outside.', fuori_zona: 'You are outside the Nauticovi area (Port of Maratea – Scalea): straight line to the area, then safe route.', fascia: 'You are within {m} m of the rocky coast: go slowly and move away (keep 200 m from beaches with swimmers).', sosta: 'Edge of the protected zone: do not enter under motor.', virata_tra: 'turn in',
@@ -2632,7 +2548,7 @@
             },
             es: {
                 banchina_pin: 'Muelle Nauticovi', sosta_via: 'Detente en el límite de la zona protegida', mappa_scarico: 'Descargando el mapa del mar: {p}%', mappa_pronta: 'Mapa listo, incluso sin cobertura ✓',
-                tab_mete: 'Destinos', tab_mappa: 'Mapa', tab_regole: 'Normas',
+                tab_mete: 'Navegar', tab_mappa: 'Mapa', tab_diario: 'Diario', tab_regole: 'Info', tab_contatti: 'Contacto', contatti_t: '¿Cómo te ayudamos?', contatti_p: 'Para una duda, un retraso o un consejo. Si es urgente, usa SOS.', contatti_wa: 'Escribe por WhatsApp', contatti_x: 'Cerrar',
                 lento: 'Avanza despacio: calculando la dirección', dritto: 'Sigue recto', destra: 'Gira a la derecha', sinistra: 'Gira a la izquierda', arrivato: '¡Has llegado!', vicino: 'Casi has llegado: menos de 200 m',
                 attesa_gps: 'Buscando señal GPS…', termina: 'Fin', banchina: 'Volver', inverti: 'Da la vuelta', lbl_rotta: 'RUMBO', lbl_nord: 'NORTE', posti: 'Lugares', giri: 'Rutas completas', tieni_aperto: 'Mantén abierto el portal durante la salida: avisos y regreso solo funcionan con la página abierta.', fine_titolo: '¿Terminar la navegación?', fine_desc: 'Se cierra la ruta al destino. Puedes elegir otro cuando quieras.', continua: 'Seguir navegando', si_termina: 'Terminar navegación', chiudi_mappa: 'Cerrar', esplora: 'Tu posición', esplora_hint: 'Toca un marcador en el mapa para salir', freccia: 'Dirección a seguir', via: 'pasando por', ricentra: 'Seguir el barco', ascolta: 'Audioguía',
                 canale: 'El paso entre Dino y la costa está cerrado: sal y rodea la isla por fuera.', fuori_zona: 'Estás fuera de la zona Nauticovi (Puerto de Maratea – Scalea): línea recta hasta la zona, luego ruta segura.', fascia: 'Estás a menos de {m} m de la costa rocosa: avanza despacio y aléjate (de las playas con bañistas, 200 m).', sosta: 'Límite de la zona protegida: no entres a motor.', virata_tra: 'giro en',
@@ -2926,7 +2842,7 @@ function rottaAuto(lat, lng, tLat, tLng) {
   const scelti = [celle[0]]; let i = 0;
   while (i < celle.length - 1) { let j = celle.length - 1; while (j > i + 1 && !visibile(celle[i], celle[j])) j--; scelti.push(celle[j]); i = j; }
   const punti = scelti.map(([x, y]) => [px2lat(y0 + y + 0.5), px2lng(x0 + x + 0.5)]);
-  punti[0] = [lat, lng]; if (!sosta) punti[punti.length - 1] = [tLat, tLng];
+  punti[0] = [lat, lng]; if (punti.length < 2) punti.push(sosta ? [lat, lng] : [tLat, tLng]); else if (!sosta) punti[punti.length - 1] = [tLat, tLng];
   let tot = 0; for (let k = 1; k < punti.length; k++) tot += calculateDistanceMeters(punti[k - 1][0], punti[k - 1][1], punti[k][0], punti[k][1]);
   const d1 = calculateDistanceMeters(lat, lng, punti[1][0], punti[1][1]);
   const via = punti.length > 2 ? 'Virata tra ' + (d1 >= 1000 ? (d1 / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(d1 / 10) * 10 + ' m') + ` · ${punti.length - 2} ${punti.length > 3 ? 'virate' : 'virata'}` : null;
